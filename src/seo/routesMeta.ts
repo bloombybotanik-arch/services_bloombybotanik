@@ -68,7 +68,7 @@ export const ROUTES_META: Record<string, RouteMeta> = {
     price: '229.00',
     sku: 'BLOOMLAB-V2',
     ssrSummaryHtml:
-      'Extracteur botanique en acier inoxydable 304 avec thermorégulation nominale annoncée par le fabricant à ±0,5 °C, agitation dynamique douce et mode manuel TEMP/TIME (0–121 °C, 30 min–12 h). Garantie légale de conformité 2 ans.',
+      'Extracteur botanique en acier inoxydable 304 avec thermorégulation nominale annoncée par le fabricant à ±0,5 °C, agitation dynamique douce et mode manuel TEMP/TIME (0–121 °C, 30 min–12 h). Accès complet à la Bibliothèque numérique et aux 100 recettes inclus avec votre BloomLab®. Garantie légale de conformité 2 ans.',
     images: [
       {
         url: '/images/1.png',
@@ -607,7 +607,7 @@ export const ROUTES_META: Record<string, RouteMeta> = {
     alt: 'Boutique officielle Bloom by BotaniK, BloomLab et kits de plantes',
     type: 'website',
     ssrSummaryHtml:
-      'Découvrez toute la gamme officielle Bloom by BotaniK : l’extracteur BloomLab®, le Pack Signature, le Trio Apothicaire, les 5 kits d’infusions et préparations botaniques alimentaires bio ainsi que le Duo Argiles Zéolithe-Bentonite micronisé à 6 microns.',
+      'Découvrez toute la gamme officielle Bloom by BotaniK : l’extracteur BloomLab®, le Pack Signature, le Trio Apothicaire, les 5 mélanges d’infusions et préparations botaniques alimentaires bio ainsi que le Duo Argiles Zéolithe-Bentonite micronisé à 6 microns. Accès complet à la Bibliothèque numérique et aux 100 recettes inclus avec votre BloomLab®.',
     images: [
       {
         url: '/images/product_bloomlab.jpg',
