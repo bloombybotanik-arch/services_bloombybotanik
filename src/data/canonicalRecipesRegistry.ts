@@ -483,219 +483,9 @@ export const CANONICAL_RECIPES: CanonicalRecipe[] = [
     "status": "publiée"
   },
   {
-    "id": "discovery-07",
-    "slug": "decoction-detox-soutien-hepatique",
-    "canonicalUrl": "/recettes/parcours-botaniques/decoction-detox-soutien-hepatique/",
-    "title": "Décoction d'Herboristerie aux Plantes Amères",
-    "category": "parcours-guide",
-    "categorySlug": "parcours-botaniques",
-    "categoryLabel": "Parcours botanique guidé",
-    "subcategory": "Décoction",
-    "summary": "Une préparation traditionnelle de plantes amères (artichaut, romarin, radis noir) inspirée des usages culinaires et d'herboristerie de saison.",
-    "image": "/images/recettes/decoction-detox-soutien-hepatique.jpg",
-    "imageAlt": "Décoction d'Herboristerie aux Plantes Amères — Extraction botanique BloomLab",
-    "ingredientCount": 3,
-    "ingredients": [
-      "Artichaut (feuilles)",
-      "Romarin (sommités)",
-      "Radis Noir (racine)"
-    ],
-    "activeStepCount": 2,
-    "instructions": [
-      "Placer les racines de radis noir et les feuilles d'artichaut en phase A.",
-      "Ajouter les sommités fleuries de romarin en phase B pour préserver les arômes volatils."
-    ],
-    "extractionPhaseCount": 2,
-    "temperatures": "90°C / 75°C",
-    "machineTimeMinutes": 25,
-    "activeTimeMinutes": 20,
-    "totalTimeMinutes": 45,
-    "filtrationRequired": true,
-    "assemblyRequired": true,
-    "conservationRequirement": "Bocal hermétique propre ou réfrigération",
-    "allergensOrPrecautions": [
-      "Saveur très amère caractéristique.",
-      "Bien s'hydrater tout au long de la journée."
-    ],
-    "materialsNeeded": [
-      "Extracteur BloomLab®",
-      "Sachets A/B",
-      "Filtre tamis",
-      "Récipient propre"
-    ],
-    "difficultyCalculatedScore": 49,
-    "difficultyFinalScore": 49,
-    "difficultyLevel": 3,
-    "difficultyLabel": "Intermédiaire",
-    "difficultyReason": "Extraction séquentielle en 2 phases (90°C puis 75°C) avec filtration intermédiaire.",
-    "difficultyConfidence": "high",
-    "breakdown": {
-      "active_steps": 7,
-      "ingredients": 2,
-      "extraction_phases": 9,
-      "thermal_precision": 10,
-      "preparation_precision": 5,
-      "filtration_assembly": 4,
-      "user_attention": 3,
-      "conservation": 5,
-      "safety_handling": 4
-    },
-    "dosageOrUsage": "Par voie orale, tiède avant ou après le repas principal. — 1 tasse (250ml) (Avant le déjeuner ou après un repas riche)",
-    "contraindications": [
-      "Obstruction des voies biliaires",
-      "Calculs biliaires avérés sans avis médical",
-      "Grossesse"
-    ],
-    "bloomNote": "Le romarin tempère la saveur amère de la cynarine tout en apportant l'acide rosmarinique protecteur.",
-    "datePublished": "2026-09-01T08:00:00+02:00",
-    "dateModified": "2026-10-05T08:00:00+02:00",
-    "schemaType": "Article",
-    "isPublic": true,
-    "status": "publiée"
-  },
-  {
-    "id": "discovery-08",
-    "slug": "elixir-regulateur-metabolique",
-    "canonicalUrl": "/recettes/parcours-botaniques/elixir-regulateur-metabolique/",
-    "title": "Élixir Traditionnel Fenugrec & Épine-Vinette",
-    "category": "parcours-guide",
-    "categorySlug": "parcours-botaniques",
-    "categoryLabel": "Parcours botanique guidé",
-    "subcategory": "Élixir",
-    "summary": "Préparation botanique traditionnelle aux graines de fenugrec et écorce d'épine-vinette étudiée pour son profil alcaloïdique et mucilagineux (contenu éducatif).",
-    "image": "/images/recettes/elixir-regulateur-metabolique.jpg",
-    "imageAlt": "Élixir Traditionnel Fenugrec & Épine-Vinette — Extraction botanique BloomLab",
-    "ingredientCount": 3,
-    "ingredients": [
-      "Épine-vinette (écorce de racine)",
-      "Fenugrec (graines)",
-      "Gingembre frais"
-    ],
-    "activeStepCount": 2,
-    "instructions": [
-      "Préparer la décoction douce des graines concassées de fenugrec.",
-      "Extraire les principes amers d'épine-vinette à température contrôlée."
-    ],
-    "extractionPhaseCount": 2,
-    "temperatures": "85°C / 70°C",
-    "machineTimeMinutes": 30,
-    "activeTimeMinutes": 20,
-    "totalTimeMinutes": 50,
-    "filtrationRequired": true,
-    "assemblyRequired": true,
-    "conservationRequirement": "Bocal hermétique propre ou réfrigération",
-    "allergensOrPrecautions": [
-      "Ne dispense pas d'une alimentation équilibrée et d'activité physique réguliere."
-    ],
-    "materialsNeeded": [
-      "Extracteur BloomLab®",
-      "Sachets A/B",
-      "Filtre tamis",
-      "Récipient propre"
-    ],
-    "difficultyCalculatedScore": 49,
-    "difficultyFinalScore": 49,
-    "difficultyLevel": 3,
-    "difficultyLabel": "Intermédiaire",
-    "difficultyReason": "Extraction séquentielle en 2 phases (85°C puis 70°C) avec filtration intermédiaire.",
-    "difficultyConfidence": "high",
-    "breakdown": {
-      "active_steps": 7,
-      "ingredients": 2,
-      "extraction_phases": 9,
-      "thermal_precision": 10,
-      "preparation_precision": 5,
-      "filtration_assembly": 4,
-      "user_attention": 3,
-      "conservation": 5,
-      "safety_handling": 4
-    },
-    "dosageOrUsage": "Par voie orale, 15 minutes avant le repas. — 1 petite tasse (150ml) (Avant le déjeuner ou le dîner)",
-    "contraindications": [
-      "Grossesse",
-      "Traitement antidiabétique lourd sans concertation médicale"
-    ],
-    "bloomNote": "Les mucilages du fenugrec ralentissent l'absorption tandis que la berbérine soutient la sensibilité cellulaire.",
-    "datePublished": "2026-09-01T08:00:00+02:00",
-    "dateModified": "2026-10-05T08:00:00+02:00",
-    "schemaType": "Article",
-    "isPublic": true,
-    "status": "publiée"
-  },
-  {
-    "id": "discovery-09",
-    "slug": "infusion-drainage-elimination",
-    "canonicalUrl": "/recettes/culinaires/infusion-drainage-elimination/",
-    "title": "Infusion Traditionnelle Pissenlit, Prêle & Reine des Prés",
-    "category": "culinaire",
-    "categorySlug": "culinaires",
-    "categoryLabel": "Culinaire",
-    "subcategory": "Infusion",
-    "summary": "Infusion végétale traditionnelle associant sommités de reine des prés, prêle et racines de pissenlit.",
-    "image": "/images/recettes/infusion-drainage-elimination.jpg",
-    "imageAlt": "Infusion Traditionnelle Pissenlit, Prêle & Reine des Prés — Extraction botanique BloomLab",
-    "ingredientCount": 3,
-    "ingredients": [
-      "Pissenlit (feuilles et racines)",
-      "Reine des prés (sommités)",
-      "Prêle des champs"
-    ],
-    "activeStepCount": 2,
-    "instructions": [
-      "Extraction des racines de pissenlit et tiges de prêle en phase A.",
-      "Infusion courte de la reine des prés en phase B pour protéger les composés aromatiques."
-    ],
-    "extractionPhaseCount": 2,
-    "temperatures": "90°C / 75°C",
-    "machineTimeMinutes": 23,
-    "activeTimeMinutes": 20,
-    "totalTimeMinutes": 43,
-    "filtrationRequired": true,
-    "assemblyRequired": true,
-    "conservationRequirement": "Bocal hermétique propre ou réfrigération",
-    "allergensOrPrecautions": [
-      "Veiller à boire suffisamment d'eau pure en complément."
-    ],
-    "materialsNeeded": [
-      "Extracteur BloomLab®",
-      "Sachets A/B",
-      "Filtre tamis",
-      "Récipient propre"
-    ],
-    "difficultyCalculatedScore": 42,
-    "difficultyFinalScore": 42,
-    "difficultyLevel": 3,
-    "difficultyLabel": "Intermédiaire",
-    "difficultyReason": "Extraction séquentielle en 2 phases (90°C puis 75°C) avec filtration intermédiaire.",
-    "difficultyConfidence": "high",
-    "breakdown": {
-      "active_steps": 7,
-      "ingredients": 2,
-      "extraction_phases": 9,
-      "thermal_precision": 10,
-      "preparation_precision": 5,
-      "filtration_assembly": 4,
-      "user_attention": 3,
-      "conservation": 2,
-      "safety_handling": 0
-    },
-    "dosageOrUsage": "À boire tout au long de la matinée. — 1 grande tasse ou gourde (400ml) (Entre les repas)",
-    "contraindications": [
-      "Allergie aux dérivés salicylés (aspirine)",
-      "Insuffisance rénale sévère",
-      "Femmes enceintes"
-    ],
-    "bloomNote": "L'association de la prêle permet de compenser les pertes minérales naturelles dues à l'élimination hydrique.",
-    "datePublished": "2026-09-01T08:00:00+02:00",
-    "dateModified": "2026-10-05T08:00:00+02:00",
-    "schemaType": "Recipe",
-    "isPublic": true,
-    "status": "publiée"
-  },
-  {
     "id": "discovery-10",
-    "slug": "remede-psoriasis-emonctoires-regulation",
-    "canonicalUrl": "/recettes/parcours-botaniques/remede-psoriasis-emonctoires-regulation/",
+    "slug": "formule-botanique-bardane-pensee-mahonia",
+    "canonicalUrl": "/recettes/parcours-botaniques/formule-botanique-bardane-pensee-mahonia/",
     "title": "Atelier Botanique — Bardane, Pensée Sauvage & Mahonia",
     "category": "parcours-guide",
     "categorySlug": "parcours-botaniques",
@@ -768,8 +558,8 @@ export const CANONICAL_RECIPES: CanonicalRecipe[] = [
   },
   {
     "id": "discovery-11",
-    "slug": "remede-eczema-desamorcage-histaminique",
-    "canonicalUrl": "/recettes/parcours-botaniques/remede-eczema-desamorcage-histaminique/",
+    "slug": "formule-apaisante-plantain-camomille-fumeterre",
+    "canonicalUrl": "/recettes/parcours-botaniques/formule-apaisante-plantain-camomille-fumeterre/",
     "title": "Atelier Botanique — Plantain, Camomille & Fumeterre",
     "category": "parcours-guide",
     "categorySlug": "parcours-botaniques",
@@ -842,8 +632,8 @@ export const CANONICAL_RECIPES: CanonicalRecipe[] = [
   },
   {
     "id": "discovery-12",
-    "slug": "soin-alopecie-anti-dht-matrice-folliculaire",
-    "canonicalUrl": "/recettes/cosmetiques/soin-alopecie-anti-dht-matrice-folliculaire/",
+    "slug": "lotion-capillaire-palmier-nain-ortie-ginkgo",
+    "canonicalUrl": "/recettes/cosmetiques/lotion-capillaire-palmier-nain-ortie-ginkgo/",
     "title": "Atelier Botanique — Palmier Nain, Ortie & Ginkgo",
     "category": "cosmetique",
     "categorySlug": "cosmetiques",

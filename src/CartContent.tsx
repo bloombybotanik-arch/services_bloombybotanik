@@ -20,6 +20,7 @@ import {
 import { translations, Language } from './translations';
 import { getShippingPrice, ShippingMethod, isDigitalProduct } from './lib/shippingUtils';
 import { AmazonRatingBadge } from './components/AmazonSocialProof';
+import { trackBeginCheckout } from './utils/analytics';
 
 interface CartItem {
   id: string;
@@ -89,6 +90,16 @@ export default function CartContent({
       setShowConsentWarning(true);
       return;
     }
+    trackBeginCheckout(
+      items.map((item) => ({
+        id: item.id,
+        name: item.name,
+        price: item.price,
+        quantity: item.quantity,
+        category: 'botanical_extraction',
+      })),
+      total
+    );
     onCheckout();
   };
 

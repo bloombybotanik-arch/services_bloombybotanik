@@ -232,7 +232,7 @@ async function runSsrRenderTests() {
   if (!culP1 || !culP1.bodyHtml.includes('Sirop Traditionnel de Sureau')) {
     throw new Error('[FAIL] renderCategoryPageHtml(culinaires, 1) invalide');
   }
-  if (!culP2 || !culP2.bodyHtml.includes('Curcuma — Beurre clarifié') || culP2.bodyHtml.includes('Sirop Traditionnel de Sureau')) {
+  if (!culP2 || !culP2.bodyHtml.includes('Cannelle de Ceylan — Miel infusé') || culP2.bodyHtml.includes('Sirop Traditionnel de Sureau')) {
     throw new Error('[FAIL] renderCategoryPageHtml(culinaires, 2) invalide');
   }
   if (culP99 !== null) {

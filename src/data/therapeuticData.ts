@@ -5670,7 +5670,7 @@ export const plantsDatabase: PlantData[] = [
     },
     convergence_ancestrale: "Grèce : calme la douleur.",
     synergies_recommandees: ["reine_des_pres", "curcuma"],
-    precautions: "Allergie aspirine, <16 ans."
+    precautions: "Contre-indiqué en cas d'allergie aux salicylés (aspirine), d'ulcère gastroduodénal actif, de traitement anticoagulant/antiagrégant, chez les enfants et adolescents de moins de 18 ans ainsi que pendant la grossesse."
   },
   {
     plant_id: "valeriane",
@@ -5781,7 +5781,7 @@ export const plantsDatabase: PlantData[] = [
     },
     convergence_ancestrale: "Antiquité : protège l'âme.",
     synergies_recommandees: ["safran", "griffonia"],
-    precautions: "PHOTOSENSIBILISANT. JAMAIS avec ISRS/pilule."
+    precautions: "Fortes interactions médicamenteuses documentées (inducteur enzymatique CYP450 / P-gp) : contre-indiqué avec antidépresseurs (ISRS/IMAO), contraceptifs oraux, anticoagulants, immunosuppresseurs et certains antiviraux/anticancéreux. Risque de photosensibilisation cutanée en cas d'exposition UV intense. Avis médical indispensable."
   },
   {
     plant_id: "shiquandabutang",

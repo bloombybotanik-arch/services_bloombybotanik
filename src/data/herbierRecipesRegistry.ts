@@ -10769,8 +10769,7 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "gscClicks90d": 3,
     "batchNumber": 3,
     "batchPriority": "moyenne",
-    "isDuplicateWith81": true,
-    "duplicateCanonicalUrl": "/recettes/parcours-botaniques/decoction-detox-soutien-hepatique/",
+    "isDuplicateWith81": false,
     "datePublished": "2026-09-01T08:00:00+02:00",
     "dateModified": "2026-10-09T08:00:00+02:00"
   },
@@ -10889,8 +10888,7 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "gscClicks90d": 4,
     "batchNumber": 3,
     "batchPriority": "moyenne",
-    "isDuplicateWith81": true,
-    "duplicateCanonicalUrl": "/recettes/parcours-botaniques/elixir-regulateur-metabolique/",
+    "isDuplicateWith81": false,
     "datePublished": "2026-09-01T08:00:00+02:00",
     "dateModified": "2026-10-09T08:00:00+02:00"
   },
@@ -11011,15 +11009,14 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "gscClicks90d": 5,
     "batchNumber": 3,
     "batchPriority": "moyenne",
-    "isDuplicateWith81": true,
-    "duplicateCanonicalUrl": "/recettes/culinaires/infusion-drainage-elimination/",
+    "isDuplicateWith81": false,
     "datePublished": "2026-09-01T08:00:00+02:00",
     "dateModified": "2026-10-09T08:00:00+02:00"
   },
   {
     "id": "herbier-extra-recipe-10",
-    "slug": "remede-psoriasis-emonctoires-regulation-epidermique",
-    "canonicalUrl": "/recettes/phytotherapie/remede-psoriasis-emonctoires-regulation-epidermique/",
+    "slug": "extrait-sequentiel-bardane-pensee-mahonia",
+    "canonicalUrl": "/recettes/phytotherapie/extrait-sequentiel-bardane-pensee-mahonia/",
     "oldUrls": [
       "/herbier/remede-psoriasis-emonctoires-regulation-epidermique/",
       "/herbier/remede-psoriasis-emonctoires-regulation-epidermique",
@@ -11139,14 +11136,14 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "batchNumber": 3,
     "batchPriority": "moyenne",
     "isDuplicateWith81": true,
-    "duplicateCanonicalUrl": "/recettes/parcours-botaniques/remede-psoriasis-emonctoires-regulation/",
+    "duplicateCanonicalUrl": "/recettes/parcours-botaniques/formule-botanique-bardane-pensee-mahonia/",
     "datePublished": "2026-09-01T08:00:00+02:00",
     "dateModified": "2026-10-09T08:00:00+02:00"
   },
   {
     "id": "herbier-extra-recipe-11",
-    "slug": "remede-eczema-desamorcage-histaminique-barriere",
-    "canonicalUrl": "/recettes/phytotherapie/remede-eczema-desamorcage-histaminique-barriere/",
+    "slug": "extrait-doux-plantain-camomille-fumeterre",
+    "canonicalUrl": "/recettes/phytotherapie/extrait-doux-plantain-camomille-fumeterre/",
     "oldUrls": [
       "/herbier/remede-eczema-desamorcage-histaminique-barriere/",
       "/herbier/remede-eczema-desamorcage-histaminique-barriere",
@@ -11267,14 +11264,14 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "batchNumber": 3,
     "batchPriority": "moyenne",
     "isDuplicateWith81": true,
-    "duplicateCanonicalUrl": "/recettes/parcours-botaniques/remede-eczema-desamorcage-histaminique/",
+    "duplicateCanonicalUrl": "/recettes/parcours-botaniques/formule-apaisante-plantain-camomille-fumeterre/",
     "datePublished": "2026-09-01T08:00:00+02:00",
     "dateModified": "2026-10-09T08:00:00+02:00"
   },
   {
     "id": "herbier-extra-recipe-12",
-    "slug": "remede-alopecie-anti-dht-matrice-folliculaire",
-    "canonicalUrl": "/recettes/phytotherapie/remede-alopecie-anti-dht-matrice-folliculaire/",
+    "slug": "extrait-capillaire-palmier-nain-ortie-ginkgo",
+    "canonicalUrl": "/recettes/phytotherapie/extrait-capillaire-palmier-nain-ortie-ginkgo/",
     "oldUrls": [
       "/herbier/remede-alopecie-anti-dht-matrice-folliculaire/",
       "/herbier/remede-alopecie-anti-dht-matrice-folliculaire",
@@ -11393,7 +11390,7 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "batchNumber": 3,
     "batchPriority": "moyenne",
     "isDuplicateWith81": true,
-    "duplicateCanonicalUrl": "/recettes/cosmetiques/soin-alopecie-anti-dht-matrice-folliculaire/",
+    "duplicateCanonicalUrl": "/recettes/cosmetiques/lotion-capillaire-palmier-nain-ortie-ginkgo/",
     "datePublished": "2026-09-01T08:00:00+02:00",
     "dateModified": "2026-10-09T08:00:00+02:00"
   },

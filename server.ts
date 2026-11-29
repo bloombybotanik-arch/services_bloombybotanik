@@ -255,7 +255,11 @@ let ssrModulesCache: {
   renderHerbierCategoryPageHtml: any;
   getRecipeByPath: any;
   getHerbierRecipeByPath: any;
+  canonicalRecipesCount: number;
   blogPosts: any[];
+  productSheets: Record<string, any>;
+  validProductIds: Set<string>;
+  validHerbierSlugs: Set<string>;
 } | null = null;
 let ssrModulesPromise: Promise<typeof ssrModulesCache> | null = null;
 
@@ -268,7 +272,28 @@ function ensureSsrModules() {
       import("./src/data/canonicalRecipesRegistry"),
       import("./src/data/herbierRecipesRegistry"),
       import("./src/data/blogPosts"),
-    ]).then(([recipeSsr, herbierSsr, canonicalReg, herbierReg, blogMod]) => {
+      import("./src/data/productDetailsData"),
+      import("./src/data/therapeuticData"),
+      import("./src/data/unifiedBotanicalData"),
+    ]).then(([recipeSsr, herbierSsr, canonicalReg, herbierReg, blogMod, prodMod, therapeuticMod, unifiedMod]) => {
+      const productSheets = prodMod.getProductSheets ? prodMod.getProductSheets("fr") : {};
+      const validProductIds = new Set<string>([
+        ...Object.keys(productSheets),
+        "duo-argiles",
+        "kit-hiver",
+      ]);
+      const validHerbierSlugs = new Set<string>([
+        "chaga_vitality",
+        "urtica_dioica",
+        "melissa_officinalis",
+        "curcuma_longa_poivre",
+        "zingiber_officinale",
+        "rosmarinus_officinalis",
+        "lavandula_angustifolia",
+        "artichaut",
+        ...(therapeuticMod.plantsDatabase || []).map((p: any) => p.plant_id).filter(Boolean),
+        ...(unifiedMod.unifiedBotanicalDatabase || []).flatMap((u: any) => [u.id, u.slug || ""].filter(Boolean)),
+      ]);
       ssrModulesCache = {
         renderRecipePageHtml: recipeSsr.renderRecipePageHtml,
         renderCategoryPageHtml: recipeSsr.renderCategoryPageHtml,
@@ -277,7 +302,11 @@ function ensureSsrModules() {
         renderHerbierCategoryPageHtml: herbierSsr.renderHerbierCategoryPageHtml,
         getRecipeByPath: canonicalReg.getRecipeByPath,
         getHerbierRecipeByPath: herbierReg.getHerbierRecipeByPath,
+        canonicalRecipesCount: Array.isArray(canonicalReg.CANONICAL_RECIPES) ? canonicalReg.CANONICAL_RECIPES.length : 72,
         blogPosts: blogMod.blogPosts || [],
+        productSheets,
+        validProductIds,
+        validHerbierSlugs,
       };
       return ssrModulesCache;
     }).catch((err) => {
@@ -770,12 +799,21 @@ function registerAppRoutes(app: express.Express) {
     "/recettes/04": "/recettes/cosmetiques/baume-levres-calendula/",
     "/recettes/05": "/recettes/parcours-botaniques/teinture-propolis-maison/",
     "/recettes/06": "/recettes/culinaires/sirop-sureau-immunite/",
-    "/recettes/07": "/recettes/parcours-botaniques/decoction-detox-soutien-hepatique/",
-    "/recettes/08": "/recettes/parcours-botaniques/elixir-regulateur-metabolique/",
-    "/recettes/09": "/recettes/culinaires/infusion-drainage-elimination/",
-    "/recettes/10": "/recettes/parcours-botaniques/remede-psoriasis-emonctoires-regulation/",
-    "/recettes/11": "/recettes/parcours-botaniques/remede-eczema-desamorcage-histaminique/",
-    "/recettes/12": "/recettes/cosmetiques/soin-alopecie-anti-dht-matrice-folliculaire/",
+    "/recettes/07": "/recettes/phytotherapie/decoction-detox-soutien-hepatique/",
+    "/recettes/08": "/recettes/phytotherapie/elixir-regulateur-metabolique/",
+    "/recettes/09": "/recettes/phytotherapie/infusion-drainage-elimination/",
+    "/recettes/10": "/recettes/parcours-botaniques/formule-botanique-bardane-pensee-mahonia/",
+    "/recettes/11": "/recettes/parcours-botaniques/formule-apaisante-plantain-camomille-fumeterre/",
+    "/recettes/12": "/recettes/cosmetiques/lotion-capillaire-palmier-nain-ortie-ginkgo/",
+    "/recettes/parcours-botaniques/decoction-detox-soutien-hepatique": "/recettes/phytotherapie/decoction-detox-soutien-hepatique/",
+    "/recettes/parcours-botaniques/elixir-regulateur-metabolique": "/recettes/phytotherapie/elixir-regulateur-metabolique/",
+    "/recettes/culinaires/infusion-drainage-elimination": "/recettes/phytotherapie/infusion-drainage-elimination/",
+    "/recettes/parcours-botaniques/remede-psoriasis-emonctoires-regulation": "/recettes/parcours-botaniques/formule-botanique-bardane-pensee-mahonia/",
+    "/recettes/parcours-botaniques/parcours-botanique-guide-psoriasis": "/recettes/parcours-botaniques/atelier-botanique-guide-bardane-pensee-sauvage-mahonia/",
+    "/recettes/parcours-botaniques/remede-eczema-desamorcage-histaminique": "/recettes/parcours-botaniques/formule-apaisante-plantain-camomille-fumeterre/",
+    "/recettes/parcours-botaniques/parcours-botanique-guide-eczema-desamorcage-histaminique-barriere": "/recettes/parcours-botaniques/atelier-botanique-guide-plantain-camomille-fumeterre/",
+    "/recettes/cosmetiques/soin-alopecie-anti-dht-matrice-folliculaire": "/recettes/cosmetiques/lotion-capillaire-palmier-nain-ortie-ginkgo/",
+    "/recettes/parcours-botaniques/parcours-botanique-guide-alopecie-anti-dht-matrice-folliculaire": "/recettes/parcours-botaniques/atelier-botanique-guide-palmier-nain-ortie-ginkgo/",
     "/cosmetique-botanique": "/cosmetiques-naturels-diy/",
     "/indexbis": "/",
     "/about": "/manifeste/",
@@ -802,6 +840,7 @@ function registerAppRoutes(app: express.Express) {
     "/herboristerie": "/academie/herbier/",
     "/phytotherapie": "/academie/reset-homeostasique/",
     "/phytotherapie-reset": "/academie/reset-homeostasique/",
+    "/reset-homeostasique": "/academie/reset-homeostasique/",
     "/phytotherapie-reset/protocole-psoriasis": "/academie/protocoles/psoriasis/",
     "/phytotherapie-reset/protocole-sibo": "/academie/protocoles/sibo/",
     "/phytotherapie-reset/protocole-myeline": "/academie/protocoles/clarte-mentale/",
@@ -1020,12 +1059,15 @@ function registerAppRoutes(app: express.Express) {
     "/herbier/extra-recipe-08": "/recettes/phytotherapie/elixir-regulateur-metabolique/",
     "/herbier/infusion-drainage-elimination": "/recettes/phytotherapie/infusion-drainage-elimination/",
     "/herbier/extra-recipe-09": "/recettes/phytotherapie/infusion-drainage-elimination/",
-    "/herbier/remede-psoriasis-emonctoires-regulation-epidermique": "/recettes/phytotherapie/remede-psoriasis-emonctoires-regulation-epidermique/",
-    "/herbier/extra-recipe-10": "/recettes/phytotherapie/remede-psoriasis-emonctoires-regulation-epidermique/",
-    "/herbier/remede-eczema-desamorcage-histaminique-barriere": "/recettes/phytotherapie/remede-eczema-desamorcage-histaminique-barriere/",
-    "/herbier/extra-recipe-11": "/recettes/phytotherapie/remede-eczema-desamorcage-histaminique-barriere/",
-    "/herbier/remede-alopecie-anti-dht-matrice-folliculaire": "/recettes/phytotherapie/remede-alopecie-anti-dht-matrice-folliculaire/",
-    "/herbier/extra-recipe-12": "/recettes/phytotherapie/remede-alopecie-anti-dht-matrice-folliculaire/",
+    "/recettes/phytotherapie/remede-psoriasis-emonctoires-regulation-epidermique": "/recettes/phytotherapie/extrait-sequentiel-bardane-pensee-mahonia/",
+    "/herbier/remede-psoriasis-emonctoires-regulation-epidermique": "/recettes/phytotherapie/extrait-sequentiel-bardane-pensee-mahonia/",
+    "/herbier/extra-recipe-10": "/recettes/phytotherapie/extrait-sequentiel-bardane-pensee-mahonia/",
+    "/recettes/phytotherapie/remede-eczema-desamorcage-histaminique-barriere": "/recettes/phytotherapie/extrait-doux-plantain-camomille-fumeterre/",
+    "/herbier/remede-eczema-desamorcage-histaminique-barriere": "/recettes/phytotherapie/extrait-doux-plantain-camomille-fumeterre/",
+    "/herbier/extra-recipe-11": "/recettes/phytotherapie/extrait-doux-plantain-camomille-fumeterre/",
+    "/recettes/phytotherapie/remede-alopecie-anti-dht-matrice-folliculaire": "/recettes/phytotherapie/extrait-capillaire-palmier-nain-ortie-ginkgo/",
+    "/herbier/remede-alopecie-anti-dht-matrice-folliculaire": "/recettes/phytotherapie/extrait-capillaire-palmier-nain-ortie-ginkgo/",
+    "/herbier/extra-recipe-12": "/recettes/phytotherapie/extrait-capillaire-palmier-nain-ortie-ginkgo/",
     "/herbier/gastronomie": "/recettes/gastronomie/",
     "/herbier/gastronomie/": "/recettes/gastronomie/",
     // --- Chantier 2 : Doublons éditoriaux & anciens chemins Académie ---
@@ -1692,14 +1734,46 @@ function buildFallbackRoute(normalizedPath: string): ServerSEORoute {
   };
 }
 
+function buildNotFoundSsrHtml(html: string, normalizedPath: string): {
+  html: string;
+  statusCode: number;
+  xRobotsTag: string;
+} {
+  const canonicalUrl = `https://bloombybotanik.com${normalizedPath}`;
+  const title = "Page introuvable — Erreur 404 | Bloom by BotaniK";
+  const desc = "La page demandée est introuvable ou a été déplacée.";
+  let updated = stripHomepageSpecificSchemas(html, canonicalUrl, title, normalizedPath);
+  updated = updated.replace(/<title>.*?<\/title>/i, `<title>${title}</title>`);
+  updated = updated.replace(/<meta\s+name=["']description["']\s+content=["'].*?["']\s*\/?>/i, `<meta name="description" content="${desc}" />`);
+  updated = updated.replace(/<meta\s+property=["']og:title["']\s+content=["'].*?["']\s*\/?>/i, `<meta property="og:title" content="${title}">`);
+  updated = updated.replace(/<meta\s+property=["']og:description["']\s+content=["'].*?["']\s*\/?>/i, `<meta property="og:description" content="${desc}">`);
+  updated = updated.replace(/<meta\s+property=["']og:url["']\s+content=["'].*?["']\s*\/?>/i, `<meta property="og:url" content="${canonicalUrl}">`);
+  updated = updated.replace(/<meta\s+property=["']og:type["']\s+content=["'].*?["']\s*\/?>/i, `<meta property="og:type" content="website">`);
+  updated = updated.replace(/<link\s+rel=["']canonical["']\s+href=["'].*?["']\s*\/?>/i, `<link rel="canonical" href="${canonicalUrl}" />`);
+  updated = updated.replace(/<meta\s+name=["']twitter:title["']\s+content=["'].*?["']\s*\/?>/i, `<meta name="twitter:title" content="${title}">`);
+  updated = updated.replace(/<meta\s+name=["']twitter:description["']\s+content=["'].*?["']\s*\/?>/i, `<meta name="twitter:description" content="${desc}">`);
+  if (/<meta\s+name=["']robots["'][^>]*>/i.test(updated)) {
+    updated = updated.replace(/<meta\s+name=["']robots["'][^>]*>/i, `<meta name="robots" content="noindex, nofollow" />`);
+  } else {
+    updated = updated.replace("</head>", `  <meta name="robots" content="noindex, nofollow" />\n  </head>`);
+  }
+  updated = updated.replace(/<link\s+rel=["']alternate["']\s+hreflang=["'].*?["']\s+href=["'].*?["']\s*\/?>\s*/gi, "");
+  updated = updated.replace(
+    /<div id=["']root["']>[\s\S]*?<\/div>/i,
+    `<div id="root"><div class="max-w-3xl mx-auto px-6 py-20 text-center text-[#1B3022]"><h1>Page introuvable — Erreur 404</h1><p>La page demandée n&apos;existe pas ou a été déplacée.</p><p><a href="/">Retour à l&apos;accueil</a> · <a href="/bloomlab/">BloomLab®</a> · <a href="/boutique/">Boutique</a> · <a href="/recettes/">Recettes</a></p></div></div>`
+  );
+  return { html: updated, statusCode: 404, xRobotsTag: "noindex, nofollow" };
+}
+
 function finalizeRecipeSsrHtml(
   html: string,
   rendered: { title: string; metaDescription: string; canonical: string; jsonLd: string; bodyHtml: string },
   ogType: string = 'website',
   isNotFound: boolean = false,
-  isStrictNoindex: boolean = isNotFound
+  isStrictNoindex: boolean = isNotFound,
+  normalizedPath: string = "/"
 ): string {
-  let updated = stripHomepageSpecificSchemas(html, rendered.canonical, rendered.title);
+  let updated = stripHomepageSpecificSchemas(html, rendered.canonical, rendered.title, normalizedPath);
   updated = updated.replace(/<title>.*?<\/title>/i, `<title>${rendered.title}</title>`);
   updated = updated.replace(/<meta\s+name=["']description["']\s+content=["'].*?["']\s*\/?>/i, `<meta name="description" content="${rendered.metaDescription}" />`);
   updated = updated.replace(/<meta\s+property=["']og:title["']\s+content=["'].*?["']\s*\/?>/i, `<meta property="og:title" content="${rendered.title}">`);
@@ -1736,7 +1810,15 @@ function finalizeRecipeSsrHtml(
   return updated;
 }
 
-function resolveCanonicalPath(normalizedPath: string, matchedPostSlug: string | null = null): string {
+function resolveCanonicalPath(
+  normalizedPath: string,
+  matchedPostSlug: string | null = null,
+  localePrefix: string | null = null
+): string {
+  if (localePrefix) {
+    return normalizedPath;
+  }
+
   if (matchedPostSlug) {
     return `/articles/${matchedPostSlug}/`;
   }
@@ -1800,11 +1882,14 @@ function resolveCanonicalPath(normalizedPath: string, matchedPostSlug: string | 
   return normalizedPath;
 }
 
-function injectServerSEO(html: string, reqPath: string): { html: string; statusCode: number } {
+function injectServerSEO(html: string, reqPath: string): { html: string; statusCode: number; xRobotsTag?: string } {
   try {
-    const pathOnly = (reqPath || "/").split("?")[0].split("#")[0] || "/";
+    const parsedUrl = new URL(reqPath || "/", "https://bloombybotanik.com");
+    const pathOnly = parsedUrl.pathname || "/";
     const clean = pathOnly.replace(/\/$/, "") + "/";
     const normalized = clean === "//" ? "/" : clean;
+    const queryPageRaw = parsedUrl.searchParams.get("page");
+    const queryPageNum = queryPageRaw && /^\d+$/.test(queryPageRaw) ? parseInt(queryPageRaw, 10) : null;
 
     const ssrMods = ssrModulesCache;
     // 0. Recettes publiques crawlables (Hub, Catégories, Pagination & Fiches individuelles)
@@ -1819,46 +1904,96 @@ function injectServerSEO(html: string, reqPath: string): { html: string; statusC
       // 0.1 Fiche Recette Herbier Migrée
       const herbierRecipe = ssrMods.getHerbierRecipeByPath(cleanRecipePath);
       if (herbierRecipe) {
+        const isIncomplete = !herbierRecipe.ingredients?.length || !herbierRecipe.instructions?.length;
+        const isStrict = isRecipeNoindex || isIncomplete;
         const rendered = ssrMods.renderHerbierRecipePageHtml(herbierRecipe);
         return {
-          html: finalizeRecipeSsrHtml(html, rendered, herbierRecipe.schemaType === 'Recipe' ? 'website' : 'article', false, isRecipeNoindex),
+          html: finalizeRecipeSsrHtml(
+            html,
+            rendered,
+            herbierRecipe.schemaType === 'Recipe' ? 'website' : 'article',
+            false,
+            isStrict,
+            cleanRecipePath
+          ),
           statusCode: 200,
+          xRobotsTag: isStrict ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1",
         };
       }
 
       // 0.2 Fiche Recette Canonique
       const recipe = ssrMods.getRecipeByPath(cleanRecipePath);
       if (recipe) {
+        const isIncomplete = !recipe.ingredients?.length || !recipe.instructions?.length;
+        const isStrict = isRecipeNoindex || isIncomplete;
         const rendered = ssrMods.renderRecipePageHtml(recipe);
         return {
-          html: finalizeRecipeSsrHtml(html, rendered, recipe.schemaType === 'Recipe' ? 'website' : 'article', false, isRecipeNoindex),
+          html: finalizeRecipeSsrHtml(
+            html,
+            rendered,
+            recipe.schemaType === 'Recipe' ? 'website' : 'article',
+            false,
+            isStrict,
+            cleanRecipePath
+          ),
           statusCode: 200,
+          xRobotsTag: isStrict ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1",
         };
       }
 
-      // 0.3 Hub /recettes/
+      // 0.3 Hub /recettes/ (avec support ?page=N)
       if (cleanRecipePath === "/recettes/") {
+        const pageNum = queryPageNum ?? 1;
+        const totalHubPages = Math.max(1, Math.ceil((ssrMods.canonicalRecipesCount || 72) / 24));
+        if (pageNum < 1 || pageNum > totalHubPages) {
+          return {
+            html: finalizeRecipeSsrHtml(
+              html,
+              {
+                title: 'Recette introuvable — Erreur 404 | Bloom by BotaniK',
+                metaDescription: 'Cette page du catalogue botanique est introuvable.',
+                canonical: 'https://bloombybotanik.com/recettes/',
+                jsonLd: '',
+                bodyHtml: `<div class="max-w-3xl mx-auto px-6 py-20 text-center text-[#3E4A3D]"><h1>Recette introuvable — Erreur 404</h1><p>Cette page du catalogue botanique n&apos;existe pas.</p><p><a href="/recettes/">Retour au catalogue public des recettes</a></p></div>`,
+              },
+              'website',
+              true,
+              true,
+              cleanRecipePath
+            ),
+            statusCode: 404,
+            xRobotsTag: "noindex, nofollow",
+          };
+        }
+        const hubRendered = ssrMods.renderHubPageHtml();
+        if (pageNum > 1) {
+          hubRendered.canonical = `https://bloombybotanik.com/recettes/?page=${pageNum}`;
+          hubRendered.title = `${hubRendered.title.replace(" | Bloom", "")} (Page ${pageNum}) | Bloom`;
+        }
         return {
-          html: finalizeRecipeSsrHtml(html, ssrMods.renderHubPageHtml(), 'website'),
+          html: finalizeRecipeSsrHtml(html, hubRendered, 'website', false, false, cleanRecipePath),
           statusCode: 200,
         };
       }
 
-      // 0.4 Catégories strictes & pagination bornée
+      // 0.4 Catégories strictes & pagination bornée (/page/N/ ou ?page=N)
       const catMatch = cleanRecipePath.match(
         /^\/recettes\/(phytotherapie|gastronomie|culinaires|cosmetiques|parcours-botaniques)\/(?:page\/(\d+)\/)?$/
       );
       if (catMatch) {
         const category = catMatch[1] as 'phytotherapie' | 'gastronomie' | 'culinaires' | 'cosmetiques' | 'parcours-botaniques';
-        const pageNum = catMatch[2] ? parseInt(catMatch[2], 10) : 1;
+        const pageNum = catMatch[2] ? parseInt(catMatch[2], 10) : (queryPageNum ?? 1);
         const renderedCat =
           category === 'phytotherapie' || category === 'gastronomie'
             ? ssrMods.renderHerbierCategoryPageHtml(category, pageNum)
             : ssrMods.renderCategoryPageHtml(category, pageNum);
 
         if (renderedCat) {
+          if (!catMatch[2] && queryPageNum && queryPageNum > 1) {
+            renderedCat.canonical = `https://bloombybotanik.com/recettes/${category}/?page=${queryPageNum}`;
+          }
           return {
-            html: finalizeRecipeSsrHtml(html, renderedCat, 'website'),
+            html: finalizeRecipeSsrHtml(html, renderedCat, 'website', false, false, cleanRecipePath),
             statusCode: 200,
           };
         }
@@ -1876,18 +2011,42 @@ function injectServerSEO(html: string, reqPath: string): { html: string; statusC
             bodyHtml: `<div class="max-w-3xl mx-auto px-6 py-20 text-center text-[#3E4A3D]"><h1>Recette introuvable — Erreur 404</h1><p>Cette fiche botanique n&apos;existe pas ou a été déplacée.</p><p><a href="/recettes/">Retour au catalogue public des recettes</a></p></div>`,
           },
           'website',
-          true
+          true,
+          true,
+          cleanRecipePath
         ),
         statusCode: 404,
+        xRobotsTag: "noindex, nofollow",
       };
     }
 
-    let route: ServerSEORoute | undefined = getRouteMeta(normalized) || SERVER_SEO_ROUTES[normalized] || SERVER_SEO_ROUTES[pathOnly];
+    const localeMatch = normalized.match(/^\/(en|de)(\/.*)?$/);
+    const localePrefix = localeMatch ? localeMatch[1] : null;
+    const baseNormalized = localeMatch ? (localeMatch[2] || "/") : normalized;
+
+    let route: ServerSEORoute | undefined =
+      getRouteMeta(normalized) ||
+      SERVER_SEO_ROUTES[normalized] ||
+      SERVER_SEO_ROUTES[pathOnly];
+    if (!route && localePrefix) {
+      const baseRoute = getRouteMeta(baseNormalized) || SERVER_SEO_ROUTES[baseNormalized];
+      if (baseRoute) {
+        route = {
+          ...baseRoute,
+          path: normalized,
+          canonical: normalized,
+          title:
+            baseNormalized === "/bloomlab/" && localePrefix === "en"
+              ? "BloomLab® — Precision Botanical Extractor & 100 Recipes | Bloom by BotaniK"
+              : `${baseRoute.title} (${localePrefix.toUpperCase()})`,
+        };
+      }
+    }
     let matchedPostSlug: string | null = null;
 
     // Résolution dynamique des articles & billets de blog depuis blogPosts.ts
-    if (ssrMods && !route && (normalized.startsWith("/articles/") || normalized.startsWith("/blog/"))) {
-      const slug = normalized.replace(/^\/(?:articles|blog)\//, "").replace(/\/$/, "");
+    if (ssrMods && !route && (baseNormalized.startsWith("/articles/") || baseNormalized.startsWith("/blog/"))) {
+      const slug = baseNormalized.replace(/^\/(?:articles|blog)\//, "").replace(/\/$/, "");
       const matchedPost = ssrMods.blogPosts.find((p: any) => p.slug === slug);
       if (matchedPost) {
         matchedPostSlug = matchedPost.slug;
@@ -1920,13 +2079,42 @@ function injectServerSEO(html: string, reqPath: string): { html: string; statusC
       }
     }
 
+    // Résolution dynamique des fiches produits & herbiers valides
+    if (ssrMods && !route && (baseNormalized.startsWith("/boutique/") || baseNormalized.startsWith("/produit/")) && baseNormalized !== "/boutique/") {
+      const prodId = baseNormalized.replace(/^\/(?:boutique|produit)\//, "").replace(/\/$/, "");
+      if (ssrMods.validProductIds.has(prodId)) {
+        const sheetKey = prodId === "duo-argiles" ? "kit-reset" : prodId === "kit-hiver" ? "kit-bouclier-hiver" : prodId;
+        const sheet = ssrMods.productSheets[sheetKey];
+        if (sheet) {
+          route = {
+            path: normalized,
+            canonical: `/boutique/${prodId}/`,
+            title: `${sheet.name} | Bloom by BotaniK`,
+            description: (sheet.tagline || sheet.description || sheet.name).slice(0, 158),
+            image1200: "/images/og/bloomlab-extracteur-botanique-1200x630.jpg",
+            image1080: "/images/og/bloomlab-extracteur-botanique-1080x1080.jpg",
+            alt: sheet.name,
+            type: "website",
+            images: [{ url: sheet.image || "/images/og/bloomlab-extracteur-botanique-1200x630.jpg", alt: sheet.name }],
+          };
+        }
+      }
+    }
+
+    if (ssrMods && !route && baseNormalized.startsWith("/academie/herbier/") && baseNormalized !== "/academie/herbier/") {
+      const herbierSlug = baseNormalized.replace(/^\/academie\/herbier\//, "").replace(/\/$/, "");
+      if (ssrMods.validHerbierSlugs.has(herbierSlug)) {
+        route = buildFallbackRoute(normalized);
+      }
+    }
+
     if (!route) {
-      route = buildFallbackRoute(normalized);
+      return buildNotFoundSsrHtml(html, normalized);
     }
 
     const full1200 = `https://bloombybotanik.com${route.image1200}`;
     const full1080 = `https://bloombybotanik.com${route.image1080}`;
-    const canonicalPath = resolveCanonicalPath(normalized, matchedPostSlug);
+    const canonicalPath = resolveCanonicalPath(normalized, matchedPostSlug, localePrefix);
     const canonical = `https://bloombybotanik.com${canonicalPath}`;
 
     let updated = html;
@@ -2168,15 +2356,6 @@ function injectServerSEO(html: string, reqPath: string): { html: string; statusC
           }
         }
       };
-      if (isBloomLabProduct) {
-        productPayload.aggregateRating = {
-          "@type": "AggregateRating",
-          "ratingValue": "4.3",
-          "reviewCount": "7",
-          "bestRating": "5",
-          "worstRating": "1"
-        };
-      }
       schemaJson = JSON.stringify(productPayload);
     } else if (normalized === "/questions-frequentes/" || normalized === "/faq/") {
       const faqPageData = {
@@ -2409,7 +2588,15 @@ function injectServerSEO(html: string, reqPath: string): { html: string; statusC
       updated = updated.replace(/<div id=["']root["']><\/div>/i, ssrFallback);
     }
 
-    return { html: updated, statusCode: 200 };
+    return {
+      html: updated,
+      statusCode: 200,
+      xRobotsTag: isNoindexRoute
+        ? "noindex, nofollow"
+        : isEnRoute
+          ? "noindex, follow"
+          : "index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1",
+    };
   } catch (err) {
     console.error("[injectServerSEO error]", err);
     return { html, statusCode: 200 };
@@ -2452,30 +2639,32 @@ function registerCatchAll(app: express.Express, isProd: boolean) {
           ? "noindex, follow"
           : "index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1";
 
-      if (req.path.startsWith("/recettes") || req.path.startsWith("/articles/") || req.path.startsWith("/blog/")) {
-        await ensureSsrModules();
-      }
+      await ensureSsrModules();
 
       if (isProd && fs.existsSync(distIndex)) {
         let rawHtml = fs.readFileSync(distIndex, "utf-8");
-        const { html: finalHtml, statusCode } = injectServerSEO(rawHtml, req.path);
+        const { html: finalHtml, statusCode, xRobotsTag: seoXRobotsTag } = injectServerSEO(rawHtml, req.originalUrl || req.path);
         return res.status(statusCode)
           .set({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "no-cache, must-revalidate",
-            "X-Robots-Tag": statusCode === 404 ? "noindex, nofollow" : xRobotsTag,
+            "X-Robots-Tag": statusCode === 404 ? "noindex, nofollow" : (seoXRobotsTag || xRobotsTag),
           })
           .end(finalHtml);
       } else if (fs.existsSync(rootIndex)) {
         let rawHtml = fs.readFileSync(rootIndex, "utf-8");
-        rawHtml = rawHtml.replace(/<script type="module" src="\/@vite\/client"><\/script>/g, '');
-        rawHtml = rawHtml.replace(/<script\b[^>]*src=["']\/@vite\/client["'][^>]*><\/script>/gi, '');
-        const { html: finalHtml, statusCode } = injectServerSEO(rawHtml, req.path);
+        if (viteDevServer) {
+          rawHtml = await viteDevServer.transformIndexHtml(req.originalUrl || req.path, rawHtml);
+        } else {
+          rawHtml = rawHtml.replace(/<script type="module" src="\/@vite\/client"><\/script>/g, '');
+          rawHtml = rawHtml.replace(/<script\b[^>]*src=["']\/@vite\/client["'][^>]*><\/script>/gi, '');
+        }
+        const { html: finalHtml, statusCode, xRobotsTag: seoXRobotsTag } = injectServerSEO(rawHtml, req.originalUrl || req.path);
         return res.status(statusCode)
           .set({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "no-cache, must-revalidate",
-            "X-Robots-Tag": statusCode === 404 ? "noindex, nofollow" : xRobotsTag,
+            "X-Robots-Tag": statusCode === 404 ? "noindex, nofollow" : (seoXRobotsTag || xRobotsTag),
           })
           .end(finalHtml);
       }
@@ -2525,7 +2714,26 @@ async function startServer() {
       });
 
     app.use(async (req, res, next) => {
-      if (req.path.startsWith("/api/") || req.path === "/health") {
+      if (
+        req.path.startsWith("/api/") ||
+        req.path === "/health" ||
+        req.path === "/robots.txt" ||
+        req.path.startsWith("/sitemap") ||
+        req.path === "/feed/google-merchant.xml"
+      ) {
+        return next();
+      }
+      const isViteOrStaticAsset =
+        req.path.startsWith("/@") ||
+        req.path.startsWith("/src/") ||
+        req.path.startsWith("/node_modules/") ||
+        req.path.startsWith("/__vite") ||
+        req.path.startsWith("/images/") ||
+        req.path.startsWith("/img/") ||
+        req.path.startsWith("/assets/") ||
+        req.path.startsWith("/videos/") ||
+        /\.[a-z0-9]{1,8}$/i.test(req.path);
+      if (!isViteOrStaticAsset) {
         return next();
       }
       const vite = viteDevServer || (await vitePromise);

@@ -58,7 +58,6 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
         name: "BloomLab®",
         subtitle: isFR ? "EXTRACTION BOTANIQUE DE PRÉCISION — ÉDITION 2026" : isDE ? "BOTANISCHE PRÄZISIONSEXTRAKTION — EDITION 2026" : "PRECISION BOTANICAL EXTRACTION — 2026 EDITION",
         price: bloomLabPrice,
-        originalPrice: 289.00,
         images: [bloomLabImg, img2_1, img3_1, img4_1, img5_1, img6_1],
         description: isFR 
           ? "Transformez vos plantes brutes en sérums capillaires, huiles de soin et infusions concentrées en quelques heures. La BloomLab® remplace l'improvisation du bain-marie par une régulation thermique automatisée, en préservant l'intégralité du Totum végétal."
@@ -271,7 +270,6 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
       name: isFR ? "Pack Herbier Complet — 4 Mélanges + Duo Argiles" : isDE ? "Vollständiges Herbarium — 4 Mischungen + Erden-Duo" : "Complete Herbarium Pack — 4 Blends + Clay Duo",
       subtitle: isFR ? "TOUS LES KITS BOTANIQUES + DUO ARGILES" : isDE ? "ALLE PFLANZEN-SETS + ERDEN-DUO" : "ALL BOTANICAL KITS + CLAY DUO",
       price: 49.00,
-      originalPrice: 87.50,
       images: [trioPouchesImg, duoArgilesImg, seveFondamentaleImg],
       description: isFR 
         ? "Le coffret complet réunissant l'intégralité de nos 4 mélanges (Sève, Douceur du Soir, Fraîcheur & Légèreté, Souplesse & Détente) et le Duo Argiles."
@@ -316,7 +314,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
         </div>
       `,
       specs: [
-        { label: isFR ? "Économie" : isDE ? "Ersparnis" : "Savings", value: "38,50€", icon: Award },
+        { label: isFR ? "Inclus" : isDE ? "Enthalten" : "Included", value: isFR ? "4 Mélanges + Argiles" : isDE ? "4 Mischungen + Erden" : "4 Blends + Clays", icon: Award },
         { label: isFR ? "Contenu" : isDE ? "Inhalt" : "Content", value: "5 Kits", icon: Leaf }
       ]
     },
@@ -324,7 +322,6 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
       name: isFR ? "PACK SIGNATURE — BloomLab® + Herbier Complet + Bibliothèque numérique incluse" : isDE ? "SIGNATURE-PAKET — BloomLab® + Vollständiges Herbarium + Digitale Bibliothek inklusive" : "SIGNATURE PACK — BloomLab® + Complete Herbarium + Digital Library Included",
       subtitle: isFR ? "LE PLUS POPULAIRE — L'AUTONOMIE BOTANIQUE TOTALE" : isDE ? "AM BELIEBTESTEN — VOLLE BOTANISCHE AUTONOMIE" : "MOST POPULAR — TOTAL BOTANICAL AUTONOMY",
       price: 289.00,
-      originalPrice: 349.00,
       images: ["/img/produit/pack-signature-1200x1200.jpg", bloomLabImg, trioPouchesImg, duoArgilesImg, seveFondamentaleImg, nuitProfondeImg],
       description: isFR 
         ? "Machine BloomLab® Inox 304, Kit accessoires apothicaire, L'Herbier Complet (4 mélanges), Duo Argiles (Zéolithe-Bentonite) et accès complet à la Bibliothèque numérique & 100 recettes inclus."
@@ -490,7 +487,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
         </div>
       `,
       specs: [
-        { label: isFR ? "Économie" : isDE ? "Ersparnis" : "Savings", value: "60€", icon: Award },
+        { label: isFR ? "Coffret" : isDE ? "Paket" : "Pack", value: isFR ? "Édition Complète" : isDE ? "Komplett-Edition" : "Complete Edition", icon: Award },
         { label: isFR ? "Plantes" : isDE ? "Pflanzen" : "Botanicals", value: isFR ? "L'Herbier Complet" : isDE ? "Vollständiges Herbarium" : "Complete Herbarium", icon: Leaf },
         { label: isFR ? "Accès" : isDE ? "Zugang" : "Access", value: isFR ? "Bibliothèque numérique & 100 recettes incluses" : isDE ? "Digitale Bibliothek & 100 Rezepte inklusive" : "Digital Library & 100 Recipes Included", icon: ShieldCheck }
       ]
@@ -1130,7 +1127,6 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
       name: isFR ? "Duo Argiles — Synergie Minérale Zeolithe-Bentonite" : isDE ? "Erden-Duo — Mineralische Synergie Zeolith-Bentonit" : "Clays Duo — Mineral Synergy Zeolite-Bentonite",
       subtitle: isFR ? "MINÉRAUX MICROPOREUX 6 µm" : isDE ? "MIKROPORÖSE MINERALIEN 6 µm" : "MICROPOROUS MINERALS 6 µm",
       price: 34.00,
-      originalPrice: 49.00,
       images: [duoArgilesImg],
       description: isFR 
         ? "Une association de zéolithe clinoptilolite et de bentonite montmorillonite naturelles sélectionnées pour leur structure microporeuse et leur granulométrie fine."

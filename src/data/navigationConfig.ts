@@ -374,9 +374,8 @@ export const NAVIGATION_SECTIONS: NavSection[] = [
           en: 'BloomLab — Botanical extractor',
           de: 'BloomLab — Botanischer Extraktor',
         },
-        view: 'product-detail',
-        param: 'bloomlab',
-        href: '/boutique/bloomlab/',
+        view: 'machine',
+        href: '/bloomlab/',
         icon: 'sparkles',
       },
       {

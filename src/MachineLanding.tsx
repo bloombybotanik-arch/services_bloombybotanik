@@ -83,13 +83,6 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
       '@type': 'Brand',
       name: 'Bloom by BotaniK',
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.3',
-      reviewCount: '7',
-      bestRating: '5',
-      worstRating: '1',
-    },
     offers: {
       '@type': 'Offer',
       url: 'https://bloombybotanik.com/bloomlab/',
@@ -385,7 +378,6 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                     </div>
                     <div className="text-right shrink-0">
                       <div className="text-lg font-black text-white">229 €</div>
-                      <div className="text-[11px] line-through text-white/45">289 €</div>
                     </div>
                   </button>
 
@@ -402,7 +394,7 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                       <div className="font-black text-sm flex flex-wrap items-center gap-2">
                         <span>{lang === 'fr' ? "Option 2 : Pack Signature" : lang === 'de' ? "Option 2: Signature-Paket" : "Option 2: Signature Pack"}</span>
                         <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#E8772E] text-white font-black uppercase">
-                          {lang === 'fr' ? "Économisez 60 €" : lang === 'de' ? "60 € sparen" : "Save €60"}
+                          {lang === 'fr' ? "Coffret complet" : lang === 'de' ? "Komplettpaket" : "Complete kit"}
                         </span>
                       </div>
                       <div className="text-[11px] text-white/70">
@@ -411,7 +403,6 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                     </div>
                     <div className="text-right shrink-0">
                       <div className="text-lg font-black text-white">289 €</div>
-                      <div className="text-[11px] line-through text-white/45">349 €</div>
                     </div>
                   </button>
                 </div>
@@ -443,7 +434,7 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
             </div>
           </div>
 
-          {/* AMAZON ACTIVATION BANNER */}
+          {/* WARRANTY & FRENCH MANUAL REGISTRATION BANNER */}
           <div className="max-w-4xl mx-auto mb-10 bg-[#132B22] border border-[#C8AB8A]/30 rounded-2xl p-4 shadow-lg">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-3 text-white">
@@ -452,14 +443,14 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                 </div>
                 <p className="text-xs sm:text-sm font-medium text-white">
                   <span className="font-bold text-white">
-                    {lang === 'fr' ? "Acheteur Amazon ?" : lang === 'de' ? "Amazon-Kunde?" : "Amazon Customer?"}
+                    {lang === 'fr' ? "Espace Enregistrement Garantie & Manuel Français" : lang === 'de' ? "Garantie-Registrierung & Handbuch-Bereich" : "Warranty Registration & Digital Manual Portal"}
                   </span>{' '}
                   <span className="text-white">
                     {lang === 'fr'
-                      ? "Ne restez pas seul face à vos plantes. Uploadez votre facture pour débloquer gratuitement vos protocoles et l'accès Premium à la Bibliothèque Bloom."
+                      ? "Téléchargez gratuitement votre livret PDF en français, les fiches d'usage détaillées et l'accès à la Bibliothèque Bloom incluse avec votre appareil."
                       : lang === 'de'
-                      ? "Laden Sie Ihre Rechnung hoch, um Ihre Protokolle und den Premium-Zugang zur Bloom-Bibliothek kostenlos freizuschalten."
-                      : "Upload your invoice to unlock your extraction protocols and free Premium Bloom Library access."}
+                      ? "Laden Sie kostenlos Ihr digitales Handbuch, detaillierte Anwendungsblätter und den enthaltenen Zugang zur Bloom-Bibliothek herunter."
+                      : "Download your free French PDF booklet, detailed usage sheets, and included Bloom Library access for your device."}
                   </span>
                 </p>
               </div>
@@ -467,7 +458,7 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                 onClick={() => onNavigate('activation')} 
                 className="px-5 py-2.5 bg-[#3E4A3D] hover:bg-[#2D372C] text-white text-xs font-black uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-[#C8AB8A]/20 whitespace-nowrap cursor-pointer border border-white/20"
               >
-                {lang === 'fr' ? "Activer mon accès Premium" : lang === 'de' ? "Premium-Zugang aktivieren" : "Activate Premium Access"}
+                {lang === 'fr' ? "Enregistrer & Télécharger le manuel" : lang === 'de' ? "Garantie & Handbuch öffnen" : "Register & Download Manual"}
               </button>
             </div>
           </div>
@@ -1250,10 +1241,11 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                 <div className="mb-4">
                   <AmazonRatingBadge lang={lang} />
                 </div>
-                <div className="flex items-baseline gap-2 mb-6">
+                <div className="flex items-baseline gap-2 mb-6 flex-wrap">
                   <span className="text-4xl font-black text-[#3E4A3D]">229€</span>
-                  <span className="text-sm line-through text-[#3E4A3D]/40 font-medium">289€</span>
-                  <span className="text-xs bg-[#C8AB8A]/15 text-[#C8AB8A] font-bold px-2.5 py-1 rounded-full">-60€</span>
+                  <span className="text-xs bg-[#C8AB8A]/15 text-[#8A6D4B] font-bold px-2.5 py-1 rounded-full">
+                    {lang === 'fr' ? "5 accessoires & bibliothèque inclus" : lang === 'de' ? "Inkl. 5 Zubehör & Bibliothek" : "5 accessories & library incl."}
+                  </span>
                 </div>
                 <ul className="space-y-3 text-xs text-[#3E4A3D]/80 mb-8">
                   <li className="flex items-start gap-2.5">
@@ -1317,10 +1309,11 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                     ? "BloomLab® 304-Edelstahl, Apotheker-Zubehör, Vollständiges Herbarium (4 Mischungen), Tonerde-Duo und voller Zugang zur digitalen Bibliothek & 100 Rezepten inklusive."
                     : "BloomLab® 304 Steel Machine, Apothecary Kit, Complete Herbarium (4 blends), Clay Duo, and full access to the Digital Library & 100 recipes included."}
                 </p>
-                <div className="flex items-baseline gap-2 mb-6">
+                <div className="flex items-baseline gap-2 mb-6 flex-wrap">
                   <span className="text-4xl font-black text-[#3E4A3D]">289€</span>
-                  <span className="text-sm line-through text-[#3E4A3D]/40 font-medium">349€</span>
-                  <span className="text-xs bg-[#C8AB8A]/15 text-[#C8AB8A] font-bold px-2.5 py-1 rounded-full">-60€</span>
+                  <span className="text-xs bg-[#C8AB8A]/15 text-[#8A6D4B] font-bold px-2.5 py-1 rounded-full">
+                    {lang === 'fr' ? "Coffret complet + Duo Argiles" : lang === 'de' ? "Komplettset + Erden-Duo" : "Full Kit + Clay Duo"}
+                  </span>
                 </div>
                 <ul className="space-y-3 text-xs text-[#3E4A3D]/80 mb-8">
                   <li className="flex items-start gap-2.5">

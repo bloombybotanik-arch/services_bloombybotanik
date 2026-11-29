@@ -1,5 +1,14 @@
 import { VIEW_PATHS } from '../types';
 import { blogPosts } from '../data/blogPosts';
+import {
+  CATEGORY_METADATA,
+  RECIPES_BY_CATEGORY,
+  getRecipeByPath,
+} from '../data/canonicalRecipesRegistry';
+import {
+  getHerbierRecipeByPath,
+  getHerbierRecipesByCategory,
+} from '../data/herbierRecipesRegistry';
 
 interface SEOEntry {
   title: string;
@@ -597,7 +606,13 @@ function setCanonicalLink(canonical: string) {
   let cleanCanonical = canonical;
   try {
     const parsed = new URL(canonical, 'https://bloombybotanik.com');
-    cleanCanonical = `https://bloombybotanik.com${normalizeSeoPath(parsed.pathname)}`;
+    const normPath = normalizeSeoPath(parsed.pathname);
+    const pageParam = parsed.searchParams.get('page');
+    const pageNum = pageParam && /^\d+$/.test(pageParam) ? parseInt(pageParam, 10) : 1;
+    cleanCanonical =
+      pageNum > 1
+        ? `https://bloombybotanik.com${normPath}?page=${pageNum}`
+        : `https://bloombybotanik.com${normPath}`;
   } catch {
     cleanCanonical = `https://bloombybotanik.com${normalizeSeoPath(canonical)}`;
   }
@@ -1228,7 +1243,19 @@ export function updateDocumentSEO(config?: any, _lang?: any, productId?: string,
     }
 
     const currentPathRaw = typeof window !== 'undefined' ? window.location.pathname : '/';
+    const currentSearch = typeof window !== 'undefined' ? window.location.search : '';
     const normalizedCurrent = normalizeSeoPath(currentPathRaw);
+
+    if (config === 'not-found') {
+      applySEOMetadata(
+        'Page introuvable — Erreur 404 | Bloom by BotaniK',
+        'La page demandée est introuvable ou a été déplacée.',
+        `https://bloombybotanik.com${normalizedCurrent}`,
+        true,
+        true
+      );
+      return;
+    }
 
     // Résolution dynamique articles / blog avec slug : préserver titre, description et canonical propre !
     if ((config === 'articles' || config === 'blog') && (_slug || normalizedCurrent.startsWith('/articles/') || normalizedCurrent.startsWith('/blog/'))) {
@@ -1245,31 +1272,123 @@ export function updateDocumentSEO(config?: any, _lang?: any, productId?: string,
       }
     }
 
-    // Préserver le canonical exact des fiches recettes individuelles & paginations (/recettes/...)
+    // Résolution SEO complète des fiches recettes, catégories et paginations (/recettes/...)
     if (
       (config === 'recette-detail' || normalizedCurrent.startsWith('/recettes/')) &&
       normalizedCurrent !== '/recettes/' &&
       normalizedCurrent !== '/recettes/culinaires/soupe-beaute-tremella/'
     ) {
-      const isPsoriasisRecipe = normalizedCurrent.includes('psoriasis');
       const isEn = normalizedCurrent === '/en/' || normalizedCurrent.startsWith('/en/');
-      setCanonicalLink(`https://bloombybotanik.com${normalizedCurrent}`);
-      setMetaTag(
-        'name',
-        'robots',
-        isPsoriasisRecipe
-          ? 'noindex, nofollow'
-          : isEn
-            ? 'noindex, follow'
-            : 'index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1'
+      const herbierRecipe = getHerbierRecipeByPath(normalizedCurrent);
+      if (herbierRecipe) {
+        const isIncomplete = !herbierRecipe.ingredients?.length || !herbierRecipe.instructions?.length;
+        const isStrict = isIncomplete || normalizedCurrent.includes('psoriasis');
+        const title = `${herbierRecipe.title} | ${herbierRecipe.categoryLabel || 'Recette'} BloomLab`;
+        const desc = (herbierRecipe.subtitle || herbierRecipe.instructions?.[0] || herbierRecipe.title).slice(0, 158);
+        applySEOMetadata(
+          title,
+          desc,
+          `https://bloombybotanik.com${herbierRecipe.canonicalUrl}`,
+          isStrict || isEn,
+          isStrict
+        );
+        return;
+      }
+
+      const canonicalRecipe = getRecipeByPath(normalizedCurrent);
+      if (canonicalRecipe) {
+        const isIncomplete = !canonicalRecipe.ingredients?.length || !canonicalRecipe.instructions?.length;
+        const isStrict = isIncomplete || normalizedCurrent.includes('psoriasis');
+        const title = `${canonicalRecipe.title} | Recette BloomLab`;
+        const desc = (canonicalRecipe.summary || canonicalRecipe.instructions?.[0] || canonicalRecipe.title).slice(0, 158);
+        applySEOMetadata(
+          title,
+          desc,
+          `https://bloombybotanik.com${canonicalRecipe.canonicalUrl}`,
+          isStrict || isEn,
+          isStrict
+        );
+        return;
+      }
+
+      const catMatch = normalizedCurrent.match(
+        /^\/recettes\/(phytotherapie|gastronomie|culinaires|cosmetiques|parcours-botaniques)\/(?:page\/(\d+)\/)?$/
+      );
+      if (catMatch) {
+        const category = catMatch[1] as 'phytotherapie' | 'gastronomie' | 'culinaires' | 'cosmetiques' | 'parcours-botaniques';
+        const qPageRaw = new URLSearchParams(currentSearch).get('page');
+        const pageNum = catMatch[2]
+          ? parseInt(catMatch[2], 10)
+          : qPageRaw && /^\d+$/.test(qPageRaw)
+            ? parseInt(qPageRaw, 10)
+            : 1;
+        const pageSize = category === 'phytotherapie' || category === 'gastronomie' ? 30 : 24;
+        const totalCount =
+          category === 'phytotherapie' || category === 'gastronomie'
+            ? getHerbierRecipesByCategory(category).length
+            : (RECIPES_BY_CATEGORY[category] || []).length;
+        const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
+        if (pageNum < 1 || pageNum > totalPages) {
+          applySEOMetadata(
+            'Recette introuvable — Erreur 404 | Bloom by BotaniK',
+            'Cette page du catalogue botanique est introuvable.',
+            'https://bloombybotanik.com/recettes/',
+            true,
+            true
+          );
+          return;
+        }
+        const meta = CATEGORY_METADATA[category];
+        const baseTitle = meta?.title || 'Recettes Botaniques';
+        const pageSuffix = pageNum > 1 ? ` (Page ${pageNum})` : '';
+        const catPath =
+          pageNum > 1 && !catMatch[2] && qPageRaw
+            ? `/recettes/${category}/?page=${pageNum}`
+            : pageNum > 1
+              ? `/recettes/${category}/page/${pageNum}/`
+              : `/recettes/${category}/`;
+        applySEOMetadata(
+          `${baseTitle}${pageSuffix} | Bloom by BotaniK`,
+          meta?.description || 'Recettes botaniques et protocoles BloomLab®.',
+          `https://bloombybotanik.com${catPath}`,
+          isEn,
+          false
+        );
+        return;
+      }
+
+      applySEOMetadata(
+        'Recette introuvable — Erreur 404 | Bloom by BotaniK',
+        'Cette fiche recette ou page du catalogue botanique est introuvable.',
+        'https://bloombybotanik.com/recettes/',
+        true,
+        true
       );
       return;
+    }
+
+    if (normalizedCurrent === '/recettes/' && currentSearch) {
+      const qPageRaw = new URLSearchParams(currentSearch).get('page');
+      if (qPageRaw && /^\d+$/.test(qPageRaw)) {
+        const pageNum = parseInt(qPageRaw, 10);
+        if (pageNum > 1) {
+          const entry = VIEW_SEO_MAP.recettes;
+          applySEOMetadata(
+            `${entry.title.replace(' | Bloom', '')} (Page ${pageNum}) | Bloom`,
+            entry.description,
+            `https://bloombybotanik.com/recettes/?page=${pageNum}`,
+            false,
+            false
+          );
+          return;
+        }
+      }
     }
 
     if (normalizedCurrent === '/infusion-botanique/') {
       const entry = VIEW_SEO_MAP.guide;
       const localizedEntry = langKey !== 'fr' ? VIEW_SEO_I18N[langKey].guide : undefined;
-      applySEOMetadata(localizedEntry?.title || entry.title, localizedEntry?.description || entry.description, 'https://bloombybotanik.com/infusion-botanique/', false);
+      applySEOMetadata(localizedEntry?.title || entry.title, localizedEntry?.description || entry.description, 'https://bloombybotanik.com/infusion-botanique-maison-comment-ca-marche/', false);
       return;
     }
 

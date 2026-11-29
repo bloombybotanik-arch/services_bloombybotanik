@@ -612,39 +612,54 @@ export default function HerbariumContent({
             )}
 
             {/* USAGE STANDARD & SÉCURITÉ */}
-            {selectedPlant.usage_standard && (
-              <section className="bg-white p-10 rounded-[40px] border border-botanik-green/5 shadow-sm">
-                <h2 className="text-xs font-bold uppercase tracking-[0.3em] text-botanik-green/40 mb-10 flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4" /> {t.details.usage.title}
+            {(selectedPlant.usage_standard || selectedPlant.precautions) && (
+              <section className="bg-white p-8 sm:p-10 rounded-[40px] border border-botanik-green/10 shadow-sm">
+                <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-botanik-green mb-6 flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-botanik-orange" />{" "}
+                  {lang === 'fr'
+                    ? "Précautions d'emploi et contre-indications"
+                    : lang === 'de'
+                    ? "Vorsichtsmaßnahmen und Gegenanzeigen"
+                    : "Precautions & Contraindications"}
                 </h2>
-                <div className="grid md:grid-cols-2 gap-10">
-                  <div className="space-y-6">
-                    <h4 className="text-sm font-bold uppercase tracking-widest text-botanik-green">Dosage & Administration</h4>
-                    <div className="space-y-4 text-sm text-botanik-green/80">
-                      <p><strong>{t.details.usage.mode}</strong> {selectedPlant.usage_standard.translations?.[lang]?.mode_administration || selectedPlant.usage_standard.mode_administration}</p>
-                      <p><strong>{t.details.usage.dosage}</strong> {selectedPlant.usage_standard.translations?.[lang]?.posologie_quotidienne || selectedPlant.usage_standard.posologie_quotidienne}</p>
-                      <p><strong>{t.details.usage.max_dose}</strong> {selectedPlant.usage_standard.translations?.[lang]?.dose_maximale || selectedPlant.usage_standard.dose_maximale}</p>
-                      <p><strong>{t.details.usage.duration}</strong> {selectedPlant.usage_standard.translations?.[lang]?.duree_utilisation || selectedPlant.usage_standard.duree_utilisation}</p>
+                {selectedPlant.usage_standard && (
+                  <div className="grid md:grid-cols-2 gap-10 mb-8">
+                    <div className="space-y-6">
+                      <h4 className="text-sm font-bold uppercase tracking-widest text-botanik-green">Dosage & Administration</h4>
+                      <div className="space-y-4 text-sm text-botanik-green/80">
+                        <p><strong>{t.details.usage.mode}</strong> {selectedPlant.usage_standard.translations?.[lang]?.mode_administration || selectedPlant.usage_standard.mode_administration}</p>
+                        <p><strong>{t.details.usage.dosage}</strong> {selectedPlant.usage_standard.translations?.[lang]?.posologie_quotidienne || selectedPlant.usage_standard.posologie_quotidienne}</p>
+                        <p><strong>{t.details.usage.max_dose}</strong> {selectedPlant.usage_standard.translations?.[lang]?.dose_maximale || selectedPlant.usage_standard.dose_maximale}</p>
+                        <p><strong>{t.details.usage.duration}</strong> {selectedPlant.usage_standard.translations?.[lang]?.duree_utilisation || selectedPlant.usage_standard.duree_utilisation}</p>
+                      </div>
+                    </div>
+                    <div className="space-y-6">
+                      <h4 className="text-sm font-bold uppercase tracking-widest text-red-700">{t.details.usage.contraindications}</h4>
+                      <ul className="space-y-2 text-sm text-red-900/70">
+                        {(selectedPlant.usage_standard.translations?.[lang]?.contre_indications || selectedPlant.usage_standard.contre_indications).map((ci: string, i: number) => (
+                          <li key={i} className="flex gap-2">
+                            <span className="text-red-300">•</span> {ci}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
-                  <div className="space-y-6">
-                    <h4 className="text-sm font-bold uppercase tracking-widest text-red-700">{t.details.usage.contraindications}</h4>
-                    <ul className="space-y-2 text-sm text-red-900/70">
-                      {(selectedPlant.usage_standard.translations?.[lang]?.contre_indications || selectedPlant.usage_standard.contre_indications).map((ci: string, i: number) => (
-                        <li key={i} className="flex gap-2">
-                          <span className="text-red-300">•</span> {ci}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
+                )}
 
-                <div className="mt-10 p-8 bg-botanik-orange/5 border border-botanik-orange/20 rounded-3xl">
-                  <p className="text-xs font-bold text-botanik-orange uppercase tracking-widest mb-2 flex items-center gap-2">
-                    <AlertTriangle className="w-4 h-4" /> Rappel de sécurité
+                <div className="p-6 sm:p-8 bg-amber-50/80 border border-amber-200 rounded-3xl">
+                  <p className="text-xs font-bold text-[#B45309] uppercase tracking-widest mb-2 flex items-center gap-2">
+                    <AlertTriangle className="w-4 h-4" />{" "}
+                    {lang === 'fr'
+                      ? "Précautions d'emploi et contre-indications"
+                      : lang === 'de'
+                      ? "Vorsichtsmaßnahmen und Gegenanzeigen"
+                      : "Precautions & Contraindications"}
                   </p>
-                  <p className="text-sm text-botanik-green/80 italic leading-relaxed">
-                    "{getTranslated(selectedPlant, 'precautions') || 'Usage responsable recommandé.'}"
+                  <p className="text-sm text-[#1B3022] leading-relaxed">
+                    {getTranslated(selectedPlant, 'precautions') ||
+                      (lang === 'fr'
+                        ? "Usage éducatif uniquement. Ne remplace pas un avis médical. Déconseillé sans avis d'un professionnel de santé en cas de grossesse, allaitement ou traitement médicamenteux."
+                        : "Educational use only. Consult a qualified healthcare professional before use if pregnant, breastfeeding, or taking medication.")}
                   </p>
                 </div>
               </section>

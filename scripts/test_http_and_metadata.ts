@@ -129,9 +129,9 @@ async function runHttpAndMetadataTests() {
         requireRootImg: true,
         requireRootH1: true,
         requireProductSchema: true,
-        forbiddenSubstrings: ['~3,8 mg', 'sans surveillance pendant', 'fonctionnement autonome sans surveillance', 'garantie constructeur 1 an', '3 mois d\'accès']
+        forbiddenSubstrings: ['~3,8 mg', 'sans surveillance pendant', 'fonctionnement autonome sans surveillance', 'garantie constructeur 1 an', '3 mois d\'accès', 'aggregateRating', 'Black Friday', 'Acheteur Amazon']
       },
-      description: 'Page produit pilier /bloomlab/ (seule route avec Product JSON-LD)'
+      description: 'Page produit pilier /bloomlab/ (seule route avec Product JSON-LD, sans aggregateRating)'
     },
     {
       path: '/bloomlab/?fbclid=xyz987',
@@ -382,14 +382,16 @@ async function runHttpAndMetadataTests() {
     },
     {
       path: '/route-inconnue-seo-test/',
-      expectedStatus: 200,
+      expectedStatus: 404,
       expectedContentType: 'text/html',
       htmlAssertions: {
         canonicalPath: '/route-inconnue-seo-test/',
-        expectedTitleFragment: 'Route Inconnue Seo Test',
+        expectedTitleFragment: 'Page introuvable',
+        expectedRobots: 'noindex, nofollow',
+        expectedXRobotsTag: 'noindex, nofollow',
         requireRootH1: true,
       },
-      description: 'Route non mappée -> titre unique + self-canonical (jamais /)'
+      description: 'Route inconnue -> HTTP 404 réel + noindex, nofollow + X-Robots-Tag'
     },
     // Chantier 3: Routes YMYL strictement noindex, nofollow + X-Robots-Tag + #root vide
     {
@@ -445,17 +447,17 @@ async function runHttpAndMetadataTests() {
       description: 'YMYL noindex, nofollow : /phytotherapie-reset/protocole-psoriasis/'
     },
     {
-      path: '/recettes/parcours-botaniques/remede-psoriasis-emonctoires-regulation/',
+      path: '/recettes/phytotherapie/artichaut-classique-750-ml/',
       expectedStatus: 200,
       expectedContentType: 'text/html',
       htmlAssertions: {
-        canonicalPath: '/recettes/parcours-botaniques/remede-psoriasis-emonctoires-regulation/',
-        expectedTitleFragment: 'Atelier Botanique',
+        canonicalPath: '/recettes/phytotherapie/artichaut-classique-750-ml/',
+        expectedTitleFragment: 'Artichaut Classique',
         requireEmptyRoot: true,
         expectedRobots: 'noindex, nofollow',
         expectedXRobotsTag: 'noindex, nofollow',
       },
-      description: 'Recette YMYL noindex, nofollow : remede-psoriasis-emonctoires-regulation'
+      description: 'Recette incomplète noindex, nofollow : artichaut-classique-750-ml'
     },
     {
       path: '/en/bloomlab/',
@@ -469,8 +471,10 @@ async function runHttpAndMetadataTests() {
       },
       description: 'Route EN /en/bloomlab/ -> noindex, follow + X-Robots-Tag'
     },
-    // Chantier 2: 12 redirections 301 sur host canonique bloombybotanik.com
+    // Chantier 2 & 3: redirections 301 sur host canonique bloombybotanik.com
     ...[
+      ['/boutique/bloomlab', '/bloomlab/'],
+      ['/reset-homeostasique', '/academie/reset-homeostasique/'],
       ['/totum-definition', '/totum-vegetal/'],
       ['/solvants-extraction', '/guide-solvants/'],
       ['/infusion-precision', '/infusion-botanique-maison-comment-ca-marche/'],
@@ -486,6 +490,9 @@ async function runHttpAndMetadataTests() {
       ['/abonnement', '/bloomlab/'],
       ['/abonnements-numeriques', '/bloomlab/'],
       ['/boutique/abonnements-numeriques', '/bloomlab/'],
+      ['/recettes/parcours-botaniques/decoction-detox-soutien-hepatique', '/recettes/phytotherapie/decoction-detox-soutien-hepatique/'],
+      ['/recettes/parcours-botaniques/remede-psoriasis-emonctoires-regulation', '/recettes/parcours-botaniques/formule-botanique-bardane-pensee-mahonia/'],
+      ['/recettes/cosmetiques/soin-alopecie-anti-dht-matrice-folliculaire', '/recettes/cosmetiques/lotion-capillaire-palmier-nain-ortie-ginkgo/'],
     ].map(([from, to]): RouteTestCase => ({
       path: from,
       headers: { Host: 'bloombybotanik.com' },
@@ -562,6 +569,13 @@ async function runHttpAndMetadataTests() {
       expectedContentType: 'text/html',
       expectedSubstring: 'Romarin',
       description: 'Fiche herbier migrée existante : Romarin'
+    },
+    {
+      path: '/recettes/cosmetiques/lotion-capillaire-palmier-nain-ortie-ginkgo/',
+      expectedStatus: 200,
+      expectedContentType: 'text/html',
+      expectedSubstring: 'Palmier Nain',
+      description: 'Fiche cosmétique renommée sans terme pathologique'
     },
     {
       path: '/recettes/culinaires/recette-inexistante-test-404/',
@@ -810,8 +824,12 @@ async function runHttpAndMetadataTests() {
     }
   }
   const smIndexRes = await fetchHttp('/sitemap.xml');
-  if (!smIndexRes.body.includes('https://bloombybotanik.com/sitemap-fr.xml') || !smIndexRes.body.includes('https://bloombybotanik.com/sitemap-recettes.xml')) {
-    throw new Error('[FAIL] /sitemap.xml doit pointer vers sitemap-fr.xml et sitemap-recettes.xml');
+  if (
+    !smIndexRes.body.includes('https://bloombybotanik.com/sitemap-fr.xml') ||
+    !smIndexRes.body.includes('https://bloombybotanik.com/sitemap-recettes.xml') ||
+    !smIndexRes.body.includes('https://bloombybotanik.com/sitemap-images.xml')
+  ) {
+    throw new Error('[FAIL] /sitemap.xml doit pointer vers sitemap-fr.xml, sitemap-recettes.xml et sitemap-images.xml');
   }
   const smFrRes = await fetchHttp('/sitemap-fr.xml');
   if (!smFrRes.body.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"') || !smFrRes.body.includes('<image:image>')) {
@@ -824,6 +842,16 @@ async function runHttpAndMetadataTests() {
   const smRecettesRes = await fetchHttp('/sitemap-recettes.xml');
   if (smRecettesRes.body.includes('<lastmod>')) {
     throw new Error('[FAIL] /sitemap-recettes.xml ne doit plus contenir de <lastmod> générés en masse');
+  }
+  for (const forbiddenRecetteUrl of [
+    '/recettes/culinaires/page/2/',
+    '/recettes/cosmetiques/page/2/',
+    '/recettes/parcours-botaniques/decoction-detox-soutien-hepatique/',
+    '/recettes/phytotherapie/artichaut-classique-750-ml/',
+  ]) {
+    if (smRecettesRes.body.includes(forbiddenRecetteUrl)) {
+      throw new Error(`[FAIL] URL exclue "${forbiddenRecetteUrl}" présente dans /sitemap-recettes.xml`);
+    }
   }
   console.log('[PASS] Intégrité des sitemaps XML (/sitemap.xml, /sitemap-fr.xml, /sitemap-recettes.xml) : hygiène complète validée.');
   passedCount++;

@@ -365,7 +365,7 @@ export function renderHerbierRecipePageHtml(recipe: HerbierRecipe): {
     <!-- SECTION 7 : PRÉCAUTIONS, CONTRE-INDICATIONS & DGCCRF -->
     <section class="mb-12 p-6 sm:p-8 rounded-3xl bg-amber-50/60 border border-amber-200/80">
       <h2 class="text-xl font-serif font-bold text-amber-950 mb-4 flex items-center gap-2">
-        <span>⚠️</span> Précautions d'Emploi & Sécurité Réglementaire
+        <span>⚠️</span> Précautions d'emploi et contre-indications
       </h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-amber-900 mb-6">
         <div>

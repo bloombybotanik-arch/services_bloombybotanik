@@ -84,6 +84,12 @@ import Module0ChocParadigmeContent from './academie/Module0ChocParadigmeContent'
 import AxeA1EmonctoiresContent from './academie/AxeA1EmonctoiresContent';
 import PillarPagesContent from './PillarPagesContent';
 import { usePageSeo } from './hooks/usePageSeo';
+import { trackAddToCart } from './utils/analytics';
+import { getProductSheets } from './data/productDetailsData';
+import { blogPosts } from './data/blogPosts';
+import { plantsDatabase } from './data/therapeuticData';
+import { unifiedBotanicalDatabase } from './data/unifiedBotanicalData';
+import { updateDocumentSEO } from './utils/seoManager';
 
 const PATH_VIEWS: Record<string, View> = {
   ...Object.fromEntries(
@@ -258,64 +264,142 @@ const CertificationCarousel = () => {
   );
 };
 
-export default function App() {
-  const [currentView, setCurrentView] = useState<View>(() => {
-    if (typeof window !== 'undefined') {
-      const path = window.location.pathname;
-      if (path === '/boutique/kits' || path === '/boutique/kits/') {
-        return 'boutique-kits';
-      }
-      if (path === '/bloomlab' || path === '/bloomlab/') {
-        return 'machine';
-      }
-      if (path.startsWith('/boutique/') && path !== '/boutique/' && path !== '/boutique') {
-        return 'product-detail';
-      }
-      if (path.startsWith('/produit/') && path !== '/produit/' && path !== '/produit') {
-        return 'product-detail';
-      }
-      if (path.startsWith('/articles/') && path !== '/articles/' && path !== '/articles') {
-        return 'articles';
-      }
-      if (path.startsWith('/blog/') && path !== '/blog/' && path !== '/blog') {
-        return 'blog';
-      }
-      if (path.startsWith('/recettes')) {
-        if (path === '/recettes' || path === '/recettes/') return 'recettes-hub';
-        if (path === '/recettes/culinaires/soupe-beaute-tremella' || path === '/recettes/culinaires/soupe-beaute-tremella/') {
-          return 'recette-soupe-tremella';
-        }
-        if (path.startsWith('/recettes/culinaires')) {
-          if (path === '/recettes/culinaires' || path === '/recettes/culinaires/' || path.startsWith('/recettes/culinaires/page/')) return 'recettes-culinaires';
-          return 'recette-detail';
-        }
-        if (path.startsWith('/recettes/cosmetiques')) {
-          if (path === '/recettes/cosmetiques' || path === '/recettes/cosmetiques/' || path.startsWith('/recettes/cosmetiques/page/')) return 'recettes-cosmetiques';
-          return 'recette-detail';
-        }
-        if (path.startsWith('/recettes/parcours-botaniques')) {
-          if (path === '/recettes/parcours-botaniques' || path === '/recettes/parcours-botaniques/' || path.startsWith('/recettes/parcours-botaniques/page/')) return 'recettes-parcours';
-          return 'recette-detail';
-        }
-        if (path === '/recettes/phytotherapie' || path === '/recettes/phytotherapie/' || path.startsWith('/recettes/phytotherapie/page/')) {
-          return 'recettes-phytotherapie';
-        }
-        if (path === '/recettes/gastronomie' || path === '/recettes/gastronomie/' || path.startsWith('/recettes/gastronomie/page/')) {
-          return 'recettes-gastronomie';
-        }
-        return 'recette-detail';
-      }
-      if (PATH_VIEWS[path]) {
-        return PATH_VIEWS[path];
-      }
-      const params = new URLSearchParams(window.location.search);
-      const viewParam = params.get('view');
-      if (viewParam && viewParam in VIEW_PATHS) {
-        return viewParam as View;
-      }
+const VALID_PRODUCT_IDS = new Set([
+  ...Object.keys(getProductSheets('fr')),
+  'duo-argiles',
+  'kit-hiver',
+]);
+
+const VALID_HERBIER_SLUGS = new Set([
+  'chaga_vitality',
+  'urtica_dioica',
+  'melissa_officinalis',
+  'curcuma_longa_poivre',
+  'zingiber_officinale',
+  'rosmarinus_officinalis',
+  'lavandula_angustifolia',
+  'artichaut',
+  ...plantsDatabase.map((p) => p.plant_id),
+  ...unifiedBotanicalDatabase.flatMap((u) => [u.id, u.slug || ''].filter(Boolean)),
+]);
+
+function resolveRouteState(rawPathname: string, rawSearch: string = ''): {
+  view: View;
+  productId?: string;
+  slug?: string;
+} {
+  const cleanRaw = (rawPathname || '/').split('?')[0].split('#')[0] || '/';
+  const localeMatch = cleanRaw.match(/^\/(en|de)(\/.*)?$/);
+  const path = localeMatch ? (localeMatch[2] || '/') : cleanRaw;
+  const norm = path === '/' ? '/' : path.endsWith('/') ? path : `${path}/`;
+
+  if (norm === '/boutique/kits/') {
+    return { view: 'boutique-kits' };
+  }
+  if (norm === '/bloomlab/' || norm === '/boutique/bloomlab/' || norm === '/produit/bloomlab/') {
+    return { view: 'machine', productId: 'bloomlab' };
+  }
+  if ((norm.startsWith('/boutique/') && norm !== '/boutique/') || (norm.startsWith('/produit/') && norm !== '/produit/')) {
+    const prod = norm.replace(/^\/(?:boutique|produit)\//, '').replace(/\/$/, '');
+    if (VALID_PRODUCT_IDS.has(prod)) {
+      return { view: 'product-detail', productId: prod };
     }
-    return 'indexbis';
-  });
+    return { view: 'not-found' };
+  }
+  if (norm === '/articles/') {
+    return { view: 'articles', slug: '' };
+  }
+  if (norm.startsWith('/articles/')) {
+    const slug = norm.replace(/^\/articles\//, '').replace(/\/$/, '');
+    if (blogPosts.some((p) => p.slug === slug)) {
+      return { view: 'articles', slug };
+    }
+    return { view: 'not-found' };
+  }
+  if (norm === '/blog/') {
+    return { view: 'blog', slug: '' };
+  }
+  if (norm.startsWith('/blog/')) {
+    if (PATH_VIEWS[norm]) {
+      return { view: PATH_VIEWS[norm] };
+    }
+    const slug = norm.replace(/^\/blog\//, '').replace(/\/$/, '');
+    if (blogPosts.some((p) => p.slug === slug)) {
+      return { view: 'blog', slug };
+    }
+    return { view: 'not-found' };
+  }
+  if (norm.startsWith('/academie/herbier/') && norm !== '/academie/herbier/') {
+    const herbierSlug = norm.replace(/^\/academie\/herbier\//, '').replace(/\/$/, '');
+    if (VALID_HERBIER_SLUGS.has(herbierSlug)) {
+      return { view: 'herbier', slug: herbierSlug };
+    }
+    return { view: 'not-found' };
+  }
+  if (norm.startsWith('/recettes')) {
+    if (norm === '/recettes/') return { view: 'recettes-hub' };
+    if (norm === '/recettes/culinaires/soupe-beaute-tremella/') return { view: 'recette-soupe-tremella' };
+    if (norm.startsWith('/recettes/culinaires/')) {
+      if (norm === '/recettes/culinaires/' || /^\/recettes\/culinaires\/page\/\d+\/$/.test(norm)) {
+        return { view: 'recettes-culinaires' };
+      }
+      return { view: 'recette-detail' };
+    }
+    if (norm.startsWith('/recettes/cosmetiques/')) {
+      if (norm === '/recettes/cosmetiques/' || /^\/recettes\/cosmetiques\/page\/\d+\/$/.test(norm)) {
+        return { view: 'recettes-cosmetiques' };
+      }
+      return { view: 'recette-detail' };
+    }
+    if (norm.startsWith('/recettes/parcours-botaniques/')) {
+      if (norm === '/recettes/parcours-botaniques/' || /^\/recettes\/parcours-botaniques\/page\/\d+\/$/.test(norm)) {
+        return { view: 'recettes-parcours' };
+      }
+      return { view: 'recette-detail' };
+    }
+    if (norm.startsWith('/recettes/phytotherapie/')) {
+      if (norm === '/recettes/phytotherapie/' || /^\/recettes\/phytotherapie\/page\/\d+\/$/.test(norm)) {
+        return { view: 'recettes-phytotherapie' };
+      }
+      return { view: 'recette-detail' };
+    }
+    if (norm.startsWith('/recettes/gastronomie/')) {
+      if (norm === '/recettes/gastronomie/' || /^\/recettes\/gastronomie\/page\/\d+\/$/.test(norm)) {
+        return { view: 'recettes-gastronomie' };
+      }
+      return { view: 'recette-detail' };
+    }
+    return { view: 'recette-detail' };
+  }
+
+  if (PATH_VIEWS[norm]) {
+    return { view: PATH_VIEWS[norm] };
+  }
+
+  if (norm === '/') {
+    const params = new URLSearchParams(rawSearch || '');
+    const viewParam = params.get('view');
+    if (viewParam && viewParam in VIEW_PATHS) {
+      return { view: viewParam as View };
+    }
+    return { view: 'indexbis' };
+  }
+
+  return { view: 'not-found' };
+}
+
+export default function App() {
+  const initialRoute = useMemo(() => {
+    if (typeof window !== 'undefined') {
+      return resolveRouteState(window.location.pathname, window.location.search);
+    }
+    return { view: 'indexbis' as View };
+  }, []);
+
+  const [currentView, setCurrentView] = useState<View>(initialRoute.view);
+  const [currentUrlPath, setCurrentUrlPath] = useState<string>(() =>
+    typeof window !== 'undefined' ? `${window.location.pathname}${window.location.search}` : '/'
+  );
 
   const [selectedLanguage, setSelectedLanguage] = useState<Language>(() => {
     if (typeof window !== 'undefined') {
@@ -323,33 +407,14 @@ export default function App() {
       if (langParam === 'en' || langParam === 'de' || langParam === 'fr') {
         return langParam;
       }
+      const p = window.location.pathname;
+      if (p === '/en' || p.startsWith('/en/')) return 'en';
+      if (p === '/de' || p.startsWith('/de/')) return 'de';
     }
     return 'fr';
   });
-  const [selectedProduct, setSelectedProduct] = useState<string>(() => {
-    if (typeof window !== 'undefined') {
-      const path = window.location.pathname;
-      if (path.startsWith('/boutique/') && path !== '/boutique/' && path !== '/boutique' && path !== '/boutique/kits/' && path !== '/boutique/kits') {
-        return path.replace(/^\/boutique\//, '').replace(/\/$/, '');
-      }
-      if (path.startsWith('/produit/') && path !== '/produit/' && path !== '/produit') {
-        return path.replace(/^\/produit\//, '').replace(/\/$/, '');
-      }
-    }
-    return 'bloomlab';
-  });
-  const [selectedSlug, setSelectedSlug] = useState<string>(() => {
-    if (typeof window !== 'undefined') {
-      const path = window.location.pathname;
-      if (path.startsWith('/articles/') && path !== '/articles/' && path !== '/articles') {
-        return path.replace(/^\/articles\//, '').replace(/\/$/, '');
-      }
-      if (path.startsWith('/blog/') && path !== '/blog/' && path !== '/blog') {
-        return path.replace(/^\/blog\//, '').replace(/\/$/, '');
-      }
-    }
-    return '';
-  });
+  const [selectedProduct, setSelectedProduct] = useState<string>(initialRoute.productId || 'bloomlab');
+  const [selectedSlug, setSelectedSlug] = useState<string>(initialRoute.slug || '');
   const [selectedTerrain, setSelectedTerrain] = useState<string>('T1');
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [isPremiumOpen, setIsPremiumOpen] = useState(false);
@@ -423,103 +488,13 @@ export default function App() {
   // History sync
   useEffect(() => {
     const handlePopState = () => {
-      const path = window.location.pathname;
-      if (path === '/boutique/kits' || path === '/boutique/kits/') {
-        setCurrentView('boutique-kits');
-        return;
+      const resolved = resolveRouteState(window.location.pathname, window.location.search);
+      setCurrentView(resolved.view);
+      setCurrentUrlPath(`${window.location.pathname}${window.location.search}`);
+      if (resolved.productId) {
+        setSelectedProduct(resolved.productId);
       }
-      if (path === '/bloomlab' || path === '/bloomlab/') {
-        setCurrentView('machine');
-        return;
-      }
-      if (path.startsWith('/boutique/') && path !== '/boutique/' && path !== '/boutique') {
-        const prod = path.replace(/^\/boutique\//, '').replace(/\/$/, '');
-        setSelectedProduct(prod);
-        setCurrentView('product-detail');
-        return;
-      }
-      if (path.startsWith('/produit/') && path !== '/produit/' && path !== '/produit') {
-        const prod = path.replace(/^\/produit\//, '').replace(/\/$/, '');
-        setSelectedProduct(prod);
-        setCurrentView('product-detail');
-        return;
-      }
-      if (path === '/articles' || path === '/articles/') {
-        setSelectedSlug('');
-        setCurrentView('articles');
-        return;
-      }
-      if (path.startsWith('/articles/')) {
-        const slug = path.replace(/^\/articles\//, '').replace(/\/$/, '');
-        setSelectedSlug(slug);
-        setCurrentView('articles');
-        return;
-      }
-      if (path === '/blog' || path === '/blog/') {
-        setSelectedSlug('');
-        setCurrentView('blog');
-        return;
-      }
-      if (path.startsWith('/blog/') && path !== '/blog/vieillissement-myeline-fgf17-clarte-mentale' && path !== '/blog/vieillissement-myeline-fgf17-clarte-mentale/') {
-        const slug = path.replace(/^\/blog\//, '').replace(/\/$/, '');
-        setSelectedSlug(slug);
-        setCurrentView('blog');
-        return;
-      }
-      if (path.startsWith('/recettes')) {
-        if (path === '/recettes' || path === '/recettes/') {
-          setCurrentView('recettes-hub');
-          return;
-        }
-        if (path === '/recettes/culinaires/soupe-beaute-tremella' || path === '/recettes/culinaires/soupe-beaute-tremella/') {
-          setCurrentView('recette-soupe-tremella');
-          return;
-        }
-        if (path.startsWith('/recettes/culinaires')) {
-          if (path === '/recettes/culinaires' || path === '/recettes/culinaires/' || path.startsWith('/recettes/culinaires/page/')) {
-            setCurrentView('recettes-culinaires');
-          } else {
-            setCurrentView('recette-detail');
-          }
-          return;
-        }
-        if (path.startsWith('/recettes/cosmetiques')) {
-          if (path === '/recettes/cosmetiques' || path === '/recettes/cosmetiques/' || path.startsWith('/recettes/cosmetiques/page/')) {
-            setCurrentView('recettes-cosmetiques');
-          } else {
-            setCurrentView('recette-detail');
-          }
-          return;
-        }
-        if (path.startsWith('/recettes/parcours-botaniques')) {
-          if (path === '/recettes/parcours-botaniques' || path === '/recettes/parcours-botaniques/' || path.startsWith('/recettes/parcours-botaniques/page/')) {
-            setCurrentView('recettes-parcours');
-          } else {
-            setCurrentView('recette-detail');
-          }
-          return;
-        }
-        if (path.startsWith('/recettes/phytotherapie')) {
-          if (path === '/recettes/phytotherapie' || path === '/recettes/phytotherapie/' || path.startsWith('/recettes/phytotherapie/page/')) {
-            setCurrentView('recettes-phytotherapie');
-          } else {
-            setCurrentView('recette-detail');
-          }
-          return;
-        }
-        if (path.startsWith('/recettes/gastronomie')) {
-          if (path === '/recettes/gastronomie' || path === '/recettes/gastronomie/' || path.startsWith('/recettes/gastronomie/page/')) {
-            setCurrentView('recettes-gastronomie');
-          } else {
-            setCurrentView('recette-detail');
-          }
-          return;
-        }
-        setCurrentView('recette-detail');
-        return;
-      }
-      const view = PATH_VIEWS[path] || 'indexbis';
-      setCurrentView(view);
+      setSelectedSlug(resolved.slug || '');
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -535,11 +510,27 @@ export default function App() {
     slug: selectedSlug,
   });
 
+  useEffect(() => {
+    if (
+      currentView === 'recettes' ||
+      currentView === 'recettes-gratuites' ||
+      currentView === 'recettes-hub' ||
+      currentView === 'recettes-culinaires' ||
+      currentView === 'recettes-cosmetiques' ||
+      currentView === 'recettes-parcours' ||
+      currentView === 'recettes-phytotherapie' ||
+      currentView === 'recettes-gastronomie' ||
+      currentView === 'recette-detail'
+    ) {
+      updateDocumentSEO(currentView, selectedLanguage);
+    }
+  }, [currentUrlPath, currentView, selectedLanguage]);
+
   // Ensure main Flexbox scroll container resets to top on view/route change
   useEffect(() => {
     mainScrollRef.current?.scrollTo({ top: 0, behavior: 'auto' });
     window.scrollTo(0, 0);
-  }, [currentView, selectedProduct, selectedSlug]);
+  }, [currentView, selectedProduct, selectedSlug, currentUrlPath]);
 
   // Close mobile navigation drawer on Escape and restore focus to toggle button
   useEffect(() => {
@@ -580,9 +571,17 @@ export default function App() {
     if (window.location.pathname !== targetPath) {
       window.history.pushState({ view, param }, '', targetPath);
     }
+    setCurrentUrlPath(targetPath);
   };
 
   const addToCart = (product: any, quantity: number = 1) => {
+    trackAddToCart({
+      id: product.id,
+      name: product.name,
+      price: Number(product.price || 0),
+      quantity,
+      category: product.category || 'botanical_extraction',
+    });
     setCart((prev) => {
       const existing = prev.find((item) => item.id === product.id);
       let updated;
@@ -1006,33 +1005,25 @@ export default function App() {
           />
         ) : currentView === 'library-landing' ? (
           <LibraryLanding onNavigate={navigateTo} lang={selectedLanguage} />
-        ) : currentView === 'recettes' || currentView === 'recettes-gratuites' || currentView === 'recettes-hub' || currentView === 'recettes-culinaires' || currentView === 'recettes-cosmetiques' || currentView === 'recettes-parcours' || currentView === 'recette-detail' ? (
+        ) : currentView === 'recettes' || currentView === 'recettes-gratuites' || currentView === 'recettes-hub' || currentView === 'recettes-culinaires' || currentView === 'recettes-cosmetiques' || currentView === 'recettes-parcours' || currentView === 'recettes-phytotherapie' || currentView === 'recettes-gastronomie' || currentView === 'recette-detail' ? (
           <PublicRecipeCatalog
-            initialPath={typeof window !== 'undefined' ? window.location.pathname : '/recettes/'}
+            initialPath={currentUrlPath.split('?')[0] || '/recettes/'}
+            initialSearch={currentUrlPath.includes('?') ? `?${currentUrlPath.split('?')[1]}` : ''}
             onNavigate={(targetPath) => {
-              if (targetPath.startsWith('/recettes/')) {
-                if (targetPath === '/recettes/' || targetPath === '/recettes') setCurrentView('recettes-hub');
-                else if (targetPath.startsWith('/recettes/culinaires')) {
-                  if (targetPath === '/recettes/culinaires/' || targetPath.startsWith('/recettes/culinaires/page/')) setCurrentView('recettes-culinaires');
-                  else setCurrentView('recette-detail');
-                } else if (targetPath.startsWith('/recettes/cosmetiques')) {
-                  if (targetPath === '/recettes/cosmetiques/' || targetPath.startsWith('/recettes/cosmetiques/page/')) setCurrentView('recettes-cosmetiques');
-                  else setCurrentView('recette-detail');
-                } else if (targetPath.startsWith('/recettes/parcours-botaniques')) {
-                  if (targetPath === '/recettes/parcours-botaniques/' || targetPath.startsWith('/recettes/parcours-botaniques/page/')) setCurrentView('recettes-parcours');
-                  else setCurrentView('recette-detail');
-                } else if (targetPath.startsWith('/recettes/phytotherapie')) {
-                  if (targetPath === '/recettes/phytotherapie/' || targetPath.startsWith('/recettes/phytotherapie/page/')) setCurrentView('recettes-phytotherapie');
-                  else setCurrentView('recette-detail');
-                } else if (targetPath.startsWith('/recettes/gastronomie')) {
-                  if (targetPath === '/recettes/gastronomie/' || targetPath.startsWith('/recettes/gastronomie/page/')) setCurrentView('recettes-gastronomie');
-                  else setCurrentView('recette-detail');
-                }
-              } else if (targetPath === '/') {
+              setCurrentUrlPath(targetPath);
+              const cleanOnly = targetPath.split('?')[0];
+              if (cleanOnly.startsWith('/recettes')) {
+                const resolved = resolveRouteState(cleanOnly, targetPath.includes('?') ? `?${targetPath.split('?')[1]}` : '');
+                setCurrentView(resolved.view);
+              } else if (cleanOnly === '/') {
                 navigateTo('indexbis');
               } else {
-                const targetView = (PATH_VIEWS[targetPath] || 'indexbis') as View;
-                navigateTo(targetView);
+                const resolved = resolveRouteState(cleanOnly);
+                if (resolved.view === 'product-detail' && resolved.productId) {
+                  navigateTo('product-detail', resolved.productId);
+                } else {
+                  navigateTo(resolved.view);
+                }
               }
             }}
             lang={selectedLanguage}
@@ -1167,6 +1158,44 @@ export default function App() {
           />
         ) : currentView === 'guide-complet-extraction-botanique-maison' || currentView === 'remedes-naturels-maison-guide' || currentView === 'remedes-naturels' || currentView === 'totum-vegetal-comprendre' || currentView === 'cosmetiques-naturels-diy' || currentView === 'phytotherapie-moderne-scientifique' ? (
           <PillarPagesContent pillar={currentView === 'remedes-naturels' ? 'remedes-naturels-maison-guide' : currentView} lang={selectedLanguage} onNavigate={navigateTo} />
+        ) : currentView === 'not-found' ? (
+          <div className="max-w-3xl mx-auto px-6 py-24 text-center text-[#1B3022] space-y-6">
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8B6F47]">Erreur 404</p>
+            <h1 className="text-3xl sm:text-5xl font-serif font-bold">Page introuvable</h1>
+            <p className="text-base text-[#1B3022]/75 max-w-xl mx-auto leading-relaxed">
+              La page demandée n&apos;existe pas, a été supprimée ou son adresse a évolué.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
+              <a
+                href="/"
+                onClick={(e) => { if (!e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); navigateTo('indexbis'); } }}
+                className="px-6 py-3 rounded-xl bg-[#1B3022] text-white font-bold text-sm hover:opacity-90 transition-opacity"
+              >
+                Accueil Bloom
+              </a>
+              <a
+                href="/bloomlab/"
+                onClick={(e) => { if (!e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); navigateTo('machine'); } }}
+                className="px-6 py-3 rounded-xl bg-white border border-[#1B3022]/20 text-[#1B3022] font-bold text-sm hover:border-[#1B3022]"
+              >
+                Découvrir BloomLab®
+              </a>
+              <a
+                href="/boutique/"
+                onClick={(e) => { if (!e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); navigateTo('boutique'); } }}
+                className="px-6 py-3 rounded-xl bg-white border border-[#1B3022]/20 text-[#1B3022] font-bold text-sm hover:border-[#1B3022]"
+              >
+                Boutique
+              </a>
+              <a
+                href="/recettes/"
+                onClick={(e) => { if (!e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); navigateTo('recettes-hub'); } }}
+                className="px-6 py-3 rounded-xl bg-white border border-[#1B3022]/20 text-[#1B3022] font-bold text-sm hover:border-[#1B3022]"
+              >
+                Catalogue des recettes
+              </a>
+            </div>
+          </div>
         ) : (
           <SEOArticles view={currentView} lang={selectedLanguage} t={t} onNavigate={navigateTo} isPremium={isSubscribed} onRequireAuth={() => setIsAuthOpen(true)} />
         )}

@@ -6,22 +6,51 @@ import { motion, AnimatePresence } from 'motion/react';
 import { DifficultyBadge } from './components/DifficultyBadge';
 import { BeforeYouStartBlock } from './components/BeforeYouStartBlock';
 import { getRecipeDifficulty, RecipeCategory, DifficultyLevel } from './data/recipeDifficulty';
+import { CANONICAL_RECIPES } from './data/canonicalRecipesRegistry';
 
 interface RecipesContentProps {
   onBack: () => void;
   lang: Language;
   t: any;
   initialCategory?: string;
+  initialPage?: number;
+  pageSize?: number;
+  onSelectRecipeUrl?: (canonicalUrl: string) => void;
+  onCategoryChangeUrl?: (catSlug: string) => void;
+  onPageChangeUrl?: (page: number) => void;
 }
 
-export default function RecipesContent({ onBack, lang, t, initialCategory = 'All' }: RecipesContentProps) {
+function resolveDiscoveryCanonicalUrl(recipe: Recipe): string | null {
+  const byId = CANONICAL_RECIPES.find((c) => c.id === `discovery-${recipe.id}` || c.id === recipe.id);
+  if (byId) return byId.canonicalUrl;
+  const normalizedTitle = recipe.title.trim().toLowerCase();
+  const byTitle = CANONICAL_RECIPES.find((c) => c.title.trim().toLowerCase() === normalizedTitle);
+  return byTitle ? byTitle.canonicalUrl : null;
+}
+
+export default function RecipesContent({
+  onBack,
+  lang,
+  t,
+  initialCategory = 'All',
+  initialPage = 1,
+  pageSize = 24,
+  onSelectRecipeUrl,
+  onCategoryChangeUrl,
+  onPageChangeUrl,
+}: RecipesContentProps) {
   const [selectedRecipe, setSelectedRecipe] = useState<Recipe | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
+  const [currentPage, setCurrentPage] = useState<number>(Math.max(1, initialPage));
 
   React.useEffect(() => {
     setSelectedCategory(initialCategory || 'All');
   }, [initialCategory]);
+
+  React.useEffect(() => {
+    setCurrentPage(Math.max(1, initialPage || 1));
+  }, [initialPage]);
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>('All');
   const [sortBy, setSortBy] = useState<string>('default');
   const [activeArchitecture, setActiveArchitecture] = useState<string>('All');
@@ -81,7 +110,27 @@ export default function RecipesContent({ onBack, lang, t, initialCategory = 'All
       });
   }, [searchQuery, selectedCategory, selectedDifficulty, activeArchitecture, activeTerrain, sortBy]);
 
-  const visibleRecipes = filteredAndSortedRecipes;
+  const totalPages = Math.max(1, Math.ceil(filteredAndSortedRecipes.length / pageSize));
+  const safePage = Math.min(Math.max(1, currentPage), totalPages);
+  const visibleRecipes = useMemo(() => {
+    const start = (safePage - 1) * pageSize;
+    return filteredAndSortedRecipes.slice(start, start + pageSize);
+  }, [filteredAndSortedRecipes, safePage, pageSize]);
+
+  const handleCategoryClick = (catId: string) => {
+    setSelectedCategory(catId);
+    setCurrentPage(1);
+    onCategoryChangeUrl?.(catId);
+  };
+
+  const handlePageChange = (nextPage: number) => {
+    const bounded = Math.min(Math.max(1, nextPage), totalPages);
+    setCurrentPage(bounded);
+    onPageChangeUrl?.(bounded);
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-12 md:py-24 animate-in fade-in duration-700">
@@ -124,7 +173,7 @@ export default function RecipesContent({ onBack, lang, t, initialCategory = 'All
           {categoryOptions.map(cat => (
             <button
               key={cat.id}
-              onClick={() => setSelectedCategory(cat.id)}
+              onClick={() => handleCategoryClick(cat.id)}
               className={`px-4 py-1.5 rounded-full whitespace-nowrap text-xs transition-all font-semibold cursor-pointer ${selectedCategory === cat.id ? 'bg-botanik-green text-white shadow-md' : 'bg-white text-botanik-green/70 hover:bg-botanik-green/5 border border-botanik-green/10'}`}
             >
               {cat.label}
@@ -165,19 +214,31 @@ export default function RecipesContent({ onBack, lang, t, initialCategory = 'All
           </div>
 
           <div className="text-xs text-botanik-green/60 font-medium">
-            <strong>{visibleRecipes.length}</strong> recette{visibleRecipes.length > 1 ? 's' : ''} trouvée{visibleRecipes.length > 1 ? 's' : ''}
+            <strong>{filteredAndSortedRecipes.length}</strong> recette{filteredAndSortedRecipes.length > 1 ? 's' : ''} trouvée{filteredAndSortedRecipes.length > 1 ? 's' : ''}
           </div>
         </div>
       </div>
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {visibleRecipes.map((recipe, index) => (
+        {visibleRecipes.map((recipe, index) => {
+          const canonicalUrl = resolveDiscoveryCanonicalUrl(recipe);
+          const openCard = (e?: React.MouseEvent) => {
+            if (onSelectRecipeUrl && canonicalUrl) {
+              if (e && (e.ctrlKey || e.metaKey || e.shiftKey)) return;
+              if (e) e.preventDefault();
+              onSelectRecipeUrl(canonicalUrl);
+              return;
+            }
+            if (e) e.preventDefault();
+            setSelectedRecipe(recipe);
+          };
+          return (
           <motion.div
             key={recipe.id}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.05 }}
-            onClick={() => setSelectedRecipe(recipe)}
+            onClick={() => openCard()}
             className="group bg-white rounded-[32px] border border-botanik-green/10 overflow-hidden shadow-xs hover:shadow-xl transition-all cursor-pointer relative flex flex-col"
           >
             <div className="aspect-[4/3] overflow-hidden relative">
@@ -206,7 +267,13 @@ export default function RecipesContent({ onBack, lang, t, initialCategory = 'All
                 />
 
                 <h3 className="text-xl sm:text-2xl font-bold text-botanik-green group-hover:text-botanik-orange transition-colors pt-1">
-                  {recipe.title}
+                  {canonicalUrl ? (
+                    <a href={canonicalUrl} onClick={openCard} className="hover:underline">
+                      {recipe.title}
+                    </a>
+                  ) : (
+                    recipe.title
+                  )}
                 </h3>
                 <p className="text-botanik-green/70 text-xs sm:text-sm leading-relaxed line-clamp-2">
                   {recipe.description}
@@ -217,14 +284,64 @@ export default function RecipesContent({ onBack, lang, t, initialCategory = 'All
                 <span className="text-[11px] font-mono text-botanik-green/40 font-bold uppercase">
                   #{recipe.id} • {recipe.category}
                 </span>
-                <div className="flex items-center gap-1.5 text-botanik-orange font-bold text-xs sm:text-sm">
-                  Voir la fiche <ArrowLeft className="w-4 h-4 rotate-180" />
-                </div>
+                {canonicalUrl ? (
+                  <a
+                    href={canonicalUrl}
+                    onClick={openCard}
+                    className="flex items-center gap-1.5 text-botanik-orange font-bold text-xs sm:text-sm"
+                  >
+                    Voir la fiche <ArrowLeft className="w-4 h-4 rotate-180" />
+                  </a>
+                ) : (
+                  <div className="flex items-center gap-1.5 text-botanik-orange font-bold text-xs sm:text-sm">
+                    Voir la fiche <ArrowLeft className="w-4 h-4 rotate-180" />
+                  </div>
+                )}
               </div>
             </div>
           </motion.div>
-        ))}
+          );
+        })}
       </div>
+
+      {totalPages > 1 && (
+        <nav aria-label="Pagination des recettes" className="mt-12 flex flex-wrap items-center justify-center gap-2">
+          <button
+            type="button"
+            disabled={safePage <= 1}
+            onClick={() => handlePageChange(safePage - 1)}
+            className="px-4 py-2 rounded-xl border border-botanik-green/15 bg-white text-xs font-bold text-botanik-green disabled:opacity-40 cursor-pointer"
+          >
+            ← Précédente
+          </button>
+          {Array.from({ length: totalPages }).map((_, i) => {
+            const p = i + 1;
+            return (
+              <button
+                key={p}
+                type="button"
+                onClick={() => handlePageChange(p)}
+                aria-current={p === safePage ? 'page' : undefined}
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer ${
+                  p === safePage
+                    ? 'bg-botanik-green text-white'
+                    : 'bg-white border border-botanik-green/15 text-botanik-green hover:bg-botanik-green/5'
+                }`}
+              >
+                {p}
+              </button>
+            );
+          })}
+          <button
+            type="button"
+            disabled={safePage >= totalPages}
+            onClick={() => handlePageChange(safePage + 1)}
+            className="px-4 py-2 rounded-xl border border-botanik-green/15 bg-white text-xs font-bold text-botanik-green disabled:opacity-40 cursor-pointer"
+          >
+            Suivante →
+          </button>
+        </nav>
+      )}
 
       <AnimatePresence>
         {selectedRecipe && (
@@ -379,22 +496,27 @@ export default function RecipesContent({ onBack, lang, t, initialCategory = 'All
                         </div>
                       </section>
 
-                      <section className="grid sm:grid-cols-2 gap-8">
-                        <div>
-                          <h4 className="text-[10px] font-bold text-red-800 uppercase tracking-widest mb-4">Contre-indications</h4>
-                          <ul className="space-y-2">
-                            {selectedRecipe.contraindications.map((c, i) => (
-                              <li key={i} className="text-xs text-red-800/70 flex gap-2"><span>•</span> {c}</li>
-                            ))}
-                          </ul>
-                        </div>
-                        <div>
-                          <h4 className="text-[10px] font-bold text-botanik-green uppercase tracking-widest mb-4">Précautions</h4>
-                          <ul className="space-y-2">
-                            {selectedRecipe.precautions.map((p, i) => (
-                              <li key={i} className="text-xs text-botanik-green/60 flex gap-2"><span>•</span> {p}</li>
-                            ))}
-                          </ul>
+                      <section className="space-y-4">
+                        <h4 className="text-xs font-bold text-amber-950 uppercase tracking-[0.2em]">
+                          Précautions d&apos;emploi et contre-indications
+                        </h4>
+                        <div className="grid sm:grid-cols-2 gap-8">
+                          <div>
+                            <h5 className="text-[10px] font-bold text-red-800 uppercase tracking-widest mb-4">Contre-indications</h5>
+                            <ul className="space-y-2">
+                              {selectedRecipe.contraindications.map((c, i) => (
+                                <li key={i} className="text-xs text-red-800/70 flex gap-2"><span>•</span> {c}</li>
+                              ))}
+                            </ul>
+                          </div>
+                          <div>
+                            <h5 className="text-[10px] font-bold text-botanik-green uppercase tracking-widest mb-4">Précautions</h5>
+                            <ul className="space-y-2">
+                              {selectedRecipe.precautions.map((p, i) => (
+                                <li key={i} className="text-xs text-botanik-green/60 flex gap-2"><span>•</span> {p}</li>
+                              ))}
+                            </ul>
+                          </div>
                         </div>
                       </section>
 

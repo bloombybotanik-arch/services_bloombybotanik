@@ -1201,17 +1201,17 @@ export const ROUTES_META: Record<string, RouteMeta> = {
   '/activation/': {
     path: '/activation/',
     canonical: '/activation/',
-    title: 'Activer Votre BloomLab® | Garantie & Mise en Service',
-    description: 'Activez votre extracteur botanique BloomLab® : enregistrement de votre garantie et accès à vos premiers guides.',
+    title: 'Garantie & Manuel Français BloomLab® | Enregistrement gratuit',
+    description: 'Espace Enregistrement Garantie & Manuel Français BloomLab® : téléchargez gratuitement votre livret PDF en français et accédez aux fiches d’usage détaillées.',
     image1200: '/images/og/produit-bloomlab-1200x630.jpg',
     image1080: '/images/og/produit-bloomlab-1080x1080.jpg',
-    alt: 'Activation et enregistrement de garantie BloomLab',
+    alt: 'Espace Enregistrement Garantie et Manuel Français BloomLab',
     type: 'website',
     noindex: true,
     images: [
       {
         url: '/images/og/produit-bloomlab-1200x630.jpg',
-        alt: 'Activation BloomLab®',
+        alt: 'Enregistrement Garantie et Manuel Français BloomLab®',
       },
     ],
   },

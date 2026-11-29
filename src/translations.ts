@@ -1585,37 +1585,37 @@ export const translations = {
       }
     },
     activation: {
-      badge: "Accès Activé",
-      title: "Activez votre Accès Premium Bloom",
-      subtitle: "Téléversez votre facture d'achat de la BloomLab. Notre système vérifie votre achat instantanément et active votre accès aux protocoles experts.",
+      badge: "Garantie & Manuel Français",
+      title: "Espace Enregistrement Garantie & Manuel Français",
+      subtitle: "Enregistrez votre appareil BloomLab® pour activer votre suivi de garantie, télécharger gratuitement votre livret PDF en français et accéder à vos fiches d'usage détaillées.",
       form: {
         serial: "Numéro de série",
         serial_placeholder: "Ex: BL-2026-XXXX",
         date: "Date d'achat",
-        submit: "Activer mon instrument",
-        invoice: "Déposez votre facture ici",
+        submit: "Enregistrer ma garantie & télécharger le manuel",
+        invoice: "Déposez votre justificatif d'achat ici",
         invoice_sub: "ou cliquez pour parcourir vos fichiers",
         invoice_limit: "PDF, JPG, PNG · Max 10MB",
         change_file: "Changer de fichier",
-        loading: "Vérification par IA en cours..."
+        loading: "Vérification en cours..."
       },
       success: {
-        title: "Instrument activé !",
-        description: "Votre BloomLab a été identifiée avec succès ! Votre accès Premium est activé pour 1 mois."
+        title: "Garantie enregistrée !",
+        description: "Votre appareil BloomLab® est enregistré. Vous pouvez désormais télécharger votre manuel français PDF et consulter vos fiches d'usage incluses."
       },
       error: {
         connection: "Erreur de connexion au serveur.",
-        generic: "Une erreur est survenue lors de la vérification."
+        generic: "Une erreur est survenue lors de l'enregistrement."
       },
       faq: {
         title: "Questions fréquentes",
         q1: {
-          q: "Que se passe-t-il après le mois gratuit ?",
-          a: "Votre compte basculera automatiquement en mode Freemium. Vous conserverez vos favoris mais n'aurez plus accès aux protocoles experts, sauf si vous choisissez de vous abonner."
+          q: "Que contient le livret PDF gratuit en français ?",
+          a: "Le livret réunit les instructions de prise en main, les consignes de sécurité complètes, les plages de température des programmes et les fiches d'usage pas à pas de votre BloomLab®."
         },
         q2: {
-          q: "Combien de temps prend la vérification ?",
-          a: "Grâce à notre intelligence artificielle Bloom, la vérification est instantanée. Dès que la facture est validée, vos droits sont mis à jour en temps réel."
+          q: "L'enregistrement de garantie est-il gratuit ?",
+          a: "Oui. Le téléchargement du manuel français, l'accès aux fiches d'usage et l'enregistrement de garantie sont entièrement gratuits et sans aucune obligation."
         }
       }
     },
@@ -3100,37 +3100,37 @@ export const translations = {
       }
     },
     activation: {
-      badge: "Access Activated",
-      title: "Activate your Premium Bloom Access",
-      subtitle: "Upload your BloomLab purchase invoice. Our system verifies your purchase instantly and activates your access to expert protocols.",
+      badge: "Warranty & Digital Manual",
+      title: "Warranty Registration & French Manual Portal",
+      subtitle: "Register your BloomLab® device to activate warranty tracking, download your free French PDF booklet, and access detailed usage sheets.",
       form: {
         serial: "Serial Number",
         serial_placeholder: "Ex: BL-2026-XXXX",
         date: "Purchase Date",
-        submit: "Activate my instrument",
-        invoice: "Drop your invoice here",
+        submit: "Register Warranty & Download Manual",
+        invoice: "Drop your proof of purchase here",
         invoice_sub: "or click to browse your files",
         invoice_limit: "PDF, JPG, PNG · Max 10MB",
         change_file: "Change file",
-        loading: "AI verification in progress..."
+        loading: "Verification in progress..."
       },
       success: {
-        title: "Instrument activated!",
-        description: "Your BloomLab has been successfully identified! Your Premium access is activated for 1 month."
+        title: "Warranty registered!",
+        description: "Your BloomLab® device is now registered. Your free French PDF manual and usage sheets are ready."
       },
       error: {
         connection: "Connection error to the server.",
-        generic: "An error occurred during verification."
+        generic: "An error occurred during registration."
       },
       faq: {
         title: "Frequently Asked Questions",
         q1: {
-          q: "What happens after the free month?",
-          a: "Your account will automatically switch to Freemium mode. You will keep your favorites but will no longer have access to expert protocols, unless you choose to subscribe."
+          q: "What is included in the free PDF booklet?",
+          a: "The booklet covers getting-started instructions, complete safety guidelines, preset temperature ranges, and step-by-step usage sheets for your BloomLab®."
         },
         q2: {
-          q: "How long does verification take?",
-          a: "Thanks to our Bloom artificial intelligence, verification is instantaneous. As soon as the invoice is validated, your rights are updated in real time."
+          q: "Is warranty and manual registration completely free?",
+          a: "Yes. Downloading the PDF booklet, accessing usage sheets, and registering your warranty are completely free with no strings attached."
         }
       }
     },
@@ -4615,37 +4615,37 @@ export const translations = {
       }
     },
     activation: {
-      badge: "Zugang Aktiviert",
-      title: "Aktivieren Sie Ihren Premium Bloom Zugang",
-      subtitle: "Laden Sie Ihre Kaufrechnung für das BloomLab hoch. Unser System überprüft Ihren Kauf sofort und aktiviert Ihren Zugang zu Expertenprotokollen.",
+      badge: "Garantie & Handbuch",
+      title: "Garantie-Registrierung & Handbuch-Bereich",
+      subtitle: "Registrieren Sie Ihre BloomLab®, um Ihre Garantie zu vermerken und Ihr kostenloses PDF-Handbuch sowie detaillierte Anwendungsblätter herunterzuladen.",
       form: {
         serial: "Seriennummer",
         serial_placeholder: "Ex: BL-2026-XXXX",
         date: "Kaufdatum",
-        submit: "Mein Instrument aktivieren",
-        invoice: "Rechnung hier ablegen",
+        submit: "Garantie registrieren & Handbuch öffnen",
+        invoice: "Kaufbeleg hier ablegen",
         invoice_sub: "oder klicken, um Ihre Dateien zu durchsuchen",
         invoice_limit: "PDF, JPG, PNG · Max 10MB",
         change_file: "Datei ändern",
-        loading: "KI-Überprüfung läuft..."
+        loading: "Überprüfung läuft..."
       },
       success: {
-        title: "Instrument aktiviert!",
-        description: "Ihr BloomLab wurde erfolgreich identifiziert! Ihr Premium-Zugang ist für 1 Monat aktiviert."
+        title: "Garantie registriert!",
+        description: "Ihre BloomLab® wurde erfolgreich registriert! Ihr kostenloses PDF-Handbuch und Ihre Anwendungsblätter stehen bereit."
       },
       error: {
         connection: "Verbindungsfehler zum Server.",
-        generic: "Bei der Überprüfung ist ein Fehler aufgetreten."
+        generic: "Bei der Registrierung ist ein Fehler aufgetreten."
       },
       faq: {
         title: "Häufig gestellte Fragen",
         q1: {
-          q: "Was passiert nach dem Gratismonat?",
-          a: "Ihr Konto wechselt automatisch in den Freemium-Modus. Sie behalten Ihre Favoriten, haben aber keinen Zugriff mehr auf Expertenprotokolle, es sei denn, Sie entscheiden sich für ein Abonnement."
+          q: "Was enthält das kostenlose PDF-Handbuch?",
+          a: "Es enthält die Inbetriebnahme-Anleitung, vollständige Sicherheitshinweise, Programmtemperaturen und Schritt-für-Schritt-Anwendungsblätter für Ihre BloomLab®."
         },
         q2: {
-          q: "Wie lange dauert die Überprüfung?",
-          a: "Dank unserer künstlichen Intelligenz Bloom erfolgt die Überprüfung sofort. Sobald die Rechnung validiert ist, werden Ihre Rechte in Echtzeit aktualisiert."
+          q: "Ist die Garantie-Registrierung kostenlos?",
+          a: "Ja. Der Download des Handbuchs, der Zugang zu den Anwendungsblättern und die Garantie-Registrierung sind völlig kostenlos."
         }
       }
     },

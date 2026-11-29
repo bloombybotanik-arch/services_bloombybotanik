@@ -7,18 +7,12 @@
     <loc>https://bloombybotanik.com/recettes/</loc>
   </url>
 
-  <!-- Catégories Publiques & Pagination -->
+  <!-- Catégories Publiques -->
   <url>
     <loc>https://bloombybotanik.com/recettes/culinaires/</loc>
   </url>
   <url>
-    <loc>https://bloombybotanik.com/recettes/culinaires/page/2/</loc>
-  </url>
-  <url>
     <loc>https://bloombybotanik.com/recettes/cosmetiques/</loc>
-  </url>
-  <url>
-    <loc>https://bloombybotanik.com/recettes/cosmetiques/page/2/</loc>
   </url>
   <url>
     <loc>https://bloombybotanik.com/recettes/parcours-botaniques/</loc>
@@ -207,10 +201,13 @@
     <loc>https://bloombybotanik.com/recettes/phytotherapie/infusion-drainage-elimination/</loc>
   </url>
   <url>
-    <loc>https://bloombybotanik.com/recettes/phytotherapie/remede-eczema-desamorcage-histaminique-barriere/</loc>
+    <loc>https://bloombybotanik.com/recettes/phytotherapie/extrait-sequentiel-bardane-pensee-mahonia/</loc>
   </url>
   <url>
-    <loc>https://bloombybotanik.com/recettes/phytotherapie/remede-alopecie-anti-dht-matrice-folliculaire/</loc>
+    <loc>https://bloombybotanik.com/recettes/phytotherapie/extrait-doux-plantain-camomille-fumeterre/</loc>
+  </url>
+  <url>
+    <loc>https://bloombybotanik.com/recettes/phytotherapie/extrait-capillaire-palmier-nain-ortie-ginkgo/</loc>
   </url>
 
   <!-- Toutes les Recettes Publiques Canoniques Initiales (81) -->
@@ -233,19 +230,13 @@
     <loc>https://bloombybotanik.com/recettes/culinaires/sirop-sureau-immunite/</loc>
   </url>
   <url>
-    <loc>https://bloombybotanik.com/recettes/parcours-botaniques/decoction-detox-soutien-hepatique/</loc>
+    <loc>https://bloombybotanik.com/recettes/parcours-botaniques/formule-botanique-bardane-pensee-mahonia/</loc>
   </url>
   <url>
-    <loc>https://bloombybotanik.com/recettes/parcours-botaniques/elixir-regulateur-metabolique/</loc>
+    <loc>https://bloombybotanik.com/recettes/parcours-botaniques/formule-apaisante-plantain-camomille-fumeterre/</loc>
   </url>
   <url>
-    <loc>https://bloombybotanik.com/recettes/culinaires/infusion-drainage-elimination/</loc>
-  </url>
-  <url>
-    <loc>https://bloombybotanik.com/recettes/parcours-botaniques/remede-eczema-desamorcage-histaminique/</loc>
-  </url>
-  <url>
-    <loc>https://bloombybotanik.com/recettes/cosmetiques/soin-alopecie-anti-dht-matrice-folliculaire/</loc>
+    <loc>https://bloombybotanik.com/recettes/cosmetiques/lotion-capillaire-palmier-nain-ortie-ginkgo/</loc>
   </url>
   <url>
     <loc>https://bloombybotanik.com/recettes/cosmetiques/serum-liftant-encens-myrrhe-fermete-elastase/</loc>
@@ -446,9 +437,9 @@
     <loc>https://bloombybotanik.com/recettes/culinaires/haricot-adzuki-huile-de-finition/</loc>
   </url>
   <url>
-    <loc>https://bloombybotanik.com/recettes/parcours-botaniques/parcours-botanique-guide-eczema-apaisement-histaminique-reparation-barriere/</loc>
+    <loc>https://bloombybotanik.com/recettes/parcours-botaniques/atelier-botanique-guide-plantain-camomille-fumeterre/</loc>
   </url>
   <url>
-    <loc>https://bloombybotanik.com/recettes/parcours-botaniques/parcours-botanique-guide-alopecie-anti-dht-micro-nutrition-folliculaire/</loc>
+    <loc>https://bloombybotanik.com/recettes/parcours-botaniques/atelier-botanique-guide-palmier-nain-ortie-ginkgo/</loc>
   </url>
 </urlset>

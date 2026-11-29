@@ -237,18 +237,26 @@ export function renderRecipePageHtml(recipe: CanonicalRecipe): {
           </ul>
         </section>
 
-        <!-- Conservation & Précautions -->
+        <!-- Précautions d'emploi, Contre-indications & Conservation -->
         <section class="p-6 rounded-2xl bg-amber-50/50 border border-amber-200">
           <h3 class="text-lg font-serif font-bold text-amber-950 mb-3">
-            Conservation & Sécurité
+            Précautions d&apos;emploi et contre-indications
           </h3>
           <p class="text-sm text-amber-900/80 mb-3">
-            <strong>Conditionnement :</strong> ${recipe.conservationRequirement}
+            <strong>Conservation :</strong> ${recipe.conservationRequirement}
           </p>
           ${recipe.allergensOrPrecautions.length > 0 ? `
-            <ul class="space-y-1.5 text-xs text-amber-950">
+            <ul class="space-y-1.5 text-xs text-amber-950 mb-3">
               ${recipe.allergensOrPrecautions.map(p => `<li>⚠️ ${p}</li>`).join('\n')}
             </ul>
+          ` : ''}
+          ${recipe.contraindications && recipe.contraindications.length > 0 ? `
+            <div class="mt-2 pt-2 border-t border-amber-200/70">
+              <strong class="block text-xs text-red-900 mb-1">Contre-indications :</strong>
+              <ul class="space-y-1 text-xs text-red-900/90">
+                ${recipe.contraindications.map(c => `<li>• ${c}</li>`).join('\n')}
+              </ul>
+            </div>
           ` : ''}
           ${recipe.category === 'cosmetique' ? '<p class="mt-3 text-xs text-rose-900 font-semibold">Test de tolérance cutanée recommandé : appliquer une goutte au creux du coude 48h avant utilisation.</p>' : ''}
         </section>
@@ -258,7 +266,7 @@ export function renderRecipePageHtml(recipe: CanonicalRecipe): {
       <section class="md:col-span-2 space-y-6">
         <div class="p-6 sm:p-8 rounded-2xl bg-white border border-[#EAE5D9] shadow-xs">
           <h2 class="text-2xl font-serif font-bold text-[#3E4A3D] mb-6">
-            Protocole d'extraction pas à pas
+            Protocole d&apos;extraction pas à pas
           </h2>
           <ol class="space-y-5">
             ${recipe.instructions.map((step, idx) => `
@@ -275,16 +283,21 @@ export function renderRecipePageHtml(recipe: CanonicalRecipe): {
 
           ${recipe.dosageOrUsage ? `
             <div class="mt-8 pt-6 border-t border-[#EAE5D9]">
-              <h3 class="text-lg font-bold text-[#3E4A3D] mb-2">Conseils d'utilisation & dosage</h3>
+              <h3 class="text-lg font-bold text-[#3E4A3D] mb-2">Conseils d&apos;utilisation &amp; dosage</h3>
               <p class="text-sm text-[#3E4A3D]/80">${recipe.dosageOrUsage}</p>
             </div>
           ` : ''}
 
           ${recipe.bloomNote ? `
             <div class="mt-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950">
-              <strong>Note de l'herboriste Bloom :</strong> ${recipe.bloomNote}
+              <strong>Note de l&apos;herboriste Bloom :</strong> ${recipe.bloomNote}
             </div>
           ` : ''}
+
+          <div class="mt-6 p-4 rounded-xl bg-[#FAF7F2] border border-[#EAE5D9] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <span class="text-xs sm:text-sm text-[#3E4A3D]/85">Réalisez cette préparation avec la précision thermique de l&apos;extracteur BloomLab®.</span>
+            <a href="/bloomlab/" class="text-xs sm:text-sm font-bold text-emerald-800 hover:underline shrink-0">Découvrir BloomLab® &rarr;</a>
+          </div>
         </div>
 
         <!-- Décharge Légale Vocation Éducative -->

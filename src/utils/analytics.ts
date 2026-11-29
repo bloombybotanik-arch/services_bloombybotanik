@@ -18,8 +18,18 @@ declare global {
   }
 }
 
+export const hasAnalyticsConsent = (): boolean => {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.localStorage.getItem('cookie-consent') === 'accepted';
+  } catch {
+    return false;
+  }
+};
+
 export const pushToDataLayer = (event: string, params: Record<string, any> = {}) => {
   if (typeof window === 'undefined') return;
+  if (!hasAnalyticsConsent()) return;
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({
     event,

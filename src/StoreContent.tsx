@@ -36,7 +36,6 @@ export const getProducts = (lang: Language) => {
   const t = translations[lang].store.products;
   
   const bloomLabPrice = 229.00;
-  const bloomLabOriginal = 289.00;
 
   const seoTags = (translations[lang].seo.keywords || "").split(', ').slice(3, 8); // Take 5 keywords from the list
 
@@ -46,7 +45,6 @@ export const getProducts = (lang: Language) => {
       name: t.bloomlab.name,
       subtitle: t.bloomlab.subtitle,
       price: bloomLabPrice,
-      originalPrice: bloomLabOriginal,
       image: bloomLabImg,
       description: t.bloomlab.description,
       bullets: t.bloomlab.bullets,
@@ -58,10 +56,9 @@ export const getProducts = (lang: Language) => {
       name: t.bundle_apothicaire.name,
       subtitle: t.bundle_apothicaire.subtitle,
       price: 49.00,
-      originalPrice: 87.50,
       image: trioPouchesImg,
       description: t.bundle_apothicaire.description,
-      tags: ['Offre Limitée', 'Best-Value'],
+      tags: ['Coffret Complet', 'Best-Value'],
       isBundle: true
     },
     {
@@ -69,7 +66,6 @@ export const getProducts = (lang: Language) => {
       name: t.pack_signature.name,
       subtitle: t.pack_signature.subtitle,
       price: 289.00,
-      oldPriceStrike: 349.00,
       image: packSignatureImg,
       description: t.pack_signature.description,
       tags: ['Le plus populaire', 'Complet', 'Best-Seller'],
@@ -125,7 +121,6 @@ export const getProducts = (lang: Language) => {
       name: t.kit_reset.name,
       subtitle: t.kit_reset.subtitle,
       price: 34.00,
-      originalPrice: 49.00,
       image: duoArgilesImg,
       description: t.kit_reset.description,
       tags: ['Duo Argiles', 'Minéraux 6 µm']
@@ -397,16 +392,6 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
                   </div>
                   <div className="flex items-center justify-between mt-auto pt-2">
                     <div className="flex flex-col">
-                      {(product.originalPrice || (product as any).oldPriceStrike) && (
-                        <div className="flex items-center gap-2 flex-wrap">
-                          {product.originalPrice && (
-                            <span className="text-xs text-botanik-green/30 line-through">{formatPrice(product.originalPrice)}</span>
-                          )}
-                          {(product as any).oldPriceStrike && (
-                            <span className="text-xs text-botanik-green/30 line-through">{formatPrice((product as any).oldPriceStrike)}</span>
-                          )}
-                        </div>
-                      )}
                       <span className="text-xl sm:text-2xl font-bold text-botanik-green">{formatPrice(product.price)}</span>
                     </div>
                     <button 
@@ -774,10 +759,10 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
             </summary>
             <p className="mt-2 text-xs sm:text-sm leading-relaxed">
               {isFR
-                ? "Le Pack Signature (289 € au lieu de 349 €) associe la machine BloomLab® Inox 304 au Kit accessoires apothicaire, à L'Herbier Complet (4 mélanges de plantes), au Duo Argiles (Zéolithe-Bentonite) et à l'accès complet à la Bibliothèque numérique et aux 100 recettes inclus avec votre BloomLab®."
+                ? "Le Pack Signature (289 €) associe la machine BloomLab® Inox 304 au Kit accessoires apothicaire, à L'Herbier Complet (4 mélanges de plantes), au Duo Argiles (Zéolithe-Bentonite) et à l'accès complet à la Bibliothèque numérique et aux 100 recettes inclus avec votre BloomLab®."
                 : isDE
-                ? "Das Pack Signature (289 € statt 349 €) kombiniert die BloomLab® 304-Edelstahl-Maschine mit dem Apotheker-Zubehörset, dem Vollständigen Herbarium (4 Mischungen), dem Tonerde-Duo (Zeolith-Bentonit) sowie dem vollständigen Zugang zur digitalen Bibliothek und den 100 Rezepten im Lieferumfang Ihres BloomLab®."
-                : "Pack Signature (289 € instead of 349 €) pairs the BloomLab® 304 stainless steel machine with the apothecary kit, Complete Herbarium (4 plant blends), Clay Duo (Zeolite-Bentonite), and full access to the Digital Library and 100 recipes included with your BloomLab®."}
+                ? "Das Pack Signature (289 €) kombiniert die BloomLab® 304-Edelstahl-Maschine mit dem Apotheker-Zubehörset, dem Vollständigen Herbarium (4 Mischungen), dem Tonerde-Duo (Zeolith-Bentonit) sowie dem vollständigen Zugang zur digitalen Bibliothek und den 100 Rezepten im Lieferumfang Ihres BloomLab®."
+                : "Pack Signature (289 €) pairs the BloomLab® 304 stainless steel machine with the apothecary kit, Complete Herbarium (4 plant blends), Clay Duo (Zeolite-Bentonite), and full access to the Digital Library and 100 recipes included with your BloomLab®."}
             </p>
           </details>
           <details className="rounded-xl border border-[#E7DFD3] p-4 bg-[#FAF8F5]">

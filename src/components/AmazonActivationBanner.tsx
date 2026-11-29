@@ -19,13 +19,13 @@ export const AmazonActivationBanner: React.FC<AmazonActivationBannerProps> = ({ 
           </div>
           <p className="text-xs sm:text-sm font-medium text-white">
             <span className="font-bold text-[#E8772E]">
-              {isFR ? "Acheteur Amazon ?" : isDE ? "Amazon-Kunde?" : "Amazon Customer?"}
+              {isFR ? "Espace Enregistrement Garantie & Manuel Français :" : isDE ? "Garantie-Registrierung & Handbuch-Bereich:" : "Warranty Registration & Digital Manual Portal:"}
             </span>{' '}
             {isFR 
-              ? "Ne restez pas seul face à vos plantes. Uploadez votre facture pour débloquer gratuitement vos protocoles et l'accès Premium à la Bibliothèque Bloom." 
+              ? "Téléchargez gratuitement votre livret PDF en français, les fiches d'usage détaillées et l'accès à la Bibliothèque Bloom incluse avec votre appareil." 
               : isDE
-              ? "Laden Sie Ihre Rechnung hoch, um kostenlos Ihre Protokolle und den Premium-Zugang zur Bloom-Bibliothek freizuschalten."
-              : "Upload your invoice to unlock your protocols and free Premium Bloom Library access."}
+              ? "Laden Sie kostenlos Ihr digitales Handbuch, detaillierte Anwendungsblätter und den enthaltenen Zugang zur Bloom-Bibliothek herunter."
+              : "Download your free French PDF booklet, detailed usage sheets, and included Bloom Library access for your device."}
           </p>
         </div>
         {onActivate && (
@@ -34,7 +34,7 @@ export const AmazonActivationBanner: React.FC<AmazonActivationBannerProps> = ({ 
             onClick={onActivate} 
             className="px-5 py-2 bg-[#E8772E] hover:bg-[#D4651F] text-white text-xs font-black uppercase tracking-wider rounded-lg transition-all shadow-md whitespace-nowrap cursor-pointer shrink-0"
           >
-            {isFR ? "Activer mon accès Premium" : isDE ? "Premium-Zugang aktivieren" : "Activate Premium Access"}
+            {isFR ? "Enregistrer & Télécharger le manuel" : isDE ? "Garantie & Handbuch öffnen" : "Register & Download Manual"}
           </button>
         )}
       </div>

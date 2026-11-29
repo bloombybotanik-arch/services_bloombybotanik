@@ -1,9 +1,10 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { ArrowLeft, Check, ShieldCheck, Thermometer, Timer, RefreshCw, ShoppingBag, FlaskConical, Beaker, Leaf, ChefHat, X, Star, Heart, Share2, Info, Award } from 'lucide-react';
 import { translations, Language } from './translations';
 import { getProductSheets } from './data/productDetailsData';
 import { AmazonRatingBadge } from './components/AmazonSocialProof';
 import SeoHead from './components/SeoHead';
+import { trackViewItem } from './utils/analytics';
 
 interface ProductDetailProps {
   onBack: () => void;
@@ -27,6 +28,16 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
     src: img, 
     alt: `${sheet.name} - ${sheet.subtitle || 'Herboristerie de précision'} - Vue ${i + 1} - Extracteur botanique Bloom by BotaniK`
   }));
+
+  useEffect(() => {
+    trackViewItem({
+      id: productId,
+      name: sheet.name,
+      price: Number(sheet.price || 0),
+      quantity: 1,
+      category: 'botanical_extraction',
+    });
+  }, [productId, sheet.name, sheet.price]);
 
   const seoTitle = isBloomLab
     ? (lang === 'fr'
@@ -410,15 +421,14 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                       </div>
                       <div className="text-[11px] text-[#1B3022]/65">
                         {lang === 'fr'
-                          ? "5 accessoires offerts + Accès complet Bibliothèque numérique & 100 recettes inclus • Prix Black Friday"
+                          ? "5 accessoires inclus + Accès complet Bibliothèque numérique & 100 recettes inclus"
                           : lang === 'de'
-                          ? "5 Gratis-Zubehörteile + Voller Zugang zur digitalen Bibliothek & 100 Rezepte inklusive • Black-Friday-Preis"
-                          : "5 free accessories + Full Digital Library & 100 recipes included • Black Friday Price"}
+                          ? "5 Zubehörteile inklusive + Voller Zugang zur digitalen Bibliothek & 100 Rezepte inklusive"
+                          : "5 accessories included + Full Digital Library & 100 recipes included"}
                       </div>
                     </div>
                     <div className="text-right shrink-0">
                       <div className="text-xl font-black text-[#1B3022]">229 €</div>
-                      <div className="text-[11px] line-through text-[#1B3022]/40">289 €</div>
                     </div>
                   </button>
 
@@ -435,7 +445,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                       <div className="text-xs sm:text-sm font-black text-[#1B3022] flex flex-wrap items-center gap-2">
                         <span>{lang === 'fr' ? "OPTION 2 : Pack Signature" : lang === 'de' ? "OPTION 2: Signature-Paket" : "OPTION 2: Signature Pack"}</span>
                         <span className="text-[9px] px-2 py-0.5 rounded-full bg-[#D97706] text-white font-black uppercase tracking-wider">
-                          {lang === 'fr' ? "Recommandé • -60 €" : lang === 'de' ? "Empfohlen • -60 €" : "Recommended • -€60"}
+                          {lang === 'fr' ? "Recommandé • Coffret complet" : lang === 'de' ? "Empfohlen • Komplettpaket" : "Recommended • Full Kit"}
                         </span>
                       </div>
                       <div className="text-[11px] text-[#1B3022]/65">
@@ -444,7 +454,6 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                     </div>
                     <div className="text-right shrink-0">
                       <div className="text-xl font-black text-[#1B3022]">289 €</div>
-                      <div className="text-[11px] line-through text-[#1B3022]/40">349 €</div>
                     </div>
                   </button>
                 </div>
@@ -483,14 +492,9 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                   <span className={`${
                     isArgiles ? 'text-2xl sm:text-3xl font-bold text-[#3E4A3D]' : 'text-2xl sm:text-3xl md:text-5xl font-bold text-[#1B3022]'
                   }`}>{sheet.price.toFixed(2).replace('.', ',')} €</span>
-                  {sheet.originalPrice && (
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-[#1B3022]/40 line-through text-xs sm:text-sm">{sheet.originalPrice.toFixed(2).replace('.', ',')} €</span>
-                      <span className="text-[9px] font-bold uppercase tracking-wider bg-[#D97706]/10 text-[#B45309] border border-[#D97706]/30 px-2 py-0.5 rounded-full whitespace-nowrap">
-                        {lang === 'fr' ? 'Édition 2026' : lang === 'de' ? 'Edition 2026' : '2026 Edition'}
-                      </span>
-                    </div>
-                  )}
+                  <span className="text-[9px] font-bold uppercase tracking-wider bg-[#D97706]/10 text-[#B45309] border border-[#D97706]/30 px-2 py-0.5 rounded-full whitespace-nowrap">
+                    {lang === 'fr' ? 'Édition 2026' : lang === 'de' ? 'Edition 2026' : '2026 Edition'}
+                  </span>
                 </div>
                 
                 <button 
@@ -737,12 +741,9 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                   <div className="pt-4 border-t border-[#1B3022]/10 space-y-4">
                     <div className="flex items-baseline gap-3 flex-wrap">
                       <span className="text-xs font-black uppercase tracking-wider text-[#B45309]">
-                        {lang === 'fr' ? "Prix Black Friday :" : lang === 'de' ? "Black-Friday-Preis:" : "Black Friday Price:"}
+                        {lang === 'fr' ? "Tarif net accessoires & bibliothèque inclus :" : lang === 'de' ? "Komplettpreis inkl. Zubehör & Bibliothek:" : "Net price with accessories & library included:"}
                       </span>
                       <span className="text-3xl font-black text-[#1B3022]">229 €</span>
-                      <span className="text-sm line-through text-[#1B3022]/45">
-                        {lang === 'fr' ? "(au lieu de 289 €)" : lang === 'de' ? "(statt 289 €)" : "(instead of €289)"}
-                      </span>
                     </div>
                     <button
                       type="button"
@@ -776,10 +777,10 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                       </h3>
                       <p className="text-sm text-white !text-white mt-1">
                         {lang === 'fr'
-                          ? "Économisez 60 € et démarrez avec le coffret complet et la Bibliothèque numérique incluse."
+                          ? "Démarrez avec le coffret complet, le Duo Argiles et la Bibliothèque numérique incluse."
                           : lang === 'de'
-                          ? "Sparen Sie 60 € und starten Sie mit dem Komplettpaket inklusive digitaler Bibliothek."
-                          : "Save €60 and start with the complete kit and Digital Library included."}
+                          ? "Starten Sie mit dem Komplettpaket, dem Tonerde-Duo und inklusive digitaler Bibliothek."
+                          : "Start with the complete kit, Clay Duo, and Digital Library included."}
                       </p>
                     </div>
 
@@ -806,12 +807,9 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                   <div className="pt-4 border-t border-white/15 space-y-4">
                     <div className="flex items-baseline gap-3 flex-wrap">
                       <span className="text-xs font-black uppercase tracking-wider text-[#E8772E]">
-                        {lang === 'fr' ? "Prix Black Friday :" : lang === 'de' ? "Black-Friday-Preis:" : "Black Friday Price:"}
+                        {lang === 'fr' ? "Coffret complet :" : lang === 'de' ? "Komplettpaket:" : "Complete pack:"}
                       </span>
                       <span className="text-3xl font-black text-white">289 €</span>
-                      <span className="text-sm line-through text-white/50">
-                        {lang === 'fr' ? "(au lieu de 349 €)" : lang === 'de' ? "(statt 349 €)" : "(instead of €349)"}
-                      </span>
                     </div>
                     <button
                       type="button"

@@ -7,7 +7,6 @@ export interface SelectedOfferData {
   id: string;
   name: string;
   price: number;
-  originalPrice: number;
   selectedKitOption?: string;
 }
 
@@ -97,8 +96,9 @@ export const OfferSection: React.FC<OfferSectionProps> = ({
 
               <div className={styles.pricingBlock}>
                 <span className={styles.currentPrice}>229€</span>
-                <span className={styles.originalPrice}>289€</span>
-                <span className={styles.discountBadge}>-60€</span>
+                <span className={styles.discountBadge}>
+                  {isFR ? "5 accessoires & bibliothèque inclus" : isDE ? "Inkl. 5 Zubehör & Bibliothek" : "5 accessories & library incl."}
+                </span>
               </div>
               <div className={styles.installment}>
                 {isFR ? "ou 3x 76,33€ sans frais" : isDE ? "oder 3x 76,33€ zinsfrei" : "or 3x 76.33€ fee-free"}
@@ -134,8 +134,7 @@ export const OfferSection: React.FC<OfferSectionProps> = ({
                 onClick={() => onSelectOffer({
                   id: 'bloomlab-solo',
                   name: isFR ? "BloomLab® Solo — Édition 2026" : isDE ? "BloomLab® Solo — Edition 2026" : "BloomLab® Solo — 2026 Edition",
-                  price: 229,
-                  originalPrice: 289
+                  price: 229
                 })}
                 className={`${styles.orderButton} ${styles.orderButtonDefault}`}
                 aria-label={isFR ? "Commander BloomLab Solo à 229€" : isDE ? "BloomLab Solo für 229€ bestellen" : "Order BloomLab Solo for 229€"}
@@ -170,9 +169,8 @@ export const OfferSection: React.FC<OfferSectionProps> = ({
 
               <div className={styles.pricingBlock}>
                 <span className={`${styles.currentPrice} ${styles.currentPriceFeatured}`}>299€</span>
-                <span className={`${styles.originalPrice} ${styles.originalPriceFeatured}`}>350€</span>
                 <span className={`${styles.discountBadge} ${styles.discountBadgeFeatured}`}>
-                  {isFR ? "Économisez 51€" : isDE ? "51€ sparen" : "Save 51€"}
+                  {isFR ? "Pack complet + Plantes Bio" : isDE ? "Komplettset + Bio-Kräuter" : "Full Kit + Organic Herbs"}
                 </span>
               </div>
               <div className={`${styles.installment} ${styles.installmentFeatured}`}>
@@ -239,7 +237,6 @@ export const OfferSection: React.FC<OfferSectionProps> = ({
                   id: 'kit-souverainete',
                   name: isFR ? "Kit Démarrage Autonomie Botanique — BloomLab® + 1 Kit Plantes" : isDE ? "Starterset Botanische Autonomie — BloomLab® + 1 Pflanzen-Set" : "Botanical Autonomy Starter Kit — BloomLab® + 1 Herbal Blend",
                   price: 299,
-                  originalPrice: 350,
                   selectedKitOption: selectedPlantOption
                 })}
                 className={`${styles.orderButton} ${styles.orderButtonFeatured}`}
@@ -270,8 +267,9 @@ export const OfferSection: React.FC<OfferSectionProps> = ({
 
               <div className={styles.pricingBlock}>
                 <span className={styles.currentPrice}>289€</span>
-                <span className={styles.originalPrice}>349€</span>
-                <span className={styles.discountBadge}>-60€</span>
+                <span className={styles.discountBadge}>
+                  {isFR ? "Machine + Duo Argiles + Guide" : isDE ? "Gerät + Erden-Duo + Guide" : "Machine + Clay Duo + Guide"}
+                </span>
               </div>
               <div className={styles.installment}>
                 {isFR ? "ou 3x 96,33€ sans frais" : isDE ? "oder 3x 96,33€ zinsfrei" : "or 3x 96.33€ fee-free"}
@@ -309,8 +307,7 @@ export const OfferSection: React.FC<OfferSectionProps> = ({
                 onClick={() => onSelectOffer({
                   id: 'pack-signature',
                   name: isFR ? "Pack Signature — BloomLab® + Duo Argiles Bloom" : isDE ? "Signature-Paket — BloomLab® + Erden-Duo" : "Signature Pack — BloomLab® + Clay Duo",
-                  price: 289,
-                  originalPrice: 349
+                  price: 289
                 })}
                 className={`${styles.orderButton} ${styles.orderButtonSecondary}`}
                 aria-label={isFR ? "Commander le Pack Signature à 289€" : isDE ? "Signature-Paket für 289€ bestellen" : "Order Signature Pack for 289€"}

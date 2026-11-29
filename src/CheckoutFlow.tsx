@@ -1,12 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { ShieldCheck, Lock, CreditCard, ChevronRight, Truck, Building2, User, Mail, Phone, MapPin, CheckCircle2, Download, PackageCheck, AlertCircle, Sparkles } from 'lucide-react';
 import { translations, Language } from './translations';
 import { loadStripe } from '@stripe/stripe-js';
 import { Elements, CardElement, useStripe, useElements } from '@stripe/react-stripe-js';
 import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
 import { getShippingPrice, ShippingMethod, isDigitalProduct } from './lib/shippingUtils';
-
-const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY || "");
+import { trackBeginCheckout, trackPurchase } from './utils/analytics';
 
 interface CheckoutFlowProps {
   cart: any[];
@@ -16,6 +15,8 @@ interface CheckoutFlowProps {
   onSuccess: (orderData: any) => void;
   onCancel: () => void;
   lang?: Language;
+  stripeConfigured?: boolean;
+  paypalConfigured?: boolean;
 }
 
 type Step = 'information' | 'shipping' | 'payment' | 'confirmation';
@@ -99,7 +100,7 @@ function StripePaymentForm({ finalTotal, onPaymentSuccess, cart, shippingMethod,
   );
 }
 
-function CheckoutFlowContent({ cart, total, shippingMethod, user, onSuccess, onCancel, lang = 'fr' }: CheckoutFlowProps) {
+function CheckoutFlowContent({ cart, total, shippingMethod, user, onSuccess, onCancel, lang = 'fr', stripeConfigured = false, paypalConfigured = false }: CheckoutFlowProps) {
   const t = translations[lang].checkout;
   const cartT = translations[lang].cart;
   const [promoCode, setPromoCode] = useState('');
@@ -142,6 +143,32 @@ function CheckoutFlowContent({ cart, total, shippingMethod, user, onSuccess, onC
   const [isProcessing, setIsProcessing] = useState(false);
   const [orderId, setOrderId] = useState('');
 
+  useEffect(() => {
+    if (cart.length > 0) {
+      trackBeginCheckout(
+        cart.map((item) => ({
+          id: String(item.id || 'product'),
+          name: String(item.name || 'Produit Bloom'),
+          price: Number(item.price || 0),
+          quantity: Number(item.quantity || 1),
+          category: item.category || 'botanical_extraction',
+        })),
+        finalTotal
+      );
+    }
+  }, []);
+
+  useEffect(() => {
+    if (step !== 'confirmation' || typeof document === 'undefined') return;
+    let robotsMeta = document.querySelector('meta[name="robots"]');
+    if (!robotsMeta) {
+      robotsMeta = document.createElement('meta');
+      robotsMeta.setAttribute('name', 'robots');
+      document.head.appendChild(robotsMeta);
+    }
+    robotsMeta.setAttribute('content', 'noindex, nofollow');
+  }, [step]);
+
   const applyPromoCode = () => {
     if (promoCode.trim().toUpperCase() === 'RENTRÉE2026') {
       setIsPromoApplied(true);
@@ -161,9 +188,22 @@ function CheckoutFlowContent({ cart, total, shippingMethod, user, onSuccess, onC
   };
 
   const onPaymentSuccess = (id: string) => {
-    setOrderId(id);
+    const resolvedOrderId = id || `BLM-${Date.now()}`;
+    setOrderId(resolvedOrderId);
     setStep('confirmation');
-    onSuccess && onSuccess({ orderId: id });
+    trackPurchase({
+      transactionId: resolvedOrderId,
+      totalValue: finalTotal,
+      shipping,
+      items: cart.map((item) => ({
+        id: String(item.id || 'product'),
+        name: String(item.name || 'Produit Bloom'),
+        price: Number(item.price || 0),
+        quantity: Number(item.quantity || 1),
+        category: item.category || 'botanical_extraction',
+      })),
+    });
+    onSuccess && onSuccess({ orderId: resolvedOrderId });
   };
 
   if (step === 'confirmation') {
@@ -356,8 +396,16 @@ function CheckoutFlowContent({ cart, total, shippingMethod, user, onSuccess, onC
               </div>
 
               {paymentMethod === 'stripe' ? (
-                <StripePaymentForm finalTotal={finalTotal} onPaymentSuccess={onPaymentSuccess} cart={cart} shippingMethod={shippingMethod} formData={formData} user={user} t={t} />
-              ) : (
+                stripeConfigured ? (
+                  <StripePaymentForm finalTotal={finalTotal} onPaymentSuccess={onPaymentSuccess} cart={cart} shippingMethod={shippingMethod} formData={formData} user={user} t={t} />
+                ) : (
+                  <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-sm text-[#1B3022]">
+                    {lang === 'fr'
+                      ? "Le paiement par carte bancaire (Stripe) n'est pas configuré sur cet environnement. Vous pouvez régler via PayPal ci-dessus ou contacter support@bloombybotanik.com."
+                      : "Card payment (Stripe) is not configured in this environment. Please use PayPal above or contact support@bloombybotanik.com."}
+                  </div>
+                )
+              ) : paypalConfigured ? (
                 <PayPalButtons 
                   style={{ layout: "vertical", shape: "pill", label: "pay" }}
                   createOrder={async () => {
@@ -369,7 +417,7 @@ function CheckoutFlowContent({ cart, total, shippingMethod, user, onSuccess, onC
                     const { orderId: paypalOrderId } = await response.json();
                     return paypalOrderId;
                   }}
-                  onApprove={async (data, actions) => {
+                  onApprove={async (data) => {
                     const response = await fetch("/api/checkout/paypal/capture", {
                       method: "POST",
                       headers: { "Content-Type": "application/json" },
@@ -379,6 +427,12 @@ function CheckoutFlowContent({ cart, total, shippingMethod, user, onSuccess, onC
                     if (result.success) onPaymentSuccess(data.orderID);
                   }}
                 />
+              ) : (
+                <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-sm text-[#1B3022]">
+                  {lang === 'fr'
+                    ? "PayPal n'est pas configuré sur cet environnement."
+                    : "PayPal is not configured in this environment."}
+                </div>
               )}
 
               <div className="mt-6 sm:mt-8 flex items-center gap-3 text-xs text-[#1B3022]/60">
@@ -472,11 +526,41 @@ function CheckoutFlowContent({ cart, total, shippingMethod, user, onSuccess, onC
 }
 
 export default function CheckoutFlow(props: CheckoutFlowProps) {
+  const stripePublishableKey = (
+    import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY ||
+    import.meta.env.VITE_STRIPE_PUBLIC_KEY ||
+    ''
+  ).trim();
+  const paypalClientId = (import.meta.env.VITE_PAYPAL_CLIENT_ID || '').trim();
+
+  const stripePromise = useMemo(
+    () => (stripePublishableKey ? loadStripe(stripePublishableKey) : null),
+    [stripePublishableKey]
+  );
+
+  const innerContent = stripePromise ? (
+    <Elements stripe={stripePromise}>
+      <CheckoutFlowContent
+        {...props}
+        stripeConfigured={true}
+        paypalConfigured={Boolean(paypalClientId)}
+      />
+    </Elements>
+  ) : (
+    <CheckoutFlowContent
+      {...props}
+      stripeConfigured={false}
+      paypalConfigured={Boolean(paypalClientId)}
+    />
+  );
+
+  if (!paypalClientId) {
+    return innerContent;
+  }
+
   return (
-    <PayPalScriptProvider options={{ clientId: import.meta.env.VITE_PAYPAL_CLIENT_ID || "" }}>
-      <Elements stripe={stripePromise}>
-        <CheckoutFlowContent {...props} />
-      </Elements>
+    <PayPalScriptProvider options={{ clientId: paypalClientId }}>
+      {innerContent}
     </PayPalScriptProvider>
   );
 }

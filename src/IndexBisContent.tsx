@@ -643,7 +643,7 @@ export default function IndexBisContent({ onNavigate, lang = 'fr', scrollToId }:
         </div>
       </section>
 
-      {/* AMAZON ACTIVATION BANNER - STRATEGIC RETENTION HACK */}
+      {/* WARRANTY & FRENCH MANUAL REGISTRATION BANNER */}
       <section className="bg-[#1E2E25] border-y border-[#C8AB8A]/30 py-4">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3 text-white">
@@ -653,15 +653,15 @@ export default function IndexBisContent({ onNavigate, lang = 'fr', scrollToId }:
             <p className="text-sm font-medium text-[#FAF7F2]/90">
               {isFR ? (
                 <>
-                  <span className="font-bold text-[#E8772E]">Acheteur Amazon ?</span> Ne restez pas seul face à vos plantes. Uploadez votre facture pour débloquer gratuitement vos protocoles botaniques et l'accès Premium à la Bibliothèque Bloom.
+                  <span className="font-bold text-[#E8772E]">Espace Enregistrement Garantie & Manuel Français :</span> Téléchargez gratuitement votre livret PDF en français, vos fiches d'usage détaillées et l'accès à la Bibliothèque Bloom incluse.
                 </>
               ) : isDE ? (
                 <>
-                  <span className="font-bold text-[#E8772E]">Amazon-Käufer?</span> Lassen Sie Ihre Pflanzen nicht ungenutzt. Laden Sie Ihre Rechnung hoch, um Ihre Protokolle und den Premium-Zugang zur Bloom-Bibliothek kostenlos freizuschalten.
+                  <span className="font-bold text-[#E8772E]">Garantie-Registrierung & Handbuch-Bereich:</span> Laden Sie kostenlos Ihr digitales Handbuch, detaillierte Anwendungsblätter und den enthaltenen Zugang zur Bloom-Bibliothek herunter.
                 </>
               ) : (
                 <>
-                  <span className="font-bold text-[#E8772E]">Amazon buyer?</span> Don't stay alone with your herbs. Upload your invoice to unlock your botanical protocols and Premium access to the Bloom Library for free.
+                  <span className="font-bold text-[#E8772E]">Warranty Registration & French Manual Portal:</span> Download your free French PDF booklet, detailed usage sheets, and included Bloom Library access.
                 </>
               )}
             </p>
@@ -670,7 +670,7 @@ export default function IndexBisContent({ onNavigate, lang = 'fr', scrollToId }:
             onClick={() => onNavigate('activation')} 
             className="px-6 py-2.5 bg-[#E8772E] hover:bg-[#D4651F] text-white text-xs font-black uppercase tracking-wider rounded-lg transition-all shadow-lg shadow-orange-900/20 whitespace-nowrap cursor-pointer"
           >
-            {isFR ? "Activer mon accès Premium" : isDE ? "Premium-Zugang aktivieren" : "Activate my Premium access"}
+            {isFR ? "Enregistrer & Télécharger le manuel" : isDE ? "Garantie & Handbuch öffnen" : "Register & Download Manual"}
           </button>
         </div>
       </section>
@@ -2078,9 +2078,8 @@ export default function IndexBisContent({ onNavigate, lang = 'fr', scrollToId }:
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-baseline gap-3">
                     <div className="text-4xl font-black text-[#1E2E25]">229 €</div>
-                    <div className="text-xl text-slate-400 line-through">289 €</div>
                     <span className="text-xs font-bold uppercase tracking-wider bg-[#F5E6D8] text-[#B45309] border border-[#E8772E]/30 px-2.5 py-0.5 rounded-full">
-                      {isFR ? "Économisez 60 €" : isDE ? "60 € sparen" : "Save €60"}
+                      {isFR ? "5 accessoires & bibliothèque inclus" : isDE ? "Inkl. 5 Zubehör & Bibliothek" : "5 accessories & library incl."}
                     </span>
                   </div>
                   <div className="text-xs font-bold text-emerald-700">
@@ -2143,9 +2142,8 @@ export default function IndexBisContent({ onNavigate, lang = 'fr', scrollToId }:
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-baseline gap-3">
                     <div className="text-4xl font-black text-white">289 €</div>
-                    <div className="text-xl text-white/50 line-through">349 €</div>
                     <span className="text-xs font-bold uppercase tracking-wider bg-[#E8772E] text-white px-2.5 py-0.5 rounded-full">
-                      {isFR ? "Économisez 60 €" : isDE ? "60 € sparen" : "Save €60"}
+                      {isFR ? "Coffret complet + Duo Argiles" : isDE ? "Komplettpaket + Erden-Duo" : "Full Kit + Clay Duo"}
                     </span>
                   </div>
                   <div className="text-xs font-bold text-[#C8AB8A]">
@@ -2453,11 +2451,11 @@ export default function IndexBisContent({ onNavigate, lang = 'fr', scrollToId }:
             </div>
             <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
               {[
-                { label: isFR ? "Découvrir la BloomLab" : isDE ? "BloomLab entdecken" : "Discover BloomLab", view: "product-detail", param: "bloomlab", href: "/boutique/bloomlab/" },
+                { label: isFR ? "Découvrir la BloomLab" : isDE ? "BloomLab entdecken" : "Discover BloomLab", view: "machine-landing", href: "/bloomlab/" },
                 { label: isFR ? "Guide d'extraction" : isDE ? "Extraktions-Leitfaden" : "Extraction Guide", view: "pillar-extraction", href: "/extraction-botanique/" },
-                { label: isFR ? "Infusion Botanique" : isDE ? "Botanische Infusion" : "Botanical Infusion", view: "infusion-botanique", href: "/infusion-botanique/" },
+                { label: isFR ? "Infusion Botanique" : isDE ? "Botanische Infusion" : "Botanical Infusion", view: "infusion-botanique", href: "/infusion-botanique-maison-comment-ca-marche/" },
                 { label: isFR ? "Soins Botaniques" : isDE ? "Botanische Pflege" : "Botanical Care", view: "remedes-naturels", href: "/remedes-naturels/" },
-                { label: isFR ? "Reset Corps" : isDE ? "Homöostatischer Reset" : "Homeostatic Reset", view: "reset-homeostasique", href: "/reset-homeostasique/" },
+                { label: isFR ? "Reset Corps" : isDE ? "Homöostatischer Reset" : "Homeostatic Reset", view: "reset-homeostasique", href: "/academie/reset-homeostasique/" },
                 { label: isFR ? "Guide des Solvants" : isDE ? "Lösungsmittel-Leitfaden" : "Solvents Guide", view: "guide-solvants", href: "/guide-solvants/" },
                 { label: isFR ? "Académie" : isDE ? "Akademie" : "Academy", view: "academie", href: "/academie/" },
                 { label: isFR ? "Boutique" : isDE ? "Shop" : "Shop", view: "boutique", href: "/boutique/" },

@@ -758,7 +758,7 @@ export default function PillarExtraction({ lang, onNavigate }: { lang: Language,
               <ArrowRight className="w-4 h-4" />
             </a>
             <a
-              href="/infusion-botanique/"
+              href="/infusion-botanique-maison-comment-ca-marche/"
               onClick={(e) => { if (!e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); onNavigate('infusion-botanique'); } }}
               className="px-7 py-4 rounded-2xl font-bold text-sm transition-all shadow-sm hover:shadow-md cursor-pointer border inline-flex items-center justify-center"
               style={{ backgroundColor: '#FFFFFF', color: '#1E2E25', borderColor: '#D8CFBF' }}
