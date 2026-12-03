@@ -16,8 +16,8 @@ interface SEOEntry {
   path?: string;
 }
 
-const HOME_TITLE = "BloomLab® — Extracteur Botanique de Précision | Bloom by BotaniK";
-const HOME_DESCRIPTION = "Créez vos huiles de soin, sérums visage, baumes et huiles parfumées maison en 2h. Cuve Inox 304, contrôle thermique précis et guide de 100 recettes en français.";
+const HOME_TITLE = "Coffret Découverte BloomLab® | Extraction Botanique Maison";
+const HOME_DESCRIPTION = "Créez vos macérats huileux, soins cosmétiques frais et infusions concentrées en 2 h grâce au contrôle thermique au degré près (0-121 °C). Coffret complet.";
 
 const HOME_SEO_I18N: Record<'en' | 'de', SEOEntry> = {
   en: {
@@ -155,8 +155,8 @@ const VIEW_SEO_MAP: Record<string, SEOEntry> = {
     path: "/extraction-botanique/"
   },
   'huile-infusee': {
-    title: "Huiles Infusées Maison | Guide Macération Végétale | Bloom",
-    description: "Guide pratique des huiles infusées : sélection des huiles végétales bio, température de macération à 45°C et extraction des principes actifs liposolubles.",
+    title: "L'huile infusée : choisir son solvant gras | Bloom by BotaniK",
+    description: "Comment choisir l'huile selon la plante, l'objectif et la conservation. Repères de stabilité, précautions et règles de sécurité pour vos macérâts huileux.",
     path: "/huile-infusee/"
   },
   'teinture-mere': {
@@ -270,14 +270,14 @@ const VIEW_SEO_MAP: Record<string, SEOEntry> = {
     path: "/academie/herbier/"
   },
   bibliotheque: {
-    title: "Bibliothèque de Savoirs & Protocoles | Académie Bloom",
-    description: "Retrouvez l'ensemble des ressources pédagogiques de l'Académie : dossiers de physiologie, fiches d'extraction et guides de terrain.",
-    path: "/academie/bibliotheque/"
+    title: "Herbier Médicinal Interactif | Monographies & Dosages | Bloom",
+    description: "Consultez les fiches détaillées de nos plantes médicinales : principes actifs majeurs, parties utilisées, températures d'extraction et précautions d'emploi.",
+    path: "/academie/herbier/"
   },
   'library-landing': {
-    title: "Bibliothèque de Savoirs & Protocoles | Académie Bloom",
-    description: "Retrouvez l'ensemble des ressources pédagogiques de l'Académie : dossiers de physiologie, fiches d'extraction et guides de terrain.",
-    path: "/academie/bibliotheque/"
+    title: "Herbier Médicinal Interactif | Monographies & Dosages | Bloom",
+    description: "Consultez les fiches détaillées de nos plantes médicinales : principes actifs majeurs, parties utilisées, températures d'extraction et précautions d'emploi.",
+    path: "/academie/herbier/"
   },
   protocoles: {
     title: "Protocoles Systémiques Ciblés | Académie Bloom",
@@ -425,9 +425,9 @@ const VIEW_SEO_MAP: Record<string, SEOEntry> = {
     path: "/recettes/culinaires/"
   },
   'recettes-cosmetiques': {
-    title: "Recettes Cosmétiques Naturelles | Macérats & Baumes Bloom",
+    title: "Cosmétique Botanique Maison : Macérâts, Sérums & Baumes",
     description: "Formules maison de macérats huileux, sérums et soins dermo-botaniques stables préparés à 45°C.",
-    path: "/recettes/cosmetiques/"
+    path: "/cosmetiques-naturels-diy/"
   },
   'recettes-parcours': {
     title: "Parcours Botaniques Guidés | Protocoles & Remèdes",
@@ -515,9 +515,9 @@ const VIEW_SEO_MAP: Record<string, SEOEntry> = {
     path: "/phytotherapie-moderne-scientifique/"
   },
   'abonnements-numeriques': {
-    title: "Abonnements Numériques Bloom Académie & ALMA | Bloom by BotaniK",
-    description: "Accédez aux protocoles systémiques complets, fiches d'extraction avancées et suivi personnalisé ALMA.",
-    path: "/boutique/abonnements-numeriques/"
+    title: "BloomLab® — Bibliothèque Numérique & 100 Recettes Incluses",
+    description: "L'accès complet à la Bibliothèque numérique et aux 100 recettes est inclus avec votre BloomLab®.",
+    path: "/bloomlab/"
   },
   cgv: {
     title: "Conditions Générales de Vente (CGV) | Bloom by BotaniK",
@@ -571,6 +571,7 @@ const NOINDEX_VIEWS = new Set([
   'admin-newsletter',
   'cart',
   'checkout',
+  'merci',
   'account',
   'pending',
   'activation',
@@ -1166,6 +1167,10 @@ function resolveClientCanonicalOverride(normalizedPath: string): string | null {
     return '/academie/protocoles/';
   }
 
+  if (normalizedPath.startsWith('/academie/herbier/') && normalizedPath !== '/academie/herbier/') {
+    return '/academie/herbier/';
+  }
+
   return null;
 }
 
@@ -1322,7 +1327,7 @@ export function updateDocumentSEO(config?: any, _lang?: any, productId?: string,
           : qPageRaw && /^\d+$/.test(qPageRaw)
             ? parseInt(qPageRaw, 10)
             : 1;
-        const pageSize = category === 'phytotherapie' || category === 'gastronomie' ? 30 : 24;
+        const pageSize = category === 'phytotherapie' || category === 'gastronomie' ? 18 : 24;
         const totalCount =
           category === 'phytotherapie' || category === 'gastronomie'
             ? getHerbierRecipesByCategory(category).length

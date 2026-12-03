@@ -118,12 +118,12 @@ export function AmazonRatingBadge({
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        className={`group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FAF7F2] border border-[#E7DFD3] hover:border-[#C8AB8A]/40 hover:bg-[#F5EFE6] transition-all text-[#3E4A3D] ${className}`}
+        className={`group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FAF7F2] border border-[#E7DFD3] hover:border-[#C8AB8A]/40 hover:bg-[#F5EFE6] transition-all text-[#0F261E] ${className}`}
         title={s.microCopy}
       >
-        <span className="font-bold text-xs text-[#3E4A3D]">{rating.toFixed(1).replace('.', ',')}/5</span>
+        <span className="font-bold text-xs text-[#0F261E]">{rating.toFixed(1).replace('.', ',')}/5</span>
         <CompactStars value={rating} size="sm" />
-        <span className="text-[11px] font-medium text-slate-600 group-hover:text-[#3E4A3D] transition-colors">
+        <span className="text-[11px] font-medium text-slate-600 group-hover:text-[#0F261E] transition-colors">
           ({count} {s.reviews} {s.badgeLabel})
         </span>
         <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-[#C8AB8A] transition-colors" />
@@ -137,10 +137,10 @@ export function AmazonRatingBadge({
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        className={`group inline-flex items-center gap-2 text-xs text-slate-600 hover:text-[#3E4A3D] transition-colors ${className}`}
+        className={`group inline-flex items-center gap-2 text-xs text-slate-600 hover:text-[#0F261E] transition-colors ${className}`}
         title={s.microCopy}
       >
-        <span className="font-bold text-[#3E4A3D]">{rating.toFixed(1).replace('.', ',')}/5</span>
+        <span className="font-bold text-[#0F261E]">{rating.toFixed(1).replace('.', ',')}/5</span>
         <CompactStars value={rating} size="sm" />
         <span className="underline underline-offset-2 decoration-slate-300 group-hover:decoration-[#C8AB8A]">
           {count} {s.reviews} {s.badgeLabel}
@@ -157,11 +157,11 @@ export function AmazonRatingBadge({
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        className="group inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#FAF7F2] border border-[#E7DFD3] hover:border-[#C8AB8A]/50 hover:bg-white transition-all text-[#3E4A3D]"
+        className="group inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#FAF7F2] border border-[#E7DFD3] hover:border-[#C8AB8A]/50 hover:bg-white transition-all text-[#0F261E]"
       >
-        <span className="text-sm font-black text-[#3E4A3D]">{rating.toFixed(1).replace('.', ',')}/5</span>
+        <span className="text-sm font-black text-[#0F261E]">{rating.toFixed(1).replace('.', ',')}/5</span>
         <CompactStars value={rating} size="sm" />
-        <span className="text-xs font-semibold text-slate-600 group-hover:text-[#3E4A3D] transition-colors">
+        <span className="text-xs font-semibold text-slate-600 group-hover:text-[#0F261E] transition-colors">
           ({count} {s.reviews} {s.badgeLabel})
         </span>
         <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#C8AB8A] transition-colors" />
@@ -170,7 +170,7 @@ export function AmazonRatingBadge({
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-[10px] text-slate-500 hover:text-[#3E4A3D] transition-colors pl-1 tracking-tight flex items-center gap-1 underline underline-offset-2"
+        className="text-[10px] text-slate-500 hover:text-[#0F261E] transition-colors pl-1 tracking-tight flex items-center gap-1 underline underline-offset-2"
       >
         <span>{s.microCopy}</span>
       </a>
@@ -242,7 +242,7 @@ export default function AmazonSocialProof({
               {s.title}
             </div>
             <div className="flex items-end justify-center md:justify-start gap-3">
-              <span className="text-5xl font-black text-[#3E4A3D] leading-none">{rating.toFixed(1)}</span>
+              <span className="text-5xl font-black text-[#0F261E] leading-none">{rating.toFixed(1)}</span>
               <div className="pb-1 space-y-1">
                 <Stars value={rating} />
                 <span className="block text-xs font-bold text-slate-500">
@@ -254,7 +254,7 @@ export default function AmazonSocialProof({
               href={url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[11px] text-slate-500 hover:text-[#3E4A3D] underline underline-offset-2 transition-colors pt-1"
+              className="inline-flex items-center gap-1 text-[11px] text-slate-500 hover:text-[#0F261E] underline underline-offset-2 transition-colors pt-1"
             >
               <span>{s.microCopy}</span>
               <ExternalLink className="w-3 h-3 text-slate-400" />
@@ -290,7 +290,7 @@ export default function AmazonSocialProof({
             {onNavigate && (
               <button
                 onClick={() => onNavigate('activation')}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white border-2 border-[#A8B8A0] text-[#A8B8A0] hover:bg-[#FAF7F2] rounded-xl text-sm font-bold transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white border-2 border-[#0F261E] text-[#0F261E] hover:bg-[#FAF7F2] rounded-xl text-sm font-bold transition-colors cursor-pointer"
               >
                 <PackageCheck className="w-4 h-4 text-[#C8AB8A]" />
                 {s.activation}

@@ -3,9 +3,19 @@ import { ShieldCheck, Lock, CreditCard, ChevronRight, Truck, Building2, User, Ma
 import { translations, Language } from './translations';
 import { loadStripe } from '@stripe/stripe-js';
 import { Elements, CardElement, useStripe, useElements } from '@stripe/react-stripe-js';
-import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
 import { getShippingPrice, ShippingMethod, isDigitalProduct } from './lib/shippingUtils';
 import { trackBeginCheckout, trackPurchase } from './utils/analytics';
+import {
+  getBloomLabSoloPrice,
+  isBloomLabSoloItemId,
+  isChristmasOfferActive,
+} from './config/christmasOffer';
+import {
+  getCartFallbackMessage,
+  getPaymentTrustBadgeText,
+  getSingleStripePaymentLinkForCart,
+  openStripePaymentLink,
+} from './config/paymentLinks';
 
 interface CheckoutFlowProps {
   cart: any[];
@@ -16,11 +26,9 @@ interface CheckoutFlowProps {
   onCancel: () => void;
   lang?: Language;
   stripeConfigured?: boolean;
-  paypalConfigured?: boolean;
 }
 
 type Step = 'information' | 'shipping' | 'payment' | 'confirmation';
-type PaymentMethod = 'stripe' | 'paypal';
 
 function StripePaymentForm({ finalTotal, onPaymentSuccess, cart, shippingMethod, formData, user, t }: any) {
   const stripe = useStripe();
@@ -100,28 +108,21 @@ function StripePaymentForm({ finalTotal, onPaymentSuccess, cart, shippingMethod,
   );
 }
 
-function CheckoutFlowContent({ cart, total, shippingMethod, user, onSuccess, onCancel, lang = 'fr', stripeConfigured = false, paypalConfigured = false }: CheckoutFlowProps) {
+function CheckoutFlowContent({ cart, total, shippingMethod, user, onSuccess, onCancel, lang = 'fr', stripeConfigured = false }: CheckoutFlowProps) {
   const t = translations[lang].checkout;
   const cartT = translations[lang].cart;
-  const [promoCode, setPromoCode] = useState('');
-  const [isPromoApplied, setIsPromoApplied] = useState(false);
-  const [promoError, setPromoError] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('stripe');
+  const directStripeLink = getSingleStripePaymentLinkForCart(cart);
   
   const isAllDigital = cart.length > 0 && cart.every(item => isDigitalProduct(item));
   const hasBloomComplet = cart.some(item => item.id === 'bloom-complet');
+  const hasBloomLabSolo = cart.some(item => isBloomLabSoloItemId(item.id));
   const shipping = isAllDigital ? 0 : getShippingPrice(shippingMethod, cart);
+  const soloCapPrice = getBloomLabSoloPrice();
   
-  let adjustedTotal = total;
-  if (isPromoApplied) {
-    adjustedTotal = cart.reduce((sum, item) => {
-      let p = item.price;
-      if (isPromoApplied && (item.id === 'bloomlab' || item.id === 'pack-signature' || item.name.includes('BloomLab')) && p > 229) {
-        p = 229;
-      }
-      return sum + (p * item.quantity);
-    }, 0);
-  }
+  const adjustedTotal = cart.reduce((sum, item) => {
+    const p = isBloomLabSoloItemId(item.id) ? soloCapPrice : item.price;
+    return sum + (p * (item.quantity || 1));
+  }, 0);
   const finalTotal = adjustedTotal + shipping;
 
   const [step, setStep] = useState<Step>('information');
@@ -168,16 +169,6 @@ function CheckoutFlowContent({ cart, total, shippingMethod, user, onSuccess, onC
     }
     robotsMeta.setAttribute('content', 'noindex, nofollow');
   }, [step]);
-
-  const applyPromoCode = () => {
-    if (promoCode.trim().toUpperCase() === 'RENTRÉE2026') {
-      setIsPromoApplied(true);
-      setPromoError('');
-    } else {
-      setPromoError(lang === 'fr' ? 'Code invalide' : 'Invalid code');
-      setIsPromoApplied(false);
-    }
-  };
 
   const handleNext = () => {
     if (step === 'information') {
@@ -367,77 +358,35 @@ function CheckoutFlowContent({ cart, total, shippingMethod, user, onSuccess, onC
               <h2 className="text-xl sm:text-2xl font-bold text-[#1B3022] mb-6 sm:mb-8 flex items-center gap-3">
                 <CreditCard className="w-5 h-5 sm:w-6 sm:h-6" /> {t.payment.title}
               </h2>
-              
-              <div className="space-y-3 sm:space-y-4 mb-6 sm:mb-8">
-                <button 
-                  onClick={() => setPaymentMethod('stripe')}
-                  className={`w-full p-4 sm:p-6 rounded-2xl border-2 flex items-center justify-between group transition-all min-h-[48px] ${paymentMethod === 'stripe' ? 'border-[#F97316] bg-[#F97316]/5' : 'border-[#1B3022]/10 hover:border-[#1B3022]/30'}`}
-                >
-                  <div className="flex items-center gap-3 sm:gap-4">
-                    <div className="w-10 sm:w-12 h-7 sm:h-8 bg-white rounded flex items-center justify-center shrink-0">
-                      <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa" className="h-3 sm:h-4" />
-                    </div>
-                    <span className="font-bold text-sm sm:text-base">{t.payment.stripe}</span>
-                  </div>
-                  <div className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full border-2 shrink-0 ${paymentMethod === 'stripe' ? 'border-[#F97316] bg-[#F97316] bg-[url(\'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMCA2TDkgMTcgNCAxMiIvPjwvc3ZnPg==\')] bg-center bg-no-repeat bg-[length:14px]' : 'border-[#1B3022]/20'}`}></div>
-                </button>
-                <button 
-                  onClick={() => setPaymentMethod('paypal')}
-                  className={`w-full p-4 sm:p-6 rounded-2xl border-2 flex items-center justify-between group transition-all min-h-[48px] ${paymentMethod === 'paypal' ? 'border-[#F97316] bg-[#F97316]/5' : 'border-[#1B3022]/10 hover:border-[#1B3022]/30'}`}
-                >
-                  <div className="flex items-center gap-3 sm:gap-4">
-                    <div className="w-10 sm:w-12 h-7 sm:h-8 bg-white rounded flex items-center justify-center shrink-0">
-                      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal" className="h-3 sm:h-4" />
-                    </div>
-                    <span className="font-bold text-sm sm:text-base">{t.payment.paypal}</span>
-                  </div>
-                  <div className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full border-2 shrink-0 ${paymentMethod === 'paypal' ? 'border-[#F97316] bg-[#F97316] bg-[url(\'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMCA2TDkgMTcgNCAxMiIvPjwvc3ZnPg==\')] bg-center bg-no-repeat bg-[length:14px]' : 'border-[#1B3022]/20'}`}></div>
-                </button>
-              </div>
 
-              {paymentMethod === 'stripe' ? (
-                stripeConfigured ? (
-                  <StripePaymentForm finalTotal={finalTotal} onPaymentSuccess={onPaymentSuccess} cart={cart} shippingMethod={shippingMethod} formData={formData} user={user} t={t} />
-                ) : (
-                  <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-sm text-[#1B3022]">
-                    {lang === 'fr'
-                      ? "Le paiement par carte bancaire (Stripe) n'est pas configuré sur cet environnement. Vous pouvez régler via PayPal ci-dessus ou contacter support@bloombybotanik.com."
-                      : "Card payment (Stripe) is not configured in this environment. Please use PayPal above or contact support@bloombybotanik.com."}
+              {directStripeLink ? (
+                <div className="space-y-4">
+                  <div className="p-4 sm:p-5 rounded-2xl border border-[#1B3022]/15 bg-[#F9F9F7] text-sm text-[#1B3022]">
+                    {getPaymentTrustBadgeText(lang)}
                   </div>
-                )
-              ) : paypalConfigured ? (
-                <PayPalButtons 
-                  style={{ layout: "vertical", shape: "pill", label: "pay" }}
-                  createOrder={async () => {
-                    const response = await fetch("/api/checkout/paypal/create-order", {
-                      method: "POST",
-                      headers: { "Content-Type": "application/json" },
-                      body: JSON.stringify({ cart, shippingMethod, formData, userId: user.uid, userEmail: user.email }),
-                    });
-                    const { orderId: paypalOrderId } = await response.json();
-                    return paypalOrderId;
-                  }}
-                  onApprove={async (data) => {
-                    const response = await fetch("/api/checkout/paypal/capture", {
-                      method: "POST",
-                      headers: { "Content-Type": "application/json" },
-                      body: JSON.stringify({ orderId: data.orderID }),
-                    });
-                    const result = await response.json();
-                    if (result.success) onPaymentSuccess(data.orderID);
-                  }}
-                />
+                  <button
+                    type="button"
+                    onClick={() => openStripePaymentLink(directStripeLink)}
+                    className="w-full bg-[#0F261E] text-white px-10 py-4 rounded-xl font-bold flex items-center justify-center gap-3 hover:bg-[#D97706] transition-all shadow-xl shadow-[#0F261E]/10 cursor-pointer"
+                  >
+                    {t.actions.pay} <ChevronRight className="w-5 h-5" />
+                  </button>
+                </div>
               ) : (
-                <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-sm text-[#1B3022]">
-                  {lang === 'fr'
-                    ? "PayPal n'est pas configuré sur cet environnement."
-                    : "PayPal is not configured in this environment."}
+                <div role="status" className="p-5 rounded-2xl bg-[#FFF8EB] border border-[#C8AB8A] text-sm text-[#0F261E] leading-relaxed space-y-2">
+                  <p>{getCartFallbackMessage(lang)}</p>
+                  <a
+                    href="mailto:contact@bloombybotanik.com"
+                    className="inline-block font-bold underline text-[#0F261E]"
+                  >
+                    contact@bloombybotanik.com
+                  </a>
                 </div>
               )}
 
               <div className="mt-6 sm:mt-8 flex items-center gap-3 text-xs text-[#1B3022]/60">
                 <Lock className="w-4 h-4 text-green-500 shrink-0" />
-                {t.payment.secure_note}
+                <span>{getPaymentTrustBadgeText(lang)}</span>
               </div>
             </section>
           )}
@@ -461,8 +410,7 @@ function CheckoutFlowContent({ cart, total, shippingMethod, user, onSuccess, onC
             <h2 className="text-xl font-bold text-[#1B3022] mb-8">{t.summary.title}</h2>
             <div className="space-y-6 mb-8">
               {cart.map((item) => {
-                let displayPrice = item.price;
-                if (isPromoApplied && (item.id === 'bloomlab' || item.id === 'pack-signature' || item.name.includes('BloomLab')) && displayPrice > 229) displayPrice = 229;
+                const displayPrice = isBloomLabSoloItemId(item.id) ? soloCapPrice : item.price;
                 return (
                   <div key={item.id} className="flex gap-4">
                     <div className="w-16 h-16 rounded-xl overflow-hidden bg-white flex-shrink-0">
@@ -492,6 +440,11 @@ function CheckoutFlowContent({ cart, total, shippingMethod, user, onSuccess, onC
                   {hasBloomComplet && <span className="text-xs font-normal text-[#1B3022]/60 ml-1">/mois</span>}
                 </span>
               </div>
+              {hasBloomLabSolo && isChristmasOfferActive() && (
+                <p className="text-xs text-[#1B3022]/80 font-medium pt-2">
+                  {translations[lang].christmasOffer.deliveryBeforeChristmas}
+                </p>
+              )}
             </div>
 
             {hasBloomComplet && (
@@ -531,36 +484,19 @@ export default function CheckoutFlow(props: CheckoutFlowProps) {
     import.meta.env.VITE_STRIPE_PUBLIC_KEY ||
     ''
   ).trim();
-  const paypalClientId = (import.meta.env.VITE_PAYPAL_CLIENT_ID || '').trim();
 
   const stripePromise = useMemo(
     () => (stripePublishableKey ? loadStripe(stripePublishableKey) : null),
     [stripePublishableKey]
   );
 
-  const innerContent = stripePromise ? (
-    <Elements stripe={stripePromise}>
-      <CheckoutFlowContent
-        {...props}
-        stripeConfigured={true}
-        paypalConfigured={Boolean(paypalClientId)}
-      />
-    </Elements>
-  ) : (
-    <CheckoutFlowContent
-      {...props}
-      stripeConfigured={false}
-      paypalConfigured={Boolean(paypalClientId)}
-    />
-  );
-
-  if (!paypalClientId) {
-    return innerContent;
+  if (stripePromise) {
+    return (
+      <Elements stripe={stripePromise}>
+        <CheckoutFlowContent {...props} stripeConfigured={true} />
+      </Elements>
+    );
   }
 
-  return (
-    <PayPalScriptProvider options={{ clientId: paypalClientId }}>
-      {innerContent}
-    </PayPalScriptProvider>
-  );
+  return <CheckoutFlowContent {...props} stripeConfigured={false} />;
 }

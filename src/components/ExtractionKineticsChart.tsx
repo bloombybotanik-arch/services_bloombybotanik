@@ -33,7 +33,7 @@ interface Method {
 }
 
 const METHODS: Method[] = [
-  { id: 'bloomlab',  color: '#0F261E', emax: 96, temp: (t) => (t < 2 ? 72 : 50) }, // Vert Forêt #0F261E
+  { id: 'bloomlab',  color: '#0F261E', emax: 96, temp: (t) => (t < 2 ? 72 : 50) }, // Vert Sauge ALMA #0F261E
   { id: 'bainmarie', color: '#C0392B', emax: 92, temp: () => 98 },                  // Rouge Brique #C0392B
   { id: 'passive',   color: '#2980B9', emax: 62, openAir: true, temp: () => 22 },   // Bleu Canard #2980B9
 ];
@@ -134,7 +134,7 @@ export default function ExtractionKineticsChart({ lang = 'fr' }: { lang?: Lang }
             <FlaskConical className="w-3.5 h-3.5 text-[#B45309]" />
             <span>{s.badge}</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#1E2E25] tracking-tight">{s.title}</h2>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0F261E] tracking-tight">{s.title}</h2>
           <p className="text-[#4A5D4A] text-base sm:text-lg leading-relaxed font-medium">{s.sub}</p>
         </div>
 
@@ -160,8 +160,8 @@ export default function ExtractionKineticsChart({ lang = 'fr' }: { lang?: Lang }
                 <text x={px(t)} y={H - PB + 16} textAnchor="middle" fontSize={10} fill="#94A3B8">{t}{s.hover}</text>
               </g>
             ))}
-            <text x={PL} y={H - 6} fontSize={10} fill="#1E2E25" fontWeight={700} className="font-semibold text-[#1E2E25]">{s.hours}</text>
-            <text x={PL} y={PT - 4} fontSize={10} fill="#1E2E25" fontWeight={700} className="font-semibold text-[#1E2E25]">{s.intact}</text>
+            <text x={PL} y={H - 6} fontSize={10} fill="#0F261E" fontWeight={700} className="font-semibold text-[#0F261E]">{s.hours}</text>
+            <text x={PL} y={PT - 4} fontSize={10} fill="#0F261E" fontWeight={700} className="font-semibold text-[#0F261E]">{s.intact}</text>
 
             {/* Courbes méthodes */}
             {curves.map(({ m, pts }) => (
@@ -185,16 +185,16 @@ export default function ExtractionKineticsChart({ lang = 'fr' }: { lang?: Lang }
             {/* Ligne de survol */}
             {hoverT !== null && (
               <g>
-                <line x1={px(hoverT)} x2={px(hoverT)} y1={PT} y2={H - PB} stroke="#1E2E25" strokeWidth={1} strokeDasharray="3 3" />
+                <line x1={px(hoverT)} x2={px(hoverT)} y1={PT} y2={H - PB} stroke="#0F261E" strokeWidth={1} strokeDasharray="3 3" />
                 {curves.map(({ m, pts }) => (
                   <circle key={m.id} cx={px(hoverT)} cy={py(valueAt(pts, hoverT))} r={4.5} fill={m.color} stroke="#fff" strokeWidth={2} />
                 ))}
                 <circle cx={px(hoverT)} cy={py(valueAt(customPts, hoverT))} r={4.5} fill="#F39C12" stroke="#fff" strokeWidth={2} />
                 <g transform={`translate(${Math.min(px(hoverT) + 10, W - 190)}, ${PT + 6})`}>
-                  <rect width={180} height={92} rx={10} fill="#1E2E25" opacity={0.96} />
+                  <rect width={180} height={92} rx={10} fill="#0F261E" opacity={0.96} />
                   <text x={10} y={18} fontSize={10} fill="#F9F6F0" fontWeight={800}>t = {hoverT.toFixed(1)} h</text>
                   {curves.map(({ m, pts }, i) => (
-                    <text key={m.id} x={10} y={34 + i * 14} fontSize={9.5} fill={m.color} fontWeight={700}>
+                    <text key={m.id} x={10} y={34 + i * 14} fontSize={9.5} fill={m.id === 'bloomlab' ? '#FAF7F2' : m.color} fontWeight={700}>
                       {valueAt(pts, hoverT).toFixed(0)} % — {m.id === 'bloomlab' ? 'BloomLab®' : m.id === 'bainmarie' ? 'Bain-marie' : 'Macération'}
                     </text>
                   ))}
@@ -224,7 +224,7 @@ export default function ExtractionKineticsChart({ lang = 'fr' }: { lang?: Lang }
 
           {/* Simulateur température */}
           <div className="bg-[#FAF7F2] rounded-2xl border border-[#E7DFD3] p-5 sm:p-6 space-y-4">
-            <div className="flex items-center gap-2 text-sm font-black text-[#1E2E25]">
+            <div className="flex items-center gap-2 text-sm font-black text-[#0F261E]">
               <Thermometer className="w-4 h-4 text-[#E8772E]" />
               {s.simTitle}
             </div>
@@ -236,10 +236,10 @@ export default function ExtractionKineticsChart({ lang = 'fr' }: { lang?: Lang }
                 className="w-full accent-[#E8772E]"
                 aria-label={s.simHint}
               />
-              <div className="text-2xl font-black text-[#1E2E25] whitespace-nowrap">{customT} °C</div>
+              <div className="text-2xl font-black text-[#0F261E] whitespace-nowrap">{customT} °C</div>
             </div>
             <div className="flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
-              <div className="text-sm font-bold text-[#1E2E25]">
+              <div className="text-sm font-bold text-[#0F261E]">
                 {s.at3h} : <span className="text-[#E8772E] text-lg font-black">{customAt3h.toFixed(0)} %</span>
               </div>
               <div className={`text-xs font-bold flex items-center gap-2 ${customT > 80 ? 'text-rose-700' : customT < 45 ? 'text-[#4A5D4A]' : 'text-emerald-700'}`}>

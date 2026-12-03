@@ -39,14 +39,14 @@
       "name": "Herbier scientifique",
       "short_name": "Herbier",
       "description": "Fiches plantes, polarité et protocoles",
-      "url": "/herbier/",
+      "url": "/academie/herbier/",
       "icons": [{ "src": "/icons/icon-96x96.png", "sizes": "96x96", "type": "image/png" }]
     },
     {
       "name": "Protocole Reset",
       "short_name": "Reset",
       "description": "Le parcours homéostasique Bloom",
-      "url": "/phytotherapie-reset/",
+      "url": "/academie/reset-homeostasique/",
       "icons": [{ "src": "/icons/icon-96x96.png", "sizes": "96x96", "type": "image/png" }]
     }
   ],

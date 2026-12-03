@@ -39,7 +39,7 @@ async function computeSha256(text: string): Promise<string> {
 }
 
 // Target hash for code "12345": sha256("12345") = 5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5
-const ADMIN_EMAIL_TARGET = 'bloombybotanik@gmail.com';
+const ADMIN_EMAIL_TARGET = 'contact@bloombybotanik.com';
 const ADMIN_HASH_TARGET = '5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5';
 const ADMIN_PLAIN_CODE = '12345';
 
@@ -489,10 +489,10 @@ export const FriseTerrains: React.FC<FriseTerrainsProps> = ({
   const expandedTerrainObj = TERRAINS_DATA.find(t => t.code === expandedInfoCode);
 
   return (
-    <div className="bg-[#FAF7F2] border-y border-[#3E4A3D]/10 py-6 md:py-8 px-4 md:px-6 relative overflow-hidden">
+    <div className="bg-[#FAF7F2] border-y border-[#0F261E]/10 py-6 md:py-8 px-4 md:px-6 relative overflow-hidden">
       {/* Decorative watermark */}
       <div className="absolute right-0 top-0 bottom-0 pointer-events-none opacity-5 flex items-center pr-10">
-        <Compass className="w-80 h-80 text-[#3E4A3D]" />
+        <Compass className="w-80 h-80 text-[#0F261E]" />
       </div>
 
       <div className="max-w-[1400px] mx-auto relative z-10">
@@ -500,23 +500,23 @@ export const FriseTerrains: React.FC<FriseTerrainsProps> = ({
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-[#3E4A3D] text-white">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-[#0F261E] text-white">
                 <Compass className="w-3 h-3 text-[#C8AB8A]" />
                 {lang === 'fr' ? 'Navigation Systémique' : 'Systemic Navigation'}
               </span>
               <button
                 type="button"
                 onClick={() => setShowPhilosophyModal(!showPhilosophyModal)}
-                className="inline-flex items-center gap-1 text-[11px] font-bold text-[#C8AB8A] hover:text-[#3E4A3D] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 text-[11px] font-bold text-[#C8AB8A] hover:text-[#0F261E] transition-colors cursor-pointer"
               >
                 <HelpCircle className="w-3.5 h-3.5" />
                 <span>{lang === 'fr' ? 'Pourquoi raisonner en Terrains ?' : 'Why reason by Terrains?'}</span>
               </button>
             </div>
-            <h2 className="text-xl md:text-2xl font-bold text-[#3E4A3D] tracking-tight">
+            <h2 className="text-xl md:text-2xl font-bold text-[#0F261E] tracking-tight">
               {lang === 'fr' ? 'La Frise des Terrains Physiologiques Bloom' : 'The Bloom Physiological Terrains Strip'}
             </h2>
-            <p className="text-xs md:text-sm text-[#3E4A3D]/70 max-w-2xl mt-1">
+            <p className="text-xs md:text-sm text-[#0F261E]/70 max-w-2xl mt-1">
               {lang === 'fr' 
                 ? 'Le corps ne trahit pas, il signale. Sélectionnez un terrain pour filtrer instantanément les 163 recettes et remèdes botaniques associés.' 
                 : 'The body does not betray, it signals. Select a terrain to instantly filter the 163 matching botanical recipes.'}
@@ -527,11 +527,11 @@ export const FriseTerrains: React.FC<FriseTerrainsProps> = ({
             {/* Téléchargement du tableau masqué de l'interface utilisateur */}
 
             {/* Scroll navigation arrows for frise */}
-            <div className="hidden sm:flex items-center gap-1 bg-white border border-[#3E4A3D]/10 rounded-xl p-0.5">
+            <div className="hidden sm:flex items-center gap-1 bg-white border border-[#0F261E]/10 rounded-xl p-0.5">
               <button
                 type="button"
                 onClick={scrollLeft}
-                className="p-1.5 hover:bg-[#3E4A3D]/5 text-[#3E4A3D]/70 hover:text-[#3E4A3D] rounded-lg transition-colors cursor-pointer"
+                className="p-1.5 hover:bg-[#0F261E]/5 text-[#0F261E]/70 hover:text-[#0F261E] rounded-lg transition-colors cursor-pointer"
                 aria-label="Défiler à gauche"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -539,7 +539,7 @@ export const FriseTerrains: React.FC<FriseTerrainsProps> = ({
               <button
                 type="button"
                 onClick={scrollRight}
-                className="p-1.5 hover:bg-[#3E4A3D]/5 text-[#3E4A3D]/70 hover:text-[#3E4A3D] rounded-lg transition-colors cursor-pointer"
+                className="p-1.5 hover:bg-[#0F261E]/5 text-[#0F261E]/70 hover:text-[#0F261E] rounded-lg transition-colors cursor-pointer"
                 aria-label="Défiler à droite"
               >
                 <ChevronRight className="w-4 h-4" />
@@ -554,7 +554,7 @@ export const FriseTerrains: React.FC<FriseTerrainsProps> = ({
             <button
               type="button"
               onClick={() => setShowPhilosophyModal(false)}
-              className="absolute top-4 right-4 p-1 text-[#3E4A3D]/40 hover:text-[#3E4A3D] rounded-lg cursor-pointer"
+              className="absolute top-4 right-4 p-1 text-[#0F261E]/40 hover:text-[#0F261E] rounded-lg cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -562,8 +562,8 @@ export const FriseTerrains: React.FC<FriseTerrainsProps> = ({
               <div className="w-10 h-10 rounded-xl bg-[#C8AB8A]/10 text-[#C8AB8A] flex items-center justify-center flex-shrink-0 mt-0.5">
                 <Sparkles className="w-5 h-5" />
               </div>
-              <div className="space-y-2 text-xs md:text-sm text-[#3E4A3D]/80 leading-relaxed pr-6">
-                <h4 className="font-bold text-[#3E4A3D] text-sm md:text-base">
+              <div className="space-y-2 text-xs md:text-sm text-[#0F261E]/80 leading-relaxed pr-6">
+                <h4 className="font-bold text-[#0F261E] text-sm md:text-base">
                   « Votre corps n’est pas cassé. Il est verrouillé. »
                 </h4>
                 <p>
@@ -578,7 +578,7 @@ export const FriseTerrains: React.FC<FriseTerrainsProps> = ({
                     <button
                       type="button"
                       onClick={onNavigateToAlma}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#3E4A3D] bg-[#C8AB8A]/20 hover:bg-[#3E4A3D] hover:text-white px-3 py-1.5 rounded-lg transition-all cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F261E] bg-[#C8AB8A]/20 hover:bg-[#0F261E] hover:text-white px-3 py-1.5 rounded-lg transition-all cursor-pointer"
                     >
                       <span>Identifier mon profil systémique avec ALMA</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -597,20 +597,20 @@ export const FriseTerrains: React.FC<FriseTerrainsProps> = ({
               <span className={`px-2 py-0.5 rounded-md text-[11px] font-black tracking-wider ${activeTerrainObj.colorTheme.badge}`}>
                 {activeTerrainObj.code}
               </span>
-              <span className="text-xs md:text-sm font-bold text-[#3E4A3D] truncate">
+              <span className="text-xs md:text-sm font-bold text-[#0F261E] truncate">
                 {lang === 'fr' ? activeTerrainObj.label.fr : activeTerrainObj.label.en}
               </span>
-              <span className="hidden sm:inline-block text-xs text-[#3E4A3D]/60 truncate">
+              <span className="hidden sm:inline-block text-xs text-[#0F261E]/60 truncate">
                 • {lang === 'fr' ? activeTerrainObj.focusOrgan.fr : activeTerrainObj.focusOrgan.en}
               </span>
-              <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#3E4A3D]/5 text-[#3E4A3D]/80 font-bold whitespace-nowrap">
+              <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#0F261E]/5 text-[#0F261E]/80 font-bold whitespace-nowrap">
                 {activeTerrainObj.recipeCount} {lang === 'fr' ? 'recettes cibles' : 'recipes'}
               </span>
             </div>
             <button
               type="button"
               onClick={() => onSelectTerrain(null)}
-              className="flex items-center gap-1 text-xs font-bold text-[#3E4A3D]/70 hover:text-[#C8AB8A] px-2.5 py-1 rounded-lg hover:bg-[#FAF7F2] transition-colors cursor-pointer whitespace-nowrap"
+              className="flex items-center gap-1 text-xs font-bold text-[#0F261E]/70 hover:text-[#C8AB8A] px-2.5 py-1 rounded-lg hover:bg-[#FAF7F2] transition-colors cursor-pointer whitespace-nowrap"
             >
               <X className="w-3.5 h-3.5" />
               <span>{lang === 'fr' ? 'Effacer le filtre' : 'Clear filter'}</span>
@@ -621,7 +621,7 @@ export const FriseTerrains: React.FC<FriseTerrainsProps> = ({
         {/* THE TIMELINE STRIP (Horizontally scrollable with smooth touch) */}
         <div 
           ref={scrollContainerRef}
-          className="flex items-stretch gap-3 overflow-x-auto pb-3 pt-1 scrollbar-thin scrollbar-thumb-[#3E4A3D]/20 scrollbar-track-transparent snap-x snap-mandatory"
+          className="flex items-stretch gap-3 overflow-x-auto pb-3 pt-1 scrollbar-thin scrollbar-thumb-[#0F261E]/20 scrollbar-track-transparent snap-x snap-mandatory"
           style={{ scrollbarWidth: 'thin' }}
         >
           {/* Quick "Tous les Terrains" pill - texte écrit en blanc */}
@@ -631,7 +631,7 @@ export const FriseTerrains: React.FC<FriseTerrainsProps> = ({
             className={`flex-shrink-0 snap-start flex flex-col justify-between p-3.5 rounded-2xl border text-left transition-all duration-300 w-[140px] cursor-pointer group text-white ${
               selectedTerrain === null
                 ? 'bg-[#0F261E] border-[#0F261E] shadow-md scale-[1.02] ring-2 ring-[#C8AB8A]/40'
-                : 'bg-[#3E4A3D] border-[#3E4A3D] hover:bg-[#0F261E] hover:shadow-xs'
+                : 'bg-[#0F261E] border-[#0F261E] hover:bg-[#0F261E] hover:shadow-xs'
             }`}
           >
             <div>
@@ -665,7 +665,7 @@ export const FriseTerrains: React.FC<FriseTerrainsProps> = ({
                 className={`flex-shrink-0 snap-start flex flex-col justify-between p-3.5 rounded-2xl border transition-all duration-300 w-[220px] md:w-[240px] relative group ${
                   isSelected
                     ? `${t.colorTheme.bg} text-white border-transparent shadow-lg scale-[1.02] ring-2 ${t.colorTheme.ring}`
-                    : 'bg-white text-[#3E4A3D] border-[#3E4A3D]/10 hover:border-[#C8AB8A] hover:shadow-md'
+                    : 'bg-white text-[#0F261E] border-[#0F261E]/10 hover:border-[#C8AB8A] hover:shadow-md'
                 }`}
               >
                 <div>
@@ -677,7 +677,7 @@ export const FriseTerrains: React.FC<FriseTerrainsProps> = ({
                       }`}>
                         {t.code}
                       </span>
-                      <span className={`text-[10px] font-bold ${isSelected ? 'text-white/70' : 'text-[#3E4A3D]/50'}`}>
+                      <span className={`text-[10px] font-bold ${isSelected ? 'text-white/70' : 'text-[#0F261E]/50'}`}>
                         {t.recipeCount} {lang === 'fr' ? 'recettes' : 'recipes'}
                       </span>
                     </div>
@@ -693,7 +693,7 @@ export const FriseTerrains: React.FC<FriseTerrainsProps> = ({
                         className={`p-1 rounded-md transition-colors cursor-pointer ${
                           isSelected 
                             ? 'text-white/70 hover:text-white hover:bg-white/10' 
-                            : 'text-[#3E4A3D]/40 hover:text-[#C8AB8A] hover:bg-[#3E4A3D]/5'
+                            : 'text-[#0F261E]/40 hover:text-[#C8AB8A] hover:bg-[#0F261E]/5'
                         }`}
                         title={lang === 'fr' ? 'Détails du terrain et signaux corporels' : 'Terrain details'}
                       >
@@ -718,7 +718,7 @@ export const FriseTerrains: React.FC<FriseTerrainsProps> = ({
                       {lang === 'fr' ? t.label.fr : t.label.en}
                     </h3>
                     <p className={`text-[10px] font-medium leading-snug line-clamp-1 mb-2 ${
-                      isSelected ? 'text-white/80' : 'text-[#3E4A3D]/60'
+                      isSelected ? 'text-white/80' : 'text-[#0F261E]/60'
                     }`}>
                       {lang === 'fr' ? t.focusOrgan.fr : t.focusOrgan.en}
                     </p>
@@ -726,7 +726,7 @@ export const FriseTerrains: React.FC<FriseTerrainsProps> = ({
 
                   {/* Typical signal cue */}
                   <div className={`p-2 rounded-xl text-[10px] leading-relaxed mb-2 ${
-                    isSelected ? 'bg-white/10 text-white/90' : 'bg-[#FAF7F2] text-[#3E4A3D]/70 border border-[#3E4A3D]/5'
+                    isSelected ? 'bg-white/10 text-white/90' : 'bg-[#FAF7F2] text-[#0F261E]/70 border border-[#0F261E]/5'
                   }`}>
                     <span className="font-bold block text-[9px] uppercase tracking-wider opacity-70 mb-0.5">
                       {lang === 'fr' ? 'Signaux corporels :' : 'Body signals:'}
@@ -742,14 +742,14 @@ export const FriseTerrains: React.FC<FriseTerrainsProps> = ({
                       <span
                         key={plant}
                         className={`text-[9px] font-bold px-1.5 py-0.5 rounded-md ${
-                          isSelected ? 'bg-white/20 text-white' : 'bg-[#3E4A3D]/5 text-[#3E4A3D]/80'
+                          isSelected ? 'bg-white/20 text-white' : 'bg-[#0F261E]/5 text-[#0F261E]/80'
                         }`}
                       >
                         {plant}
                       </span>
                     ))}
                     {t.keyPlants.length > 3 && (
-                      <span className={`text-[9px] font-bold px-1 py-0.5 ${isSelected ? 'text-white/60' : 'text-[#3E4A3D]/40'}`}>
+                      <span className={`text-[9px] font-bold px-1 py-0.5 ${isSelected ? 'text-white/60' : 'text-[#0F261E]/40'}`}>
                         +{t.keyPlants.length - 3}
                       </span>
                     )}
@@ -758,13 +758,13 @@ export const FriseTerrains: React.FC<FriseTerrainsProps> = ({
 
                 {/* Bottom action bar */}
                 <div className={`mt-3 pt-2.5 border-t flex items-center justify-between text-[11px] font-bold ${
-                  isSelected ? 'border-white/15' : 'border-[#3E4A3D]/5'
+                  isSelected ? 'border-white/15' : 'border-[#0F261E]/5'
                 }`}>
                   <button
                     type="button"
                     onClick={() => onSelectTerrain(isSelected ? null : t.code)}
                     className={`flex items-center gap-1 transition-colors cursor-pointer ${
-                      isSelected ? 'text-[#C8AB8A] hover:text-white' : 'text-[#3E4A3D]/70 hover:text-[#C8AB8A]'
+                      isSelected ? 'text-[#C8AB8A] hover:text-white' : 'text-[#0F261E]/70 hover:text-[#C8AB8A]'
                     }`}
                   >
                     <span>{isSelected ? (lang === 'fr' ? 'Actif' : 'Active') : (lang === 'fr' ? 'Filtrer' : 'Filter')}</span>
@@ -778,7 +778,7 @@ export const FriseTerrains: React.FC<FriseTerrainsProps> = ({
                       setExpandedInfoCode(isInfoExpanded ? null : t.code);
                     }}
                     className={`text-[10px] underline underline-offset-2 transition-colors cursor-pointer ${
-                      isSelected ? 'text-white/70 hover:text-white' : 'text-[#3E4A3D]/50 hover:text-[#C8AB8A]'
+                      isSelected ? 'text-white/70 hover:text-white' : 'text-[#0F261E]/50 hover:text-[#C8AB8A]'
                     }`}
                   >
                     {lang === 'fr' ? 'Comprendre' : 'Details'}
@@ -791,11 +791,11 @@ export const FriseTerrains: React.FC<FriseTerrainsProps> = ({
 
         {/* Detailed Modal/Drawer for the clicked info button */}
         {expandedTerrainObj && (
-          <div className="mt-4 p-5 md:p-6 bg-white border border-[#3E4A3D]/10 rounded-2xl shadow-md relative animate-fadeIn">
+          <div className="mt-4 p-5 md:p-6 bg-white border border-[#0F261E]/10 rounded-2xl shadow-md relative animate-fadeIn">
             <button
               type="button"
               onClick={() => setExpandedInfoCode(null)}
-              className="absolute top-4 right-4 p-1.5 text-[#3E4A3D]/40 hover:text-[#3E4A3D] rounded-lg cursor-pointer"
+              className="absolute top-4 right-4 p-1.5 text-[#0F261E]/40 hover:text-[#0F261E] rounded-lg cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -807,39 +807,39 @@ export const FriseTerrains: React.FC<FriseTerrainsProps> = ({
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-black px-2 py-0.5 rounded-md bg-[#3E4A3D] text-white">
+                    <span className="text-xs font-black px-2 py-0.5 rounded-md bg-[#0F261E] text-white">
                       {expandedTerrainObj.code}
                     </span>
-                    <span className="text-xs text-[#3E4A3D]/60 font-bold">
+                    <span className="text-xs text-[#0F261E]/60 font-bold">
                       {expandedTerrainObj.recipeCount} {lang === 'fr' ? 'recettes documentées' : 'documented recipes'}
                     </span>
                   </div>
-                  <h3 className="text-lg md:text-xl font-bold text-[#3E4A3D] mt-0.5">
+                  <h3 className="text-lg md:text-xl font-bold text-[#0F261E] mt-0.5">
                     {lang === 'fr' ? expandedTerrainObj.label.fr : expandedTerrainObj.label.en}
                   </h3>
-                  <p className="text-xs font-medium text-[#3E4A3D]/60">
+                  <p className="text-xs font-medium text-[#0F261E]/60">
                     {lang === 'fr' ? expandedTerrainObj.focusOrgan.fr : expandedTerrainObj.focusOrgan.en}
                   </p>
                 </div>
               </div>
 
               <div className="flex-1 grid sm:grid-cols-2 gap-4 text-xs md:text-sm">
-                <div className="bg-[#FAF7F2] p-4 rounded-xl border border-[#3E4A3D]/5">
-                  <h4 className="font-bold text-[#3E4A3D] text-xs uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                <div className="bg-[#FAF7F2] p-4 rounded-xl border border-[#0F261E]/5">
+                  <h4 className="font-bold text-[#0F261E] text-xs uppercase tracking-wider mb-1 flex items-center gap-1.5">
                     <Activity className="w-3.5 h-3.5 text-[#C8AB8A]" />
                     {lang === 'fr' ? 'Signaux corporels observés' : 'Observed body signals'}
                   </h4>
-                  <p className="text-[#3E4A3D]/75 leading-relaxed">
+                  <p className="text-[#0F261E]/75 leading-relaxed">
                     {lang === 'fr' ? expandedTerrainObj.signals.fr : expandedTerrainObj.signals.en}
                   </p>
                 </div>
 
-                <div className="bg-[#FAF7F2] p-4 rounded-xl border border-[#3E4A3D]/5">
-                  <h4 className="font-bold text-[#3E4A3D] text-xs uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                <div className="bg-[#FAF7F2] p-4 rounded-xl border border-[#0F261E]/5">
+                  <h4 className="font-bold text-[#0F261E] text-xs uppercase tracking-wider mb-1 flex items-center gap-1.5">
                     <Target className="w-3.5 h-3.5 text-[#C8AB8A]" />
                     {lang === 'fr' ? 'Verrou homéostatique Bloom' : 'Bloom homeostatic lock'}
                   </h4>
-                  <p className="text-[#3E4A3D]/75 leading-relaxed">
+                  <p className="text-[#0F261E]/75 leading-relaxed">
                     {lang === 'fr' ? expandedTerrainObj.lockReason.fr : expandedTerrainObj.lockReason.en}
                   </p>
                 </div>
@@ -852,7 +852,7 @@ export const FriseTerrains: React.FC<FriseTerrainsProps> = ({
                     onSelectTerrain(expandedTerrainObj.code);
                     setExpandedInfoCode(null);
                   }}
-                  className="px-4 py-2.5 bg-[#3E4A3D] hover:bg-[#2D372C] text-white rounded-xl text-xs font-bold transition-all shadow-sm flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+                  className="px-4 py-2.5 bg-[#0F261E] hover:bg-[#16382C] text-white rounded-xl text-xs font-bold transition-all shadow-sm flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
                 >
                   <Compass className="w-3.5 h-3.5 text-[#C8AB8A]" />
                   <span>{lang === 'fr' ? `Filtrer sur ${expandedTerrainObj.code}` : `Filter by ${expandedTerrainObj.code}`}</span>
@@ -862,7 +862,7 @@ export const FriseTerrains: React.FC<FriseTerrainsProps> = ({
                   <button
                     type="button"
                     onClick={onNavigateToAlma}
-                    className="px-4 py-2.5 bg-white hover:bg-[#FAF7F2] text-[#3E4A3D] border border-[#3E4A3D]/15 rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+                    className="px-4 py-2.5 bg-white hover:bg-[#FAF7F2] text-[#0F261E] border border-[#0F261E]/15 rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
                   >
                     <span>{lang === 'fr' ? 'Demander à ALMA' : 'Ask ALMA'}</span>
                     <ArrowRight className="w-3.5 h-3.5 text-[#C8AB8A]" />
@@ -872,14 +872,14 @@ export const FriseTerrains: React.FC<FriseTerrainsProps> = ({
             </div>
 
             {/* Botanical champions row in expanded drawer */}
-            <div className="mt-4 pt-3 border-t border-[#3E4A3D]/5 flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-bold text-[#3E4A3D]/60 uppercase tracking-wider">
+            <div className="mt-4 pt-3 border-t border-[#0F261E]/5 flex flex-wrap items-center gap-2">
+              <span className="text-[11px] font-bold text-[#0F261E]/60 uppercase tracking-wider">
                 {lang === 'fr' ? 'Plantes phares du terrain :' : 'Key botanical champions:'}
               </span>
               {expandedTerrainObj.keyPlants.map((plant) => (
                 <span
                   key={plant}
-                  className="text-xs font-semibold px-2.5 py-1 bg-[#3E4A3D]/5 text-[#3E4A3D] rounded-lg"
+                  className="text-xs font-semibold px-2.5 py-1 bg-[#0F261E]/5 text-[#0F261E] rounded-lg"
                 >
                   🌿 {plant}
                 </span>
@@ -895,34 +895,34 @@ export const FriseTerrains: React.FC<FriseTerrainsProps> = ({
             onClick={() => setShowAdminAuthModal(false)}
           >
             <div 
-              className="bg-white rounded-3xl border border-[#3E4A3D]/15 shadow-2xl max-w-md w-full p-6 md:p-8 relative overflow-hidden"
+              className="bg-white rounded-3xl border border-[#0F261E]/15 shadow-2xl max-w-md w-full p-6 md:p-8 relative overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Close Button */}
               <button
                 type="button"
                 onClick={() => setShowAdminAuthModal(false)}
-                className="absolute top-5 right-5 p-2 text-[#3E4A3D]/40 hover:text-[#3E4A3D] hover:bg-[#FAF7F2] rounded-full transition-colors cursor-pointer"
+                className="absolute top-5 right-5 p-2 text-[#0F261E]/40 hover:text-[#0F261E] hover:bg-[#FAF7F2] rounded-full transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
 
               {/* Header */}
               <div className="flex items-center gap-3 mb-5">
-                <div className="w-11 h-11 rounded-2xl bg-[#3E4A3D] text-white flex items-center justify-center shadow-md">
+                <div className="w-11 h-11 rounded-2xl bg-[#0F261E] text-white flex items-center justify-center shadow-md">
                   <KeyRound className="w-5 h-5 text-[#C8AB8A]" />
                 </div>
                 <div>
                   <span className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded bg-[#C8AB8A]/15 text-[#C8AB8A]">
                     ACCÈS DIRECTION
                   </span>
-                  <h3 className="text-lg font-bold text-[#3E4A3D] leading-tight mt-0.5">
+                  <h3 className="text-lg font-bold text-[#0F261E] leading-tight mt-0.5">
                     Registre Officiel .CSV
                   </h3>
                 </div>
               </div>
 
-              <p className="text-xs text-[#3E4A3D]/70 leading-relaxed mb-6">
+              <p className="text-xs text-[#0F261E]/70 leading-relaxed mb-6">
                 Le tableau exhaustif des 163 recettes (formulations complètes, solvants, températures et dosages) est un actif confidentiel réservé à l'administrateur Bloom by BotaniK.
               </p>
 
@@ -935,7 +935,7 @@ export const FriseTerrains: React.FC<FriseTerrainsProps> = ({
 
               <form onSubmit={handleAdminAuthSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-[11px] font-bold text-[#3E4A3D]/70 uppercase tracking-wider mb-1.5">
+                  <label className="block text-[11px] font-bold text-[#0F261E]/70 uppercase tracking-wider mb-1.5">
                     Email Administrateur
                   </label>
                   <input
@@ -943,13 +943,13 @@ export const FriseTerrains: React.FC<FriseTerrainsProps> = ({
                     required
                     value={adminEmail}
                     onChange={(e) => setAdminEmail(e.target.value)}
-                    placeholder="bloombybotanik@gmail.com"
-                    className="w-full px-4 py-2.5 bg-[#FAF7F2] rounded-xl border border-[#3E4A3D]/15 text-sm text-[#3E4A3D] focus:outline-hidden focus:ring-2 focus:ring-[#C8AB8A]/30 focus:border-[#C8AB8A]"
+                    placeholder="contact@bloombybotanik.com"
+                    className="w-full px-4 py-2.5 bg-[#FAF7F2] rounded-xl border border-[#0F261E]/15 text-sm text-[#0F261E] focus:outline-hidden focus:ring-2 focus:ring-[#C8AB8A]/30 focus:border-[#C8AB8A]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-[#3E4A3D]/70 uppercase tracking-wider mb-1.5">
+                  <label className="block text-[11px] font-bold text-[#0F261E]/70 uppercase tracking-wider mb-1.5">
                     Code Secret Administrateur
                   </label>
                   <input
@@ -959,7 +959,7 @@ export const FriseTerrains: React.FC<FriseTerrainsProps> = ({
                     value={adminCode}
                     onChange={(e) => setAdminCode(e.target.value)}
                     placeholder="Code d'accès"
-                    className="w-full px-4 py-2.5 bg-[#FAF7F2] rounded-xl border border-[#3E4A3D]/15 text-sm text-[#3E4A3D] focus:outline-hidden focus:ring-2 focus:ring-[#C8AB8A]/30 focus:border-[#C8AB8A]"
+                    className="w-full px-4 py-2.5 bg-[#FAF7F2] rounded-xl border border-[#0F261E]/15 text-sm text-[#0F261E] focus:outline-hidden focus:ring-2 focus:ring-[#C8AB8A]/30 focus:border-[#C8AB8A]"
                   />
                 </div>
 
@@ -967,14 +967,14 @@ export const FriseTerrains: React.FC<FriseTerrainsProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowAdminAuthModal(false)}
-                    className="px-4 py-2 text-xs font-bold text-[#3E4A3D]/70 hover:text-[#3E4A3D] hover:bg-[#FAF7F2] rounded-xl transition-colors cursor-pointer"
+                    className="px-4 py-2 text-xs font-bold text-[#0F261E]/70 hover:text-[#0F261E] hover:bg-[#FAF7F2] rounded-xl transition-colors cursor-pointer"
                   >
                     Annuler
                   </button>
                   <button
                     type="submit"
                     disabled={isVerifying}
-                    className="px-5 py-2.5 bg-[#3E4A3D] hover:bg-[#2D372C] text-white rounded-xl text-xs font-bold transition-all shadow-md flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="px-5 py-2.5 bg-[#0F261E] hover:bg-[#16382C] text-white rounded-xl text-xs font-bold transition-all shadow-md flex items-center gap-2 cursor-pointer disabled:opacity-50"
                   >
                     <Lock className="w-3.5 h-3.5 text-[#C8AB8A]" />
                     <span>{isVerifying ? 'Vérification...' : 'Déverrouiller & Télécharger'}</span>

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo } from 'react';
 import { ArrowLeft, AlertTriangle, CheckCircle2, Clock, FlaskConical, Leaf, ShieldCheck } from 'lucide-react';
 import RecipesContent from '../../RecipesContent';
+import CosmeticsContent from '../../CosmeticsContent';
 import { Language, translations } from '../../translations';
 import {
   CanonicalRecipe,
@@ -20,7 +21,9 @@ import { updateDocumentSEO } from '../../utils/seoManager';
 interface PublicRecipeCatalogProps {
   initialPath?: string;
   initialSearch?: string;
+  initialPlantId?: string;
   onNavigate?: (targetPath: string) => void;
+  onAppNavigate?: (view: any, param?: string) => void;
   lang: Language;
 }
 
@@ -61,14 +64,14 @@ function RecipeNotFoundView({ onGoTo }: { onGoTo: (path: string) => void }) {
   }, []);
 
   return (
-    <div className="max-w-3xl mx-auto px-6 py-20 text-center text-[#3E4A3D] space-y-6">
+    <div className="max-w-3xl mx-auto px-6 py-20 text-center text-[#0F261E] space-y-6">
       <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">
         <AlertTriangle className="w-4 h-4" /> Erreur 404
       </div>
-      <h1 className="text-3xl sm:text-5xl font-serif font-bold text-[#3E4A3D]">
+      <h1 className="text-3xl sm:text-5xl font-serif font-bold text-[#0F261E]">
         Recette introuvable — Erreur 404
       </h1>
-      <p className="text-base sm:text-lg text-[#3E4A3D]/75 leading-relaxed">
+      <p className="text-base sm:text-lg text-[#0F261E]/75 leading-relaxed">
         Cette fiche botanique n&apos;existe pas, a été déplacée ou la page demandée dépasse le nombre de résultats disponibles.
       </p>
       <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
@@ -80,7 +83,7 @@ function RecipeNotFoundView({ onGoTo }: { onGoTo: (path: string) => void }) {
               onGoTo('/recettes/');
             }
           }}
-          className="px-6 py-3 rounded-xl bg-[#3E4A3D] text-white font-bold text-sm hover:opacity-90 transition-opacity"
+          className="px-6 py-3 rounded-xl bg-[#0F261E] text-white font-bold text-sm hover:opacity-90 transition-opacity"
         >
           Retour au catalogue des recettes
         </a>
@@ -92,7 +95,7 @@ function RecipeNotFoundView({ onGoTo }: { onGoTo: (path: string) => void }) {
               onGoTo('/bloomlab/');
             }
           }}
-          className="px-6 py-3 rounded-xl border border-[#3E4A3D]/20 bg-white text-[#3E4A3D] font-bold text-sm hover:border-[#3E4A3D] transition-colors"
+          className="px-6 py-3 rounded-xl border border-[#0F261E]/20 bg-white text-[#0F261E] font-bold text-sm hover:border-[#0F261E] transition-colors"
         >
           Découvrir BloomLab®
         </a>
@@ -127,17 +130,17 @@ function CanonicalRecipeDetailView({
   };
 
   return (
-    <article className="max-w-5xl mx-auto px-4 sm:px-6 py-10 md:py-16 text-[#3E4A3D]">
-      <nav aria-label="Fil d'Ariane" className="mb-8 text-xs sm:text-sm text-[#3E4A3D]/60">
+    <article className="max-w-5xl mx-auto px-4 sm:px-6 py-10 md:py-16 text-[#0F261E]">
+      <nav aria-label="Fil d'Ariane" className="mb-8 text-xs sm:text-sm text-[#0F261E]/60">
         <ol className="flex flex-wrap items-center gap-2">
           <li>
-            <a href="/" onClick={handleLinkClick('/')} className="hover:text-[#3E4A3D] underline">
+            <a href="/" onClick={handleLinkClick('/')} className="hover:text-[#0F261E] underline">
               Accueil
             </a>
           </li>
           <li aria-hidden="true">/</li>
           <li>
-            <a href="/recettes/" onClick={handleLinkClick('/recettes/')} className="hover:text-[#3E4A3D] underline">
+            <a href="/recettes/" onClick={handleLinkClick('/recettes/')} className="hover:text-[#0F261E] underline">
               Recettes botaniques
             </a>
           </li>
@@ -146,13 +149,13 @@ function CanonicalRecipeDetailView({
             <a
               href={`/recettes/${recipe.categorySlug}/`}
               onClick={handleLinkClick(`/recettes/${recipe.categorySlug}/`)}
-              className="hover:text-[#3E4A3D] underline"
+              className="hover:text-[#0F261E] underline"
             >
               {recipe.categoryLabel}
             </a>
           </li>
           <li aria-hidden="true">/</li>
-          <li className="text-[#3E4A3D] font-medium" aria-current="page">
+          <li className="text-[#0F261E] font-medium" aria-current="page">
             {recipe.title}
           </li>
         </ol>
@@ -163,7 +166,7 @@ function CanonicalRecipeDetailView({
           <a
             href={`/recettes/${recipe.categorySlug}/`}
             onClick={handleLinkClick(`/recettes/${recipe.categorySlug}/`)}
-            className="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-[#EAE5D9] text-[#3E4A3D] hover:bg-[#ded7c8] transition-colors"
+            className="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-[#EAE5D9] text-[#0F261E] hover:bg-[#ded7c8] transition-colors"
           >
             {recipe.categoryLabel}
           </a>
@@ -185,29 +188,29 @@ function CanonicalRecipeDetailView({
           )}
         </div>
 
-        <h1 className="text-3xl sm:text-5xl font-serif font-bold text-[#3E4A3D] tracking-tight mb-4">
+        <h1 className="text-3xl sm:text-5xl font-serif font-bold text-[#0F261E] tracking-tight mb-4">
           {recipe.title}
         </h1>
-        <p className="text-lg sm:text-xl text-[#3E4A3D]/80 leading-relaxed font-light max-w-3xl mb-6">
+        <p className="text-lg sm:text-xl text-[#0F261E]/80 leading-relaxed font-light max-w-3xl mb-6">
           {recipe.summary}
         </p>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-5 rounded-2xl bg-[#FAF7F2] border border-[#EAE5D9]">
           <div>
-            <span className="block text-xs uppercase tracking-wider text-[#3E4A3D]/50 font-bold">Temps actif</span>
-            <span className="text-lg font-bold text-[#3E4A3D]">{recipe.activeTimeMinutes} min</span>
+            <span className="block text-xs uppercase tracking-wider text-[#0F261E]/50 font-bold">Temps actif</span>
+            <span className="text-lg font-bold text-[#0F261E]">{recipe.activeTimeMinutes} min</span>
           </div>
           <div>
-            <span className="block text-xs uppercase tracking-wider text-[#3E4A3D]/50 font-bold">Cycle BloomLab®</span>
-            <span className="text-lg font-bold text-[#3E4A3D]">{recipe.machineTimeMinutes} min</span>
+            <span className="block text-xs uppercase tracking-wider text-[#0F261E]/50 font-bold">Cycle BloomLab®</span>
+            <span className="text-lg font-bold text-[#0F261E]">{recipe.machineTimeMinutes} min</span>
           </div>
           <div>
-            <span className="block text-xs uppercase tracking-wider text-[#3E4A3D]/50 font-bold">Durée totale</span>
-            <span className="text-lg font-bold text-[#3E4A3D]">{recipe.totalTimeMinutes} min</span>
+            <span className="block text-xs uppercase tracking-wider text-[#0F261E]/50 font-bold">Durée totale</span>
+            <span className="text-lg font-bold text-[#0F261E]">{recipe.totalTimeMinutes} min</span>
           </div>
           <div>
-            <span className="block text-xs uppercase tracking-wider text-[#3E4A3D]/50 font-bold">Température</span>
-            <span className="text-lg font-bold text-[#3E4A3D]">{recipe.temperatures}</span>
+            <span className="block text-xs uppercase tracking-wider text-[#0F261E]/50 font-bold">Température</span>
+            <span className="text-lg font-bold text-[#0F261E]">{recipe.temperatures}</span>
           </div>
         </div>
       </header>
@@ -229,10 +232,10 @@ function CanonicalRecipeDetailView({
       <div className="grid md:grid-cols-3 gap-10 mb-12">
         <aside className="md:col-span-1 space-y-8">
           <section className="p-6 rounded-2xl bg-[#FAF7F2] border border-[#EAE5D9]">
-            <h2 className="text-xl font-serif font-bold text-[#3E4A3D] mb-4">
+            <h2 className="text-xl font-serif font-bold text-[#0F261E] mb-4">
               Ingrédients ({recipe.ingredientCount})
             </h2>
-            <ul className="space-y-2.5 text-sm text-[#3E4A3D]/80">
+            <ul className="space-y-2.5 text-sm text-[#0F261E]/80">
               {recipe.ingredients.map((ing, i) => (
                 <li key={i} className="flex items-start gap-2">
                   <span className="text-emerald-700 font-bold">•</span>
@@ -243,8 +246,8 @@ function CanonicalRecipeDetailView({
           </section>
 
           <section className="p-6 rounded-2xl bg-white border border-[#EAE5D9]">
-            <h3 className="text-lg font-serif font-bold text-[#3E4A3D] mb-3">Matériel requis</h3>
-            <ul className="space-y-2 text-sm text-[#3E4A3D]/80">
+            <h3 className="text-lg font-serif font-bold text-[#0F261E] mb-3">Matériel requis</h3>
+            <ul className="space-y-2 text-sm text-[#0F261E]/80">
               {recipe.materialsNeeded.map((m, i) => (
                 <li key={i} className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#c9a84c] shrink-0 mt-0.5" />
@@ -289,16 +292,16 @@ function CanonicalRecipeDetailView({
 
         <section className="md:col-span-2 space-y-6">
           <div className="p-6 sm:p-8 rounded-2xl bg-white border border-[#EAE5D9] shadow-xs">
-            <h2 className="text-2xl font-serif font-bold text-[#3E4A3D] mb-6">
+            <h2 className="text-2xl font-serif font-bold text-[#0F261E] mb-6">
               Protocole d&apos;extraction pas à pas
             </h2>
             <ol className="space-y-5">
               {recipe.instructions.map((step, idx) => (
                 <li key={idx} className="flex items-start gap-4">
-                  <span className="flex-shrink-0 w-8 h-8 rounded-full bg-[#EAE5D9] text-[#3E4A3D] font-bold text-sm flex items-center justify-center">
+                  <span className="flex-shrink-0 w-8 h-8 rounded-full bg-[#EAE5D9] text-[#0F261E] font-bold text-sm flex items-center justify-center">
                     {idx + 1}
                   </span>
-                  <div className="flex-1 pt-1 text-sm sm:text-base text-[#3E4A3D]/85 leading-relaxed">
+                  <div className="flex-1 pt-1 text-sm sm:text-base text-[#0F261E]/85 leading-relaxed">
                     {step}
                   </div>
                 </li>
@@ -307,8 +310,8 @@ function CanonicalRecipeDetailView({
 
             {recipe.dosageOrUsage && (
               <div className="mt-8 pt-6 border-t border-[#EAE5D9]">
-                <h3 className="text-lg font-bold text-[#3E4A3D] mb-2">Conseils d&apos;utilisation &amp; dosage</h3>
-                <p className="text-sm text-[#3E4A3D]/80">{recipe.dosageOrUsage}</p>
+                <h3 className="text-lg font-bold text-[#0F261E] mb-2">Conseils d&apos;utilisation &amp; dosage</h3>
+                <p className="text-sm text-[#0F261E]/80">{recipe.dosageOrUsage}</p>
               </div>
             )}
 
@@ -319,7 +322,7 @@ function CanonicalRecipeDetailView({
             )}
 
             <div className="mt-6 p-4 rounded-xl bg-[#FAF7F2] border border-[#EAE5D9] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <span className="text-xs sm:text-sm text-[#3E4A3D]/85">
+              <span className="text-xs sm:text-sm text-[#0F261E]/85">
                 Réalisez cette préparation avec la précision thermique de l&apos;extracteur BloomLab®.
               </span>
               <a
@@ -332,7 +335,7 @@ function CanonicalRecipeDetailView({
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#EAE5D9] text-xs text-[#3E4A3D]/60 leading-relaxed">
+          <div className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#EAE5D9] text-xs text-[#0F261E]/60 leading-relaxed">
             <p>
               <strong>Avertissement :</strong> {LEGAL_DISCLAIMER}
             </p>
@@ -343,7 +346,7 @@ function CanonicalRecipeDetailView({
       {related.length > 0 && (
         <section className="mt-16 pt-12 border-t border-[#EAE5D9]">
           <div className="flex items-center justify-between mb-8">
-            <h2 className="text-2xl font-serif font-bold text-[#3E4A3D]">
+            <h2 className="text-2xl font-serif font-bold text-[#0F261E]">
               Autres recettes de la catégorie {recipe.categoryLabel}
             </h2>
             <a
@@ -372,11 +375,11 @@ function CanonicalRecipeDetailView({
                     />
                   </div>
                   <div className="p-5">
-                    <div className="flex items-center justify-between text-xs text-[#3E4A3D]/60 mb-2">
+                    <div className="flex items-center justify-between text-xs text-[#0F261E]/60 mb-2">
                       <span>{r.difficultyLabel}</span>
                       <span>{r.totalTimeMinutes} min</span>
                     </div>
-                    <h3 className="font-serif font-bold text-base text-[#3E4A3D] group-hover:text-emerald-800 transition-colors line-clamp-2">
+                    <h3 className="font-serif font-bold text-base text-[#0F261E] group-hover:text-emerald-800 transition-colors line-clamp-2">
                       {r.title}
                     </h3>
                   </div>
@@ -416,17 +419,17 @@ function HerbierRecipeDetailView({
   };
 
   return (
-    <article className="max-w-5xl mx-auto px-4 sm:px-6 py-10 md:py-16 text-[#3E4A3D]">
-      <nav aria-label="Fil d'Ariane" className="mb-8 text-xs sm:text-sm text-[#3E4A3D]/60">
+    <article className="max-w-5xl mx-auto px-4 sm:px-6 py-10 md:py-16 text-[#0F261E]">
+      <nav aria-label="Fil d'Ariane" className="mb-8 text-xs sm:text-sm text-[#0F261E]/60">
         <ol className="flex flex-wrap items-center gap-2">
           <li>
-            <a href="/" onClick={handleLinkClick('/')} className="hover:text-[#3E4A3D] underline">
+            <a href="/" onClick={handleLinkClick('/')} className="hover:text-[#0F261E] underline">
               Accueil
             </a>
           </li>
           <li aria-hidden="true">/</li>
           <li>
-            <a href="/recettes/" onClick={handleLinkClick('/recettes/')} className="hover:text-[#3E4A3D] underline">
+            <a href="/recettes/" onClick={handleLinkClick('/recettes/')} className="hover:text-[#0F261E] underline">
               Recettes botaniques
             </a>
           </li>
@@ -435,13 +438,13 @@ function HerbierRecipeDetailView({
             <a
               href={`/recettes/${recipe.categorySlug}/`}
               onClick={handleLinkClick(`/recettes/${recipe.categorySlug}/`)}
-              className="hover:text-[#3E4A3D] underline"
+              className="hover:text-[#0F261E] underline"
             >
               {recipe.categoryLabel}
             </a>
           </li>
           <li aria-hidden="true">/</li>
-          <li className="text-[#3E4A3D] font-medium" aria-current="page">
+          <li className="text-[#0F261E] font-medium" aria-current="page">
             {recipe.title}
           </li>
         </ol>
@@ -452,7 +455,7 @@ function HerbierRecipeDetailView({
           <a
             href={`/recettes/${recipe.categorySlug}/`}
             onClick={handleLinkClick(`/recettes/${recipe.categorySlug}/`)}
-            className="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-[#EAE5D9] text-[#3E4A3D]"
+            className="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-[#EAE5D9] text-[#0F261E]"
           >
             {recipe.categoryLabel}
           </a>
@@ -461,37 +464,37 @@ function HerbierRecipeDetailView({
             <span>{recipe.difficultyLabel}</span>
           </span>
           {recipe.terrains.map((t) => (
-            <span key={t} className="px-2.5 py-1 text-xs font-bold rounded-full bg-[#3E4A3D]/5 text-[#3E4A3D]">
+            <span key={t} className="px-2.5 py-1 text-xs font-bold rounded-full bg-[#0F261E]/5 text-[#0F261E]">
               Terrain {t}
             </span>
           ))}
         </div>
 
-        <h1 className="text-3xl sm:text-5xl font-serif font-bold text-[#3E4A3D] tracking-tight mb-4">
+        <h1 className="text-3xl sm:text-5xl font-serif font-bold text-[#0F261E] tracking-tight mb-4">
           {recipe.title}
         </h1>
-        <p className="text-lg sm:text-xl text-[#3E4A3D]/80 leading-relaxed font-light max-w-3xl mb-6">
+        <p className="text-lg sm:text-xl text-[#0F261E]/80 leading-relaxed font-light max-w-3xl mb-6">
           {recipe.subtitle}
         </p>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-5 rounded-2xl bg-[#FAF7F2] border border-[#EAE5D9]">
           <div>
-            <span className="block text-xs uppercase tracking-wider text-[#3E4A3D]/50 font-bold">Préparation</span>
-            <span className="text-lg font-bold text-[#3E4A3D]">{recipe.prepTimeMinutes} min</span>
+            <span className="block text-xs uppercase tracking-wider text-[#0F261E]/50 font-bold">Préparation</span>
+            <span className="text-lg font-bold text-[#0F261E]">{recipe.prepTimeMinutes} min</span>
           </div>
           <div>
-            <span className="block text-xs uppercase tracking-wider text-[#3E4A3D]/50 font-bold">Cycle BloomLab®</span>
-            <span className="text-lg font-bold text-[#3E4A3D]">{recipe.machineTimeMinutes} min</span>
+            <span className="block text-xs uppercase tracking-wider text-[#0F261E]/50 font-bold">Cycle BloomLab®</span>
+            <span className="text-lg font-bold text-[#0F261E]">{recipe.machineTimeMinutes} min</span>
           </div>
           <div>
-            <span className="block text-xs uppercase tracking-wider text-[#3E4A3D]/50 font-bold">Températures A / B</span>
-            <span className="text-lg font-bold text-[#3E4A3D]">
+            <span className="block text-xs uppercase tracking-wider text-[#0F261E]/50 font-bold">Températures A / B</span>
+            <span className="text-lg font-bold text-[#0F261E]">
               {recipe.tempSachetA} / {recipe.tempSachetB}
             </span>
           </div>
           <div>
-            <span className="block text-xs uppercase tracking-wider text-[#3E4A3D]/50 font-bold">Rendement</span>
-            <span className="text-lg font-bold text-[#3E4A3D]">{recipe.yieldMl} ml</span>
+            <span className="block text-xs uppercase tracking-wider text-[#0F261E]/50 font-bold">Rendement</span>
+            <span className="text-lg font-bold text-[#0F261E]">{recipe.yieldMl} ml</span>
           </div>
         </div>
       </header>
@@ -513,20 +516,20 @@ function HerbierRecipeDetailView({
       {recipe.heritage && (
         <section className="mb-10 p-6 sm:p-8 rounded-3xl bg-[#F4EFE6] border border-[#D8CDBA]">
           <div className="flex flex-wrap items-center gap-3 mb-3">
-            <span className="px-2.5 py-1 text-xs font-bold uppercase tracking-wider rounded-md bg-[#3E4A3D] text-white">
+            <span className="px-2.5 py-1 text-xs font-bold uppercase tracking-wider rounded-md bg-[#0F261E] text-white">
               Mémoire du vivant
             </span>
-            <span className="text-xs font-mono text-[#3E4A3D]/70">{recipe.heritage.register}</span>
+            <span className="text-xs font-mono text-[#0F261E]/70">{recipe.heritage.register}</span>
           </div>
-          <blockquote className="text-base sm:text-lg italic font-serif text-[#3E4A3D] mb-2 border-l-4 border-[#3E4A3D] pl-4">
+          <blockquote className="text-base sm:text-lg italic font-serif text-[#0F261E] mb-2 border-l-4 border-[#0F261E] pl-4">
             {recipe.heritage.quote}
           </blockquote>
-          <p className="text-sm text-[#3E4A3D]/80 leading-relaxed">{recipe.heritage.description}</p>
+          <p className="text-sm text-[#0F261E]/80 leading-relaxed">{recipe.heritage.description}</p>
         </section>
       )}
 
       <section className="mb-10 p-6 sm:p-8 rounded-3xl bg-white border border-[#EAE5D9] shadow-xs">
-        <h2 className="text-2xl font-serif font-bold text-[#3E4A3D] mb-6 flex items-center gap-2">
+        <h2 className="text-2xl font-serif font-bold text-[#0F261E] mb-6 flex items-center gap-2">
           <FlaskConical className="w-5 h-5 text-emerald-700" />
           Ingrédients &amp; Séquençage Biphasé
         </h2>
@@ -536,12 +539,12 @@ function HerbierRecipeDetailView({
               <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">
                 Sachet A — Phase Hydrosoluble
               </span>
-              <span className="text-xs font-mono font-bold text-[#3E4A3D]">{recipe.tempSachetA}</span>
+              <span className="text-xs font-mono font-bold text-[#0F261E]">{recipe.tempSachetA}</span>
             </div>
-            <p className="text-xs text-[#3E4A3D]/70 mb-2">
+            <p className="text-xs text-[#0F261E]/70 mb-2">
               <strong>Solvant :</strong> {recipe.sachetA.solvent} ({recipe.sachetA.duration})
             </p>
-            <ul className="text-sm text-[#3E4A3D] space-y-1 list-disc list-inside">
+            <ul className="text-sm text-[#0F261E] space-y-1 list-disc list-inside">
               {recipe.sachetA.composition.map((c, i) => (
                 <li key={i}>{c}</li>
               ))}
@@ -553,12 +556,12 @@ function HerbierRecipeDetailView({
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-2 py-0.5 rounded">
                   Sachet B — Phase Complémentaire
                 </span>
-                <span className="text-xs font-mono font-bold text-[#3E4A3D]">{recipe.tempSachetB}</span>
+                <span className="text-xs font-mono font-bold text-[#0F261E]">{recipe.tempSachetB}</span>
               </div>
-              <p className="text-xs text-[#3E4A3D]/70 mb-2">
+              <p className="text-xs text-[#0F261E]/70 mb-2">
                 <strong>Solvant :</strong> {recipe.sachetB.solvent} ({recipe.sachetB.duration})
               </p>
-              <ul className="text-sm text-[#3E4A3D] space-y-1 list-disc list-inside">
+              <ul className="text-sm text-[#0F261E] space-y-1 list-disc list-inside">
                 {recipe.sachetB.composition.map((c, i) => (
                   <li key={i}>{c}</li>
                 ))}
@@ -566,8 +569,8 @@ function HerbierRecipeDetailView({
             </div>
           )}
         </div>
-        <h3 className="text-sm font-bold uppercase tracking-wider text-[#3E4A3D]/60 mb-2">Liste complète des ingrédients</h3>
-        <ul className="grid sm:grid-cols-2 gap-2 text-sm text-[#3E4A3D]/85">
+        <h3 className="text-sm font-bold uppercase tracking-wider text-[#0F261E]/60 mb-2">Liste complète des ingrédients</h3>
+        <ul className="grid sm:grid-cols-2 gap-2 text-sm text-[#0F261E]/85">
           {recipe.ingredients.map((ing, i) => (
             <li key={i} className="flex items-center gap-2">
               <Leaf className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
@@ -578,7 +581,7 @@ function HerbierRecipeDetailView({
       </section>
 
       <section className="mb-10 p-6 sm:p-8 rounded-3xl bg-white border border-[#EAE5D9] shadow-xs">
-        <h2 className="text-2xl font-serif font-bold text-[#3E4A3D] mb-6 flex items-center gap-2">
+        <h2 className="text-2xl font-serif font-bold text-[#0F261E] mb-6 flex items-center gap-2">
           <Clock className="w-5 h-5 text-emerald-700" />
           Protocole Opératoire BloomLab®
         </h2>
@@ -586,15 +589,15 @@ function HerbierRecipeDetailView({
           <ol className="space-y-4">
             {recipe.instructions.map((step, idx) => (
               <li key={idx} className="flex items-start gap-4 p-4 rounded-xl bg-[#FAF7F2] border border-[#EAE5D9]/60">
-                <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[#3E4A3D] text-white flex items-center justify-center font-bold text-xs">
+                <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[#0F261E] text-white flex items-center justify-center font-bold text-xs">
                   {idx + 1}
                 </span>
-                <span className="text-sm sm:text-base text-[#3E4A3D] leading-relaxed pt-0.5">{step}</span>
+                <span className="text-sm sm:text-base text-[#0F261E] leading-relaxed pt-0.5">{step}</span>
               </li>
             ))}
           </ol>
         ) : (
-          <p className="text-sm text-[#3E4A3D]/70 italic">
+          <p className="text-sm text-[#0F261E]/70 italic">
             Fiche technique en cours de validation éditoriale. Consultez l&apos;extraction standard sur la fiche plante principale.
           </p>
         )}
@@ -602,7 +605,7 @@ function HerbierRecipeDetailView({
           <strong>Conservation :</strong> {recipe.shelfLife}
         </div>
         <div className="mt-4 p-4 rounded-xl bg-[#FAF7F2] border border-[#EAE5D9] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <span className="text-xs sm:text-sm text-[#3E4A3D]/85">
+          <span className="text-xs sm:text-sm text-[#0F261E]/85">
             Conduire ce protocole à température régulée avec l&apos;extracteur BloomLab®.
           </span>
           <a
@@ -645,7 +648,7 @@ function HerbierRecipeDetailView({
 
       {related.length > 0 && (
         <aside className="pt-8 border-t border-[#EAE5D9]">
-          <h3 className="text-xl font-serif font-bold text-[#3E4A3D] mb-6">
+          <h3 className="text-xl font-serif font-bold text-[#0F261E] mb-6">
             Autres formulations en {recipe.categoryLabel}
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
@@ -665,10 +668,10 @@ function HerbierRecipeDetailView({
                 <span className="text-[10px] uppercase font-bold text-emerald-800 tracking-wider block mb-1">
                   Terrain {r.terrains[0]}
                 </span>
-                <h4 className="font-bold text-sm text-[#3E4A3D] group-hover:text-emerald-800 transition-colors line-clamp-1">
+                <h4 className="font-bold text-sm text-[#0F261E] group-hover:text-emerald-800 transition-colors line-clamp-1">
                   {r.title}
                 </h4>
-                <p className="text-xs text-[#3E4A3D]/70 line-clamp-2 mt-1">{r.subtitle}</p>
+                <p className="text-xs text-[#0F261E]/70 line-clamp-2 mt-1">{r.subtitle}</p>
               </a>
             ))}
           </div>
@@ -706,8 +709,8 @@ function HerbierCategoryCatalogView({
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 text-[#3E4A3D]">
-      <nav aria-label="Fil d'Ariane" className="mb-8 text-xs sm:text-sm text-[#3E4A3D]/60">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 text-[#0F261E]">
+      <nav aria-label="Fil d'Ariane" className="mb-8 text-xs sm:text-sm text-[#0F261E]/60">
         <ol className="flex items-center gap-2">
           <li>
             <a href="/" onClick={handleLinkClick('/')} className="underline">
@@ -721,7 +724,7 @@ function HerbierCategoryCatalogView({
             </a>
           </li>
           <li>/</li>
-          <li className="font-medium text-[#3E4A3D]" aria-current="page">
+          <li className="font-medium text-[#0F261E]" aria-current="page">
             {categoryLabel}
           </li>
         </ol>
@@ -731,12 +734,12 @@ function HerbierCategoryCatalogView({
         <a
           href="/recettes/"
           onClick={handleLinkClick('/recettes/')}
-          className="inline-flex items-center gap-2 text-sm text-[#3E4A3D]/60 hover:text-[#3E4A3D] mb-4"
+          className="inline-flex items-center gap-2 text-sm text-[#0F261E]/60 hover:text-[#0F261E] mb-4"
         >
           <ArrowLeft className="w-4 h-4" /> Toutes les recettes
         </a>
         <h1 className="text-3xl sm:text-4xl font-serif font-bold mb-3">{categoryLabel}</h1>
-        <p className="text-base text-[#3E4A3D]/80 leading-relaxed font-light max-w-3xl">
+        <p className="text-base text-[#0F261E]/80 leading-relaxed font-light max-w-3xl">
           Découvrez notre collection de {recipes.length} formulations en {categoryLabel.toLowerCase()} : protocoles biphasés, paramètres BloomLab® et précautions documentées.
         </p>
       </header>
@@ -760,9 +763,9 @@ function HerbierCategoryCatalogView({
                 <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">
                   Terrain {r.terrains[0]}
                 </span>
-                <span className="text-[10px] font-mono text-[#3E4A3D]/60">{r.difficultyLabel}</span>
+                <span className="text-[10px] font-mono text-[#0F261E]/60">{r.difficultyLabel}</span>
               </div>
-              <h2 className="font-bold text-lg text-[#3E4A3D] mb-2 leading-snug">
+              <h2 className="font-bold text-lg text-[#0F261E] mb-2 leading-snug">
                 <a
                   href={r.canonicalUrl}
                   onClick={handleLinkClick(r.canonicalUrl)}
@@ -771,14 +774,14 @@ function HerbierCategoryCatalogView({
                   {r.title}
                 </a>
               </h2>
-              <p className="text-xs text-[#3E4A3D]/70 line-clamp-3 mb-4">{r.subtitle}</p>
+              <p className="text-xs text-[#0F261E]/70 line-clamp-3 mb-4">{r.subtitle}</p>
             </div>
             <div className="pt-4 border-t border-[#EAE5D9]/60 flex items-center justify-between text-xs">
-              <span className="font-mono text-[#3E4A3D]/60">{r.totalTimeMinutes} min</span>
+              <span className="font-mono text-[#0F261E]/60">{r.totalTimeMinutes} min</span>
               <a
                 href={r.canonicalUrl}
                 onClick={handleLinkClick(r.canonicalUrl)}
-                className="font-bold text-[#3E4A3D] hover:text-emerald-800 flex items-center gap-1"
+                className="font-bold text-[#0F261E] hover:text-emerald-800 flex items-center gap-1"
               >
                 <span>Voir le protocole →</span>
               </a>
@@ -800,7 +803,7 @@ function HerbierCategoryCatalogView({
                 onClick={handleLinkClick(pageUrl)}
                 aria-current={isCurrent ? 'page' : undefined}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-bold ${
-                  isCurrent ? 'bg-[#3E4A3D] text-white' : 'bg-[#FAF7F2] text-[#3E4A3D] hover:bg-[#EAE5D9]'
+                  isCurrent ? 'bg-[#0F261E] text-white' : 'bg-[#FAF7F2] text-[#0F261E] hover:bg-[#EAE5D9]'
                 }`}
               >
                 {p}
@@ -816,7 +819,9 @@ function HerbierCategoryCatalogView({
 export default function PublicRecipeCatalog({
   initialPath,
   initialSearch,
+  initialPlantId,
   onNavigate,
+  onAppNavigate,
   lang,
 }: PublicRecipeCatalogProps) {
   const t = translations[lang] || translations.fr;
@@ -855,8 +860,31 @@ export default function PublicRecipeCatalog({
       return <RecipeNotFoundView onGoTo={navigateToPath} />;
     }
 
+    if (catSlug === 'cosmetiques') {
+      return (
+        <CosmeticsContent
+          unlockAll={false}
+          lang={lang}
+          initialPlantId={initialPlantId}
+          onNavigate={(view, param) => {
+            if (view === 'recette-detail' && param) {
+              navigateToPath(param);
+            } else if (onAppNavigate) {
+              onAppNavigate(view, param);
+            } else {
+              const fallbackPath =
+                view === 'huile-infusee'
+                  ? '/huile-infusee/'
+                  : '/cosmetiques-naturels-diy/';
+              navigateToPath(fallbackPath);
+            }
+          }}
+        />
+      );
+    }
+
     const initialCatKey =
-      catSlug === 'culinaires' ? 'culinaire' : catSlug === 'cosmetiques' ? 'cosmetique' : 'parcours-guide';
+      catSlug === 'culinaires' ? 'culinaire' : 'parcours-guide';
 
     return (
       <RecipesContent
@@ -868,11 +896,15 @@ export default function PublicRecipeCatalog({
         pageSize={pageSize}
         onSelectRecipeUrl={(canonicalUrl) => navigateToPath(canonicalUrl)}
         onCategoryChangeUrl={(catId) => {
+          if (catId === 'cosmetique' && onAppNavigate) {
+            onAppNavigate('cosmetiques');
+            return;
+          }
           const nextPath =
             catId === 'culinaire'
               ? '/recettes/culinaires/'
               : catId === 'cosmetique'
-                ? '/recettes/cosmetiques/'
+                ? '/cosmetiques-naturels-diy/'
                 : catId === 'parcours-guide'
                   ? '/recettes/parcours-botaniques/'
                   : '/recettes/';
@@ -902,11 +934,15 @@ export default function PublicRecipeCatalog({
         pageSize={24}
         onSelectRecipeUrl={(canonicalUrl) => navigateToPath(canonicalUrl)}
         onCategoryChangeUrl={(catId) => {
+          if (catId === 'cosmetique' && onAppNavigate) {
+            onAppNavigate('cosmetiques');
+            return;
+          }
           const nextPath =
             catId === 'culinaire'
               ? '/recettes/culinaires/'
               : catId === 'cosmetique'
-                ? '/recettes/cosmetiques/'
+                ? '/cosmetiques-naturels-diy/'
                 : catId === 'parcours-guide'
                   ? '/recettes/parcours-botaniques/'
                   : '/recettes/';

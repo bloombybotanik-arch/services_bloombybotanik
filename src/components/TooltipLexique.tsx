@@ -227,7 +227,7 @@ export const TooltipLexique: React.FC<TooltipLexiqueProps> = ({
           role="dialog"
           aria-modal="false"
           aria-label={`Définition de ${entry.terme}`}
-          className="fixed z-[9999] bg-[#FAF7F2] opacity-100 border border-[#E7DFD3] rounded-2xl shadow-2xl p-4 text-[#1E2E25] text-left animate-in fade-in zoom-in-95 duration-150 block cursor-default font-normal whitespace-normal select-text pointer-events-auto"
+          className="fixed z-[9999] bg-[#FAF7F2] opacity-100 border border-[#E7DFD3] rounded-2xl shadow-2xl p-4 text-[#0F261E] text-left animate-in fade-in zoom-in-95 duration-150 block cursor-default font-normal whitespace-normal select-text pointer-events-auto"
           style={{
             left: `${coords.left}px`,
             ...(coords.top !== undefined ? { top: `${coords.top}px` } : {}),
@@ -266,7 +266,7 @@ export const TooltipLexique: React.FC<TooltipLexiqueProps> = ({
               <span className="text-[10px] font-bold tracking-widest uppercase text-[#E8772E] block mb-0.5">
                 Lexique Botanik
               </span>
-              <span role="heading" aria-level={4} className="text-sm sm:text-base font-extrabold text-[#1E2E25] leading-snug m-0 block">
+              <span role="heading" aria-level={4} className="text-sm sm:text-base font-extrabold text-[#0F261E] leading-snug m-0 block">
                 {entry.terme}
               </span>
             </span>
@@ -274,7 +274,7 @@ export const TooltipLexique: React.FC<TooltipLexiqueProps> = ({
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="text-[#1E2E25]/50 hover:text-[#1E2E25] p-1 rounded-md transition-colors"
+              className="text-[#0F261E]/50 hover:text-[#0F261E] p-1 rounded-md transition-colors"
               aria-label="Fermer la définition"
             >
               <X className="w-3.5 h-3.5" />
@@ -282,7 +282,7 @@ export const TooltipLexique: React.FC<TooltipLexiqueProps> = ({
           </span>
 
           {/* Simple Definition */}
-          <span className="block text-xs sm:text-[13px] text-[#1E2E25] leading-relaxed mt-2.5 mb-2 font-medium">
+          <span className="block text-xs sm:text-[13px] text-[#0F261E] leading-relaxed mt-2.5 mb-2 font-medium">
             {entry.definitionSimple || entry.definitionNovice}
           </span>
 

@@ -108,7 +108,7 @@ export const DifficultyBadge: React.FC<DifficultyBadgeProps> = ({
 
       {/* Technical metrics badges row (Active time, BloomLab duration, Ingredients) */}
       {(showTimes || showIngredients) && (
-        <div className="flex flex-wrap items-center gap-3 text-xs text-[#3E4A3D]/75 font-medium pt-0.5">
+        <div className="flex flex-wrap items-center gap-3 text-xs text-[#0F261E]/75 font-medium pt-0.5">
           {showTimes && (
             <>
               <span className="inline-flex items-center gap-1 bg-[#FAF7F2] px-2 py-0.5 rounded-md border border-[#E7DFD3] text-[11px]">

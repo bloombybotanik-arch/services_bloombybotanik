@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { Search, ChevronDown, ChevronUp, ChefHat, Droplets, Flame, Hexagon, Beaker, Sprout, Star, ChevronRight, Lock, ArrowRight } from 'lucide-react';
 import { wrapTitle } from './lib/textUtils';
 import { getCulinaryDatabase, CulinaryPlantData, ExtractionParams } from "./data/culinaryData";
@@ -25,11 +25,11 @@ const renderExtractionParam = (plantId: string, key: string, param: ExtractionPa
   const { icon, title } = getIconAndTitle();
 
   return (
-    <div key={key} className="bg-[#F9F9F7] p-4 rounded-xl border border-[#3E4A3D]/20 flex flex-col justify-between shadow-xs">
+    <div key={key} className="bg-[#F9F9F7] p-4 rounded-xl border border-[#0F261E]/20 flex flex-col justify-between shadow-xs">
       <div>
         <div className="flex items-center justify-between gap-2 mb-3">
-          <h5 className="font-bold text-[#3E4A3D] flex items-center gap-2">
-            <span className="text-[#3E4A3D]">{icon}</span> {title}
+          <h5 className="font-bold text-[#0F261E] flex items-center gap-2">
+            <span className="text-[#0F261E]">{icon}</span> {title}
           </h5>
           <DifficultyBadge 
             recipeId={`culinaire-${plantId}-${key}`}
@@ -37,15 +37,15 @@ const renderExtractionParam = (plantId: string, key: string, param: ExtractionPa
             fallback={{ category: 'culinaire', ingredientCount: 2, stepsCount: 2 }}
           />
         </div>
-        <div className="grid grid-cols-2 gap-y-2 text-sm text-[#3E4A3D] mb-3">
-          <div><span className="font-semibold text-[#3E4A3D]">{t.params.temp}</span> {param.temp}</div>
-          <div><span className="font-semibold text-[#3E4A3D]">{t.params.time}</span> {param.temps}</div>
-          <div className="col-span-2"><span className="font-semibold text-[#3E4A3D]">{t.params.ratio}</span> {param.ratio}</div>
-          <div className="col-span-2"><span className="font-semibold text-[#3E4A3D]">{t.params.solvent}</span> {param.solvant}</div>
+        <div className="grid grid-cols-2 gap-y-2 text-sm text-[#0F261E] mb-3">
+          <div><span className="font-semibold text-[#0F261E]">{t.params.temp}</span> {param.temp}</div>
+          <div><span className="font-semibold text-[#0F261E]">{t.params.time}</span> {param.temps}</div>
+          <div className="col-span-2"><span className="font-semibold text-[#0F261E]">{t.params.ratio}</span> {param.ratio}</div>
+          <div className="col-span-2"><span className="font-semibold text-[#0F261E]">{t.params.solvent}</span> {param.solvant}</div>
         </div>
       </div>
-      <div className="text-sm border-t border-[#3E4A3D]/20 pt-2 mt-2">
-        <span className="font-semibold text-[#3E4A3D]">{t.params.usage}</span> <span className="text-[#3E4A3D]">{param.usage}</span>
+      <div className="text-sm border-t border-[#0F261E]/20 pt-2 mt-2">
+        <span className="font-semibold text-[#0F261E]">{t.params.usage}</span> <span className="text-[#0F261E]">{param.usage}</span>
       </div>
     </div>
   );
@@ -63,22 +63,22 @@ const CulinaryAccordion: React.FC<{
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="bg-white border border-[#3E4A3D]/20 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow mb-6 relative">
+    <div className="bg-white border border-[#0F261E]/20 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow mb-6 relative">
       {isLocked && (
         <div 
           onClick={onRequirePremium}
           className="absolute inset-0 bg-white/60 backdrop-blur-[2px] z-10 flex items-center justify-between px-6 md:px-8 cursor-pointer group"
         >
           <div className="flex items-center gap-4">
-            <div className="w-10 h-10 bg-[#3E4A3D] rounded-full flex items-center justify-center shadow-lg">
+            <div className="w-10 h-10 bg-[#0F261E] rounded-full flex items-center justify-center shadow-lg">
               <Lock className="w-5 h-5 text-white" />
             </div>
             <div>
-              <p className="text-sm font-bold text-[#3E4A3D]">{t.premium_badge}</p>
-              <p className="text-[10px] text-[#3E4A3D]/80 uppercase tracking-widest font-black">{t.unlock_label}</p>
+              <p className="text-sm font-bold text-[#0F261E]">{t.premium_badge}</p>
+              <p className="text-[10px] text-[#0F261E]/80 uppercase tracking-widest font-black">{t.unlock_label}</p>
             </div>
           </div>
-          <ChevronRight className="w-5 h-5 text-[#3E4A3D]/40 group-hover:text-botanik-orange group-hover:translate-x-1 transition-all" />
+          <ChevronRight className="w-5 h-5 text-[#0F261E]/40 group-hover:text-botanik-orange group-hover:translate-x-1 transition-all" />
         </div>
       )}
       {/* Header (Always visible) */}
@@ -89,9 +89,9 @@ const CulinaryAccordion: React.FC<{
         >
           <div className="flex-1">
             <div className="flex flex-col md:flex-row md:items-center gap-1 md:gap-3 mb-2">
-              <h3 className="text-xl md:text-2xl font-extrabold text-[#3E4A3D] group-hover:text-botanik-orange transition-colors leading-tight">{wrapTitle(plant.nom_commun)}</h3>
+              <h3 className="text-xl md:text-2xl font-extrabold text-[#0F261E] group-hover:text-botanik-orange transition-colors leading-tight">{wrapTitle(plant.nom_commun)}</h3>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-block w-fit px-2 py-0.5 md:px-3 md:py-1 bg-[#3E4A3D]/5 text-[#3E4A3D] group-hover:bg-botanik-orange/10 group-hover:text-botanik-orange text-[9px] md:text-xs font-bold uppercase tracking-wider rounded-full border border-[#3E4A3D]/20 group-hover:border-botanik-orange/20 transition-colors">
+                <span className="inline-block w-fit px-2 py-0.5 md:px-3 md:py-1 bg-[#0F261E]/5 text-[#0F261E] group-hover:bg-botanik-orange/10 group-hover:text-botanik-orange text-[9px] md:text-xs font-bold uppercase tracking-wider rounded-full border border-[#0F261E]/20 group-hover:border-botanik-orange/20 transition-colors">
                   {t.profile_label}
                 </span>
                 <DifficultyBadge 
@@ -101,9 +101,9 @@ const CulinaryAccordion: React.FC<{
                 />
               </div>
             </div>
-            <p className="text-[#3E4A3D] text-sm font-medium leading-normal w-full">{plant.profil_aromatique}</p>
+            <p className="text-[#0F261E] text-sm font-medium leading-normal w-full">{plant.profil_aromatique}</p>
           </div>
-          <div className="flex-shrink-0 w-8 h-8 md:w-10 md:h-10 rounded-full bg-white border border-[#3E4A3D]/20 flex items-center justify-center text-[#3E4A3D] group-hover:text-botanik-orange group-hover:border-botanik-orange/20 transition-colors ml-3">
+          <div className="flex-shrink-0 w-8 h-8 md:w-10 md:h-10 rounded-full bg-white border border-[#0F261E]/20 flex items-center justify-center text-[#0F261E] group-hover:text-botanik-orange group-hover:border-botanik-orange/20 transition-colors ml-3">
             {isOpen ? <ChevronUp className="w-4 h-4 md:w-5 md:h-5" /> : <ChevronDown className="w-4 h-4 md:w-5 md:h-5" />}
           </div>
         </button>
@@ -113,7 +113,7 @@ const CulinaryAccordion: React.FC<{
               e.stopPropagation();
               onToggleFavorite?.();
             }}
-            className={`p-3 rounded-full transition-colors ${isFavorite ? 'text-botanik-orange bg-botanik-orange/10' : 'text-[#3E4A3D]/30 hover:text-botanik-orange hover:bg-botanik-orange/5'}`}
+            className={`p-3 rounded-full transition-colors ${isFavorite ? 'text-botanik-orange bg-botanik-orange/10' : 'text-[#0F261E]/30 hover:text-botanik-orange hover:bg-botanik-orange/5'}`}
           >
             <Star className={`w-5 h-5 ${isFavorite ? 'fill-botanik-orange' : ''}`} />
           </button>
@@ -122,7 +122,7 @@ const CulinaryAccordion: React.FC<{
 
       {/* Expanded Content */}
       {isOpen && (
-        <div className="px-6 md:px-8 pb-8 pt-4 border-t border-[#3E4A3D]/20 bg-white space-y-8">
+        <div className="px-6 md:px-8 pb-8 pt-4 border-t border-[#0F261E]/20 bg-white space-y-8">
           {/* Bloc Avant de commencer (Pré-requis techniques culinaires) */}
           <BeforeYouStartBlock 
             recipeId={`culinaire-${plant.plant_id}-huile_finition`}
@@ -175,8 +175,8 @@ const CulinaryAccordion: React.FC<{
           />
           
           <div>
-            <h4 className="text-sm font-bold uppercase tracking-widest text-[#3E4A3D] mb-4 flex items-center gap-2">
-              <ChefHat className="w-4 h-4 text-[#3E4A3D]" /> {t.extraction_title}
+            <h4 className="text-sm font-bold uppercase tracking-widest text-[#0F261E] mb-4 flex items-center gap-2">
+              <ChefHat className="w-4 h-4 text-[#0F261E]" /> {t.extraction_title}
             </h4>
             <div className="grid md:grid-cols-2 gap-4">
               {Object.entries(plant.parametres_bloomlab).map(([key, param]) => 
@@ -187,15 +187,15 @@ const CulinaryAccordion: React.FC<{
 
           <div className="grid md:grid-cols-2 gap-8 mb-8">
             <div>
-              <h4 className="text-sm font-bold uppercase tracking-widest text-[#3E4A3D] mb-4">
+              <h4 className="text-sm font-bold uppercase tracking-widest text-[#0F261E] mb-4">
                 {t.synergies_title}
               </h4>
-              <ul className="space-y-3 text-sm text-[#3E4A3D]">
+              <ul className="space-y-3 text-sm text-[#0F261E]">
                 <li>
-                  <span className="font-semibold text-[#3E4A3D] block mb-1">{t.associations_label}</span> 
+                  <span className="font-semibold text-[#0F261E] block mb-1">{t.associations_label}</span> 
                   <div className="flex flex-wrap gap-2">
                     {plant.synergies_aliments.map((aliment, i) => (
-                      <span key={i} className="px-2 py-1 bg-[#3E4A3D]/5 text-[#3E4A3D] rounded-md text-xs font-semibold border border-[#3E4A3D]/20">
+                      <span key={i} className="px-2 py-1 bg-[#0F261E]/5 text-[#0F261E] rounded-md text-xs font-semibold border border-[#0F261E]/20">
                         {aliment}
                       </span>
                     ))}
@@ -204,11 +204,11 @@ const CulinaryAccordion: React.FC<{
               </ul>
             </div>
             <div>
-              <div className="bg-[#3E4A3D]/5 p-5 rounded-xl border border-[#3E4A3D]/20 h-full flex flex-col justify-center shadow-xs">
-                <h4 className="text-sm font-bold uppercase tracking-widest text-[#3E4A3D] mb-2 flex items-center gap-2">
-                  <ChefHat className="w-4 h-4 text-[#3E4A3D]" /> {t.chef_tip}
+              <div className="bg-[#0F261E]/5 p-5 rounded-xl border border-[#0F261E]/20 h-full flex flex-col justify-center shadow-xs">
+                <h4 className="text-sm font-bold uppercase tracking-widest text-[#0F261E] mb-2 flex items-center gap-2">
+                  <ChefHat className="w-4 h-4 text-[#0F261E]" /> {t.chef_tip}
                 </h4>
-                <p className="text-sm text-[#3E4A3D] italic leading-relaxed">
+                <p className="text-sm text-[#0F261E] italic leading-relaxed">
                   "{plant.astuce_chef_bloom}"
                 </p>
               </div>
@@ -243,6 +243,37 @@ export default function CulinarySection({
   const culinaryDatabase = useMemo(() => getCulinaryDatabase(lang), [lang]);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeSearch, setActiveSearch] = useState("");
+  const headerGalleryRef = useRef<HTMLDivElement>(null);
+
+  const elixirGalleryImages = [
+    {
+      src: '/images/1_Elixir%20Beaute%CC%81.jpeg',
+      alt: lang === 'de' ? 'Elixir de Beauté — Zutaten (Schritt 1)' : lang === 'en' ? 'Elixir de Beauté — Ingredients (Step 1)' : 'Recette Élixir de Beauté — Ingrédients (Étape 1)',
+    },
+    {
+      src: '/images/2_Elixir%20Beaute%CC%81.jpeg',
+      alt: lang === 'de' ? 'Elixir de Beauté — Vorbereitung in BloomLab (Schritt 2)' : lang === 'en' ? 'Elixir de Beauté — Load BloomLab (Step 2)' : 'Élixir de Beauté — Préparez et chargez la machine (Étape 2)',
+    },
+    {
+      src: '/images/3_Elixir%20Beaute%CC%81.jpeg',
+      alt: lang === 'de' ? 'Elixir de Beauté — Parameter (Schritt 3)' : lang === 'en' ? 'Elixir de Beauté — Settings (Step 3)' : 'Élixir de Beauté — Réglez les paramètres (Étape 3)',
+    },
+    {
+      src: '/images/4a_Elixir%20Beaute%CC%81.jpeg',
+      alt: lang === 'de' ? 'Elixir de Beauté — Ergebnis (Schritt 4)' : lang === 'en' ? 'Elixir de Beauté — Ready to enjoy (Step 4)' : 'Élixir de Beauté — Extraction révélée (Étape 4)',
+    },
+  ];
+
+  const handleScrollHeaderGallery = () => {
+    const el = headerGalleryRef.current;
+    if (!el) return;
+    const step = Math.round(el.clientWidth * 0.78);
+    if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 16) {
+      el.scrollTo({ left: 0, behavior: 'smooth' });
+    } else {
+      el.scrollBy({ left: step, behavior: 'smooth' });
+    }
+  };
 
   // Handle initial plant selection
   useEffect(() => {
@@ -281,30 +312,74 @@ export default function CulinarySection({
         title={lang === 'fr' ? "Gastronomie Botanique : Huiles Parfumées & Infusions Culinaires" : lang === 'de' ? "Botanische Gastronomie: Aromatisierte Öle & Kulinarische Auszüge" : "Botanical Gastronomy: Aromatic Oils & Culinary Infusions"}
         subtitle="Révéler les arômes et les bienfaits par le Totum culinaire"
         context="Vous êtes dans l'espace culinaire de Bloom by BotaniK. De la simple infusion d'herbes aux bouillons médicinaux complexes, apprenez à utiliser la BloomLab pour extraire le meilleur des plantes, en respectant la progression logique de nos protocoles : du plus accessible au plus technique."
+        belowContext={
+          <div className="relative w-full">
+            <div
+              ref={headerGalleryRef}
+              className="flex md:grid md:grid-cols-4 gap-3 sm:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-2 md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {elixirGalleryImages.map((img, idx) => (
+                <div
+                  key={img.src}
+                  className="w-[72vw] sm:w-[46vw] md:w-auto shrink-0 snap-center rounded-2xl overflow-hidden border border-white/15 bg-white/5 shadow-md"
+                >
+                  <img
+                    src={img.src}
+                    alt={img.alt}
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    className="w-full aspect-[9/16] object-cover object-center block"
+                  />
+                </div>
+              ))}
+            </div>
+
+            <div className="md:hidden mt-3 flex items-center justify-end">
+              <button
+                type="button"
+                onClick={handleScrollHeaderGallery}
+                aria-label={lang === 'de' ? 'Bilder horizontal scrollen' : lang === 'en' ? 'Scroll images horizontally' : 'Faire défiler les images'}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-semibold transition-colors cursor-pointer"
+              >
+                <span>{lang === 'de' ? 'Weiter wischen' : lang === 'en' ? 'Swipe' : 'Faire défiler'}</span>
+                <ArrowRight className="w-4 h-4 text-[#E8772E]" aria-hidden="true" />
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleScrollHeaderGallery}
+              aria-label={lang === 'de' ? 'Nächstes Bild' : lang === 'en' ? 'Next image' : 'Image suivante'}
+              className="md:hidden absolute right-2 top-1/2 -translate-y-8 z-20 w-10 h-10 rounded-full bg-[#0F261E]/85 border border-white/30 text-white flex items-center justify-center shadow-lg backdrop-blur-xs cursor-pointer"
+            >
+              <ChevronRight className="w-5 h-5" aria-hidden="true" />
+            </button>
+          </div>
+        }
       />
 
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 lg:py-16 animate-in fade-in duration-700">
       
       {/* Header */}
       <header className="mb-16">
-        <div className="flex gap-4 text-sm font-semibold text-[#3E4A3D] mb-6 uppercase tracking-widest flex-wrap">
+        <div className="flex gap-4 text-sm font-semibold text-[#0F261E] mb-6 uppercase tracking-widest flex-wrap">
           <span>{t.header.badge}</span>
           <span>•</span>
           <span>{t.header.badge_alt}</span>
         </div>
-        <h2 className="leading-[1.1] tracking-tight text-[#3E4A3D] mb-8">
-          <span className="block text-3xl md:text-5xl font-extrabold mb-2 text-[#3E4A3D]">
+        <h2 className="leading-[1.1] tracking-tight text-[#0F261E] mb-8">
+          <span className="block text-3xl md:text-5xl font-extrabold mb-2 text-[#0F261E]">
             {lang === 'fr'
               ? "Gastronomie Botanique — Extractions Culinaires & Bouillons"
               : lang === 'de'
               ? "Botanische Gastronomie — Kulinarische Auszüge & Brühen"
               : "Botanical Gastronomy — Culinary Extractions & Broths"}
           </span>
-          <span className="block text-2xl md:text-4xl text-[#3E4A3D] font-bold">
+          <span className="block text-2xl md:text-4xl text-[#0F261E] font-bold">
             {wrapTitle(t.header.subtitle)}
           </span>
         </h2>
-        <div className="text-base md:text-lg text-[#3E4A3D] w-full leading-relaxed space-y-4">
+        <div className="text-base md:text-lg text-[#0F261E] w-full leading-relaxed space-y-4">
           {t.header.description.split('\n\n').map((paragraph, idx) => (
             <p key={idx}>{paragraph}</p>
           ))}
@@ -312,21 +387,21 @@ export default function CulinarySection({
 
         {/* SEO Pillars H2 */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-          <div className="bg-white p-6 rounded-2xl md:rounded-3xl border border-[#3E4A3D]/20 shadow-sm space-y-2">
-            <h2 className="text-lg md:text-xl font-extrabold text-[#3E4A3D] flex items-center gap-2">
+          <div className="bg-white p-6 rounded-2xl md:rounded-3xl border border-[#0F261E]/20 shadow-sm space-y-2">
+            <h2 className="text-lg md:text-xl font-extrabold text-[#0F261E] flex items-center gap-2">
               <ChefHat className="w-5 h-5 text-[#C8AB8A]" />
               {lang === 'fr' ? "Bouillons de Plantes Médicinales" : "Medicinal Plant Broths"}
             </h2>
-            <p className="text-xs sm:text-sm text-[#3E4A3D] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#0F261E] leading-relaxed">
               Infusion longue et maîtrisée de racines (gingembre, curcuma, bardane) et de feuilles aromatiques pour extraire minéraux biodisponibles et molécules umami thérapeutiques sans ébullition destructrice.
             </p>
           </div>
-          <div className="bg-white p-6 rounded-2xl md:rounded-3xl border border-[#3E4A3D]/20 shadow-sm space-y-2">
-            <h2 className="text-lg md:text-xl font-extrabold text-[#3E4A3D] flex items-center gap-2">
+          <div className="bg-white p-6 rounded-2xl md:rounded-3xl border border-[#0F261E]/20 shadow-sm space-y-2">
+            <h2 className="text-lg md:text-xl font-extrabold text-[#0F261E] flex items-center gap-2">
               <Droplets className="w-5 h-5 text-[#C8AB8A]" />
               {lang === 'fr' ? "Huiles Aromatisées Maison" : "Homemade Aromatic Oils"}
             </h2>
-            <p className="text-xs sm:text-sm text-[#3E4A3D] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#0F261E] leading-relaxed">
               Extraction thermo-cinétique en milieu clos dans l'huile d'olive vierge ou le ghee. Les composés lipophiles (romarin, piment, ail sauvage, laurier) infusent en 45 minutes à 50°C sans friture.
             </p>
           </div>
@@ -334,7 +409,7 @@ export default function CulinarySection({
 
         {/* Deux images réelles produit & préparation indexables (RÈGLE V1) */}
         <div className="grid sm:grid-cols-2 gap-6 mt-8">
-          <div className="rounded-2xl sm:rounded-3xl overflow-hidden border border-[#3E4A3D]/20 bg-white shadow-sm flex flex-col">
+          <div className="rounded-2xl sm:rounded-3xl overflow-hidden border border-[#0F261E]/20 bg-white shadow-sm flex flex-col">
             <div className="relative aspect-[16/10] overflow-hidden bg-[#FAF7F2]">
               <img
                 src="/images/BloomLab_Labo.jpeg"
@@ -346,13 +421,13 @@ export default function CulinarySection({
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="p-3 bg-[#FAF7F2] border-t border-[#3E4A3D]/15 flex items-center justify-between text-xs text-[#3E4A3D]">
-              <span className="font-bold text-[#3E4A3D]">{lang === 'fr' ? "BloomLab® en atelier culinaire" : "BloomLab® in culinary workshop"}</span>
+            <div className="p-3 bg-[#FAF7F2] border-t border-[#0F261E]/15 flex items-center justify-between text-xs text-[#0F261E]">
+              <span className="font-bold text-[#0F261E]">{lang === 'fr' ? "BloomLab® en atelier culinaire" : "BloomLab® in culinary workshop"}</span>
               <span className="text-[10px] text-[#C8AB8A] font-bold uppercase">Extraction Douce</span>
             </div>
           </div>
 
-          <div className="rounded-2xl sm:rounded-3xl overflow-hidden border border-[#3E4A3D]/20 bg-white shadow-sm flex flex-col">
+          <div className="rounded-2xl sm:rounded-3xl overflow-hidden border border-[#0F261E]/20 bg-white shadow-sm flex flex-col">
             <div className="relative aspect-[16/10] overflow-hidden bg-[#FAF7F2]">
               <img
                 src="/assets/images/BloomLab_rosemary_infusion.png"
@@ -364,9 +439,9 @@ export default function CulinarySection({
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="p-3 bg-[#FAF7F2] border-t border-[#3E4A3D]/15 flex items-center justify-between text-xs text-[#3E4A3D]">
-              <span className="font-bold text-[#3E4A3D]">{lang === 'fr' ? "Exemple : Huile infusée au romarin" : "Example: Rosemary infused oil"}</span>
-              <span className="text-[10px] text-[#3E4A3D] font-bold uppercase">Préparation Maison</span>
+            <div className="p-3 bg-[#FAF7F2] border-t border-[#0F261E]/15 flex items-center justify-between text-xs text-[#0F261E]">
+              <span className="font-bold text-[#0F261E]">{lang === 'fr' ? "Exemple : Huile infusée au romarin" : "Example: Rosemary infused oil"}</span>
+              <span className="text-[10px] text-[#0F261E] font-bold uppercase">Préparation Maison</span>
             </div>
           </div>
         </div>
@@ -404,14 +479,14 @@ export default function CulinarySection({
                   ? "Schneepilz-Schönheitssuppe (Tremella)"
                   : "Soupe de Beauté au Champignon des Neiges (Tremella)"}
               </h2>
-              <p className="text-sm sm:text-base text-[#3E4A3D] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#0F261E] leading-relaxed">
                 {lang === 'en'
                   ? "Discover our sequenced two-stage protocol (80 °C then 70 °C) to extract Tremella polysaccharides, choose between Pear (Yin) or Apple (Digestion), and customize with Longan or Lotus Seeds."
                   : lang === 'de'
                   ? "Entdecken Sie unser zweistufiges Extraktionsprotokoll (80 °C, danach 70 °C) für Tremella-Polysaccharide – inklusive Birne vs. Apfel sowie Longan- und Lotussamen-Varianten."
                   : "Découvrez notre protocole séquencé en 2 paliers thermiques (80 °C puis 70 °C) pour extraire les polysaccharides du Tremella, choisir entre Poire (Yin) ou Pomme (Digestion) et explorer les options Longan et Graines de Lotus."}
               </p>
-              <p className="text-xs font-semibold text-[#3E4A3D]/80 tabular-nums">
+              <p className="text-xs font-semibold text-[#0F261E]/80 tabular-nums">
                 {lang === 'en'
                   ? "800 ml · 4 h soaking · 45 min at 80 °C + 15 min at 70 °C"
                   : lang === 'de'
@@ -446,17 +521,17 @@ export default function CulinarySection({
 
       <form onSubmit={handleSearch} className="relative mb-8 md:mb-16">
         <div className="relative flex items-center w-full">
-          <Search className="absolute left-4 md:left-6 w-4 h-4 md:w-6 md:h-6 text-[#3E4A3D]/50 top-1/2 -translate-y-1/2" />
+          <Search className="absolute left-4 md:left-6 w-4 h-4 md:w-6 md:h-6 text-[#0F261E]/50 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder={t.search.placeholder}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-12 md:pl-16 pr-24 md:pr-32 py-3 md:py-5 bg-white border-2 border-[#3E4A3D]/20 rounded-full text-sm md:text-lg text-[#3E4A3D] font-medium placeholder:text-[#3E4A3D]/40 focus:outline-none focus:border-[#3E4A3D]/60 focus:shadow-lg transition-all shadow-sm"
+            className="w-full pl-12 md:pl-16 pr-24 md:pr-32 py-3 md:py-5 bg-white border-2 border-[#0F261E]/20 rounded-full text-sm md:text-lg text-[#0F261E] font-medium placeholder:text-[#0F261E]/40 focus:outline-none focus:border-[#0F261E]/60 focus:shadow-lg transition-all shadow-sm"
           />
           <button 
             type="submit"
-            className="absolute right-2 md:right-3 top-1.5 md:top-2 bottom-1.5 md:bottom-2 px-4 md:px-6 bg-[#3E4A3D] hover:bg-[#C8AB8A] active:bg-[#C8AB8A] text-[#0F261E] rounded-full font-bold uppercase tracking-widest text-[10px] md:text-xs transition-colors cursor-pointer"
+            className="absolute right-2 md:right-3 top-1.5 md:top-2 bottom-1.5 md:bottom-2 px-4 md:px-6 bg-[#0F261E] hover:bg-[#C8AB8A] active:bg-[#C8AB8A] text-[#0F261E] rounded-full font-bold uppercase tracking-widest text-[10px] md:text-xs transition-colors cursor-pointer"
           >
             {t.search.button}
           </button>
@@ -465,10 +540,10 @@ export default function CulinarySection({
 
       <div>
         <div className="flex justify-between items-center mb-6">
-          <h2 className="text-sm font-bold uppercase tracking-widest text-[#3E4A3D]">
+          <h2 className="text-sm font-bold uppercase tracking-widest text-[#0F261E]">
             {activeSearch ? `${t.search.results_for} "${activeSearch}"` : t.search.all_profiles}
           </h2>
-          <span className="text-sm font-semibold text-[#3E4A3D]/70">{filteredPlants.length} {t.search.count_label}</span>
+          <span className="text-sm font-semibold text-[#0F261E]/70">{filteredPlants.length} {t.search.count_label}</span>
         </div>
 
         {filteredPlants.length > 0 ? (
@@ -490,10 +565,10 @@ export default function CulinarySection({
             })}
           </div>
         ) : (
-          <div className="bg-white p-12 rounded-2xl border border-[#3E4A3D]/20 text-center shadow-sm">
-            <ChefHat className="w-12 h-12 text-[#3E4A3D]/30 mx-auto mb-4" />
-            <h3 className="text-xl font-bold text-[#3E4A3D] mb-2">{t.search.no_results}</h3>
-            <p className="text-[#3E4A3D]/80">{t.search.no_results_desc}</p>
+          <div className="bg-white p-12 rounded-2xl border border-[#0F261E]/20 text-center shadow-sm">
+            <ChefHat className="w-12 h-12 text-[#0F261E]/30 mx-auto mb-4" />
+            <h3 className="text-xl font-bold text-[#0F261E] mb-2">{t.search.no_results}</h3>
+            <p className="text-[#0F261E]/80">{t.search.no_results_desc}</p>
           </div>
         )}
       </div>

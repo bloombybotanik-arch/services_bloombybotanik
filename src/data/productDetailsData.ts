@@ -1,4 +1,5 @@
 import { Language } from '../translations';
+import { getBloomLabSoloPrice } from '../config/christmasOffer';
 import { Thermometer, Timer, RefreshCw, FlaskConical, Leaf, ShieldCheck, Info, Award, ShoppingBag, ChefHat, Check, ArrowRight } from 'lucide-react';
 // import bloomLabImg from '../assets/images/bloomlab_main_1784887530345.jpeg';
 // import duoArgilesImg from '../assets/images/product_duo_argiles.jpg';
@@ -52,7 +53,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
 
   const sheets: Record<string, any> = {
     'bloomlab': (() => {
-      const bloomLabPrice = 229.00;
+      const bloomLabPrice = getBloomLabSoloPrice();
       
       return {
         name: "BloomLab®",
@@ -116,27 +117,27 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
             <h3 class="text-2xl font-bold text-botanik-green mb-6">Un cycle guidé en 6 étapes</h3>
             <div class="space-y-4 mb-12">
               <div class="flex items-center gap-4 p-4 bg-[#1B3022]/5 rounded-xl">
-                <span class="w-8 h-8 bg-[#3E4A3D] text-white rounded-full flex items-center justify-center font-bold shadow-sm" style="background-color: #3E4A3D; color: #ffffff;">1</span>
+                <span class="w-8 h-8 bg-[#0F261E] text-white rounded-full flex items-center justify-center font-bold shadow-sm" style="background-color: #0F261E; color: #ffffff;">1</span>
                 <span>Préparation de la plante</span>
               </div>
               <div class="flex items-center gap-4 p-4 bg-[#1B3022]/5 rounded-xl">
-                <span class="w-8 h-8 bg-[#3E4A3D] text-white rounded-full flex items-center justify-center font-bold shadow-sm" style="background-color: #3E4A3D; color: #ffffff;">2</span>
+                <span class="w-8 h-8 bg-[#0F261E] text-white rounded-full flex items-center justify-center font-bold shadow-sm" style="background-color: #0F261E; color: #ffffff;">2</span>
                 <span>Infusion dynamique par agitation</span>
               </div>
               <div class="flex items-center gap-4 p-4 bg-[#1B3022]/5 rounded-xl">
-                <span class="w-8 h-8 bg-[#3E4A3D] text-white rounded-full flex items-center justify-center font-bold shadow-sm" style="background-color: #3E4A3D; color: #ffffff;">3</span>
+                <span class="w-8 h-8 bg-[#0F261E] text-white rounded-full flex items-center justify-center font-bold shadow-sm" style="background-color: #0F261E; color: #ffffff;">3</span>
                 <span>Régulation thermique contrôlée (spécification fabricant)</span>
               </div>
               <div class="flex items-center gap-4 p-4 bg-[#1B3022]/5 rounded-xl">
-                <span class="w-8 h-8 bg-[#3E4A3D] text-white rounded-full flex items-center justify-center font-bold shadow-sm" style="background-color: #3E4A3D; color: #ffffff;">4</span>
+                <span class="w-8 h-8 bg-[#0F261E] text-white rounded-full flex items-center justify-center font-bold shadow-sm" style="background-color: #0F261E; color: #ffffff;">4</span>
                 <span>Liaison homogène plante / solvant</span>
               </div>
               <div class="flex items-center gap-4 p-4 bg-[#1B3022]/5 rounded-xl">
-                <span class="w-8 h-8 bg-[#3E4A3D] text-white rounded-full flex items-center justify-center font-bold shadow-sm" style="background-color: #3E4A3D; color: #ffffff;">5</span>
+                <span class="w-8 h-8 bg-[#0F261E] text-white rounded-full flex items-center justify-center font-bold shadow-sm" style="background-color: #0F261E; color: #ffffff;">5</span>
                 <span>Filtration nette pour un extrait limpide</span>
               </div>
               <div class="flex items-center gap-4 p-4 bg-[#1B3022]/5 rounded-xl">
-                <span class="w-8 h-8 bg-[#3E4A3D] text-white rounded-full flex items-center justify-center font-bold shadow-sm" style="background-color: #3E4A3D; color: #ffffff;">6</span>
+                <span class="w-8 h-8 bg-[#0F261E] text-white rounded-full flex items-center justify-center font-bold shadow-sm" style="background-color: #0F261E; color: #ffffff;">6</span>
                 <span>Cycle de nettoyage automatique</span>
               </div>
             </div>
@@ -175,7 +176,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
               </ul>
             </div>
 
-            <div class="bg-[#3E4A3D] text-white p-6 md:p-10 rounded-[32px] shadow-lg" style="background-color: #3E4A3D; color: #ffffff;">
+            <div class="bg-[#0F261E] text-white p-6 md:p-10 rounded-[32px] shadow-lg" style="background-color: #0F261E; color: #ffffff;">
               <h3 class="text-xl font-bold mb-8 text-white">Spécifications techniques</h3>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-white/80">
                 <div class="flex items-center gap-4 p-4 bg-white/5 rounded-2xl border border-white/10">
@@ -242,7 +243,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
               </ul>
             </div>
 
-            <div class="bg-[#3E4A3D] text-white p-6 md:p-10 rounded-[32px] shadow-lg" style="background-color: #3E4A3D; color: #ffffff;">
+            <div class="bg-[#0F261E] text-white p-6 md:p-10 rounded-[32px] shadow-lg" style="background-color: #0F261E; color: #ffffff;">
               <h3 class="text-xl font-bold mb-6 text-white">${isDE ? "Technische Spezifikationen" : "Technical Specifications"}</h3>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-white/85 text-sm">
                 <div class="p-3.5 bg-white/5 rounded-2xl border border-white/10">${isDE ? "Edelstahlkammer SU304 (1,2 L)" : "Food-grade SU304 steel tank (1.2 L)"}</div>
@@ -321,7 +322,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
     'pack-signature': {
       name: isFR ? "PACK SIGNATURE — BloomLab® + Herbier Complet + Bibliothèque numérique incluse" : isDE ? "SIGNATURE-PAKET — BloomLab® + Vollständiges Herbarium + Digitale Bibliothek inklusive" : "SIGNATURE PACK — BloomLab® + Complete Herbarium + Digital Library Included",
       subtitle: isFR ? "LE PLUS POPULAIRE — L'AUTONOMIE BOTANIQUE TOTALE" : isDE ? "AM BELIEBTESTEN — VOLLE BOTANISCHE AUTONOMIE" : "MOST POPULAR — TOTAL BOTANICAL AUTONOMY",
-      price: 289.00,
+      price: 269.00,
       images: ["/img/produit/pack-signature-1200x1200.jpg", bloomLabImg, trioPouchesImg, duoArgilesImg, seveFondamentaleImg, nuitProfondeImg],
       description: isFR 
         ? "Machine BloomLab® Inox 304, Kit accessoires apothicaire, L'Herbier Complet (4 mélanges), Duo Argiles (Zéolithe-Bentonite) et accès complet à la Bibliothèque numérique & 100 recettes inclus."
@@ -330,7 +331,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
         : "BloomLab® 304 Steel Machine, Apothecary Kit, Complete Herbarium (4 blends), Clay Duo (Zeolite-Bentonite), and full access to the Digital Library & 100 recipes included.",
       fullDescription: isFR ? `
         <div class="prose prose-botanik max-w-none">
-          <div class="bg-[#3E4A3D] text-white p-8 rounded-[40px] mb-12 shadow-lg" style="background-color: #3E4A3D; color: #ffffff;">
+          <div class="bg-[#0F261E] text-white p-8 rounded-[40px] mb-12 shadow-lg" style="background-color: #0F261E; color: #ffffff;">
             <h2 class="text-3xl font-bold text-white mb-4 text-center">DÉCOUVREZ NOS KITS</h2>
             <p class="text-xl font-medium text-white/90 text-center">Nouvelle Collection 2026</p>
           </div>
@@ -479,7 +480,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
         </div>
         ` : `
         <div class="prose prose-botanik max-w-none space-y-6">
-          <div class="bg-[#3E4A3D] text-white p-8 rounded-[32px] shadow-lg" style="background-color: #3E4A3D; color: #ffffff;">
+          <div class="bg-[#0F261E] text-white p-8 rounded-[32px] shadow-lg" style="background-color: #0F261E; color: #ffffff;">
             <h2 class="text-2xl font-bold text-white mb-2 text-center">${isDE ? "SIGNATURE-PAKET 2026" : "2026 SIGNATURE PACK"}</h2>
             <p class="text-base text-white/90 text-center">${isDE ? "BloomLab® + Vollständiges Herbarium + Erden-Duo + Digitale Bibliothek & 100 Rezepte inklusive" : "BloomLab® + Complete Herbarium + Clay Duo + Digital Library & 100 Recipes Included"}</p>
           </div>
@@ -569,7 +570,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
             </ul>
           </div>
 
-          <div class="bg-[#3E4A3D] text-white p-10 rounded-[40px] mb-12 shadow-lg" style="background-color: #3E4A3D; color: #ffffff;">
+          <div class="bg-[#0F261E] text-white p-10 rounded-[40px] mb-12 shadow-lg" style="background-color: #0F261E; color: #ffffff;">
             <h4 class="font-bold mb-6 text-white text-xl">Usage du Concentré "SÈVE FONDAMENTALE"</h4>
             <div class="grid md:grid-cols-2 gap-8">
               <div>
@@ -695,7 +696,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
             </ul>
           </div>
 
-          <div class="bg-[#3E4A3D] text-white p-10 rounded-[40px] mb-12 shadow-lg" style="background-color: #3E4A3D; color: #ffffff;">
+          <div class="bg-[#0F261E] text-white p-10 rounded-[40px] mb-12 shadow-lg" style="background-color: #0F261E; color: #ffffff;">
             <h4 class="font-bold mb-6 text-white text-xl">Usage de l'Infusion "Douceur du Soir"</h4>
             <div class="grid md:grid-cols-2 gap-8">
               <div>
@@ -818,7 +819,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
             </ul>
           </div>
 
-          <div class="bg-[#3E4A3D] text-white p-10 rounded-[40px] mb-12 shadow-lg" style="background-color: #3E4A3D; color: #ffffff;">
+          <div class="bg-[#0F261E] text-white p-10 rounded-[40px] mb-12 shadow-lg" style="background-color: #0F261E; color: #ffffff;">
             <h4 class="font-bold mb-6 text-white text-xl">Usage de l'Infusion "Fraîcheur & Légèreté"</h4>
             <div class="grid md:grid-cols-2 gap-8">
               <div>
@@ -941,7 +942,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
             </ul>
           </div>
 
-          <div class="bg-[#3E4A3D] text-white p-10 rounded-[40px] mb-12 shadow-lg" style="background-color: #3E4A3D; color: #ffffff;">
+          <div class="bg-[#0F261E] text-white p-10 rounded-[40px] mb-12 shadow-lg" style="background-color: #0F261E; color: #ffffff;">
             <h4 class="font-bold mb-6 text-white text-xl">Usage de l'Infusion "Souplesse & Détente"</h4>
             <div class="grid md:grid-cols-2 gap-8">
               <div>
@@ -1068,7 +1069,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
             </ul>
           </div>
 
-          <div class="bg-[#3E4A3D] text-white p-10 rounded-[40px] mb-12 shadow-lg" style="background-color: #3E4A3D; color: #ffffff;">
+          <div class="bg-[#0F261E] text-white p-10 rounded-[40px] mb-12 shadow-lg" style="background-color: #0F261E; color: #ffffff;">
             <h4 class="font-bold mb-6 text-white text-xl">Usage de l'Infusion "Épicée d'Hiver"</h4>
             <div class="grid md:grid-cols-2 gap-8">
               <div>
@@ -1136,14 +1137,14 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
       fullDescription: isFR ? `
         <div class="prose prose-botanik max-w-none space-y-8">
           <div class="bg-[#FAF8F5] p-6 sm:p-8 rounded-3xl border border-[#1B3022]/10 text-center">
-            <h3 class="text-xl sm:text-2xl font-bold text-[#3E4A3D] mb-2.5">Minéralogie & Structure Microporeuse</h3>
+            <h3 class="text-xl sm:text-2xl font-bold text-[#0F261E] mb-2.5">Minéralogie & Structure Microporeuse</h3>
             <p class="text-xs sm:text-sm leading-relaxed text-[#1B3022]/75 max-w-xl mx-auto">
               Le Duo Argiles associe deux minéraux volcaniques bruts finement broyés, dans le cadre d'une démarche éducative et hygiéniste non médicale.
             </p>
           </div>
 
           <div>
-            <h3 class="text-lg sm:text-xl font-bold text-[#3E4A3D] mb-2.5">Caractéristiques Physico-Chimiques & Granulométrie</h3>
+            <h3 class="text-lg sm:text-xl font-bold text-[#0F261E] mb-2.5">Caractéristiques Physico-Chimiques & Granulométrie</h3>
             <p class="text-xs sm:text-sm text-[#1B3022]/75 leading-relaxed mb-6">
               Le broyage micronisé à <strong>6 microns</strong> augmente la surface spécifique d'échange physique et favorise une mise en suspension homogène dans l'eau tempérée.
             </p>
@@ -1151,13 +1152,13 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
 
           <div class="grid sm:grid-cols-2 gap-4 sm:gap-6">
             <div class="bg-white border border-[#1B3022]/10 p-5 sm:p-6 rounded-2xl shadow-xs">
-              <h4 class="font-bold text-[#3E4A3D] text-sm sm:text-base mb-2">Zéolithe Clinoptilolite (6μm)</h4>
+              <h4 class="font-bold text-[#0F261E] text-sm sm:text-base mb-2">Zéolithe Clinoptilolite (6μm)</h4>
               <p class="text-xs sm:text-sm text-[#1B3022]/70 leading-relaxed">
                 Minéral aluminosilicate à structure cristalline microporeuse reconnu en chimie minérale pour sa capacité physique d'échange cationique en suspension aqueuse.
               </p>
             </div>
             <div class="bg-white border border-[#1B3022]/10 p-5 sm:p-6 rounded-2xl shadow-xs">
-              <h4 class="font-bold text-[#3E4A3D] text-sm sm:text-base mb-2">Bentonite Montmorillonite</h4>
+              <h4 class="font-bold text-[#0F261E] text-sm sm:text-base mb-2">Bentonite Montmorillonite</h4>
               <p class="text-xs sm:text-sm text-[#1B3022]/70 leading-relaxed">
                 Argile smectite naturelle en poudre fine reconnue pour sa capacité de gonflement hydrique et son pouvoir d'adsorption physique de surface.
               </p>
@@ -1165,26 +1166,26 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
           </div>
 
           <div>
-            <h3 class="text-lg sm:text-xl font-bold text-[#3E4A3D] mb-4">Protocole d'Usage Recommandé</h3>
+            <h3 class="text-lg sm:text-xl font-bold text-[#0F261E] mb-4">Protocole d'Usage Recommandé</h3>
             <div class="grid sm:grid-cols-2 gap-4">
               <div class="flex items-start gap-3.5 bg-white border border-[#1B3022]/8 p-4 rounded-xl">
-                <div class="w-7 h-7 bg-[#3E4A3D] text-[#C8AB8A] rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">1</div>
+                <div class="w-7 h-7 bg-[#0F261E] text-[#C8AB8A] rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">1</div>
                 <div>
-                  <h4 class="font-bold text-xs sm:text-sm text-[#3E4A3D] mb-1">Mise en Suspension</h4>
+                  <h4 class="font-bold text-xs sm:text-sm text-[#0F261E] mb-1">Mise en Suspension</h4>
                   <p class="text-xs text-[#1B3022]/70 leading-relaxed">Diluez une dosette rase dans un grand verre d'eau tempérée avec une cuillère en bois ou en verre.</p>
                 </div>
               </div>
               <div class="flex items-start gap-3.5 bg-white border border-[#1B3022]/8 p-4 rounded-xl">
-                <div class="w-7 h-7 bg-[#3E4A3D] text-[#C8AB8A] rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">2</div>
+                <div class="w-7 h-7 bg-[#0F261E] text-[#C8AB8A] rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">2</div>
                 <div>
-                  <h4 class="font-bold text-xs sm:text-sm text-[#3E4A3D] mb-1">Rythme & Espacement</h4>
+                  <h4 class="font-bold text-xs sm:text-sm text-[#0F261E] mb-1">Rythme & Espacement</h4>
                   <p class="text-xs text-[#1B3022]/70 leading-relaxed">À consommer à distance des prises, en respectant un intervalle minimum de 2 heures avec tout repas, complément ou médicament.</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="bg-[#3E4A3D] text-white p-6 sm:p-7 rounded-2xl sm:rounded-3xl shadow-sm text-center">
+          <div class="bg-[#0F261E] text-white p-6 sm:p-7 rounded-2xl sm:rounded-3xl shadow-sm text-center">
             <h4 class="font-semibold text-white text-base sm:text-lg mb-2">Sélection Minérale Rigoureuse</h4>
             <p class="text-xs sm:text-sm text-white/75 max-w-lg mx-auto leading-relaxed mb-0">
               Minéraux volcaniques naturels sans conservateur, sans irradiation et sans additif. Une formulation brute documentée en toute transparence.
@@ -1202,7 +1203,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
       ` : `
         <div class="prose prose-botanik max-w-none space-y-8">
           <div class="bg-[#FAF8F5] p-6 sm:p-8 rounded-3xl border border-[#1B3022]/10 text-center">
-            <h3 class="text-xl sm:text-2xl font-bold text-[#3E4A3D] mb-2.5">
+            <h3 class="text-xl sm:text-2xl font-bold text-[#0F261E] mb-2.5">
               ${isDE ? "Präzise Mineralstoff-Ingenieurkunst" : "Precision Mineral Engineering"}
             </h3>
             <p class="text-xs sm:text-sm leading-relaxed text-[#1B3022]/75 max-w-xl mx-auto">
@@ -1212,7 +1213,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
 
           <div class="grid sm:grid-cols-2 gap-4 sm:gap-6">
             <div class="bg-white border border-[#1B3022]/10 p-5 rounded-2xl shadow-xs">
-              <h4 class="font-bold text-[#3E4A3D] text-sm sm:text-base mb-2">
+              <h4 class="font-bold text-[#0F261E] text-sm sm:text-base mb-2">
                 ${isDE ? "Klinoptilolith-Zeolith (6μm)" : "Clinoptilolite Zeolite (6μm)"}
               </h4>
               <p class="text-xs sm:text-sm text-[#1B3022]/70 leading-relaxed">
@@ -1220,7 +1221,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
               </p>
             </div>
             <div class="bg-white border border-[#1B3022]/10 p-5 rounded-2xl shadow-xs">
-              <h4 class="font-bold text-[#3E4A3D] text-sm sm:text-base mb-2">
+              <h4 class="font-bold text-[#0F261E] text-sm sm:text-base mb-2">
                 ${isDE ? "Montmorillonit-Bentonit" : "Montmorillonite Bentonite"}
               </h4>
               <p class="text-xs sm:text-sm text-[#1B3022]/70 leading-relaxed">
@@ -1251,43 +1252,43 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
           <h3 class="text-xl font-bold mb-6">Vos 10 Recettes Offertes :</h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
             <div class="flex items-center gap-3 p-4 bg-[#1B3022]/5 rounded-xl">
-              <span class="w-8 h-8 bg-[#3E4A3D] text-white rounded-full flex items-center justify-center font-bold text-xs shadow-sm" style="background-color: #3E4A3D; color: #ffffff;">01</span>
+              <span class="w-8 h-8 bg-[#0F261E] text-white rounded-full flex items-center justify-center font-bold text-xs shadow-sm" style="background-color: #0F261E; color: #ffffff;">01</span>
               <span class="font-medium text-botanik-green">Infusion Sommeil Profond</span>
             </div>
             <div class="flex items-center gap-3 p-4 bg-[#1B3022]/5 rounded-xl">
-              <span class="w-8 h-8 bg-[#3E4A3D] text-white rounded-full flex items-center justify-center font-bold text-xs shadow-sm" style="background-color: #3E4A3D; color: #ffffff;">02</span>
+              <span class="w-8 h-8 bg-[#0F261E] text-white rounded-full flex items-center justify-center font-bold text-xs shadow-sm" style="background-color: #0F261E; color: #ffffff;">02</span>
               <span class="font-medium text-botanik-green">Huile de Massage Articulaire</span>
             </div>
             <div class="flex items-center gap-3 p-4 bg-[#1B3022]/5 rounded-xl">
-              <span class="w-8 h-8 bg-[#3E4A3D] text-white rounded-full flex items-center justify-center font-bold text-xs shadow-sm" style="background-color: #3E4A3D; color: #ffffff;">03</span>
+              <span class="w-8 h-8 bg-[#0F261E] text-white rounded-full flex items-center justify-center font-bold text-xs shadow-sm" style="background-color: #0F261E; color: #ffffff;">03</span>
               <span class="font-medium text-botanik-green">Sérum Visage Éclat Botanique</span>
             </div>
             <div class="flex items-center gap-3 p-4 bg-[#1B3022]/5 rounded-xl">
-              <span class="w-8 h-8 bg-[#3E4A3D] text-white rounded-full flex items-center justify-center font-bold text-xs shadow-sm" style="background-color: #3E4A3D; color: #ffffff;">04</span>
+              <span class="w-8 h-8 bg-[#0F261E] text-white rounded-full flex items-center justify-center font-bold text-xs shadow-sm" style="background-color: #0F261E; color: #ffffff;">04</span>
               <span class="font-medium text-botanik-green">Baume à Lèvres au Calendula</span>
             </div>
             <div class="flex items-center gap-3 p-4 bg-[#1B3022]/5 rounded-xl">
-              <span class="w-8 h-8 bg-[#3E4A3D] text-white rounded-full flex items-center justify-center font-bold text-xs shadow-sm" style="background-color: #3E4A3D; color: #ffffff;">05</span>
+              <span class="w-8 h-8 bg-[#0F261E] text-white rounded-full flex items-center justify-center font-bold text-xs shadow-sm" style="background-color: #0F261E; color: #ffffff;">05</span>
               <span class="font-medium text-botanik-green">Teinture Mère de Propolis (Extraction Hydroalcoolique)</span>
             </div>
             <div class="flex items-center gap-3 p-4 bg-[#1B3022]/5 rounded-xl">
-              <span class="w-8 h-8 bg-[#3E4A3D] text-white rounded-full flex items-center justify-center font-bold text-xs shadow-sm" style="background-color: #3E4A3D; color: #ffffff;">06</span>
+              <span class="w-8 h-8 bg-[#0F261E] text-white rounded-full flex items-center justify-center font-bold text-xs shadow-sm" style="background-color: #0F261E; color: #ffffff;">06</span>
               <span class="font-medium text-botanik-green">Sirop de Sureau Immunité</span>
             </div>
             <div class="flex items-center gap-3 p-4 bg-[#1B3022]/5 rounded-xl">
-              <span class="w-8 h-8 bg-[#3E4A3D] text-white rounded-full flex items-center justify-center font-bold text-xs shadow-sm" style="background-color: #3E4A3D; color: #ffffff;">07</span>
+              <span class="w-8 h-8 bg-[#0F261E] text-white rounded-full flex items-center justify-center font-bold text-xs shadow-sm" style="background-color: #0F261E; color: #ffffff;">07</span>
               <span class="font-medium text-botanik-green">Eau Florale de Lavande</span>
             </div>
             <div class="flex items-center gap-3 p-4 bg-[#1B3022]/5 rounded-xl">
-              <span class="w-8 h-8 bg-[#3E4A3D] text-white rounded-full flex items-center justify-center font-bold text-xs shadow-sm" style="background-color: #3E4A3D; color: #ffffff;">08</span>
+              <span class="w-8 h-8 bg-[#0F261E] text-white rounded-full flex items-center justify-center font-bold text-xs shadow-sm" style="background-color: #0F261E; color: #ffffff;">08</span>
               <span class="font-medium text-botanik-green">Macérat de Pâquerette Tenseur</span>
             </div>
             <div class="flex items-center gap-3 p-4 bg-[#1B3022]/5 rounded-xl">
-              <span class="w-8 h-8 bg-[#3E4A3D] text-white rounded-full flex items-center justify-center font-bold text-xs shadow-sm" style="background-color: #3E4A3D; color: #ffffff;">09</span>
+              <span class="w-8 h-8 bg-[#0F261E] text-white rounded-full flex items-center justify-center font-bold text-xs shadow-sm" style="background-color: #0F261E; color: #ffffff;">09</span>
               <span class="font-medium text-botanik-green">Gel d'Aloe Vera Frais</span>
             </div>
             <div class="flex items-center gap-3 p-4 bg-[#1B3022]/5 rounded-xl">
-              <span class="w-8 h-8 bg-[#3E4A3D] text-white rounded-full flex items-center justify-center font-bold text-xs shadow-sm" style="background-color: #3E4A3D; color: #ffffff;">10</span>
+              <span class="w-8 h-8 bg-[#0F261E] text-white rounded-full flex items-center justify-center font-bold text-xs shadow-sm" style="background-color: #0F261E; color: #ffffff;">10</span>
               <span class="font-medium text-botanik-green">Infusion Digestive au Gingembre</span>
             </div>
           </div>
@@ -1393,7 +1394,176 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
   }
   if (sheets['bundle-apothicaire']) {
     sheets['herbier-complet-rentree-2026'] = sheets['bundle-apothicaire'];
+    sheets['kits-botaniques-reassort'] = {
+      ...sheets['bundle-apothicaire'],
+      name: isFR ? "Kits Botaniques Réassort (50 g)" : isDE ? "Botanische Nachfüll-Kits (50 g)" : "Botanical Refill Kits (50 g)",
+      price: 49.00,
+    };
   }
+  if (sheets['pack-signature']) {
+    sheets['coffret-decouverte-bloomlab'] = {
+      ...sheets['pack-signature'],
+      name: isFR ? "Coffret Découverte BloomLab®" : isDE ? "BloomLab® Entdecker-Set" : "BloomLab® Discovery Box",
+      price: 269.00,
+    };
+  }
+  if (sheets['kit-reset']) {
+    sheets['complexe-mineral-trio-action'] = {
+      ...sheets['kit-reset'],
+      name: isFR ? "Complexe Minéral Trio-Action" : isDE ? "Dreifach-Mineral-Komplex" : "Trio-Action Mineral Complex",
+      price: 34.00,
+    };
+  }
+  sheets['algue-sea-moss'] = {
+    name: isFR ? "Chondrus" : isDE ? "Chondrus (Irisch Moos)" : "Chondrus (Irish Moss)",
+    subtitle: isFR ? "Mousse de Bretagne, algue entière séchée" : isDE ? "Irisch Moos, ganze getrocknete Rotalge" : "Irish Moss, whole dried red seaweed",
+    eyebrow: isFR ? "Matière première botanique • Usage culinaire" : isDE ? "Botanischer Rohstoff • Kulinarische Verwendung" : "Botanical raw ingredient • Culinary use",
+    keywordLabel: isFR ? "ALGUE ROUGE ENTIÈRE • LOT ANALYSÉ" : isDE ? "GANZE ROTALGE • ANALYSIERTE CHARGE" : "WHOLE RED SEAWEED • ANALYZED BATCH",
+    formatInfo: isFR ? "50 g, soit 50 portions de 1 g · Prix au kilo : 198,00 € TTC" : isDE ? "50 g, entspricht 50 Portionen à 1 g · 198,00 €/kg inkl. MwSt." : "50 g, 50 portions of 1 g · €198.00/kg incl. VAT",
+    price: 9.90,
+    images: ["/images/Chondrus_rouge.webp"],
+    description: isFR
+      ? "Une algue rouge entière, séchée, vendue avec les résultats d’analyse de son lot et une portion calculée sur sa teneur réelle en iode."
+      : isDE
+      ? "Eine ganze, getrocknete Rotalge, verkauft mit den Laboranalyse-Ergebnissen ihrer Charge und einer auf Basis des gemessenen Jodgehalts berechneten Portion."
+      : "A whole dried red seaweed sold with the laboratory analysis results for its batch and a daily portion calculated on its measured iodine content.",
+    fullDescription: isFR ? `
+      <div class="prose prose-botanik max-w-none space-y-8">
+        <div class="bg-[#FAF8F5] p-6 sm:p-8 rounded-3xl border border-[#1B3022]/10">
+          <h3 class="text-xl sm:text-2xl font-bold text-[#0F261E] mb-3">1. Une algue entière, un lot documenté</h3>
+          <p class="text-xs sm:text-sm leading-relaxed text-[#1B3022]/80 mb-5">
+            Le <em>Chondrus crispus</em>, appelé aussi mousse de Bretagne ou carragheen, est une algue rouge des côtes atlantiques. Elle est employée depuis plus de trois siècles pour ses carraghénanes, des polysaccharides gélifiants. Bloom by BotaniK la propose entière et séchée, sans broyage.
+          </p>
+          <p class="text-xs sm:text-sm leading-relaxed text-[#1B3022]/80 mb-4">
+            Chaque lot est analysé par un laboratoire avant d&apos;être proposé. Voici les résultats du lot présenté :
+          </p>
+          <div class="overflow-x-auto rounded-2xl border border-[#1B3022]/10 bg-white">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-[#0F261E] text-white">
+                  <th class="py-3 px-4 font-bold uppercase tracking-wider text-[11px]">Paramètre</th>
+                  <th class="py-3 px-4 font-bold uppercase tracking-wider text-[11px]">Résultat</th>
+                  <th class="py-3 px-4 font-bold uppercase tracking-wider text-[11px]">Unité</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#1B3022]/10 text-[#1B3022]/85">
+                <tr>
+                  <td class="py-2.5 px-4 font-semibold text-[#0F261E]">Cadmium</td>
+                  <td class="py-2.5 px-4 font-mono">0,31</td>
+                  <td class="py-2.5 px-4">mg/kg de matière sèche</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-semibold text-[#0F261E]">Plomb</td>
+                  <td class="py-2.5 px-4 font-mono">inférieur à 1</td>
+                  <td class="py-2.5 px-4">mg/kg de matière sèche</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-semibold text-[#0F261E]">Mercure</td>
+                  <td class="py-2.5 px-4 font-mono">inférieur à 0,1</td>
+                  <td class="py-2.5 px-4">mg/kg de matière sèche</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-semibold text-[#0F261E]">Arsenic minéral</td>
+                  <td class="py-2.5 px-4 font-mono">0,12</td>
+                  <td class="py-2.5 px-4">mg/kg de matière sèche</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-semibold text-[#0F261E]">Étain</td>
+                  <td class="py-2.5 px-4 font-mono">inférieur à 1</td>
+                  <td class="py-2.5 px-4">mg/kg de matière sèche</td>
+                </tr>
+                <tr class="bg-[#FAF8F5]">
+                  <td class="py-2.5 px-4 font-bold text-[#0F261E]">Iode</td>
+                  <td class="py-2.5 px-4 font-mono font-bold text-[#0F261E]">224</td>
+                  <td class="py-2.5 px-4">mg/kg (soit 224 µg par gramme)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs sm:text-sm leading-relaxed text-[#1B3022]/80 mt-4 mb-2">
+            Le cadmium du lot (0,31 mg/kg de matière sèche) se situe sous la valeur de 0,5 mg/kg recommandée en France pour les algues alimentaires, et sous la valeur de 0,35 mg/kg proposée par l&apos;Anses en 2020. Côté microbiologie, le laboratoire conclut à une qualité bactériologique satisfaisante : toutes les bactéries recherchées sont sous les critères.
+          </p>
+          <p class="text-xs sm:text-sm leading-relaxed text-[#1B3022]/75 italic mb-0">
+            Les teneurs en métaux sont faibles, elles ne sont pas nulles : c&apos;est pour cela que nous les publions.
+          </p>
+        </div>
+
+        <div class="bg-white border border-[#1B3022]/10 p-6 sm:p-8 rounded-3xl shadow-xs">
+          <h3 class="text-lg sm:text-xl font-bold text-[#0F261E] mb-3">2. Une portion de 1 g, calculée sur l&apos;iode</h3>
+          <p class="text-xs sm:text-sm text-[#1B3022]/80 leading-relaxed mb-3">
+            Les algues concentrent l&apos;iode, et leur teneur varie beaucoup d&apos;un lot à l&apos;autre. L&apos;Efsa fixe à <strong>600 µg par jour</strong> la limite supérieure de sécurité pour un adulte, toutes sources confondues.
+          </p>
+          <p class="text-xs sm:text-sm text-[#1B3022]/80 leading-relaxed mb-0">
+            Avec <strong>224 µg d&apos;iode par gramme</strong>, nous avons fixé la portion à <strong>1 g par jour</strong>, soit 224 µg d&apos;iode, environ 37 % de cette limite. Le sachet de 50 g contient 50 portions. La portion est recalculée à chaque nouveau lot.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-lg sm:text-xl font-bold text-[#0F261E] mb-4">3. Utilisation en cuisine</h3>
+          <div class="grid sm:grid-cols-2 gap-4 mb-4">
+            <div class="flex items-start gap-3.5 bg-white border border-[#1B3022]/10 p-5 rounded-2xl">
+              <div class="w-7 h-7 bg-[#0F261E] text-[#C8AB8A] rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">1</div>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-[#0F261E] mb-1">Réhydratation</h4>
+                <p class="text-xs text-[#1B3022]/75 leading-relaxed">Pesez 1 g d&apos;algue sèche et rincez-le brièvement à l&apos;eau froide dans une passoire pour retirer sable et impuretés. Laissez-le ensuite gonfler dans de l&apos;eau de source, puis égouttez.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3.5 bg-white border border-[#1B3022]/10 p-5 rounded-2xl">
+              <div class="w-7 h-7 bg-[#0F261E] text-[#C8AB8A] rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">2</div>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-[#0F261E] mb-1">Préparation</h4>
+                <p class="text-xs text-[#1B3022]/75 leading-relaxed">Incorporez-la à une boisson chaude, une crème ou un dessert que vous préparez vous-même, selon vos recettes. Le chondrus est utilisé depuis longtemps pour sa texture gélifiante dans les desserts.</p>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-[#1B3022]/75 leading-relaxed">
+            Ne dépassez pas 1 g par jour et ne cumulez pas avec d&apos;autres algues ou produits iodés sans calculer votre apport total. À conserver au sec, à l&apos;abri de la lumière, dans le sachet refermé.
+          </p>
+        </div>
+
+        <div class="bg-[#0F261E] text-white p-6 sm:p-7 rounded-2xl sm:rounded-3xl shadow-sm text-center">
+          <h3 class="font-semibold text-white text-base sm:text-lg mb-2">4. Sélection et transparence</h3>
+          <p class="text-xs sm:text-sm text-white/80 max-w-xl mx-auto leading-relaxed mb-0">
+            Algue entière, séchée, sans conservateur, sans additif, sans mélange. Une seule espèce, un lot identifié, des analyses publiées.
+          </p>
+        </div>
+
+        <div class="bg-white border border-[#1B3022]/10 p-6 sm:p-8 rounded-3xl space-y-3">
+          <h3 class="text-lg sm:text-xl font-bold text-[#0F261E]">5. Chondrus ou sea moss, quelle différence ?</h3>
+          <p class="text-xs sm:text-sm text-[#1B3022]/80 leading-relaxed">
+            Le nom « sea moss » recouvre en réalité plusieurs algues rouges différentes. Le <em>Chondrus crispus</em> est la mousse de Bretagne d&apos;origine : une espèce précise, avec son nom latin.
+          </p>
+          <ul class="space-y-2 text-xs sm:text-sm text-[#1B3022]/80 list-disc pl-5">
+            <li><strong>Chondrus crispus :</strong> algue rouge des eaux froides de l&apos;Atlantique nord, qui pousse sur les rochers. C&apos;est l&apos;espèce de cette fiche.</li>
+            <li><strong>Gracilaria, Eucheuma, Kappaphycus :</strong> algues rouges des mers chaudes, souvent cultivées en Asie du Sud-Est, et vendues elles aussi sous le nom de « sea moss ».</li>
+            <li><strong>Comment s&apos;y retrouver :</strong> une fois séchées, ces algues se ressemblent. Seuls le nom latin sur l&apos;étiquette et un lot identifié permettent de savoir ce que l&apos;on achète.</li>
+          </ul>
+          <p class="text-xs sm:text-sm font-semibold text-[#0F261E] pt-1 mb-0">
+            Ici : une seule espèce, <em>Chondrus crispus</em>, un lot identifié, des analyses publiées.
+          </p>
+        </div>
+
+        <div class="bg-amber-50/70 border border-amber-200/50 p-5 rounded-xl text-xs text-amber-900/85 leading-relaxed">
+          <strong>Recommandations d&apos;usage :</strong> Cette algue est riche en iode : respectez la portion indiquée, pesée sèche avant trempage. Déconseillée aux enfants, aux femmes enceintes ou allaitantes et aux personnes ayant ou ayant eu un trouble thyroïdien, sauf avis d&apos;un professionnel de santé. Demandez conseil à un professionnel de santé en cas de traitement médical.
+        </div>
+
+        <p class="text-center italic text-xs text-[#1B3022]/55 pt-2">
+          « Une algue entière, un lot analysé, une portion calculée. » — Bloom by BotaniK
+        </p>
+      </div>
+    ` : `
+      <div class="prose prose-botanik max-w-none space-y-6">
+        <p class="text-base sm:text-lg">${isDE
+          ? "Chondrus crispus (Irisch Moos), ganze getrocknete Rotalge aus dem Nordatlantik. 50 g Beutel (50 Portionen à 1 g), im Labor auf Schwermetalle, Mikrobiologie und Jodgehalt (224 µg/g) untersucht. Empfehlung: max. 1 g pro Tag, nicht empfohlen bei Schilddrüsenerkrankungen, in Schwangerschaft, Stillzeit oder für Kinder."
+          : "Chondrus crispus (Irish Moss), whole dried North Atlantic red seaweed. 50 g pouch (50 portions of 1 g), lab-analyzed for trace metals, microbiology, and iodine content (224 µg/g). Daily portion: 1 g/day max; not advised for children, pregnant or nursing women, or individuals with thyroid conditions without medical advice."}</p>
+      </div>
+    `,
+    specs: [
+      { label: isFR ? "Portion" : isDE ? "Portion" : "Portion", value: isFR ? "1 g par jour" : isDE ? "1 g pro Tag" : "1 g per day", icon: Leaf },
+      { label: isFR ? "Iode mesuré" : isDE ? "Gemessenes Jod" : "Measured iodine", value: isFR ? "224 µg par gramme (lot analysé)" : isDE ? "224 µg/g (analysierte Charge)" : "224 µg/g (analyzed batch)", icon: ShieldCheck },
+    ],
+  };
+  sheets['chondrus'] = sheets['algue-sea-moss'];
 
   return sheets;
 };

@@ -22,13 +22,13 @@ export function SafetyBox({
 }: SafetyBoxProps) {
   if (isGlobalNotice) {
     return (
-      <div className={`p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-[#FAF7F2] border-2 border-[#C8AB8A]/40 text-[#3E4A3D] shadow-sm ${className}`}>
+      <div className={`p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-[#FAF7F2] border-2 border-[#C8AB8A]/40 text-[#0F261E] shadow-sm ${className}`}>
         <div className="flex items-start gap-3.5">
           <div className="p-2 rounded-xl bg-[#C8AB8A]/15 text-[#C8AB8A] shrink-0 mt-0.5">
             <ShieldAlert className="w-5 h-5" />
           </div>
           <div className="space-y-2 text-xs sm:text-sm leading-relaxed">
-            <h4 className="font-extrabold uppercase tracking-wider text-xs text-[#3E4A3D]">
+            <h4 className="font-extrabold uppercase tracking-wider text-xs text-[#0F261E]">
               Cadre Réglementaire & Sécurité d'Usage
             </h4>
             <p className="text-slate-700">
@@ -79,7 +79,7 @@ export function SafetyBox({
           <span className={`text-[10px] font-black uppercase tracking-widest ${current.tagColor}`}>
             {current.tag}
           </span>
-          <h4 className="font-bold text-sm sm:text-base text-[#3E4A3D]">
+          <h4 className="font-bold text-sm sm:text-base text-[#0F261E]">
             {titre || (niveau_de_vigilance === 'imperatif' ? 'Précautions Médicales Strictes' : 'Points d\'Attention')}
           </h4>
         </div>
@@ -98,7 +98,7 @@ export function SafetyBox({
 
       {action_recommandée && (
         <div className="pt-2 border-t border-black/5 text-xs text-slate-800 leading-relaxed">
-          <strong className="text-[#3E4A3D]">Action recommandée :</strong> {action_recommandée}
+          <strong className="text-[#0F261E]">Action recommandée :</strong> {action_recommandée}
         </div>
       )}
     </div>

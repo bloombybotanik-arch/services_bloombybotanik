@@ -22,27 +22,53 @@ import {
   Award,
   Compass,
   Thermometer,
-  Wind
+  Wind,
+  Play
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { TooltipLexique } from './components/TooltipLexique';
 import { translations, Language } from './translations';
+import {
+  CHRISTMAS_OFFER,
+  formatChristmasTemplate,
+  getBloomLabSoloPrice,
+  isChristmasOfferActive,
+} from './config/christmasOffer';
+import {
+  getBloomLabSoloLink,
+  getPaymentTrustBadgeText,
+  openStripePaymentLink,
+} from './config/paymentLinks';
 import { trackViewItem, trackFaqExpand } from './utils/analytics';
 import { AmazonRatingBadge } from './components/AmazonSocialProof';
 import SeoHead from './components/SeoHead';
 
-const heroViews = [
-  { id: 'v2', label: 'Vue 2', src: '/images/1.png', fallbackSrc: '/images/1.png', subtitle: 'Précision' },
-  { id: 'v3', label: 'Vue 3', src: '/images/2.png', fallbackSrc: '/images/2.png', subtitle: 'Extraction' },
-  { id: 'v4', label: 'Vue 4', src: '/images/8.png', fallbackSrc: '/images/8.png', subtitle: 'Totum' },
-  { id: 'v1', label: 'Vue 1', src: '/img/produit/bloomlab-face-1200x1200.jpg', fallbackSrc: '/img/produit/bloomlab-face-1200x1200.jpg', subtitle: 'Face Inox' },
+interface HeroViewItem {
+  id: string;
+  label: string;
+  type: 'video' | 'image';
+  src: string;
+  fallbackSrc: string;
+  poster?: string;
+  subtitle: string;
+}
+
+const heroViews: HeroViewItem[] = [
+  { id: 'v0', label: 'Vidéo', type: 'video', src: '/videos/Full_BloomLab_Serum.mp4', fallbackSrc: '/img/produit/bloomlab-face-1200x1200.jpg', poster: '/img/produit/bloomlab-face-1200x1200.jpg', subtitle: 'Vidéo Sérum' },
+  { id: 'v2', label: 'Vue 2', type: 'image', src: '/images/1.png', fallbackSrc: '/images/1.png', subtitle: 'Précision' },
+  { id: 'v3', label: 'Vue 3', type: 'image', src: '/images/2.png', fallbackSrc: '/images/2.png', subtitle: 'Extraction' },
+  { id: 'v4', label: 'Vue 4', type: 'image', src: '/images/8.png', fallbackSrc: '/images/8.png', subtitle: 'Totum' },
+  { id: 'v1', label: 'Vue 1', type: 'image', src: '/img/produit/bloomlab-face-1200x1200.jpg', fallbackSrc: '/img/produit/bloomlab-face-1200x1200.jpg', subtitle: 'Face Inox' },
 ];
-const heroImg1 = heroViews[0].src;
+const heroImg1 = heroViews[1].src;
 const bloomSoinsImg = "/assets/images/Bloom_Soins.jpg";
 const fourMmImg = "/assets/images/4MM.jpg";
 
 export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view: any, param?: string) => void, lang: Language }) {
   const t = translations[lang].machine;
+  const christmasT = translations[lang].christmasOffer;
+  const christmasActive = isChristmasOfferActive();
+  const soloPrice = getBloomLabSoloPrice();
   const [fullscreenImage, setFullscreenImage] = useState<string | null>(null);
   const [selectedHeroImage, setSelectedHeroImage] = useState<string>(heroViews[0].src);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
@@ -52,10 +78,10 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
     trackViewItem({
       id: 'bloomlab',
       name: 'BloomLab® — Extracteur Botanique de Précision',
-      price: 229.00,
+      price: soloPrice,
       category: 'hardware'
     });
-  }, []);
+  }, [soloPrice]);
 
   const activeView = heroViews.find(v => v.src === selectedHeroImage || v.fallbackSrc === selectedHeroImage) || heroViews[0];
 
@@ -87,8 +113,8 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
       '@type': 'Offer',
       url: 'https://bloombybotanik.com/bloomlab/',
       priceCurrency: 'EUR',
-      price: '229.00',
-      priceValidUntil: '2026-12-31',
+      price: soloPrice.toFixed(2),
+      priceValidUntil: christmasActive ? '2026-12-18' : '2026-12-31',
       itemCondition: 'https://schema.org/NewCondition',
       availability: 'https://schema.org/InStock',
       seller: {
@@ -152,7 +178,7 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
       : 'Prepare oil macerates, balms, and botanical infusions without bitterness. 2-Year Legal Conformity Warranty, complete manual, and 100 recipes included.';
 
   return (
-    <div data-product-page="true" className="product-detail animate-in fade-in duration-700 bg-[#FAF7F2] text-[#3E4A3D] w-full max-w-full overflow-x-clip">
+    <div data-product-page="true" className="product-detail animate-in fade-in duration-700 bg-[#FAF7F2] text-[#0F261E] w-full max-w-full overflow-x-clip">
       <SeoHead
         title={bloomlabSeoTitle}
         description={bloomlabSeoDescription}
@@ -173,7 +199,7 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
           >
             <button 
               onClick={() => setFullscreenImage(null)}
-              className="absolute top-6 right-6 p-3 bg-[#3E4A3D] hover:bg-[#2D372C] rounded-full text-white transition-colors border border-white/20"
+              className="absolute top-6 right-6 p-3 bg-[#0F261E] hover:bg-[#16382C] rounded-full text-white transition-colors border border-white/20"
               aria-label="Close"
             >
               <X className="w-8 h-8" />
@@ -192,8 +218,13 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
       </AnimatePresence>
 
       {/* Promotional Banner */}
-      <div className="bg-[#D97706]/10 text-[#B45309] border-b border-[#D97706]/30 text-center py-2.5 px-4 text-[10px] md:text-xs font-black uppercase tracking-[0.2em]">
-        {lang === 'fr' 
+      <div className={christmasActive
+        ? "bg-[#0F261E] text-[#FAF7F2] border-b border-white/15 text-center py-2.5 px-4 text-xs font-semibold tracking-wide"
+        : "bg-[#D97706]/10 text-[#B45309] border-b border-[#D97706]/30 text-center py-2.5 px-4 text-[10px] md:text-xs font-black uppercase tracking-[0.2em]"
+      }>
+        {christmasActive
+          ? formatChristmasTemplate(christmasT.banner, lang)
+          : lang === 'fr' 
           ? "🇫🇷 Conception française des protocoles • Expédition 24/48h • Garantie légale de conformité 2 ans" 
           : lang === 'de'
           ? "🇫🇷 Französische Protokoll-Entwicklung • Versand 24/48h • 2 Jahre gesetzliche Gewährleistung"
@@ -201,7 +232,7 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
       </div>
 
       {/* 1. HERO HEADER SECTION */}
-      <section className="relative overflow-hidden bg-[#3E4A3D] text-white pt-8 pb-16 md:pt-12 md:pb-24">
+      <section className="relative overflow-hidden bg-[#0F261E] text-white pt-8 pb-16 md:pt-12 md:pb-24">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(200, 171, 138,0.15),rgba(255,255,255,0))] pointer-events-none" />
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -246,24 +277,45 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
             {/* Colonne Gauche : Galerie interactive */}
             <div className="lg:col-span-6 space-y-4">
               <div 
-                className="relative rounded-3xl overflow-hidden border border-white/15 bg-white/5 shadow-2xl w-full h-[360px] sm:h-[460px] lg:h-[520px] cursor-zoom-in group"
-                onClick={() => setFullscreenImage(selectedHeroImage)}
+                className={`relative rounded-3xl overflow-hidden border border-white/15 bg-white/5 shadow-2xl w-full h-[360px] sm:h-[460px] lg:h-[520px] group ${activeView.type === 'video' ? '' : 'cursor-zoom-in'}`}
+                onClick={() => {
+                  if (activeView.type !== 'video') {
+                    setFullscreenImage(activeView.src);
+                  }
+                }}
               >
-                <picture>
-                  <source type="image/webp" srcSet={activeView.src} />
-                  <img 
-                    src={activeView.fallbackSrc} 
-                    alt={activeView.subtitle || "BloomLab"} 
-                    loading="eager"
-                    fetchPriority="high"
-                    decoding="async"
-                    className="w-full h-full object-cover object-[center_35%] group-hover:scale-105 transition-transform duration-700" 
-                  />
-                </picture>
+                {activeView.type === 'video' ? (
+                  <video
+                    key={activeView.src}
+                    className="w-full h-full object-cover"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    controls
+                    preload="metadata"
+                    poster={activeView.poster}
+                    aria-label={activeView.subtitle || "BloomLab"}
+                  >
+                    <source src={activeView.src} type="video/mp4" />
+                  </video>
+                ) : (
+                  <picture>
+                    <source type="image/webp" srcSet={activeView.src} />
+                    <img 
+                      src={activeView.fallbackSrc} 
+                      alt={activeView.subtitle || "BloomLab"} 
+                      loading="eager"
+                      fetchPriority="high"
+                      decoding="async"
+                      className="w-full h-full object-cover object-[center_35%] group-hover:scale-105 transition-transform duration-700" 
+                    />
+                  </picture>
+                )}
                 <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/75 via-black/30 to-transparent pointer-events-none" />
-                <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 z-20 flex items-center gap-2">
+                <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 z-20 flex items-center flex-wrap gap-2">
                   {heroViews.map((view) => {
-                    const isSelected = selectedHeroImage === view.src || selectedHeroImage === view.fallbackSrc;
+                    const isSelected = activeView.id === view.id;
                     return (
                       <button
                         key={view.id}
@@ -278,17 +330,34 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                             : 'bg-black/50 border-white/25 hover:border-white/60 hover:bg-black/75'
                         }`}
                         title={view.subtitle}
+                        aria-label={view.subtitle}
                       >
-                        <picture>
-                          <source type="image/webp" srcSet={view.src} />
-                          <img 
-                            src={view.fallbackSrc} 
-                            alt={view.subtitle} 
-                            loading="lazy"
-                            decoding="async"
-                            className="w-11 h-11 sm:w-12 sm:h-12 rounded-lg object-cover" 
-                          />
-                        </picture>
+                        {view.type === 'video' ? (
+                          <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-lg overflow-hidden bg-[#0F261E]">
+                            <video
+                              src={view.src}
+                              poster={view.poster}
+                              muted
+                              playsInline
+                              preload="metadata"
+                              className="w-full h-full object-cover pointer-events-none"
+                            />
+                            <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-black/30">
+                              <Play className="w-4 h-4 text-white fill-current" />
+                            </span>
+                          </div>
+                        ) : (
+                          <picture>
+                            <source type="image/webp" srcSet={view.src} />
+                            <img 
+                              src={view.fallbackSrc} 
+                              alt={view.subtitle} 
+                              loading="lazy"
+                              decoding="async"
+                              className="w-11 h-11 sm:w-12 sm:h-12 rounded-lg object-cover" 
+                            />
+                          </picture>
+                        )}
                       </button>
                     );
                   })}
@@ -320,10 +389,10 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
               </p>
 
               {/* 3 Bénéfices Clés Immédiats */}
-              <ul className="space-y-2.5 text-xs sm:text-sm text-white/95">
-                <li className="flex items-start gap-2.5">
+              <ul className="space-y-2.5 text-xs sm:text-sm text-white">
+                <li className="flex items-start gap-2.5 !text-white">
                   <span className="shrink-0">✅</span>
-                  <span>
+                  <span className="!text-white">
                     {lang === 'fr'
                       ? "6 programmes automatisés (0 à 121 °C, régulation nominale annoncée ±0,5 °C) : limite les pics de chaleur sur les résines et aromates"
                       : lang === 'de'
@@ -331,9 +400,9 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                       : "6 automated programs (0–121°C, nominal mfr. spec ±0.5°C): avoids heat spikes on resins and aromatics"}
                   </span>
                 </li>
-                <li className="flex items-start gap-2.5">
+                <li className="flex items-start gap-2.5 !text-white">
                   <span className="shrink-0">✅</span>
-                  <span>
+                  <span className="!text-white">
                     {lang === 'fr'
                       ? "Brassage doux sans broyage : préserve la plante sans amertume (contrairement aux mixeurs à lames)"
                       : lang === 'de'
@@ -341,9 +410,9 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                       : "Gentle stirring without shredding: preserves herbs with zero bitterness (unlike bladed blenders)"}
                   </span>
                 </li>
-                <li className="flex items-start gap-2.5">
+                <li className="flex items-start gap-2.5 !text-white">
                   <span className="shrink-0">✅</span>
-                  <span>
+                  <span className="!text-white">
                     {lang === 'fr'
                       ? "Cuve en inox 304 (grade alimentaire) + manuel complet et 100 recettes exclusives en français"
                       : lang === 'de'
@@ -369,15 +438,29 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                     }`}
                   >
                     <div>
-                      <div className="font-black text-sm">
-                        {lang === 'fr' ? "Option 1 : BloomLab® Solo" : lang === 'de' ? "Option 1: BloomLab® Solo" : "Option 1: BloomLab® Solo"}
+                      <div className="font-black text-sm flex flex-wrap items-center gap-2">
+                        <span>{lang === 'fr' ? "Option 1 : BloomLab® Solo" : lang === 'de' ? "Option 1: BloomLab® Solo" : "Option 1: BloomLab® Solo"}</span>
+                        {christmasActive && (
+                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#C8AB8A] text-[#0F261E] font-black uppercase">
+                            {christmasT.badge}
+                          </span>
+                        )}
                       </div>
                       <div className="text-[11px] text-white/70">
                         {lang === 'fr' ? "Infuseur Inox 304 + Panier 90 µm + 5 accessoires offerts + Bibliothèque numérique & 100 recettes incluses" : lang === 'de' ? "Edelstahl-Infuser + 90-µm-Korb + 5 Gratis-Zubehörteile + Digitale Bibliothek & 100 Rezepte inklusive" : "304 Steel Infuser + 90µm basket + 5 free accessories + Digital Library & 100 recipes included"}
                       </div>
+                      {christmasActive && (
+                        <div className="text-[10px] text-white/75 mt-1 space-y-0.5">
+                          <div>{formatChristmasTemplate(christmasT.lowestPrice30d, lang)} · {formatChristmasTemplate(christmasT.installment3x, lang)}</div>
+                          <div className="text-[#C8AB8A] font-semibold">{christmasT.validity}</div>
+                        </div>
+                      )}
                     </div>
                     <div className="text-right shrink-0">
-                      <div className="text-lg font-black text-white">229 €</div>
+                      {christmasActive && (
+                        <div className="text-xs line-through text-white/50">{CHRISTMAS_OFFER.regularPrice} €</div>
+                      )}
+                      <div className="text-lg font-black text-white">{soloPrice} €</div>
                     </div>
                   </button>
 
@@ -402,34 +485,60 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                       </div>
                     </div>
                     <div className="text-right shrink-0">
-                      <div className="text-lg font-black text-white">289 €</div>
+                      <div className="text-lg font-black text-white">269 €</div>
                     </div>
                   </button>
                 </div>
               </div>
 
               {/* Bouton d'achat principal */}
-              <button
-                type="button"
-                onClick={() => onNavigate('product-detail', selectedOption === 'solo' ? 'bloomlab' : 'pack-signature')}
-                className="w-full py-4 px-6 bg-[#E8772E] hover:bg-[#D4651F] text-white rounded-2xl font-black text-sm sm:text-base transition-all shadow-xl flex items-center justify-center gap-3 cursor-pointer"
-              >
-                <span>
-                  {lang === 'fr'
-                    ? "Ajouter au panier — Expédition sous 24/48h"
+              {(() => {
+                const signatureCtaLabel =
+                  lang === 'fr'
+                    ? 'Voir le Pack Signature'
                     : lang === 'de'
-                    ? "In den Warenkorb — Versand in 24/48h"
-                    : "Add to cart — Ships in 24/48h"}
-                </span>
-                <ChevronRight className="w-5 h-5" />
-              </button>
+                    ? 'Pack Signature ansehen'
+                    : 'View the Pack Signature';
+                const soloCtaLabel = christmasActive
+                  ? formatChristmasTemplate(christmasT.orderCta, lang)
+                  : lang === 'fr'
+                  ? `Je commande ma BloomLab — ${soloPrice} €`
+                  : lang === 'de'
+                  ? `BloomLab bestellen — ${soloPrice} €`
+                  : `Order BloomLab — €${soloPrice}`;
+                const heroCtaLabel = selectedOption === 'solo' ? soloCtaLabel : signatureCtaLabel;
+
+                return (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (selectedOption === 'solo') {
+                        openStripePaymentLink(getBloomLabSoloLink());
+                        return;
+                      }
+                      onNavigate('product-detail', 'pack-signature');
+                    }}
+                    aria-label={heroCtaLabel}
+                    className="w-full py-4 px-6 bg-[#E8772E] hover:bg-[#D4651F] text-white rounded-2xl font-black text-sm sm:text-base transition-all shadow-xl flex items-center justify-center gap-3 cursor-pointer"
+                  >
+                    <span>{heroCtaLabel}</span>
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                );
+              })()}
+
+              {selectedOption === 'solo' && christmasActive && (
+                <p className="text-xs text-[#FAF7F2] text-center font-medium">
+                  {christmasT.deliveryBeforeChristmas}
+                </p>
+              )}
 
               <p className="text-[11px] sm:text-xs text-white/80 text-center leading-relaxed">
                 {lang === 'fr'
-                  ? "🛡️ Rétractation légale 14 j • Essai 30 jours satisfait ou remboursé • ⚡ Garantie légale de conformité 2 ans • 💳 Stripe & PayPal."
+                  ? `🛡️ Rétractation légale 14 j • Essai 30 jours satisfait ou remboursé • ⚡ Garantie légale de conformité 2 ans • 💳 ${getPaymentTrustBadgeText('fr')}.`
                   : lang === 'de'
-                  ? "🛡️ 14 Tage gesetzl. Widerruf • 30 Tage Test • ⚡ 2 Jahre gesetzliche Gewährleistung • 💳 Stripe & PayPal."
-                  : "🛡️ 14-day legal withdrawal • 30-day trial • ⚡ 2-Year Legal Conformity Warranty • 💳 Stripe & PayPal."}
+                  ? `🛡️ 14 Tage gesetzl. Widerruf • 30 Tage Test • ⚡ 2 Jahre gesetzliche Gewährleistung • 💳 ${getPaymentTrustBadgeText('de')}.`
+                  : `🛡️ 14-day legal withdrawal • 30-day trial • ⚡ 2-Year Legal Conformity Warranty • 💳 ${getPaymentTrustBadgeText('en')}.`}
               </p>
             </div>
           </div>
@@ -456,7 +565,7 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
               </div>
               <button 
                 onClick={() => onNavigate('activation')} 
-                className="px-5 py-2.5 bg-[#3E4A3D] hover:bg-[#2D372C] text-white text-xs font-black uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-[#C8AB8A]/20 whitespace-nowrap cursor-pointer border border-white/20"
+                className="px-5 py-2.5 bg-[#0F261E] hover:bg-[#16382C] text-white text-xs font-black uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-[#C8AB8A]/20 whitespace-nowrap cursor-pointer border border-white/20"
               >
                 {lang === 'fr' ? "Enregistrer & Télécharger le manuel" : lang === 'de' ? "Garantie & Handbuch öffnen" : "Register & Download Manual"}
               </button>
@@ -527,7 +636,7 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 pt-4">
               <button 
                 onClick={() => onNavigate('product-detail', 'bloomlab')}
-                className="px-8 py-4 bg-[#3E4A3D] hover:bg-[#2D372C] text-white rounded-2xl font-bold text-base md:text-lg transition-all shadow-xl shadow-black/20 flex items-center gap-3 cursor-pointer"
+                className="px-8 py-4 bg-[#0F261E] hover:bg-[#16382C] text-white rounded-2xl font-bold text-base md:text-lg transition-all shadow-xl shadow-black/20 flex items-center gap-3 cursor-pointer"
               >
                 <span>{t.hero.cta || "Commander BloomLab"}</span>
                 <ChevronRight className="w-5 h-5" />
@@ -551,29 +660,29 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
             <span className="inline-block px-3.5 py-1.5 rounded-full bg-[#C8AB8A]/10 text-[#C8AB8A] text-xs font-black uppercase tracking-[0.25em] border border-[#C8AB8A]/20">
               {lang === 'fr' ? "2. LE VERROU MÉTHODOLOGIQUE" : lang === 'de' ? "2. DIE METHODISCHE HÜRDE" : "2. THE METHODOLOGICAL BARRIER"}
             </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#3E4A3D] leading-tight">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#0F261E] leading-tight">
               {lang === 'fr' 
                 ? "Double Extraction Séquentielle (Eau + Huile / Glycérine / Teinture) : préservez l'équilibre du Totum" 
                 : lang === 'de' 
                 ? "Sequenzielle Doppelextraktion (Wasser + Öl / Glycerin / Tinktur): das Pflanzen-Totum bewahren" 
                 : "Sequential Dual Extraction (Water + Oil / Glycerin / Tincture): Preserve the Plant Totum"}
             </h2>
-            <p className="text-base sm:text-lg text-[#3E4A3D]/70 leading-relaxed font-normal">
+            <p className="text-base sm:text-lg text-[#0F261E]/70 leading-relaxed font-normal">
               {lang === 'fr'
                 ? "Préparez vos huiles de soin, sérums, macérats glycérinés, teintures mères et infusions en quelques heures au lieu de plusieurs semaines. BloomLab® dispose de 6 fonctions prédéfinies (Butter, Oil, Tincture, Sans chauffe — mode sans température réglable dédié aux mélanges à froid type vinaigrette —, Activation thermique douce des résines et aromates, Nettoyage 5 min) et d'un réglage manuel TEMP/TIME (0 à 121 °C, 30 min à 12 h sur les modes réglables). Ne jamais laisser l'appareil sans surveillance en fonctionnement ni lorsqu'il est branché."
                 : lang === 'de'
                 ? "Stellen Sie Pflegeöle, Seren, Glycerin-Mazerate, Tinkturen und Aufgüsse in Stunden statt Wochen her. BloomLab® bietet 6 Programme (Butter, Oil, Tincture, Ohne Erwärmung — Modus ohne regelbare Temperatur für kalte Mischungen wie Vinaigrette —, sanfte thermische Aktivierung von Harzen und Aromaten, Reinigung 5 Min.) sowie manuelle TEMP/TIME-Steuerung (0–121 °C, 30 Min.–12 Std.). Das Gerät während des Betriebs und im eingesteckten Zustand niemals unbeaufsichtigt lassen."
                 : "Craft care oils, serums, glycerin macerates, tinctures, and infusions in hours instead of weeks. BloomLab® offers 6 functions (Butter, Oil, Tincture, No heating — non-adjustable cold-mixing mode exemplified by vinaigrette —, gentle thermal activation of resins and aromatics, 5-min Clean) plus manual TEMP/TIME control (0–121°C, 30 min–12h on adjustable modes). Never leave the appliance unattended during operation or while plugged in."}
             </p>
-            <details className="text-left max-w-2xl mx-auto rounded-2xl border border-[#3E4A3D]/15 bg-white p-4 shadow-xs">
-              <summary className="cursor-pointer font-bold text-sm text-[#3E4A3D] select-none">
+            <details className="text-left max-w-2xl mx-auto rounded-2xl border border-[#0F261E]/15 bg-white p-4 shadow-xs">
+              <summary className="cursor-pointer font-bold text-sm text-[#0F261E] select-none">
                 {lang === 'fr'
                   ? "🔬 Pour les experts & praticiens : voir le principe biochimique"
                   : lang === 'de'
                   ? "🔬 Für Experten & Praktiker: biochemisches Prinzip ansehen"
                   : "🔬 For experts & practitioners: view biochemical principle"}
               </summary>
-              <div className="mt-3 pt-3 border-t border-[#3E4A3D]/10 text-xs sm:text-sm text-[#3E4A3D]/80 space-y-2 leading-relaxed">
+              <div className="mt-3 pt-3 border-t border-[#0F261E]/10 text-xs sm:text-sm text-[#0F261E]/80 space-y-2 leading-relaxed">
                 <p>
                   {lang === 'fr'
                     ? "L'extraction obéit à la loi de diffusion de Fick et à la sélectivité de polarité des solvants : la phase hydrophile (eau ou glycérine, ex. 70–85 °C) solubilise tanins, polyphénols et minéraux, tandis que la phase lipophile ou hydroalcoolique (huiles végétales à 40–58 °C ; alcool ≥ 75 % sans eau sur programme Tincture après vidage et séchage complets de la cuve, ou macération en bocal hermétique hors appareil pour les titres dilués à l'eau < 75 %) capte terpènes, résines et alcaloïdes. Respectez toujours les consignes sécurité du manuel (ventilation, aucune flamme nue, couvercle verrouillé, niveaux MIN–MAX, appareil sous surveillance continue)."
@@ -594,14 +703,14 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
 
           <div className="grid md:grid-cols-3 gap-8 mb-12">
             {/* Carte 1 : Choc Thermique */}
-            <div className="bg-white p-8 rounded-3xl border border-[#3E4A3D]/10 shadow-xs flex flex-col">
+            <div className="bg-white p-8 rounded-3xl border border-[#0F261E]/10 shadow-xs flex flex-col">
               <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mb-6">
                 <Thermometer className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-bold text-[#3E4A3D] mb-3">
+              <h3 className="text-xl font-bold text-[#0F261E] mb-3">
                 {lang === 'fr' ? "1. Le Choc Thermique" : lang === 'de' ? "1. Der Thermoschock" : "1. Thermal Shock"}
               </h3>
-              <p className="text-sm text-[#3E4A3D]/75 leading-relaxed flex-1">
+              <p className="text-sm text-[#0F261E]/75 leading-relaxed flex-1">
                 {lang === 'fr'
                   ? "L'eau bouillante ou un bain-marie incontrôlé dépasse les 60°C à 100°C : les terpènes volatils s'évaporent et les flavonoïdes thermolabiles sont dégradés avant usage."
                   : lang === 'de'
@@ -611,14 +720,14 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
             </div>
 
             {/* Carte 2 : Barrière de Polarité */}
-            <div className="bg-white p-8 rounded-3xl border border-[#3E4A3D]/10 shadow-xs flex flex-col">
+            <div className="bg-white p-8 rounded-3xl border border-[#0F261E]/10 shadow-xs flex flex-col">
               <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-6">
                 <Layers className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-bold text-[#3E4A3D] mb-3">
+              <h3 className="text-xl font-bold text-[#0F261E] mb-3">
                 {lang === 'fr' ? "2. La Barrière de Polarité" : lang === 'de' ? "2. Die Polaritätsbarriere" : "2. Polarity Barrier"}
               </h3>
-              <p className="text-sm text-[#3E4A3D]/75 leading-relaxed flex-1">
+              <p className="text-sm text-[#0F261E]/75 leading-relaxed flex-1">
                 {lang === 'fr'
                   ? "Une plante contient à la fois des principes hydrosolubles et liposolubles. Une extraction unique à l'aveugle laisse la moitié des principes actifs captifs de la fibre végétale."
                   : lang === 'de'
@@ -628,14 +737,14 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
             </div>
 
             {/* Carte 3 : Oxydation à l'Air Libre */}
-            <div className="bg-white p-8 rounded-3xl border border-[#3E4A3D]/10 shadow-xs flex flex-col">
+            <div className="bg-white p-8 rounded-3xl border border-[#0F261E]/10 shadow-xs flex flex-col">
               <div className="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mb-6">
                 <Wind className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-bold text-[#3E4A3D] mb-3">
+              <h3 className="text-xl font-bold text-[#0F261E] mb-3">
                 {lang === 'fr' ? "3. L'Oxydation à l'Air Libre" : lang === 'de' ? "3. Oxidation an der Luft" : "3. Open-Air Oxidation"}
               </h3>
-              <p className="text-sm text-[#3E4A3D]/75 leading-relaxed flex-1">
+              <p className="text-sm text-[#0F261E]/75 leading-relaxed flex-1">
                 {lang === 'fr'
                   ? "Les bocaux ouverts ou casseroles exposent les lipides et molécules actives à l'oxygène ambiant, accélérant le rancissement et la déperdition aromatique."
                   : lang === 'de'
@@ -646,16 +755,16 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
           </div>
 
           {/* Carte blanche finale, 3 colonnes à coches */}
-          <div className="bg-white p-8 md:p-10 rounded-3xl border border-[#3E4A3D]/10 shadow-md">
+          <div className="bg-white p-8 md:p-10 rounded-3xl border border-[#0F261E]/10 shadow-md">
             <div className="grid md:grid-cols-3 gap-8">
               <div className="space-y-2.5">
                 <div className="flex items-center gap-2 text-botanik-green font-bold text-base">
-                  <div className="w-6 h-6 rounded-full bg-[#3E4A3D]/10 flex items-center justify-center shrink-0">
-                    <Check className="w-3.5 h-3.5 text-[#3E4A3D]" />
+                  <div className="w-6 h-6 rounded-full bg-[#0F261E]/10 flex items-center justify-center shrink-0">
+                    <Check className="w-3.5 h-3.5 text-[#0F261E]" />
                   </div>
                   <span>{lang === 'fr' ? "Contre le Gaspillage" : lang === 'de' ? "Gegen Verschwendung" : "Zero Waste"}</span>
                 </div>
-                <p className="text-xs sm:text-sm text-[#3E4A3D]/75 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#0F261E]/75 leading-relaxed">
                   {lang === 'fr'
                     ? "Ne jetez plus de matière végétale mal extraite. Chaque gramme de plante libère son profil complet sous conditions adaptées."
                     : lang === 'de'
@@ -666,12 +775,12 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
 
               <div className="space-y-2.5">
                 <div className="flex items-center gap-2 text-botanik-green font-bold text-base">
-                  <div className="w-6 h-6 rounded-full bg-[#3E4A3D]/10 flex items-center justify-center shrink-0">
-                    <Check className="w-3.5 h-3.5 text-[#3E4A3D]" />
+                  <div className="w-6 h-6 rounded-full bg-[#0F261E]/10 flex items-center justify-center shrink-0">
+                    <Check className="w-3.5 h-3.5 text-[#0F261E]" />
                   </div>
                   <span>{lang === 'fr' ? "Pour l'Autonomie Botanique" : lang === 'de' ? "Für botanische Autonomie" : "For Botanical Autonomy"}</span>
                 </div>
-                <p className="text-xs sm:text-sm text-[#3E4A3D]/75 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#0F261E]/75 leading-relaxed">
                   {lang === 'fr'
                     ? "Reprenez le contrôle complet sur vos préparations. Vous choisissez la plante, le solvant noble et la concentration exacte."
                     : lang === 'de'
@@ -682,12 +791,12 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
 
               <div className="space-y-2.5">
                 <div className="flex items-center gap-2 text-botanik-green font-bold text-base">
-                  <div className="w-6 h-6 rounded-full bg-[#3E4A3D]/10 flex items-center justify-center shrink-0">
-                    <Check className="w-3.5 h-3.5 text-[#3E4A3D]" />
+                  <div className="w-6 h-6 rounded-full bg-[#0F261E]/10 flex items-center justify-center shrink-0">
+                    <Check className="w-3.5 h-3.5 text-[#0F261E]" />
                   </div>
                   <span>{lang === 'fr' ? "Par la Précision" : lang === 'de' ? "Durch Präzision" : "By Precision"}</span>
                 </div>
-                <p className="text-xs sm:text-sm text-[#3E4A3D]/75 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#0F261E]/75 leading-relaxed">
                   {lang === 'fr'
                     ? "Chaque extraction devient un protocole documenté, reproductible à volonté sans incertitude ni risque de brûler vos actifs."
                     : lang === 'de'
@@ -707,14 +816,14 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
             <span className="text-xs font-black uppercase tracking-[0.25em] text-[#C8AB8A] mb-3 block">
               {lang === 'fr' ? "Rigueur Comparée" : lang === 'de' ? "Vergleichsrigorosität" : "Comparative Precision"}
             </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#3E4A3D] mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#0F261E] mb-4">
               {lang === 'fr' 
                 ? "Infusion Végétale Régulée : BloomLab vs Méthodes Traditionnelles" 
                 : lang === 'de' 
                 ? "Kontrollierte Pflanzenextraktion: BloomLab vs. traditionelle Methoden" 
                 : "Regulated Herbal Extraction: BloomLab vs. Traditional Methods"}
             </h2>
-            <p className="text-base text-[#3E4A3D]/70 max-w-2xl mx-auto">
+            <p className="text-base text-[#0F261E]/70 max-w-2xl mx-auto">
               {lang === 'fr'
                 ? "Comparaison indicative des paramètres physiques d'extraction pour vos infusions végétales, macérations huileuses, macérâts glycérinés et décoctions."
                 : lang === 'de'
@@ -724,9 +833,9 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse bg-white rounded-3xl overflow-hidden shadow-xs border border-[#3E4A3D]/10">
+            <table className="w-full text-left border-collapse bg-white rounded-3xl overflow-hidden shadow-xs border border-[#0F261E]/10">
               <thead>
-                <tr className="bg-[#3E4A3D] text-white text-xs sm:text-sm">
+                <tr className="bg-[#0F261E] text-white text-xs sm:text-sm">
                   <th className="p-5 font-bold">{lang === 'fr' ? "Critère d'Extraction" : lang === 'de' ? "Extraktionskriterium" : "Extraction Criterion"}</th>
                   <th className="p-5 font-bold text-center text-white/70">{lang === 'fr' ? "Casserole / Bain-Marie / Mixeur" : lang === 'de' ? "Kochtopf / Wasserbad / Mixer" : "Saucepan / Double Boiler / Blender"}</th>
                   <th className="p-5 font-bold text-center text-[#C8AB8A]">{lang === 'fr' ? "BloomLab® Officiel" : lang === 'de' ? "Offizielles BloomLab®" : "Official BloomLab®"}</th>
@@ -734,32 +843,32 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
               </thead>
               <tbody className="divide-y divide-slate-100 text-xs sm:text-sm">
                 <tr>
-                  <td className="p-5 font-semibold text-[#3E4A3D]">{lang === 'fr' ? "Régulation de la température" : lang === 'de' ? "Temperaturregelung" : "Temperature regulation"}</td>
+                  <td className="p-5 font-semibold text-[#0F261E]">{lang === 'fr' ? "Régulation de la température" : lang === 'de' ? "Temperaturregelung" : "Temperature regulation"}</td>
                   <td className="p-5 text-center text-rose-700 font-medium">{lang === 'fr' ? "± 5°C à 15°C (pics incontrôlés, actifs brûlés)" : lang === 'de' ? "± 5°C bis 15°C (unkontrollierte Spitzen)" : "± 5°C to 15°C (uncontrolled spikes)"}</td>
                   <td className="p-5 text-center font-bold text-emerald-700 bg-emerald-50/50">{lang === 'fr' ? "± 0,5°C nominale fabricant (chambre fermée, limitation de l'évaporation)" : lang === 'de' ? "± 0,5°C Hersteller-Nennwert (geschlossene Kammer)" : "± 0.5°C nominal mfr. spec (closed chamber)"}</td>
                 </tr>
                 <tr>
-                  <td className="p-5 font-semibold text-[#3E4A3D]">{lang === 'fr' ? "Préservation des plantes & arômes" : lang === 'de' ? "Schutz von Pflanzen & Aromen" : "Herb & aroma preservation"}</td>
+                  <td className="p-5 font-semibold text-[#0F261E]">{lang === 'fr' ? "Préservation des plantes & arômes" : lang === 'de' ? "Schutz von Pflanzen & Aromen" : "Herb & aroma preservation"}</td>
                   <td className="p-5 text-center text-rose-700 font-medium">{lang === 'fr' ? "Lames de mixeur qui broient (chlorophylle amère) ou dégradation > 80°C" : lang === 'de' ? "Mixmesser zerkleinern (bitteres Chlorophyll) oder Abbau > 80°C" : "Blender blades shred herbs (bitter chlorophyll) or degrade > 80°C"}</td>
                   <td className="p-5 text-center font-bold text-emerald-700 bg-emerald-50/50">{lang === 'fr' ? "Brassage doux sans broyer la plante — Totum intact" : lang === 'de' ? "Sanftes Rühren ohne Zerkleinern — Totum intakt" : "Gentle stirring without shredding — intact Totum"}</td>
                 </tr>
                 <tr>
-                  <td className="p-5 font-semibold text-[#3E4A3D]">{lang === 'fr' ? "Matériau en contact avec les solvants" : lang === 'de' ? "Material im Kontakt mit Lösungsmitteln" : "Solvent-contact material"}</td>
+                  <td className="p-5 font-semibold text-[#0F261E]">{lang === 'fr' ? "Matériau en contact avec les solvants" : lang === 'de' ? "Material im Kontakt mit Lösungsmitteln" : "Solvent-contact material"}</td>
                   <td className="p-5 text-center text-slate-500">{lang === 'fr' ? "Revêtements antiadhésifs chimiques / Aluminium / Plastique" : lang === 'de' ? "Chemische Beschichtungen / Aluminium / Kunststoff" : "Chemical non-stick coatings / Aluminum / Plastic"}</td>
                   <td className="p-5 text-center font-bold text-emerald-700 bg-emerald-50/50">{lang === 'fr' ? "Cuve 100 % Inox 304 sans revêtement chimique" : lang === 'de' ? "100 % Edelstahl 304 ohne chemische Beschichtung" : "100% 304 Steel tank with zero chemical coating"}</td>
                 </tr>
                 <tr>
-                  <td className="p-5 font-semibold text-[#3E4A3D]">{lang === 'fr' ? "Extraction cinétique vortex" : lang === 'de' ? "Kinetische Vortex-Extraktion" : "Kinetic vortex extraction"}</td>
+                  <td className="p-5 font-semibold text-[#0F261E]">{lang === 'fr' ? "Extraction cinétique vortex" : lang === 'de' ? "Kinetische Vortex-Extraktion" : "Kinetic vortex extraction"}</td>
                   <td className="p-5 text-center text-slate-500">{lang === 'fr' ? "Néant (stagnation passive ou émulsion forcée)" : lang === 'de' ? "Keine (passive Stagnation)" : "None (passive stagnation or harsh blending)"}</td>
                   <td className="p-5 text-center font-bold text-emerald-700 bg-emerald-50/50">{lang === 'fr' ? "Vortex laminaire continu sans écraser les fibres" : lang === 'de' ? "Kontinuierlicher laminarer Vortex" : "Continuous laminar vortex"}</td>
                 </tr>
                 <tr>
-                  <td className="p-5 font-semibold text-[#3E4A3D]">{lang === 'fr' ? "Temps d'obtention d'un macérât huileux" : lang === 'de' ? "Dauer für einen Ölauszug" : "Oil maceration duration"}</td>
+                  <td className="p-5 font-semibold text-[#0F261E]">{lang === 'fr' ? "Temps d'obtention d'un macérât huileux" : lang === 'de' ? "Dauer für einen Ölauszug" : "Oil maceration duration"}</td>
                   <td className="p-5 text-center text-slate-500">{lang === 'fr' ? "6 semaines au soleil (risque d'oxydation et de rancissement)" : lang === 'de' ? "6 Wochen in der Sonne (Oxidationsrisiko)" : "6 weeks in sunlight (rancidity & oxidation risk)"}</td>
                   <td className="p-5 text-center font-bold text-emerald-700 bg-emerald-50/50">{lang === 'fr' ? "2h à 4h à l'abri de la lumière, limite l'oxydation" : lang === 'de' ? "2 bis 4 Std. lichtgeschützt, reduziert Oxidation" : "2h to 4h protected from light, limits oxidation"}</td>
                 </tr>
                 <tr>
-                  <td className="p-5 font-semibold text-[#3E4A3D]">{lang === 'fr' ? "Garanties" : lang === 'de' ? "Garantien" : "Warranties"}</td>
+                  <td className="p-5 font-semibold text-[#0F261E]">{lang === 'fr' ? "Garanties" : lang === 'de' ? "Garantien" : "Warranties"}</td>
                   <td className="p-5 text-center text-slate-500">{lang === 'fr' ? "Variable" : lang === 'de' ? "Variabel" : "Variable"}</td>
                   <td className="p-5 text-center font-bold text-emerald-700 bg-emerald-50/50">{lang === 'fr' ? "Garantie légale de conformité 2 ans" : lang === 'de' ? "2 Jahre gesetzliche Gewährleistung" : "2-Year Legal Conformity Warranty"}</td>
                 </tr>
@@ -770,14 +879,14 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
       </section>
 
       {/* 4. BRAND HERITAGE & ETHNOBOTANY */}
-<section className="heritage-section py-20 md:py-28 bg-[#FAF7F2] border-t border-[#3E4A3D]/5 relative overflow-hidden">
+<section className="heritage-section py-20 md:py-28 bg-[#FAF7F2] border-t border-[#0F261E]/5 relative overflow-hidden">
   <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
     <div className="text-center max-w-3xl mx-auto mb-12">
       <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#A8B8A0]/10 text-[#A8B8A0] text-xs font-bold uppercase tracking-widest mb-4">
         <Compass className="w-3.5 h-3.5 text-[#C8AB8A]" />
         <span>{lang === 'fr' ? "Ethnobotanique & Pharmacopée Ancestrale" : lang === 'de' ? "Ethnobotanik & traditionelle Pharmakopöe" : "Ethnobotany & Ancestral Pharmacopoeia"}</span>
       </div>
-      <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-[#3E4A3D] mb-4 tracking-tight">
+      <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-[#0F261E] mb-4 tracking-tight">
         {lang === 'fr' ? "L'ingénierie moderne au service des textes fondateurs" : lang === 'de' ? "Moderne Ingenieurskunst im Dienst traditioneller Kräuterkunst" : "Modern engineering at the service of foundational botanical texts"}
       </h2>
     </div>
@@ -785,7 +894,7 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
     <div className="bg-white rounded-3xl p-8 sm:p-12 md:p-14 border border-[#E7DFD3] shadow-xl relative overflow-hidden">
       <div className="absolute top-6 right-8 text-[#C8AB8A]/15 select-none pointer-events-none text-8xl">“</div>
       
-      <div className="max-w-none text-[#3E4A3D]/80 space-y-6 text-base sm:text-lg leading-relaxed font-light">
+      <div className="max-w-none text-[#0F261E]/80 space-y-6 text-base sm:text-lg leading-relaxed font-light">
         <p className="first-letter:text-5xl first-letter:font-bold first-letter:text-[#A8B8A0] first-letter:mr-3 first-letter:float-left">
           {lang === 'fr' ? (
             <>La BloomLab n'est pas une invention ex nihilo. Elle est la réponse technologique aux limites des textes fondateurs. Dans l'Ayurveda, la méthode du <em>Taila Paka</em> (cuisson lente des huiles végétales) exigeait un contrôle visuel et tactile épuisant pour éviter que les plantes ne carbonisent. Dans la pharmacopée chinoise du <em>Shennong Ben Cao Jing</em>, on savait déjà que certaines racines exigeaient des décoctions longues, tandis que les fleurs nécessitaient des infusions flash.</>
@@ -829,14 +938,14 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
             <span className="text-xs font-black uppercase tracking-[0.25em] text-[#C8AB8A] mb-3 block">
               {lang === 'fr' ? "Applications Pratiques" : lang === 'de' ? "Praktische Anwendungen" : "Practical Applications"}
             </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#3E4A3D] mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#0F261E] mb-4">
               {lang === 'fr' 
                 ? "Préservez le Totum Végétal : Macération Huileuse, Glycériné, Décoction & Infusion" 
                 : lang === 'de' 
                 ? "Das pflanzliche Totum bewahren: Ölauszug, Glycerinextrakt, Dekokt & Aufguss" 
                 : "Preserve the Plant Totum: Oil Maceration, Glycerin Extract, Decoction & Infusion"}
             </h2>
-            <p className="text-base text-[#3E4A3D]/70">
+            <p className="text-base text-[#0F261E]/70">
               {lang === 'fr'
                 ? "Un seul instrument polyvalent pour vos préparations botaniques maison, vos plantes adaptogènes, vos soins cosmétiques et vos huiles culinaires d'exception."
                 : lang === 'de'
@@ -847,7 +956,7 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
 
           <div className="space-y-12">
             {/* Niveau 1: Cosmétique Botanique Maison (Pilier N°1) */}
-            <div className="grid xl:grid-cols-[400px_minmax(0,1fr)] gap-10 items-center bg-[#FAF7F2] rounded-3xl p-8 md:p-12 border border-[#3E4A3D]/5 shadow-xs">
+            <div className="grid xl:grid-cols-[400px_minmax(0,1fr)] gap-10 items-center bg-[#FAF7F2] rounded-3xl p-8 md:p-12 border border-[#0F261E]/5 shadow-xs">
               <div 
                 className="relative min-h-[360px] sm:min-h-[440px] h-[400px] sm:h-[460px] rounded-2xl overflow-hidden bg-slate-200 cursor-zoom-in group order-2 xl:order-1"
                 onClick={() => setFullscreenImage(bloomSoinsImg)}
@@ -872,20 +981,20 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                     <span className="text-[10px] font-black uppercase tracking-widest text-[#C8AB8A] block">
                       {lang === 'fr' ? "Pilier 1 • Laboratoire Cosmétique Maison" : lang === 'de' ? "Säule 1 • Naturkosmetik-Labor Zuhause" : "Pillar 1 • Home Cosmetic Lab"}
                     </span>
-                    <h3 className="text-xl md:text-2xl font-bold text-[#3E4A3D]">
+                    <h3 className="text-xl md:text-2xl font-bold text-[#0F261E]">
                       {lang === 'fr' ? "Cosmétique Botanique Maison & Macérâts de Soin" : lang === 'de' ? "Naturkosmetik DIY & Pflegemazerate" : "Homemade Botanical Cosmetics & Care Macerates"}
                     </h3>
                   </div>
                 </div>
-                <p className="text-base text-[#3E4A3D]/75 mb-6 leading-relaxed italic">
+                <p className="text-base text-[#0F261E]/75 mb-6 leading-relaxed italic">
                   {t.levels?.lvl2?.quote || "Créez vos sérums, baumes et huiles de soin purs sans conservateurs ni additifs pétrochimiques."}
                 </p>
-                <p className="text-sm text-[#3E4A3D]/70 mb-6 leading-relaxed">
+                <p className="text-sm text-[#0F261E]/70 mb-6 leading-relaxed">
                   {t.levels?.lvl2?.description || "Macérâts de calendula, de pâquerette ou de millepertuis préparés en 2 heures avec une fraîcheur absolue."}
                 </p>
                 <button 
                   onClick={() => onNavigate('cosmetiques')} 
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#3E4A3D] hover:bg-[#2D372C] text-white rounded-xl text-sm font-bold transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#0F261E] hover:bg-[#16382C] text-white rounded-xl text-sm font-bold transition-all cursor-pointer"
                 >
                   <span>{t.levels?.lvl2?.cta || "Découvrir les cosmétiques"}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -894,7 +1003,7 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
             </div>
 
             {/* Niveau 2: Gastronomie Botanique */}
-            <div className="grid xl:grid-cols-[minmax(0,1fr)_400px] gap-10 items-center bg-[#FAF7F2] rounded-3xl p-8 md:p-12 border border-[#3E4A3D]/5 shadow-xs">
+            <div className="grid xl:grid-cols-[minmax(0,1fr)_400px] gap-10 items-center bg-[#FAF7F2] rounded-3xl p-8 md:p-12 border border-[#0F261E]/5 shadow-xs">
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-12 h-12 bg-[#C8AB8A]/10 rounded-2xl flex items-center justify-center text-[#C8AB8A]">
@@ -904,18 +1013,18 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                     <span className="text-[10px] font-black uppercase tracking-widest text-[#C8AB8A] block">
                       {lang === 'fr' ? "Pilier 2 • Gastronomie Botanique" : lang === 'de' ? "Säule 2 • Botanische Küche" : "Pillar 2 • Botanical Gastronomy"}
                     </span>
-                    <h3 className="text-xl md:text-2xl font-bold text-[#3E4A3D]">{t.levels?.lvl1?.title || "Gastronomie & Huiles Vivantes"}</h3>
+                    <h3 className="text-xl md:text-2xl font-bold text-[#0F261E]">{t.levels?.lvl1?.title || "Gastronomie & Huiles Vivantes"}</h3>
                   </div>
                 </div>
-                <p className="text-base text-[#3E4A3D]/75 mb-6 leading-relaxed italic">
+                <p className="text-base text-[#0F261E]/75 mb-6 leading-relaxed italic">
                   {t.levels?.lvl1?.quote || "Transformez vos huiles d'olive et beurres en concentrés aromatiques et nutritifs."}
                 </p>
-                <p className="text-sm text-[#3E4A3D]/70 mb-6 leading-relaxed">
+                <p className="text-sm text-[#0F261E]/70 mb-6 leading-relaxed">
                   {t.levels?.lvl1?.description || "Extraction d'herbes aromatiques fraîches ou séchées sans goût de brûlé ni amertume thermique."}
                 </p>
                 <button 
                   onClick={() => onNavigate('culinaire')} 
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#3E4A3D] hover:bg-[#2D372C] text-white rounded-xl text-sm font-bold transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#0F261E] hover:bg-[#16382C] text-white rounded-xl text-sm font-bold transition-all cursor-pointer"
                 >
                   <span>{t.levels?.lvl1?.cta || "Voir les recettes culinaires"}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -949,7 +1058,7 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                     <span className="text-[10px] font-black uppercase tracking-widest text-[#C8AB8A] block">
                       {lang === 'fr' ? "Niveau 3" : lang === 'de' ? "Stufe 3" : "Level 3"}
                     </span>
-                    <h3 className="text-xl md:text-2xl font-bold text-[#3E4A3D]">
+                    <h3 className="text-xl md:text-2xl font-bold text-[#0F261E]">
                       {lang === 'fr'
                         ? "Herboristerie Systémique & Reset"
                         : lang === 'de'
@@ -958,14 +1067,14 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                     </h3>
                   </div>
                 </div>
-                <p className="text-base text-[#3E4A3D]/75 mb-6 leading-relaxed italic">
+                <p className="text-base text-[#0F261E]/75 mb-6 leading-relaxed italic">
                   {lang === 'fr'
                     ? "« Rééquilibrez le terrain en profondeur grâce à la précision de l'extraction végétale à domicile. »"
                     : lang === 'de'
                     ? "„Bringen Sie Ihr biologisches Terrain mit präziser häuslicher Pflanzenextraktion wieder ins Gleichgewicht.“"
                     : "“Rebalance your biological terrain from within through precision botanical extraction at home.”"}
                 </p>
-                <p className="text-sm text-[#3E4A3D]/70 mb-6 leading-relaxed">
+                <p className="text-sm text-[#0F261E]/70 mb-6 leading-relaxed">
                   {lang === 'fr' ? (
                     <>Accédez aux protocoles de <strong>Reset Homéostatique (84 jours)</strong>. Accompagnez vos terrains prioritaires : sphère digestive, axe de réponse au stress ou vitalité métabolique avec des extraits concentrés et biodisponibles.</>
                   ) : lang === 'de' ? (
@@ -976,7 +1085,7 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                 </p>
                 <button 
                   onClick={() => onNavigate('library')} 
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#3E4A3D] hover:bg-[#2D372C] text-white rounded-xl text-sm font-bold transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#0F261E] hover:bg-[#16382C] text-white rounded-xl text-sm font-bold transition-all cursor-pointer"
                 >
                   <span>
                     {lang === 'fr'
@@ -1018,7 +1127,7 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
               <span className="text-xs font-black uppercase tracking-[0.25em] text-[#C8AB8A] block">
                 {lang === 'fr' ? "Rentabilité" : lang === 'de' ? "Wirtschaftlichkeit" : "Value & ROI"}
               </span>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#3E4A3D]">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#0F261E]">
                 {lang === 'fr' ? "Un investissement rapidement rentabilisé" : lang === 'de' ? "Eine Investition, die sich schnell bezahlt macht" : "An investment that quickly pays for itself"}
               </h2>
             </div>
@@ -1028,7 +1137,7 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                 <div className="text-xs font-black uppercase tracking-wider text-[#E8772E]">
                   {lang === 'fr' ? "Cosmétique maison" : lang === 'de' ? "Naturkosmetik DIY" : "Homemade skincare"}
                 </div>
-                <p className="text-sm text-[#3E4A3D]/85 leading-relaxed">
+                <p className="text-sm text-[#0F261E]/85 leading-relaxed">
                   {lang === 'fr'
                     ? "Un sérum visage naturel coûte en moyenne 45 à 70 € pour 30 ml en boutique. Fait maison avec BloomLab® : moins de 4 € le flacon."
                     : lang === 'de'
@@ -1040,7 +1149,7 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                 <div className="text-xs font-black uppercase tracking-wider text-[#E8772E]">
                   {lang === 'fr' ? "Herboristerie & soins" : lang === 'de' ? "Kräuterkunde & Pflege" : "Herbalism & care"}
                 </div>
-                <p className="text-sm text-[#3E4A3D]/85 leading-relaxed">
+                <p className="text-sm text-[#0F261E]/85 leading-relaxed">
                   {lang === 'fr'
                     ? "Un flacon de macérât huileux concentré (calendula, millepertuis, arnica) coûte 18 à 25 €. Une seule extraction vous donne l'équivalent de 10 flacons."
                     : lang === 'de'
@@ -1048,7 +1157,7 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                     : "A bottle of concentrated oil macerate (calendula, St. John's wort, arnica) costs €18–€25. A single extraction yields the equivalent of 10 bottles."}
                 </p>
               </div>
-              <div className="bg-[#3E4A3D] text-white p-7 rounded-3xl shadow-md flex flex-col justify-center space-y-2">
+              <div className="bg-[#0F261E] text-white p-7 rounded-3xl shadow-md flex flex-col justify-center space-y-2">
                 <div className="text-xs font-black uppercase tracking-wider text-[#C8AB8A]">
                   {lang === 'fr' ? "Verdict" : lang === 'de' ? "Fazit" : "Bottom line"}
                 </div>
@@ -1069,7 +1178,7 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
               <span className="text-xs font-black uppercase tracking-[0.25em] text-[#C8AB8A] block">
                 {lang === 'fr' ? "Mode d'emploi visuel" : lang === 'de' ? "Schritt-für-Schritt-Anleitung" : "Visual Guide"}
               </span>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#3E4A3D]">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#0F261E]">
                 {lang === 'fr' ? "Comment réussir votre première extraction en 5 gestes ?" : lang === 'de' ? "Wie gelingt Ihre erste Extraktion in 5 Schritten?" : "How to succeed on your first extraction in 5 steps?"}
               </h2>
             </div>
@@ -1117,9 +1226,9 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                     : "Filter through the included 90-micron bag and pour into your opaque glass bottle."
                 }
               ].map((s, idx) => (
-                <div key={idx} className="bg-white p-6 rounded-2xl border border-[#3E4A3D]/10 shadow-xs space-y-3">
+                <div key={idx} className="bg-white p-6 rounded-2xl border border-[#0F261E]/10 shadow-xs space-y-3">
                   <div className="text-2xl font-black text-[#E8772E]">{s.step}</div>
-                  <p className="text-xs sm:text-sm text-[#3E4A3D]/85 leading-relaxed font-medium">{s.text}</p>
+                  <p className="text-xs sm:text-sm text-[#0F261E]/85 leading-relaxed font-medium">{s.text}</p>
                 </div>
               ))}
             </div>
@@ -1134,20 +1243,20 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
             <span className="text-xs font-black uppercase tracking-[0.25em] text-[#C8AB8A] mb-3 block">
               {lang === 'fr' ? "Spécifications & Coffret" : lang === 'de' ? "Technische Daten & Lieferumfang" : "Specs & Box Contents"}
             </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#3E4A3D] mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#0F261E] mb-4">
               {lang === 'fr' ? "Caractéristiques techniques & contenu du coffret" : lang === 'de' ? "Technische Daten & Lieferumfang Ihres BloomLab®" : "Technical specifications & what's in the box"}
             </h2>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-[#FAF7F2] p-6 rounded-2xl border border-[#3E4A3D]/10 shadow-xs flex flex-col items-center text-center">
-              <div className="w-12 h-12 rounded-xl bg-[#3E4A3D]/5 flex items-center justify-center text-[#3E4A3D] mb-4">
+            <div className="bg-[#FAF7F2] p-6 rounded-2xl border border-[#0F261E]/10 shadow-xs flex flex-col items-center text-center">
+              <div className="w-12 h-12 rounded-xl bg-[#0F261E]/5 flex items-center justify-center text-[#0F261E] mb-4">
                 <Package className="w-6 h-6 text-[#C8AB8A]" />
               </div>
-              <h4 className="font-bold text-[#3E4A3D] mb-1">
+              <h4 className="font-bold text-[#0F261E] mb-1">
                 {lang === 'fr' ? "Matériau de la cuve" : lang === 'de' ? "Behältermaterial" : "Chamber material"}
               </h4>
-              <p className="text-xs text-[#3E4A3D]/80 leading-relaxed">
+              <p className="text-xs text-[#0F261E]/80 leading-relaxed">
                 {lang === 'fr'
                   ? "Acier inoxydable 304 qualité alimentaire (sans BPA, sans revêtement antiadhésif chimique)"
                   : lang === 'de'
@@ -1156,14 +1265,14 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
               </p>
             </div>
 
-            <div className="bg-[#FAF7F2] p-6 rounded-2xl border border-[#3E4A3D]/10 shadow-xs flex flex-col items-center text-center">
-              <div className="w-12 h-12 rounded-xl bg-[#3E4A3D]/5 flex items-center justify-center text-[#3E4A3D] mb-4">
+            <div className="bg-[#FAF7F2] p-6 rounded-2xl border border-[#0F261E]/10 shadow-xs flex flex-col items-center text-center">
+              <div className="w-12 h-12 rounded-xl bg-[#0F261E]/5 flex items-center justify-center text-[#0F261E] mb-4">
                 <Thermometer className="w-6 h-6 text-[#C8AB8A]" />
               </div>
-              <h4 className="font-bold text-[#3E4A3D] mb-1">
+              <h4 className="font-bold text-[#0F261E] mb-1">
                 {lang === 'fr' ? "Plage de température" : lang === 'de' ? "Temperaturbereich" : "Temperature range"}
               </h4>
-              <p className="text-xs text-[#3E4A3D]/80 leading-relaxed">
+              <p className="text-xs text-[#0F261E]/80 leading-relaxed">
                 {lang === 'fr'
                   ? "0 °C à 121 °C (réglage manuel TEMP/TIME ; bouton Sans chauffe non réglable en température, exemple manuel vinaigrette ; Nettoyage 5 min fixe)"
                   : lang === 'de'
@@ -1172,14 +1281,14 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
               </p>
             </div>
 
-            <div className="bg-[#FAF7F2] p-6 rounded-2xl border border-[#3E4A3D]/10 shadow-xs flex flex-col items-center text-center">
-              <div className="w-12 h-12 rounded-xl bg-[#3E4A3D]/5 flex items-center justify-center text-[#3E4A3D] mb-4">
+            <div className="bg-[#FAF7F2] p-6 rounded-2xl border border-[#0F261E]/10 shadow-xs flex flex-col items-center text-center">
+              <div className="w-12 h-12 rounded-xl bg-[#0F261E]/5 flex items-center justify-center text-[#0F261E] mb-4">
                 <FlaskConical className="w-6 h-6 text-[#C8AB8A]" />
               </div>
-              <h4 className="font-bold text-[#3E4A3D] mb-1">
+              <h4 className="font-bold text-[#0F261E] mb-1">
                 {lang === 'fr' ? "Capacité utile" : lang === 'de' ? "Nutzvolumen" : "Working capacity"}
               </h4>
-              <p className="text-xs text-[#3E4A3D]/80 leading-relaxed">
+              <p className="text-xs text-[#0F261E]/80 leading-relaxed">
                 {lang === 'fr'
                   ? "150 ml à 500 ml (parfait pour ne pas gaspiller d'huiles précieuses type jojoba ou argan)"
                   : lang === 'de'
@@ -1188,14 +1297,14 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
               </p>
             </div>
 
-            <div className="bg-[#FAF7F2] p-6 rounded-2xl border border-[#3E4A3D]/10 shadow-xs flex flex-col items-center text-center">
-              <div className="w-12 h-12 rounded-xl bg-[#3E4A3D]/5 flex items-center justify-center text-[#3E4A3D] mb-4">
+            <div className="bg-[#FAF7F2] p-6 rounded-2xl border border-[#0F261E]/10 shadow-xs flex flex-col items-center text-center">
+              <div className="w-12 h-12 rounded-xl bg-[#0F261E]/5 flex items-center justify-center text-[#0F261E] mb-4">
                 <ShieldCheck className="w-6 h-6 text-[#C8AB8A]" />
               </div>
-              <h4 className="font-bold text-[#3E4A3D] mb-1">
+              <h4 className="font-bold text-[#0F261E] mb-1">
                 {lang === 'fr' ? "Garantie légale de conformité 2 ans" : lang === 'de' ? "2 Jahre gesetzliche Gewährleistung" : "2-Year Legal Conformity Warranty"}
               </h4>
-              <p className="text-xs text-[#3E4A3D]/80 leading-relaxed">
+              <p className="text-xs text-[#0F261E]/80 leading-relaxed">
                 {lang === 'fr'
                   ? "Cycle de rinçage rapide à l'eau chaude avec une goutte de savon doux • Panier 90 µm + 5 accessoires offerts."
                   : lang === 'de'
@@ -1207,31 +1316,38 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
         </div>
       </section>
 
-      {/* 7. PRICING & FORMULAS (BLOOM COMPLET 59€ & BLOOM LAB 229€) */}
+      {/* 7. PRICING & FORMULAS (BLOOM COMPLET 59€ & BLOOM LAB SOLO) */}
       <section className="py-20 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-xs font-black uppercase tracking-[0.25em] text-[#C8AB8A] mb-3 block">
               {lang === 'fr' ? "Formules & Accompagnement" : lang === 'de' ? "Optionen & Begleitung" : "Packages & Guidance"}
             </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#3E4A3D] mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#0F261E] mb-4">
               {t.pricing?.title || "Choisissez Votre Niveau d'Autonomie"}
             </h2>
-            <p className="text-base text-[#3E4A3D]/70">
+            <p className="text-base text-[#0F261E]/70">
               {t.pricing?.subtitle || "De l'équipement autonome au protocole complet guidé."}
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto items-stretch">
             
-            {/* 1. BloomLab Solo (229€ - Machine seule) */}
-            <div className="bg-[#FAF7F2] rounded-3xl p-8 border border-[#3E4A3D]/10 flex flex-col justify-between">
+            {/* 1. BloomLab Solo */}
+            <div className="bg-[#FAF7F2] rounded-3xl p-8 border border-[#0F261E]/10 flex flex-col justify-between">
               <div>
-                <span className="text-[10px] font-black uppercase tracking-widest text-[#3E4A3D]/60 block mb-2">
-                  {lang === 'fr' ? "Achat Matériel Seul" : lang === 'de' ? "Einzelgerät" : "Hardware Only"}
-                </span>
-                <h3 className="text-2xl font-bold text-[#3E4A3D] mb-2">BloomLab® Solo</h3>
-                <p className="text-xs text-[#3E4A3D]/70 mb-4 leading-relaxed">
+                <div className="flex items-center justify-between gap-2 mb-2 flex-wrap">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-[#0F261E]/60">
+                    {lang === 'fr' ? "Achat Matériel Seul" : lang === 'de' ? "Einzelgerät" : "Hardware Only"}
+                  </span>
+                  {christmasActive && (
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#B58428]/15 border border-[#B58428]/35 text-[#8A6118] text-[10px] font-black uppercase tracking-wider">
+                      {christmasT.badge}
+                    </span>
+                  )}
+                </div>
+                <h3 className="text-2xl font-bold text-[#0F261E] mb-2">BloomLab® Solo</h3>
+                <p className="text-xs text-[#0F261E]/70 mb-4 leading-relaxed">
                   {lang === 'fr'
                     ? "L'infuseur botanique de précision chez vous pour réaliser vos soins cosmétiques et culinaires en toute autonomie."
                     : lang === 'de'
@@ -1241,13 +1357,25 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                 <div className="mb-4">
                   <AmazonRatingBadge lang={lang} />
                 </div>
-                <div className="flex items-baseline gap-2 mb-6 flex-wrap">
-                  <span className="text-4xl font-black text-[#3E4A3D]">229€</span>
-                  <span className="text-xs bg-[#C8AB8A]/15 text-[#8A6D4B] font-bold px-2.5 py-1 rounded-full">
-                    {lang === 'fr' ? "5 accessoires & bibliothèque inclus" : lang === 'de' ? "Inkl. 5 Zubehör & Bibliothek" : "5 accessories & library incl."}
-                  </span>
+                <div className="space-y-1.5 mb-6">
+                  <div className="flex items-baseline gap-2.5 flex-wrap">
+                    <span className="text-4xl font-black text-[#0F261E]">{soloPrice}€</span>
+                    {christmasActive && (
+                      <span className="text-lg line-through text-[#0F261E]/45 font-bold">{CHRISTMAS_OFFER.regularPrice} €</span>
+                    )}
+                    <span className="text-xs bg-[#C8AB8A]/15 text-[#8A6D4B] font-bold px-2.5 py-1 rounded-full">
+                      {lang === 'fr' ? "5 accessoires & bibliothèque inclus" : lang === 'de' ? "Inkl. 5 Zubehör & Bibliothek" : "5 accessories & library incl."}
+                    </span>
+                  </div>
+                  {christmasActive && (
+                    <div className="space-y-0.5 text-[11px] text-[#0F261E]/75">
+                      <p>{formatChristmasTemplate(christmasT.lowestPrice30d, lang)}</p>
+                      <p className="font-semibold text-[#0F261E]">{formatChristmasTemplate(christmasT.installment3x, lang)}</p>
+                      <p className="text-[#5E806A] font-medium">{christmasT.validity}</p>
+                    </div>
+                  )}
                 </div>
-                <ul className="space-y-3 text-xs text-[#3E4A3D]/80 mb-8">
+                <ul className="space-y-3 text-xs text-[#0F261E]/80 mb-8">
                   <li className="flex items-start gap-2.5">
                     <CheckCircle className="w-4 h-4 text-[#C8AB8A] shrink-0 mt-0.5" />
                     <span>{lang === 'fr' ? "Infuseur BloomLab® Inox 304 • 6 programmes (0 à 121 °C)" : lang === 'de' ? "BloomLab® 304-Edelstahl-Infuser • 6 Programme (0–121 °C)" : "BloomLab® 304 Steel Infuser • 6 programs (0–121°C)"}</span>
@@ -1278,19 +1406,29 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                   </li>
                   <li className="flex items-start gap-2.5">
                     <CheckCircle className="w-4 h-4 text-[#C8AB8A] shrink-0 mt-0.5" />
-                    <span className="font-bold text-[#3E4A3D]">{lang === 'fr' ? "Garantie légale de conformité 2 ans" : lang === 'de' ? "2 Jahre gesetzliche Gewährleistung" : "2-Year Legal Conformity Warranty"}</span>
+                    <span className="font-bold text-[#0F261E]">{lang === 'fr' ? "Garantie légale de conformité 2 ans" : lang === 'de' ? "2 Jahre gesetzliche Gewährleistung" : "2-Year Legal Conformity Warranty"}</span>
                   </li>
                 </ul>
               </div>
-              <button 
-                onClick={() => onNavigate('product-detail', 'bloomlab')}
-                className="w-full py-4 bg-[#3E4A3D] hover:bg-[#2D372C] text-white rounded-xl font-bold transition-all text-sm cursor-pointer shadow-md"
-              >
-                {lang === 'fr' ? "Commander BloomLab Solo (229€)" : lang === 'de' ? "BloomLab Solo bestellen (229€)" : "Order BloomLab Solo (229€)"}
-              </button>
+              <div className="space-y-2">
+                <button 
+                  onClick={() => openStripePaymentLink(getBloomLabSoloLink())}
+                  aria-label={formatChristmasTemplate(christmasT.orderCta, lang)}
+                  className="w-full py-4 bg-[#0F261E] hover:bg-[#16382C] text-white rounded-xl font-bold transition-all text-sm cursor-pointer shadow-md"
+                >
+                  {christmasActive
+                    ? formatChristmasTemplate(christmasT.orderCta, lang)
+                    : (lang === 'fr' ? `Commander BloomLab Solo (${soloPrice}€)` : lang === 'de' ? `BloomLab Solo bestellen (${soloPrice}€)` : `Order BloomLab Solo (€${soloPrice})`)}
+                </button>
+                {christmasActive && (
+                  <p className="text-[11px] text-[#0F261E]/75 text-center leading-snug">
+                    {christmasT.deliveryBeforeChristmas}
+                  </p>
+                )}
+              </div>
             </div>
 
-            {/* 2. Pack Signature (289€ au lieu de 349€ - Le plus populaire) */}
+            {/* 2. Pack Signature (269€ au lieu de 349€ - Le plus populaire) */}
             <div className="bg-[#FFF8F0] rounded-3xl p-8 border-2 border-[#C8AB8A] shadow-xl flex flex-col justify-between relative transform lg:-translate-y-2">
               <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#C8AB8A] text-[#0F261E] px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest shadow-md">
                 {lang === 'fr' ? "Le plus populaire" : lang === 'de' ? "Am beliebtesten" : "Most Popular"}
@@ -1299,10 +1437,10 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                 <span className="text-[10px] font-black uppercase tracking-widest text-[#C8AB8A] block mb-2">
                   {lang === 'fr' ? "Équipement + Kit Clé en Main" : lang === 'de' ? "Gerät + Komplett-Set" : "Hardware + Complete Kit"}
                 </span>
-                <h3 className="text-2xl font-bold text-[#3E4A3D] mb-2">
+                <h3 className="text-2xl font-bold text-[#0F261E] mb-2">
                   {lang === 'fr' ? "Pack Signature" : lang === 'de' ? "Signature-Paket" : "Signature Pack"}
                 </h3>
-                <p className="text-xs text-[#3E4A3D]/70 mb-6 leading-relaxed">
+                <p className="text-xs text-[#0F261E]/70 mb-6 leading-relaxed">
                   {lang === 'fr'
                     ? "Machine BloomLab® Inox 304, Kit accessoires apothicaire, L'Herbier Complet (4 mélanges), Duo Argiles et accès complet à la Bibliothèque numérique & 100 recettes inclus."
                     : lang === 'de'
@@ -1310,15 +1448,15 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                     : "BloomLab® 304 Steel Machine, Apothecary Kit, Complete Herbarium (4 blends), Clay Duo, and full access to the Digital Library & 100 recipes included."}
                 </p>
                 <div className="flex items-baseline gap-2 mb-6 flex-wrap">
-                  <span className="text-4xl font-black text-[#3E4A3D]">289€</span>
+                  <span className="text-4xl font-black text-[#0F261E]">269€</span>
                   <span className="text-xs bg-[#C8AB8A]/15 text-[#8A6D4B] font-bold px-2.5 py-1 rounded-full">
                     {lang === 'fr' ? "Coffret complet + Duo Argiles" : lang === 'de' ? "Komplettset + Erden-Duo" : "Full Kit + Clay Duo"}
                   </span>
                 </div>
-                <ul className="space-y-3 text-xs text-[#3E4A3D]/80 mb-8">
+                <ul className="space-y-3 text-xs text-[#0F261E]/80 mb-8">
                   <li className="flex items-start gap-2.5">
                     <CheckCircle className="w-4 h-4 text-[#C8AB8A] shrink-0 mt-0.5" />
-                    <span className="font-bold text-[#3E4A3D]">{lang === 'fr' ? "Machine BloomLab® Inox 304 complète" : lang === 'de' ? "Vollständige BloomLab® 304-Edelstahl-Maschine" : "Complete BloomLab® 304 Steel Machine"}</span>
+                    <span className="font-bold text-[#0F261E]">{lang === 'fr' ? "Machine BloomLab® Inox 304 complète" : lang === 'de' ? "Vollständige BloomLab® 304-Edelstahl-Maschine" : "Complete BloomLab® 304 Steel Machine"}</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <CheckCircle className="w-4 h-4 text-[#C8AB8A] shrink-0 mt-0.5" />
@@ -1336,22 +1474,22 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
               </div>
               <button 
                 onClick={() => onNavigate('product-detail', 'pack-signature')}
-                className="w-full py-4 bg-[#3E4A3D] hover:bg-[#2D372C] text-white rounded-xl font-bold transition-all text-sm cursor-pointer shadow-lg"
+                className="w-full py-4 bg-[#0F261E] hover:bg-[#16382C] text-white rounded-xl font-bold transition-all text-sm cursor-pointer shadow-lg"
               >
-                {lang === 'fr' ? "Choisir le Pack Signature (289€)" : lang === 'de' ? "Signature-Paket wählen (289€)" : "Choose Signature Pack (289€)"}
+                {lang === 'fr' ? "Choisir le Pack Signature (269€)" : lang === 'de' ? "Signature-Paket wählen (269€)" : "Choose Signature Pack (269€)"}
               </button>
             </div>
 
             {/* 3. Bloom Complet (59€/mois - Sans engagement) */}
-            <div className="bg-[#FAF7F2] rounded-3xl p-8 border border-[#3E4A3D]/10 flex flex-col justify-between">
+            <div className="bg-[#FAF7F2] rounded-3xl p-8 border border-[#0F261E]/10 flex flex-col justify-between">
               <div>
-                <span className="text-[10px] font-black uppercase tracking-widest text-[#3E4A3D]/60 block mb-2">
+                <span className="text-[10px] font-black uppercase tracking-widest text-[#0F261E]/60 block mb-2">
                   {lang === 'fr' ? "Abonnement Plantes & Suivi" : lang === 'de' ? "Pflanzen-Abo & Begleitung" : "Botanical Subscription"}
                 </span>
-                <h3 className="text-2xl font-bold text-[#3E4A3D] mb-2">
+                <h3 className="text-2xl font-bold text-[#0F261E] mb-2">
                   {lang === 'fr' ? "Bloom Complet" : lang === 'de' ? "Bloom Komplett" : "Bloom Complete"}
                 </h3>
-                <p className="text-xs text-[#3E4A3D]/70 mb-6 leading-relaxed">
+                <p className="text-xs text-[#0F261E]/70 mb-6 leading-relaxed">
                   {lang === 'fr'
                     ? "Abonnement mensuel de préparations et plantes sélectionnées, livrées avec guide et ressources."
                     : lang === 'de'
@@ -1359,12 +1497,12 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                     : "Monthly curated botanical preparations delivered with discovery guide and library access."}
                 </p>
                 <div className="flex items-baseline gap-2 mb-6">
-                  <span className="text-4xl font-black text-[#3E4A3D]">59€</span>
-                  <span className="text-[#3E4A3D]/60 font-medium text-sm">
+                  <span className="text-4xl font-black text-[#0F261E]">59€</span>
+                  <span className="text-[#0F261E]/60 font-medium text-sm">
                     {lang === 'fr' ? "/mois" : lang === 'de' ? "/Monat" : "/month"}
                   </span>
                 </div>
-                <ul className="space-y-3 text-xs text-[#3E4A3D]/80 mb-8">
+                <ul className="space-y-3 text-xs text-[#0F261E]/80 mb-8">
                   <li className="flex items-start gap-2.5">
                     <CheckCircle className="w-4 h-4 text-[#C8AB8A] shrink-0 mt-0.5" />
                     <span>{lang === 'fr' ? "Préparations & plantes bio livrées chaque mois" : lang === 'de' ? "Monatliche Lieferung geprüfter Pflanzenzubereitungen" : "Certified botanical preparations delivered monthly"}</span>
@@ -1385,7 +1523,7 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
               </div>
               <button 
                 onClick={() => onNavigate('abonnement')}
-                className="w-full py-4 bg-[#3E4A3D] hover:bg-[#2D372C] text-white rounded-xl font-bold transition-all text-sm cursor-pointer shadow-md"
+                className="w-full py-4 bg-[#0F261E] hover:bg-[#16382C] text-white rounded-xl font-bold transition-all text-sm cursor-pointer shadow-md"
               >
                 {lang === 'fr' ? "Découvrir Bloom Complet" : lang === 'de' ? "Bloom Komplett entdecken" : "Explore Bloom Complete"}
               </button>
@@ -1402,7 +1540,7 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
             <span className="text-xs font-black uppercase tracking-[0.25em] text-[#C8AB8A] mb-3 block">
               {lang === 'fr' ? "Questions Fréquentes" : lang === 'de' ? "Häufige Fragen" : "Frequently Asked Questions"}
             </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#0F261E]">
               {lang === 'fr' ? "Tout ce que vous devez savoir sur BloomLab®" : lang === 'de' ? "Alles, was Sie über BloomLab® wissen müssen" : "Everything you need to know about BloomLab®"}
             </h2>
           </div>
@@ -1413,7 +1551,7 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
               return (
                 <div 
                   key={idx} 
-                  className="bg-white rounded-2xl border border-[#3E4A3D]/5 overflow-hidden transition-all shadow-xs"
+                  className="bg-white rounded-2xl border border-[#0F261E]/5 overflow-hidden transition-all shadow-xs"
                 >
                   <button
                     type="button"
@@ -1423,15 +1561,15 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                       }
                       setOpenFaqIndex(isOpen ? null : idx);
                     }}
-                    className="w-full text-left p-6 flex items-center justify-between gap-4 font-bold text-[#3E4A3D] text-base sm:text-lg cursor-pointer hover:text-[#C8AB8A] transition-colors"
+                    className="w-full text-left p-6 flex items-center justify-between gap-4 font-bold text-[#0F261E] text-base sm:text-lg cursor-pointer hover:text-[#C8AB8A] transition-colors"
                   >
                     <span>{item.q}</span>
-                    <span className={`w-8 h-8 rounded-full bg-[#FAF7F2] flex items-center justify-center shrink-0 transition-transform ${isOpen ? 'rotate-180 text-[#C8AB8A]' : 'text-[#3E4A3D]/60'}`}>
+                    <span className={`w-8 h-8 rounded-full bg-[#FAF7F2] flex items-center justify-center shrink-0 transition-transform ${isOpen ? 'rotate-180 text-[#C8AB8A]' : 'text-[#0F261E]/60'}`}>
                       ↓
                     </span>
                   </button>
                   {isOpen && (
-                    <div className="px-6 pb-6 text-sm sm:text-base text-[#3E4A3D]/75 leading-relaxed pt-1 border-t border-slate-50">
+                    <div className="px-6 pb-6 text-sm sm:text-base text-[#0F261E]/75 leading-relaxed pt-1 border-t border-slate-50">
                       {item.a}
                     </div>
                   )}
@@ -1443,9 +1581,9 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
       </section>
 
       {/* 9. FINAL CTA SECTION */}
-      <section className="py-20 md:py-28 bg-[#3E4A3D] text-white text-center relative overflow-hidden">
+      <section className="py-20 md:py-28 bg-[#0F261E] text-white text-center relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-6 leading-tight">
+          <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold !text-white mb-6 leading-tight">
             {t.final_cta?.title || "Reprenez le Contrôle de Votre Pharmacie Intérieure"}
           </h2>
           <p className="text-base sm:text-lg md:text-xl text-white/75 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
@@ -1453,8 +1591,8 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <button 
-              onClick={() => onNavigate('product-detail', 'bloomlab')}
-              className="w-full sm:w-auto px-10 py-5 bg-[#3E4A3D] hover:bg-[#2D372C] text-white rounded-2xl font-bold text-lg transition-all flex items-center justify-center gap-3 cursor-pointer shadow-xl"
+              onClick={() => openStripePaymentLink(getBloomLabSoloLink())}
+              className="w-full sm:w-auto px-10 py-5 bg-[#0F261E] hover:bg-[#16382C] text-white rounded-2xl font-bold text-lg transition-all flex items-center justify-center gap-3 cursor-pointer shadow-xl"
             >
               <span>{t.final_cta?.button || "Commander mon BloomLab®"}</span>
               <ChevronRight className="w-5 h-5" />
@@ -1507,8 +1645,8 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
 
       {/* 10. SECTION "L'INGÉNIERIE AU SERVICE DU VIVANT." (FOND VERT SOMBRE ET TEXTE BLANC PARFAITEMENT LISIBLE) */}
       <section 
-        className="py-24 bg-[#3E4A3D] text-white overflow-hidden relative"
-        style={{ backgroundColor: '#3E4A3D', color: '#ffffff' }}
+        className="py-24 bg-[#0F261E] text-white overflow-hidden relative"
+        style={{ backgroundColor: '#0F261E', color: '#ffffff' }}
       >
         <div className="absolute top-0 right-0 w-96 h-96 bg-[#C8AB8A]/10 rounded-full blur-[120px] -mr-48 -mt-48 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
@@ -1557,9 +1695,9 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
       </section>
 
       {/* MENTION RÉGLEMENTAIRE DE PIED DE FICHE */}
-      <section className="py-8 bg-[#0F261E] text-white/80 border-t border-white/10">
+      <section className="py-8 bg-[#0F261E] text-white border-t border-white/10">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-xs sm:text-sm leading-relaxed">
+          <p className="text-xs sm:text-sm leading-relaxed !text-white">
             {lang === 'fr'
               ? "Dispositif domestique de préparation culinaire, cosmétique et botanique à usage personnel. Ceci n'est pas un dispositif médical. Les informations et recettes fournies ont un but éducatif et ne remplacent pas l'avis d'un professionnel de santé."
               : lang === 'de'

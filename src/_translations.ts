@@ -629,7 +629,7 @@ export const translations = {
         data_title: "Données Personnelles :",
         data_desc: "Vos informations sont traitées conformément à notre Politique de Confidentialité et au RGPD.",
         support_title: "SAV & Support :",
-        support_desc: "Une question ? Contactez-nous à bloombybotanik@gmail.com."
+        support_desc: "Une question ? Contactez-nous à contact@bloombybotanik.com."
       }
     },
     checkout: {
@@ -751,7 +751,7 @@ export const translations = {
           },
           {
             title: "4. Vos Droits",
-            text: "Vous disposez d'un droit total d'accès, de rectification et d'effacement de vos données sur simple demande à bloombybotanik@gmail.com."
+            text: "Vous disposez d'un droit total d'accès, de rectification et d'effacement de vos données sur simple demande à contact@bloombybotanik.com."
           }
         ]
       },
@@ -771,7 +771,7 @@ export const translations = {
         },
         contact: {
           title: "Contact",
-          text: "Email : bloombybotanik@gmail.com"
+          text: "Email : contact@bloombybotanik.com"
         }
       }
     },
@@ -1747,7 +1747,7 @@ export const translations = {
         data_title: "Personal Data:",
         data_desc: "Your information is processed in accordance with our Privacy Policy and GDPR.",
         support_title: "After-Sales & Support:",
-        support_desc: "A question? Contact us at bloombybotanik@gmail.com."
+        support_desc: "A question? Contact us at contact@bloombybotanik.com."
       }
     },
     checkout: {
@@ -1869,7 +1869,7 @@ export const translations = {
           },
           {
             title: "4. Your Rights",
-            text: "You have a total right of access, rectification, and deletion of your data upon simple request to bloombybotanik@gmail.com."
+            text: "You have a total right of access, rectification, and deletion of your data upon simple request to contact@bloombybotanik.com."
           }
         ]
       },
@@ -1889,7 +1889,7 @@ export const translations = {
         },
         contact: {
           title: "Contact",
-          text: "Email: bloombybotanik@gmail.com"
+          text: "Email: contact@bloombybotanik.com"
         }
       }
     },
@@ -2865,7 +2865,7 @@ export const translations = {
         data_title: "Persönliche Daten:",
         data_desc: "Ihre Informationen werden in Übereimstimmung mit unserer Datenschutzrichtlinie und der DSGVO verarbeitet.",
         support_title: "Kundendienst & Support:",
-        support_desc: "Eine Frage? Kontaktieren Sie uns unter bloombybotanik@gmail.com."
+        support_desc: "Eine Frage? Kontaktieren Sie uns unter contact@bloombybotanik.com."
       }
     },
     checkout: {
@@ -2987,7 +2987,7 @@ export const translations = {
           },
           {
             title: "4. Ihre Rechte",
-            text: "Sie haben ein uneingeschränktes Recht auf Auskunft, Berichtigung und Löschung Ihrer Daten auf einfache Anfrage an bloombybotanik@gmail.com."
+            text: "Sie haben ein uneingeschränktes Recht auf Auskunft, Berichtigung und Löschung Ihrer Daten auf einfache Anfrage an contact@bloombybotanik.com."
           }
         ]
       },
@@ -3007,7 +3007,7 @@ export const translations = {
         },
         contact: {
           title: "Kontakt",
-          text: "E-Mail: bloombybotanik@gmail.com"
+          text: "E-Mail: contact@bloombybotanik.com"
         }
       }
     },

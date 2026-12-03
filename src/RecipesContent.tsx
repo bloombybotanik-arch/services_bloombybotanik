@@ -408,10 +408,10 @@ export default function RecipesContent({
                       <div className="space-y-2 text-xs">
                         {selectedRecipe.architectures && (
                           <div className="flex items-start gap-2">
-                            <strong className="text-[#3E4A3D] shrink-0 font-bold">4 Architectures :</strong>
+                            <strong className="text-[#0F261E] shrink-0 font-bold">4 Architectures :</strong>
                             <div className="flex flex-wrap gap-1.5">
                               {selectedRecipe.architectures.map((a, i) => (
-                                <span key={i} className="px-2 py-0.5 rounded bg-[#3E4A3D] text-white text-[10px] font-bold">
+                                <span key={i} className="px-2 py-0.5 rounded bg-[#0F261E] text-white text-[10px] font-bold">
                                   {a}
                                 </span>
                               ))}
@@ -421,7 +421,7 @@ export default function RecipesContent({
 
                         {selectedRecipe.terrains && (
                           <div className="flex items-start gap-2">
-                            <strong className="text-[#3E4A3D] shrink-0 font-bold">7 Terrains :</strong>
+                            <strong className="text-[#0F261E] shrink-0 font-bold">7 Terrains :</strong>
                             <div className="flex flex-wrap gap-1.5">
                               {selectedRecipe.terrains.map((t, i) => (
                                 <span key={i} className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 text-[10px] font-semibold border border-emerald-300">
@@ -434,7 +434,7 @@ export default function RecipesContent({
 
                         {selectedRecipe.axes && (
                           <div className="flex items-start gap-2">
-                            <strong className="text-[#3E4A3D] shrink-0 font-bold">9 Axes :</strong>
+                            <strong className="text-[#0F261E] shrink-0 font-bold">9 Axes :</strong>
                             <div className="flex flex-wrap gap-1.5">
                               {selectedRecipe.axes.map((x, i) => (
                                 <span key={i} className="px-2 py-0.5 rounded bg-sky-100 text-sky-900 text-[10px] font-semibold border border-sky-300">
@@ -565,7 +565,7 @@ export default function RecipesContent({
                     </section>
 
                     <div className="flex gap-4">
-                      <button className="flex-1 bg-[#3E4A3D] hover:bg-[#C8AB8A] active:bg-[#C8AB8A] text-[#0F261E] py-5 rounded-2xl font-bold flex items-center justify-center gap-3 transition-all shadow-xl shadow-black/10 cursor-pointer">
+                      <button className="flex-1 bg-[#0F261E] hover:bg-[#C8AB8A] active:bg-[#C8AB8A] text-[#0F261E] py-5 rounded-2xl font-bold flex items-center justify-center gap-3 transition-all shadow-xl shadow-black/10 cursor-pointer">
                         <Download className="w-5 h-5" /> Télécharger la fiche
                       </button>
                     </div>
@@ -577,7 +577,7 @@ export default function RecipesContent({
                       <p className="text-sm text-botanik-green/80 italic">"{selectedRecipe.safetyMessage}"</p>
                     </div>
 
-                    <div className="mt-6 p-6 bg-[#3E4A3D] text-white rounded-2xl shadow-lg relative overflow-hidden" style={{ backgroundColor: '#3E4A3D', color: '#ffffff' }}>
+                    <div className="mt-6 p-6 bg-[#0F261E] text-white rounded-2xl shadow-lg relative overflow-hidden" style={{ backgroundColor: '#0F261E', color: '#ffffff' }}>
                       <div className="absolute -right-4 -top-4 w-24 h-24 bg-white/10 rounded-full blur-2xl" />
                       <p className="text-xs font-bold uppercase tracking-widest mb-2 opacity-60 text-white">Note d'ALMA</p>
                       <p className="text-sm font-medium leading-relaxed italic text-white/90">{selectedRecipe.bloomNote}</p>

@@ -29,6 +29,7 @@ import { Language } from './translations';
 import { GlossaryProvider } from './context/GlossaryContext';
 import AcademyNavigation from './components/AcademyNavigation';
 import FreemiumPaywallGate from './components/FreemiumPaywallGate';
+import ResetOilsExtensionSection from './components/ResetOilsExtensionSection';
 import phycocyanineImg from './assets/images/phycocyanine_spiruline_extract_1795020366000.jpg';
 
 // Illustrations naturalistes des racines au style herbier scientifique du XIXe siècle (encre noire sur fond crème chaud)
@@ -100,7 +101,7 @@ const PhaseDetailModal: React.FC<{
       >
         <button 
           onClick={onClose}
-          className="absolute top-6 right-6 w-11 h-11 rounded-full bg-[#3E4A3D] hover:bg-[#2D372C] text-[#F9F6F0] flex items-center justify-center transition-all shadow-md z-10 cursor-pointer border border-white/10"
+          className="absolute top-6 right-6 w-11 h-11 rounded-full bg-[#0F261E] hover:bg-[#16382C] text-[#F9F6F0] flex items-center justify-center transition-all shadow-md z-10 cursor-pointer border border-white/10"
           aria-label={tr('Fermer', 'Close', 'Schließen')}
         >
           <X className="w-5 h-5 stroke-[2]" />
@@ -114,7 +115,7 @@ const PhaseDetailModal: React.FC<{
             <h2 className="text-2xl md:text-3xl font-black !text-white mb-4 leading-tight">
               {phase.title} : {phase.name}
             </h2>
-            <div className="p-5 bg-[#3E4A3D] rounded-2xl border border-[#E7DFD3]/20">
+            <div className="p-5 bg-[#0F261E] rounded-2xl border border-[#E7DFD3]/20">
               <p className="!text-white text-sm md:text-base font-normal leading-relaxed italic">
                 {phase.long_text}
               </p>
@@ -142,7 +143,7 @@ const PhaseDetailModal: React.FC<{
               </h3>
               <div className="flex flex-wrap gap-2">
                 {phase.focus_systems?.map((sys, idx) => (
-                  <span key={idx} className="px-3 py-1.5 bg-[#3E4A3D] !text-white border border-white/25 rounded-xl text-[11px] font-mono font-bold uppercase">
+                  <span key={idx} className="px-3 py-1.5 bg-[#0F261E] !text-white border border-white/25 rounded-xl text-[11px] font-mono font-bold uppercase">
                     {sys}
                   </span>
                 ))}
@@ -158,7 +159,7 @@ const PhaseDetailModal: React.FC<{
                   </h3>
                   <div className="space-y-3 mb-6">
                     {phase.core_plants?.map((plant, idx) => (
-                      <div key={idx} className="p-3.5 bg-[#3E4A3D] rounded-xl border border-white/10">
+                      <div key={idx} className="p-3.5 bg-[#0F261E] rounded-xl border border-white/10">
                         <div className="flex justify-between items-start mb-1">
                           <span className="font-bold !text-white text-xs sm:text-sm">{plant.nom}</span>
                           <span className="text-[9px] bg-white/15 !text-white px-2 py-0.5 rounded-full uppercase tracking-wider font-mono">
@@ -427,7 +428,7 @@ export default function PhytotherapyResetPage({
   return (
     <GlossaryProvider pageKey="phytotherapie-reset">
       <div 
-        className="w-full min-h-screen bg-[#F9F6F0] text-[#3E4A3D] font-sans selection:bg-[#C8AB8A]/30 selection:text-[#0F261E] pb-24"
+        className="w-full min-h-screen bg-[#F9F6F0] text-[#0F261E] font-sans selection:bg-[#C8AB8A]/30 selection:text-[#0F261E] pb-24"
         data-bloom-academie="true"
       >
         {/* Navigation supérieure de l'Académie */}
@@ -534,7 +535,7 @@ export default function PhytotherapyResetPage({
               </div>
 
               {/* Colonne 2 : Approche Systémique Bloom */}
-              <div className="bg-[#3E4A3D] rounded-2xl border-2 border-[#C8AB8A] p-6 sm:p-8 flex flex-col justify-between shadow-2xl relative overflow-hidden">
+              <div className="bg-[#0F261E] rounded-2xl border-2 border-[#C8AB8A] p-6 sm:p-8 flex flex-col justify-between shadow-2xl relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-[#C8AB8A]/10 rounded-full blur-2xl pointer-events-none" />
                 
                 <div>
@@ -633,7 +634,7 @@ export default function PhytotherapyResetPage({
           {/* ========================================================================= */}
           <section className="space-y-10 py-8 scroll-mt-24">
             <div className="text-center max-w-4xl mx-auto space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-[#3E4A3D] border border-[#E7DFD3] text-[11px] font-bold uppercase tracking-wider shadow-sm">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-[#0F261E] border border-[#E7DFD3] text-[11px] font-bold uppercase tracking-wider shadow-sm">
                 <Activity className="w-3.5 h-3.5 text-[#C8AB8A]" />
                 <span>{tr('Le Paradigme de la Vitalité', 'The Vitality Paradigm', 'Das Vitalitäts-Paradigma')}</span>
               </div>
@@ -740,7 +741,7 @@ export default function PhytotherapyResetPage({
           {/* ========================================================================= */}
           <section className="space-y-8 scroll-mt-24">
             <div className="text-center max-w-3xl mx-auto space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-[#3E4A3D] border border-[#E7DFD3] text-[11px] font-bold uppercase tracking-wider shadow-sm">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-[#0F261E] border border-[#E7DFD3] text-[11px] font-bold uppercase tracking-wider shadow-sm">
                 <FlaskConical className="w-3.5 h-3.5 text-[#C8AB8A]" />
                 <span>{tr('Physiologie Fondatrice & Crédibilité', 'Foundational Physiology', 'Grundlagen der Physiologie')}</span>
               </div>
@@ -764,7 +765,7 @@ export default function PhytotherapyResetPage({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               
               {/* Claude Bernard */}
-              <div className="bg-[#3E4A3D] text-[#F9F6F0] rounded-2xl border border-white/10 p-6 sm:p-8 flex flex-col justify-between shadow-sm relative overflow-hidden group">
+              <div className="bg-[#0F261E] text-[#F9F6F0] rounded-2xl border border-white/10 p-6 sm:p-8 flex flex-col justify-between shadow-sm relative overflow-hidden group">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-mono uppercase tracking-widest text-[#C8AB8A] font-bold">
@@ -807,7 +808,7 @@ export default function PhytotherapyResetPage({
               </div>
 
               {/* Walter Cannon */}
-              <div className="bg-[#3E4A3D] text-[#F9F6F0] rounded-2xl border border-white/10 p-6 sm:p-8 flex flex-col justify-between shadow-sm relative overflow-hidden group">
+              <div className="bg-[#0F261E] text-[#F9F6F0] rounded-2xl border border-white/10 p-6 sm:p-8 flex flex-col justify-between shadow-sm relative overflow-hidden group">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-mono uppercase tracking-widest text-[#C8AB8A] font-bold">
@@ -886,7 +887,7 @@ export default function PhytotherapyResetPage({
           {/* ========================================================================= */}
           <section id="planches-racines" className="scroll-mt-24 space-y-8">
             <div className="text-center max-w-3xl mx-auto space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-[#3E4A3D] border border-[#E7DFD3] text-[11px] font-bold uppercase tracking-wider shadow-sm">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-[#0F261E] border border-[#E7DFD3] text-[11px] font-bold uppercase tracking-wider shadow-sm">
                 <Leaf className="w-3.5 h-3.5 text-[#C8AB8A]" />
                 <span>{tr('Herbier Anatomique & Racines', 'Botanical Plates & Roots', 'Botanische Tafeln & Wurzeln')}</span>
               </div>
@@ -906,7 +907,7 @@ export default function PhytotherapyResetPage({
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               
               {/* Planche I : Gentiane & Bardane */}
-              <div className="bg-[#3E4A3D] rounded-2xl border border-white/10 p-5 flex flex-col justify-between shadow-sm group hover:border-[#C8AB8A] transition-all">
+              <div className="bg-[#0F261E] rounded-2xl border border-white/10 p-5 flex flex-col justify-between shadow-sm group hover:border-[#C8AB8A] transition-all">
                 <div className="space-y-3">
                   <div className="rounded-xl overflow-hidden bg-[#FAF7F2] p-3 border border-[#E7DFD3] shadow-inner flex items-center justify-center aspect-[4/3]">
                     <img 
@@ -937,7 +938,7 @@ export default function PhytotherapyResetPage({
 
                   {/* Encart "Mécanisme d'action" imposé */}
                   <div className="bg-[#F9F6F0] rounded-xl p-3 border border-[#E7DFD3] text-[#0F261E] space-y-1 mt-2">
-                    <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[#3E4A3D]">
+                    <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[#0F261E]">
                       <Radio className="w-3 h-3 text-[#C8AB8A]" />
                       <span>{tr("Mécanisme d'action", 'Key mechanism', 'Wirkungsmechanismus')}</span>
                     </div>
@@ -958,7 +959,7 @@ export default function PhytotherapyResetPage({
               </div>
 
               {/* Planche II : Prêle & Pissenlit */}
-              <div className="bg-[#3E4A3D] rounded-2xl border border-white/10 p-5 flex flex-col justify-between shadow-sm group hover:border-[#C8AB8A] transition-all">
+              <div className="bg-[#0F261E] rounded-2xl border border-white/10 p-5 flex flex-col justify-between shadow-sm group hover:border-[#C8AB8A] transition-all">
                 <div className="space-y-3">
                   <div className="rounded-xl overflow-hidden bg-[#FAF7F2] p-3 border border-[#E7DFD3] shadow-inner flex items-center justify-center aspect-[4/3]">
                     <img 
@@ -989,7 +990,7 @@ export default function PhytotherapyResetPage({
 
                   {/* Encart "Mécanisme d'action" */}
                   <div className="bg-[#F9F6F0] rounded-xl p-3 border border-[#E7DFD3] text-[#0F261E] space-y-1 mt-2">
-                    <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[#3E4A3D]">
+                    <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[#0F261E]">
                       <Radio className="w-3 h-3 text-[#C8AB8A]" />
                       <span>{tr("Mécanisme d'action", 'Key mechanism', 'Wirkungsmechanismus')}</span>
                     </div>
@@ -1010,7 +1011,7 @@ export default function PhytotherapyResetPage({
               </div>
 
               {/* Planche III : Réglisse & Chardon-Marie */}
-              <div className="bg-[#3E4A3D] rounded-2xl border border-white/10 p-5 flex flex-col justify-between shadow-sm group hover:border-[#C8AB8A] transition-all">
+              <div className="bg-[#0F261E] rounded-2xl border border-white/10 p-5 flex flex-col justify-between shadow-sm group hover:border-[#C8AB8A] transition-all">
                 <div className="space-y-3">
                   <div className="rounded-xl overflow-hidden bg-[#FAF7F2] p-3 border border-[#E7DFD3] shadow-inner flex items-center justify-center aspect-[4/3]">
                     <img 
@@ -1041,7 +1042,7 @@ export default function PhytotherapyResetPage({
 
                   {/* Encart "Mécanisme d'action" */}
                   <div className="bg-[#F9F6F0] rounded-xl p-3 border border-[#E7DFD3] text-[#0F261E] space-y-1 mt-2">
-                    <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[#3E4A3D]">
+                    <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[#0F261E]">
                       <Radio className="w-3 h-3 text-[#C8AB8A]" />
                       <span>{tr("Mécanisme d'action", 'Key mechanism', 'Wirkungsmechanismus')}</span>
                     </div>
@@ -1062,7 +1063,7 @@ export default function PhytotherapyResetPage({
               </div>
 
               {/* Planche IV : Ashwagandha & Rhodiola */}
-              <div className="bg-[#3E4A3D] rounded-2xl border border-white/10 p-5 flex flex-col justify-between shadow-sm group hover:border-[#C8AB8A] transition-all">
+              <div className="bg-[#0F261E] rounded-2xl border border-white/10 p-5 flex flex-col justify-between shadow-sm group hover:border-[#C8AB8A] transition-all">
                 <div className="space-y-3">
                   <div className="rounded-xl overflow-hidden bg-[#FAF7F2] p-3 border border-[#E7DFD3] shadow-inner flex items-center justify-center aspect-[4/3]">
                     <img 
@@ -1093,7 +1094,7 @@ export default function PhytotherapyResetPage({
 
                   {/* Encart "Mécanisme d'action" */}
                   <div className="bg-[#F9F6F0] rounded-xl p-3 border border-[#E7DFD3] text-[#0F261E] space-y-1 mt-2">
-                    <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[#3E4A3D]">
+                    <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[#0F261E]">
                       <Radio className="w-3 h-3 text-[#C8AB8A]" />
                       <span>{tr("Mécanisme d'action", 'Key mechanism', 'Wirkungsmechanismus')}</span>
                     </div>
@@ -1121,7 +1122,7 @@ export default function PhytotherapyResetPage({
           {/* ========================================================================= */}
           <section id="protocole-accordage" className="scroll-mt-24 space-y-8">
             <div className="text-center max-w-3xl mx-auto space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-[#3E4A3D] border border-[#E7DFD3] text-[11px] font-bold uppercase tracking-wider shadow-sm">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-[#0F261E] border border-[#E7DFD3] text-[11px] font-bold uppercase tracking-wider shadow-sm">
                 <Sliders className="w-3.5 h-3.5 text-[#C8AB8A]" />
                 <span>{tr("Le Parcours d'Accordage Biologique", 'The Biological Tuning Journey', 'Der Biologische Abstimmungs-Pfad')}</span>
               </div>
@@ -1175,12 +1176,12 @@ export default function PhytotherapyResetPage({
                       <span className="text-[10px] font-mono font-bold text-[#C8AB8A] tracking-[0.2em] uppercase">
                         {phase.id} • {phase.duration}
                       </span>
-                      <div className="p-2 rounded-xl bg-[#F9F6F0] border border-[#E7DFD3] text-[#3E4A3D] group-hover:bg-[#3E4A3D] group-hover:text-white transition-colors">
+                      <div className="p-2 rounded-xl bg-[#F9F6F0] border border-[#E7DFD3] text-[#0F261E] group-hover:bg-[#0F261E] group-hover:text-white transition-colors">
                         <phase.icon className="w-4 h-4 stroke-[1.5]" />
                       </div>
                     </div>
 
-                    <h3 className="text-base font-bold text-[#0F261E] group-hover:text-[#3E4A3D] transition-colors mb-2">
+                    <h3 className="text-base font-bold text-[#0F261E] group-hover:text-[#0F261E] transition-colors mb-2">
                       {phase.title}
                     </h3>
 
@@ -1189,7 +1190,7 @@ export default function PhytotherapyResetPage({
                     </p>
 
                     <div className="bg-[#F9F6F0] rounded-xl p-3 border border-[#E7DFD3]/60 mb-4 space-y-1">
-                      <div className="text-[10px] font-mono text-[#3E4A3D] font-bold uppercase tracking-wider">
+                      <div className="text-[10px] font-mono text-[#0F261E] font-bold uppercase tracking-wider">
                         {tr('Totum Végétal Clé :', 'Key Botanical Totum:', 'Wichtiges Pflanzen-Totum:')}
                       </div>
                       <div className="text-xs text-[#0F261E] font-medium">
@@ -1200,7 +1201,7 @@ export default function PhytotherapyResetPage({
 
                   <div className="pt-3 border-t border-[#E7DFD3] flex items-center justify-between text-[11px] font-mono">
                     <span className="text-[#8A8177]">{phase.targetSystem}</span>
-                    <span className="text-[#3E4A3D] font-bold group-hover:translate-x-0.5 transition-transform">
+                    <span className="text-[#0F261E] font-bold group-hover:translate-x-0.5 transition-transform">
                       {tr('Dosages', 'Details', 'Details')} &rarr;
                     </span>
                   </div>
@@ -1242,14 +1243,14 @@ export default function PhytotherapyResetPage({
                       ? 'Phycocyanin-Extraktion bei 40 °C: Zellschutz & Mitochondrien-Balance'
                       : 'Recette Phycocyanine à 40 °C : Le Bleu qui Potentialise vos Phases 2 & 3'}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#3E4A3D] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#0F261E] leading-relaxed">
                     {lang === 'en'
                       ? 'Extracted gently at 40 °C with BloomLab, water-soluble spirulina phycocyanin protects mitochondria, modulates NF-κB / Nrf2 pathways, and helps lower allostatic load during Phase 2 and Phase 3.'
                       : lang === 'de'
                       ? 'Schonend bei 40 °C mit der BloomLab extrahiert, schützt Phycocyanin Mitochondrien, moduliert NF-κB / Nrf2 und entlastet die allostatische Last in Phase 2 & 3.'
                       : 'Extraite en douceur à 40 °C avec la BloomLab®, la phycocyanine de spiruline protège les mitochondries, module les voies NF-κB / Nrf2 et accompagne le Drainage Profond (Phase 2) ainsi que la Régénération de l’Axe HPA (Phase 3).'}
                   </p>
-                  <p className="text-xs font-semibold text-[#3E4A3D]/80 tabular-nums">
+                  <p className="text-xs font-semibold text-[#0F261E]/80 tabular-nums">
                     {lang === 'en'
                       ? '40–50 g organic spirulina · 800 ml water (pH 7) · 1 h at 40 °C (< 45 °C)'
                       : lang === 'de'
@@ -1295,7 +1296,7 @@ export default function PhytotherapyResetPage({
                     className={`flex items-center gap-2.5 px-6 py-3 rounded-2xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                       activeTab === tab.id 
                         ? 'bg-[#0F261E] text-white shadow-md font-black' 
-                        : 'bg-white text-[#3E4A3D] hover:bg-[#F9F6F0] border border-[#E7DFD3]'
+                        : 'bg-white text-[#0F261E] hover:bg-[#F9F6F0] border border-[#E7DFD3]'
                     }`}
                   >
                     <tab.icon className="w-4 h-4 stroke-[2]" />
@@ -1332,7 +1333,7 @@ export default function PhytotherapyResetPage({
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 text-center text-xs">
                       {tuningPhases.map((phase, idx) => (
-                        <div key={idx} className="p-3 rounded-xl bg-[#3E4A3D] border border-white/10 space-y-1">
+                        <div key={idx} className="p-3 rounded-xl bg-[#0F261E] border border-white/10 space-y-1">
                           <span className="font-mono !text-white font-black text-xs block">{phase.id}</span>
                           <strong className="!text-white block truncate text-[11px]">{phase.title}</strong>
                           <span className="text-[10px] !text-white block">{phase.duration}</span>
@@ -1370,7 +1371,7 @@ export default function PhytotherapyResetPage({
                                 e.stopPropagation();
                                 setSelectedPhase(step);
                               }}
-                              className="w-full py-2.5 px-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-[#3E4A3D] hover:bg-[#0F261E] text-white transition-all cursor-pointer text-center"
+                              className="w-full py-2.5 px-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-[#0F261E] hover:bg-[#0F261E] text-white transition-all cursor-pointer text-center"
                             >
                               {tr('Consulter les dosages', 'View phase details', 'Phasendetails ansehen')} &rarr;
                             </button>
@@ -1388,14 +1389,14 @@ export default function PhytotherapyResetPage({
                           <div key={idx} className="p-6 rounded-2xl bg-white border border-[#E7DFD3] space-y-3 shadow-sm">
                             <div className="flex justify-between items-start">
                               <h4 className="font-bold text-sm text-[#0F261E]">{item.name}</h4>
-                              <span className="text-[10px] font-mono bg-[#C8AB8A]/20 text-[#3E4A3D] px-2 py-0.5 rounded-full font-bold">
+                              <span className="text-[10px] font-mono bg-[#C8AB8A]/20 text-[#0F261E] px-2 py-0.5 rounded-full font-bold">
                                 {item.dose}
                               </span>
                             </div>
                             <p className="text-xs text-[#8A8177] leading-relaxed">
                               {item.role}
                             </p>
-                            <div className="pt-2 border-t border-[#E7DFD3] text-[10px] font-mono text-[#3E4A3D] font-bold">
+                            <div className="pt-2 border-t border-[#E7DFD3] text-[10px] font-mono text-[#0F261E] font-bold">
                               {tr('Cible :', 'Target:', 'Ziel:')} {item.target}
                             </div>
                           </div>
@@ -1411,7 +1412,7 @@ export default function PhytotherapyResetPage({
                         {chronoPhases.map((phase) => (
                           <div key={phase.id} className="p-6 rounded-2xl bg-white border border-[#E7DFD3] space-y-3 shadow-sm flex flex-col justify-between">
                             <div>
-                              <div className="w-10 h-10 rounded-xl bg-[#3E4A3D] text-[#C8AB8A] flex items-center justify-center mb-3">
+                              <div className="w-10 h-10 rounded-xl bg-[#0F261E] text-[#C8AB8A] flex items-center justify-center mb-3">
                                 <phase.icon className="w-5 h-5" />
                               </div>
                               <h4 className="font-bold text-sm text-[#0F261E] mb-1">{phase.title}</h4>
@@ -1419,7 +1420,7 @@ export default function PhytotherapyResetPage({
                                 {phase.desc}
                               </p>
                             </div>
-                            <span className="text-[10px] font-mono text-[#3E4A3D] font-semibold uppercase tracking-wider block pt-2 border-t border-[#E7DFD3]">
+                            <span className="text-[10px] font-mono text-[#0F261E] font-semibold uppercase tracking-wider block pt-2 border-t border-[#E7DFD3]">
                               {tr('Synchronisation circadienne', 'Circadian synchronization', 'Zirkadiane Synchronisation')}
                             </span>
                           </div>
@@ -1433,11 +1434,16 @@ export default function PhytotherapyResetPage({
           </section>
 
           {/* ========================================================================= */}
+          {/* 3.5. EXTENSION HUILES, BEURRES & CORPS GRAS DU RESET (USAGE EXTERNE)      */}
+          {/* ========================================================================= */}
+          <ResetOilsExtensionSection onNavigate={onNavigate} lang={lang} />
+
+          {/* ========================================================================= */}
           {/* 4. SECTION "LES 4 DIMENSIONS DE LA RESPONSABILITÉ" (L'ENVIRONNEMENT)       */}
           {/* ========================================================================= */}
           <section className="space-y-8">
             <div className="text-center max-w-3xl mx-auto space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-[#3E4A3D] border border-[#E7DFD3] text-[11px] font-bold uppercase tracking-wider shadow-sm">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-[#0F261E] border border-[#E7DFD3] text-[11px] font-bold uppercase tracking-wider shadow-sm">
                 <Compass className="w-3.5 h-3.5 text-[#C8AB8A]" />
                 <span>{tr('Responsabilisation & Piliers du Terrain', 'Lifestyle Foundations & Terrain Pillars', 'Lebensstil-Säulen & Terrainpflege')}</span>
               </div>
@@ -1453,11 +1459,11 @@ export default function PhytotherapyResetPage({
               </p>
             </div>
 
-            {/* Grille des 4 Dimensions : Fond Vert Mousse (#3E4A3D) avec texte clair (#F9F6F0) */}
+            {/* Grille des 4 Dimensions : Fond Vert Mousse (#0F261E) avec texte clair (#F9F6F0) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               
               {/* Dimension 1 : Environnement & Ingestion */}
-              <div className="bg-[#3E4A3D] text-[#F9F6F0] rounded-2xl border border-white/10 p-6 flex flex-col justify-between shadow-sm group hover:border-[#C8AB8A] transition-all">
+              <div className="bg-[#0F261E] text-[#F9F6F0] rounded-2xl border border-white/10 p-6 flex flex-col justify-between shadow-sm group hover:border-[#C8AB8A] transition-all">
                 <div className="space-y-4">
                   <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center border border-white/15 shadow-sm group-hover:scale-105 transition-transform">
                     <Leaf className="w-6 h-6 text-[#C8AB8A]" />
@@ -1486,7 +1492,7 @@ export default function PhytotherapyResetPage({
               </div>
 
               {/* Dimension 2 : Mouvement & Circulation */}
-              <div className="bg-[#3E4A3D] text-[#F9F6F0] rounded-2xl border border-white/10 p-6 flex flex-col justify-between shadow-sm group hover:border-[#C8AB8A] transition-all">
+              <div className="bg-[#0F261E] text-[#F9F6F0] rounded-2xl border border-white/10 p-6 flex flex-col justify-between shadow-sm group hover:border-[#C8AB8A] transition-all">
                 <div className="space-y-4">
                   <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center border border-white/15 shadow-sm group-hover:scale-105 transition-transform">
                     <Activity className="w-6 h-6 text-[#C8AB8A]" />
@@ -1515,7 +1521,7 @@ export default function PhytotherapyResetPage({
               </div>
 
               {/* Dimension 3 : Sommeil & Réparation */}
-              <div className="bg-[#3E4A3D] text-[#F9F6F0] rounded-2xl border border-white/10 p-6 flex flex-col justify-between shadow-sm group hover:border-[#C8AB8A] transition-all">
+              <div className="bg-[#0F261E] text-[#F9F6F0] rounded-2xl border border-white/10 p-6 flex flex-col justify-between shadow-sm group hover:border-[#C8AB8A] transition-all">
                 <div className="space-y-4">
                   <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center border border-white/15 shadow-sm group-hover:scale-105 transition-transform">
                     <Moon className="w-6 h-6 text-[#C8AB8A]" />
@@ -1544,7 +1550,7 @@ export default function PhytotherapyResetPage({
               </div>
 
               {/* Dimension 4 : Mental, Vague & Stress */}
-              <div className="bg-[#3E4A3D] text-[#F9F6F0] rounded-2xl border border-white/10 p-6 flex flex-col justify-between shadow-sm group hover:border-[#C8AB8A] transition-all">
+              <div className="bg-[#0F261E] text-[#F9F6F0] rounded-2xl border border-white/10 p-6 flex flex-col justify-between shadow-sm group hover:border-[#C8AB8A] transition-all">
                 <div className="space-y-4">
                   <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center border border-white/15 shadow-sm group-hover:scale-105 transition-transform">
                     <Brain className="w-6 h-6 text-[#C8AB8A]" />
@@ -1630,7 +1636,7 @@ export default function PhytotherapyResetPage({
                       <span className="text-xs font-mono text-[#C8AB8A] shrink-0">{isOpen ? '−' : '+'}</span>
                     </button>
                     {isOpen && (
-                      <div className="px-5 pb-5 text-xs sm:text-sm text-[#3E4A3D] leading-relaxed border-t border-[#E7DFD3]/60 pt-3">
+                      <div className="px-5 pb-5 text-xs sm:text-sm text-[#0F261E] leading-relaxed border-t border-[#E7DFD3]/60 pt-3">
                         {item.a}
                       </div>
                     )}

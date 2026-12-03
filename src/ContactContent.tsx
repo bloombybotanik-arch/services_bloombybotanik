@@ -75,7 +75,7 @@ export default function ContactContent({ onNavigate, lang = 'fr' }: ContactConte
                   <Clock className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-[#3E4A3D]">
+                  <h3 className="text-lg font-bold text-[#0F261E]">
                     {isFR ? "Horaires d'Ouverture" : isDE ? "Öffnungszeiten" : "Opening Hours"}
                   </h3>
                   <span className="text-xs text-slate-500 font-normal">
@@ -86,7 +86,7 @@ export default function ContactContent({ onNavigate, lang = 'fr' }: ContactConte
 
               <div className="space-y-4 text-sm">
                 <div className="flex items-center justify-between py-2 border-b border-slate-100">
-                  <span className="font-semibold text-[#3E4A3D]">
+                  <span className="font-semibold text-[#0F261E]">
                     {isFR ? "Lundi – Vendredi" : isDE ? "Montag – Freitag" : "Monday – Friday"}
                   </span>
                   <span className="font-bold text-[#A8B8A0] bg-[#E8F1EE] px-3 py-1 rounded-full text-xs">
@@ -112,7 +112,7 @@ export default function ContactContent({ onNavigate, lang = 'fr' }: ContactConte
               </div>
 
               <div className="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500 leading-relaxed">
-                <strong className="text-[#3E4A3D]">
+                <strong className="text-[#0F261E]">
                   {isFR ? "Délai moyen de réponse :" : isDE ? "Durchschnittliche Antwortzeit:" : "Average response time:"}
                 </strong>{" "}
                 {isFR
@@ -124,7 +124,7 @@ export default function ContactContent({ onNavigate, lang = 'fr' }: ContactConte
             </div>
 
             <div className="bg-white rounded-3xl p-8 border border-[#D8CBB7]/50 shadow-sm space-y-6">
-              <h3 className="text-lg font-bold text-[#3E4A3D] mb-4">
+              <h3 className="text-lg font-bold text-[#0F261E] mb-4">
                 {isFR ? "Coordonnées Directes" : isDE ? "Direktkontakt" : "Direct Contacts"}
               </h3>
 
@@ -140,14 +140,14 @@ export default function ContactContent({ onNavigate, lang = 'fr' }: ContactConte
                     <span className="text-xs text-slate-500 block font-medium">
                       {isFR ? "Email officiel principal" : isDE ? "Offizielle Haupt-E-Mail" : "Primary Official Email"}
                     </span>
-                    <span className="text-sm font-bold text-[#3E4A3D] group-hover:text-[#A8B8A0]">
+                    <span className="text-sm font-bold text-[#0F261E] group-hover:text-[#A8B8A0]">
                       contact@bloombybotanik.com
                     </span>
                   </div>
                 </a>
 
                 <a
-                  href="mailto:bloombybotanik@gmail.com"
+                  href="mailto:contact@bloombybotanik.com"
                   className="flex items-start gap-4 p-4 rounded-2xl bg-[#FAF7F2] hover:bg-[#E8F1EE] border border-[#D8CBB7]/40 transition-colors group"
                 >
                   <div className="w-10 h-10 rounded-xl bg-white text-[#A8B8A0] flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform">
@@ -157,8 +157,8 @@ export default function ContactContent({ onNavigate, lang = 'fr' }: ContactConte
                     <span className="text-xs text-slate-500 block font-medium">
                       {isFR ? "Assistance & Commandes" : isDE ? "Support & Bestellungen" : "Support & Orders"}
                     </span>
-                    <span className="text-sm font-bold text-[#3E4A3D] group-hover:text-[#A8B8A0]">
-                      bloombybotanik@gmail.com
+                    <span className="text-sm font-bold text-[#0F261E] group-hover:text-[#A8B8A0]">
+                      contact@bloombybotanik.com
                     </span>
                   </div>
                 </a>
@@ -171,7 +171,7 @@ export default function ContactContent({ onNavigate, lang = 'fr' }: ContactConte
                     <span className="text-xs text-slate-500 block font-medium">
                       {isFR ? "Siège & Expéditions" : isDE ? "Hauptsitz & Versand" : "Headquarters & Shipping"}
                     </span>
-                    <span className="text-sm font-bold text-[#3E4A3D]">
+                    <span className="text-sm font-bold text-[#0F261E]">
                       {isFR ? "France · Expédition Europe" : isDE ? "Frankreich · Europaweiter Versand" : "France · Europe-wide Shipping"}
                     </span>
                   </div>
@@ -179,7 +179,7 @@ export default function ContactContent({ onNavigate, lang = 'fr' }: ContactConte
               </div>
             </div>
 
-            <div className="bg-[#3E4A3D] rounded-3xl p-8 text-white space-y-4">
+            <div className="bg-[#0F261E] rounded-3xl p-8 text-white space-y-4">
               <h4 className="font-bold text-base text-white">
                 {isFR ? "Accès Rapides" : isDE ? "Schnellzugriff" : "Quick Links"}
               </h4>
@@ -218,7 +218,7 @@ export default function ContactContent({ onNavigate, lang = 'fr' }: ContactConte
                 <div className="w-16 h-16 rounded-full bg-[#E8F1EE] text-[#A8B8A0] flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-10 h-10 text-[#A8B8A0]" />
                 </div>
-                <h3 className="text-2xl md:text-3xl font-bold text-[#3E4A3D]">
+                <h3 className="text-2xl md:text-3xl font-bold text-[#0F261E]">
                   {isFR ? "E-mail prêt dans votre messagerie" : isDE ? "E-Mail-Entwurf vorbereitet" : "Email draft prepared"}
                 </h3>
                 <p className="text-slate-600 max-w-md mx-auto text-sm md:text-base leading-relaxed">
@@ -232,7 +232,7 @@ export default function ContactContent({ onNavigate, lang = 'fr' }: ContactConte
                   <div>
                     <a
                       href={mailtoHref}
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#3E4A3D] text-white font-bold text-xs uppercase tracking-wider hover:bg-[#2D372C] transition-colors"
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0F261E] text-white font-bold text-xs uppercase tracking-wider hover:bg-[#16382C] transition-colors"
                     >
                       <Mail className="w-4 h-4" />
                       <span>{isFR ? "Ouvrir le message dans mon client e-mail" : isDE ? "Im E-Mail-Programm öffnen" : "Open in email client"}</span>
@@ -260,7 +260,7 @@ export default function ContactContent({ onNavigate, lang = 'fr' }: ContactConte
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <h3 className="text-2xl font-bold text-[#3E4A3D] mb-2">
+                  <h3 className="text-2xl font-bold text-[#0F261E] mb-2">
                     {isFR ? "Envoyez-nous un message" : isDE ? "Senden Sie uns eine Nachricht" : "Send us a message"}
                   </h3>
                   <p className="text-sm text-slate-500">
@@ -274,7 +274,7 @@ export default function ContactContent({ onNavigate, lang = 'fr' }: ContactConte
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label className="text-xs font-bold text-[#3E4A3D] uppercase tracking-wider block">
+                    <label className="text-xs font-bold text-[#0F261E] uppercase tracking-wider block">
                       {isFR ? "Nom & Prénom *" : isDE ? "Vor- & Nachname *" : "Full Name *"}
                     </label>
                     <input
@@ -283,12 +283,12 @@ export default function ContactContent({ onNavigate, lang = 'fr' }: ContactConte
                       placeholder={isFR ? "Votre nom complet" : isDE ? "Ihr vollständiger Name" : "Your full name"}
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-4 py-3 bg-[#FAF7F2] border border-[#D8CBB7]/60 rounded-xl text-[#3E4A3D] placeholder-slate-400 focus:outline-hidden focus:border-[#A8B8A0] focus:bg-white transition-all text-sm"
+                      className="w-full px-4 py-3 bg-[#FAF7F2] border border-[#D8CBB7]/60 rounded-xl text-[#0F261E] placeholder-slate-400 focus:outline-hidden focus:border-[#A8B8A0] focus:bg-white transition-all text-sm"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-xs font-bold text-[#3E4A3D] uppercase tracking-wider block">
+                    <label className="text-xs font-bold text-[#0F261E] uppercase tracking-wider block">
                       {isFR ? "Adresse Email *" : isDE ? "E-Mail-Adresse *" : "Email Address *"}
                     </label>
                     <input
@@ -297,14 +297,14 @@ export default function ContactContent({ onNavigate, lang = 'fr' }: ContactConte
                       placeholder={isFR ? "votre@email.com" : isDE ? "ihre@email.de" : "your@email.com"}
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-4 py-3 bg-[#FAF7F2] border border-[#D8CBB7]/60 rounded-xl text-[#3E4A3D] placeholder-slate-400 focus:outline-hidden focus:border-[#A8B8A0] focus:bg-white transition-all text-sm"
+                      className="w-full px-4 py-3 bg-[#FAF7F2] border border-[#D8CBB7]/60 rounded-xl text-[#0F261E] placeholder-slate-400 focus:outline-hidden focus:border-[#A8B8A0] focus:bg-white transition-all text-sm"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label className="text-xs font-bold text-[#3E4A3D] uppercase tracking-wider block">
+                    <label className="text-xs font-bold text-[#0F261E] uppercase tracking-wider block">
                       {isFR ? "Téléphone (optionnel)" : isDE ? "Telefon (optional)" : "Phone (optional)"}
                     </label>
                     <input
@@ -312,18 +312,18 @@ export default function ContactContent({ onNavigate, lang = 'fr' }: ContactConte
                       placeholder={isFR ? "+33 6 00 00 00 00" : isDE ? "+49 ..." : "+33 ..."}
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full px-4 py-3 bg-[#FAF7F2] border border-[#D8CBB7]/60 rounded-xl text-[#3E4A3D] placeholder-slate-400 focus:outline-hidden focus:border-[#A8B8A0] focus:bg-white transition-all text-sm"
+                      className="w-full px-4 py-3 bg-[#FAF7F2] border border-[#D8CBB7]/60 rounded-xl text-[#0F261E] placeholder-slate-400 focus:outline-hidden focus:border-[#A8B8A0] focus:bg-white transition-all text-sm"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-xs font-bold text-[#3E4A3D] uppercase tracking-wider block">
+                    <label className="text-xs font-bold text-[#0F261E] uppercase tracking-wider block">
                       {isFR ? "Motif de la demande *" : isDE ? "Betreff *" : "Subject *"}
                     </label>
                     <select
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      className="w-full px-4 py-3 bg-[#FAF7F2] border border-[#D8CBB7]/60 rounded-xl text-[#3E4A3D] focus:outline-hidden focus:border-[#A8B8A0] focus:bg-white transition-all text-sm"
+                      className="w-full px-4 py-3 bg-[#FAF7F2] border border-[#D8CBB7]/60 rounded-xl text-[#0F261E] focus:outline-hidden focus:border-[#A8B8A0] focus:bg-white transition-all text-sm"
                     >
                       <option value="question_bloomlab">
                         {isFR ? "Question sur l'extracteur BloomLab®" : isDE ? "Frage zum BloomLab® Extraktor" : "Question about BloomLab®"}
@@ -348,7 +348,7 @@ export default function ContactContent({ onNavigate, lang = 'fr' }: ContactConte
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-[#3E4A3D] uppercase tracking-wider block">
+                  <label className="text-xs font-bold text-[#0F261E] uppercase tracking-wider block">
                     {isFR ? "Votre Message *" : isDE ? "Ihre Nachricht *" : "Your Message *"}
                   </label>
                   <textarea
@@ -363,7 +363,7 @@ export default function ContactContent({ onNavigate, lang = 'fr' }: ContactConte
                     }
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-4 py-3 bg-[#FAF7F2] border border-[#D8CBB7]/60 rounded-xl text-[#3E4A3D] placeholder-slate-400 focus:outline-hidden focus:border-[#A8B8A0] focus:bg-white transition-all text-sm leading-relaxed"
+                    className="w-full px-4 py-3 bg-[#FAF7F2] border border-[#D8CBB7]/60 rounded-xl text-[#0F261E] placeholder-slate-400 focus:outline-hidden focus:border-[#A8B8A0] focus:bg-white transition-all text-sm leading-relaxed"
                   />
                 </div>
 
@@ -381,7 +381,7 @@ export default function ContactContent({ onNavigate, lang = 'fr' }: ContactConte
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-4 rounded-2xl bg-[#3E4A3D] hover:bg-[#2D372C] text-white font-bold text-sm tracking-wide uppercase transition-all shadow-md flex items-center justify-center gap-3 cursor-pointer disabled:opacity-50"
+                  className="w-full py-4 rounded-2xl bg-[#0F261E] hover:bg-[#16382C] text-white font-bold text-sm tracking-wide uppercase transition-all shadow-md flex items-center justify-center gap-3 cursor-pointer disabled:opacity-50"
                 >
                   {loading ? (
                     <span>{isFR ? "Préparation..." : isDE ? "Vorbereitung..." : "Preparing..."}</span>

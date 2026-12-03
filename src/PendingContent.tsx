@@ -18,7 +18,7 @@ const PendingContent: React.FC<PendingContentProps> = ({ onBack, lang }) => {
       </p>
       <button
         onClick={onBack}
-        className="flex items-center gap-2 px-8 py-4 bg-[#3E4A3D] text-white rounded-full font-medium hover:bg-[#A8B8A0] transition-colors shadow-lg"
+        className="flex items-center gap-2 px-8 py-4 bg-[#0F261E] text-white rounded-full font-medium hover:bg-[#A8B8A0] transition-colors shadow-lg"
       >
         <ArrowLeft className="w-5 h-5" />
         Retour à la page précédente

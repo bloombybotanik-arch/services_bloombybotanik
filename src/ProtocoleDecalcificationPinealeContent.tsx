@@ -135,7 +135,7 @@ export default function ProtocoleDecalcificationPinealeContent({
   };
 
   return (
-    <div className="min-h-screen bg-[#3E4A3D] text-[#FAF7F2] selection:bg-[#c9a84c]/20 selection:text-white pb-24 font-sans">
+    <div className="min-h-screen bg-[#0F261E] text-[#FAF7F2] selection:bg-[#c9a84c]/20 selection:text-white pb-24 font-sans">
       <SeoHead
         title="Dossier Éducatif Chronobiologie | Bloom by BotaniK"
         description="Document d'étude botanique et chronobiologique réservé aux membres — ne remplace pas un avis médical."
@@ -155,7 +155,7 @@ export default function ProtocoleDecalcificationPinealeContent({
       />
 
       {/* 2. Hero Section */}
-      <div className="bg-gradient-to-b from-[#3E4A3D] via-[#16352B] to-[#3E4A3D] border-b border-white/10 pt-12 pb-14 px-4 sm:px-6">
+      <div className="bg-gradient-to-b from-[#0F261E] via-[#16352B] to-[#0F261E] border-b border-white/10 pt-12 pb-14 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto">
           
           {/* Breadcrumb pills */}
@@ -240,7 +240,7 @@ export default function ProtocoleDecalcificationPinealeContent({
       </div>
 
       {/* 3. Navigation Tabs */}
-      <div className="sticky top-14 z-30 bg-[#3E4A3D]/95 backdrop-blur-md border-b border-white/10 px-4">
+      <div className="sticky top-14 z-30 bg-[#0F261E]/95 backdrop-blur-md border-b border-white/10 px-4">
         <div className="max-w-4xl mx-auto flex items-center gap-2 overflow-x-auto py-2.5 scrollbar-none text-xs font-semibold">
           {[
             { id: 'avant-propos', label: cur.tab1, icon: Brain },
@@ -257,7 +257,7 @@ export default function ProtocoleDecalcificationPinealeContent({
                 onClick={() => setActiveTab(tab.id as any)}
                 className={`px-3.5 py-2 rounded-xl whitespace-nowrap flex items-center gap-2 transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-[#c9a84c] text-[#3E4A3D] font-black shadow-md'
+                    ? 'bg-[#c9a84c] text-[#0F261E] font-black shadow-md'
                     : 'bg-[#16352B] text-[#FAF7F2]/70 hover:text-[#FAF7F2] hover:bg-[#A8B8A0] border border-transparent'
                 }`}
               >
@@ -289,7 +289,7 @@ export default function ProtocoleDecalcificationPinealeContent({
                   La glande pinéale (ou épiphyse) est un organe de la taille d'un grain de riz, situé au centre géométrique du cerveau, entre les deux hémisphères. Véritable transducteur neuroendocrinien, elle produit la <strong className="text-[#c9a84c]">mélatonine</strong> — l'hormone maîtresse qui régule le cycle veille-sommeil, l'immunité nocturne, la détoxication glymphatique et la régénération mitochondriale.
                 </p>
 
-                <div className="p-5 rounded-2xl bg-[#3E4A3D] border border-[#c9a84c]/20 my-6">
+                <div className="p-5 rounded-2xl bg-[#0F261E] border border-[#c9a84c]/20 my-6">
                   <h3 className="text-[#c9a84c] font-bold text-base mb-2 flex items-center gap-2">
                     <AlertTriangle className="w-4 h-4" /> L'ennemi silencieux : l'accumulation de fluor et de phosphates
                   </h3>
@@ -330,7 +330,7 @@ export default function ProtocoleDecalcificationPinealeContent({
               <div className="mt-8 pt-6 border-t border-white/10 flex justify-end">
                 <button
                   onClick={() => setActiveTab('mecanismes')}
-                  className="px-5 py-2.5 rounded-xl bg-[#c9a84c] text-[#3E4A3D] font-bold text-xs flex items-center gap-2 hover:bg-[#d8b85c] transition-all cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-[#c9a84c] text-[#0F261E] font-bold text-xs flex items-center gap-2 hover:bg-[#d8b85c] transition-all cursor-pointer"
                 >
                   <span>Voir les mécanismes &amp; 3 Piliers</span>
                   <ArrowRight className="w-4 h-4" />
@@ -357,7 +357,7 @@ export default function ProtocoleDecalcificationPinealeContent({
 
               <div className="space-y-6">
                 {/* Pilier 1 */}
-                <div className="p-5 rounded-2xl bg-[#3E4A3D] border border-white/10 hover:border-[#c9a84c]/50 transition-colors">
+                <div className="p-5 rounded-2xl bg-[#0F261E] border border-white/10 hover:border-[#c9a84c]/50 transition-colors">
                   <div className="flex items-center gap-3 mb-3">
                     <span className="w-8 h-8 rounded-lg bg-[#c9a84c]/20 text-[#c9a84c] font-black text-sm flex items-center justify-center">
                       1
@@ -372,7 +372,7 @@ export default function ProtocoleDecalcificationPinealeContent({
                 </div>
 
                 {/* Pilier 2 */}
-                <div className="p-5 rounded-2xl bg-[#3E4A3D] border border-white/10 hover:border-[#86efac]/50 transition-colors">
+                <div className="p-5 rounded-2xl bg-[#0F261E] border border-white/10 hover:border-[#86efac]/50 transition-colors">
                   <div className="flex items-center gap-3 mb-3">
                     <span className="w-8 h-8 rounded-lg bg-[#86efac]/20 text-[#86efac] font-black text-sm flex items-center justify-center">
                       2
@@ -401,7 +401,7 @@ export default function ProtocoleDecalcificationPinealeContent({
                 </div>
 
                 {/* Pilier 3 */}
-                <div className="p-5 rounded-2xl bg-[#3E4A3D] border border-white/10 hover:border-[#93c5fd]/50 transition-colors">
+                <div className="p-5 rounded-2xl bg-[#0F261E] border border-white/10 hover:border-[#93c5fd]/50 transition-colors">
                   <div className="flex items-center gap-3 mb-3">
                     <span className="w-8 h-8 rounded-lg bg-[#93c5fd]/20 text-[#93c5fd] font-black text-sm flex items-center justify-center">
                       3
@@ -425,7 +425,7 @@ export default function ProtocoleDecalcificationPinealeContent({
                 </button>
                 <button
                   onClick={() => setActiveTab('phases')}
-                  className="px-5 py-2.5 rounded-xl bg-[#c9a84c] text-[#3E4A3D] font-bold text-xs flex items-center gap-2 hover:bg-[#d8b85c] transition-all cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-[#c9a84c] text-[#0F261E] font-bold text-xs flex items-center gap-2 hover:bg-[#d8b85c] transition-all cursor-pointer"
                 >
                   <span>Découvrir le protocole 28 jours</span>
                   <ArrowRight className="w-4 h-4" />
@@ -453,7 +453,7 @@ export default function ProtocoleDecalcificationPinealeContent({
               <div className="space-y-6">
                 
                 {/* Semaine 1 */}
-                <div className="p-6 rounded-2xl bg-[#3E4A3D] border border-white/10 relative overflow-hidden">
+                <div className="p-6 rounded-2xl bg-[#0F261E] border border-white/10 relative overflow-hidden">
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-xs font-black uppercase text-[#86efac] tracking-widest bg-[#86efac]/10 px-3 py-1 rounded-full">
                       Semaine 1 (Jours 1 à 7)
@@ -473,7 +473,7 @@ export default function ProtocoleDecalcificationPinealeContent({
                 </div>
 
                 {/* Semaine 2 */}
-                <div className="p-6 rounded-2xl bg-[#3E4A3D] border border-[#c9a84c]/40 relative overflow-hidden">
+                <div className="p-6 rounded-2xl bg-[#0F261E] border border-[#c9a84c]/40 relative overflow-hidden">
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-xs font-black uppercase text-[#c9a84c] tracking-widest bg-[#c9a84c]/10 px-3 py-1 rounded-full">
                       Semaine 2 (Jours 8 à 14)
@@ -493,7 +493,7 @@ export default function ProtocoleDecalcificationPinealeContent({
                 </div>
 
                 {/* Semaine 3 */}
-                <div className="p-6 rounded-2xl bg-[#3E4A3D] border border-white/10 relative overflow-hidden">
+                <div className="p-6 rounded-2xl bg-[#0F261E] border border-white/10 relative overflow-hidden">
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-xs font-black uppercase text-[#93c5fd] tracking-widest bg-[#93c5fd]/10 px-3 py-1 rounded-full">
                       Semaine 3 (Jours 15 à 21)
@@ -513,7 +513,7 @@ export default function ProtocoleDecalcificationPinealeContent({
                 </div>
 
                 {/* Semaine 4 */}
-                <div className="p-6 rounded-2xl bg-[#3E4A3D] border border-white/10 relative overflow-hidden">
+                <div className="p-6 rounded-2xl bg-[#0F261E] border border-white/10 relative overflow-hidden">
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-xs font-black uppercase text-[#d8b85c] tracking-widest bg-[#d8b85c]/10 px-3 py-1 rounded-full">
                       Semaine 4 (Jours 22 à 28)
@@ -543,7 +543,7 @@ export default function ProtocoleDecalcificationPinealeContent({
                 </button>
                 <button
                   onClick={() => setActiveTab('extraction')}
-                  className="px-5 py-2.5 rounded-xl bg-[#c9a84c] text-[#3E4A3D] font-bold text-xs flex items-center gap-2 hover:bg-[#d8b85c] transition-all cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-[#c9a84c] text-[#0F261E] font-bold text-xs flex items-center gap-2 hover:bg-[#d8b85c] transition-all cursor-pointer"
                 >
                   <span>Voir la recette d'extraction BloomLab</span>
                   <ArrowRight className="w-4 h-4" />
@@ -569,7 +569,7 @@ export default function ProtocoleDecalcificationPinealeContent({
               </p>
 
               {/* Table of Active ingredients */}
-              <div className="bg-[#3E4A3D] rounded-2xl border border-white/10 p-5 mb-8">
+              <div className="bg-[#0F261E] rounded-2xl border border-white/10 p-5 mb-8">
                 <h3 className="text-xs font-bold uppercase tracking-widest text-[#c9a84c] mb-4">
                   Les Actifs Majeurs de l'Élixir
                 </h3>
@@ -611,7 +611,7 @@ export default function ProtocoleDecalcificationPinealeContent({
               {/* Phase A & Phase B Boxes */}
               <div className="grid md:grid-cols-2 gap-6 mb-8">
                 {/* Phase A */}
-                <div className="bg-[#3E4A3D] rounded-2xl border border-white/10 p-5 space-y-3">
+                <div className="bg-[#0F261E] rounded-2xl border border-white/10 p-5 space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-[#86efac] uppercase tracking-wider">
                       Phase A — Extraction Aqueuse
@@ -634,7 +634,7 @@ export default function ProtocoleDecalcificationPinealeContent({
                 </div>
 
                 {/* Phase B */}
-                <div className="bg-[#3E4A3D] rounded-2xl border border-white/10 p-5 space-y-3">
+                <div className="bg-[#0F261E] rounded-2xl border border-white/10 p-5 space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-[#c9a84c] uppercase tracking-wider">
                       Phase B — Extraction Lipophile (Huile) ou Glycérine
@@ -658,7 +658,7 @@ export default function ProtocoleDecalcificationPinealeContent({
               </div>
 
               {/* Instructions pas à pas */}
-              <div className="bg-[#3E4A3D] rounded-2xl border border-white/10 p-5 mb-8 space-y-3">
+              <div className="bg-[#0F261E] rounded-2xl border border-white/10 p-5 mb-8 space-y-3">
                 <h3 className="text-xs font-bold uppercase tracking-widest text-[#FAF7F2] mb-2">
                   Assemblage &amp; Précautions d'emploi
                 </h3>
@@ -679,7 +679,7 @@ export default function ProtocoleDecalcificationPinealeContent({
                 </button>
                 <button
                   onClick={() => setActiveTab('chronobiologie')}
-                  className="px-5 py-2.5 rounded-xl bg-[#c9a84c] text-[#3E4A3D] font-bold text-xs flex items-center gap-2 hover:bg-[#d8b85c] transition-all cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-[#c9a84c] text-[#0F261E] font-bold text-xs flex items-center gap-2 hover:bg-[#d8b85c] transition-all cursor-pointer"
                 >
                   <span>Règles Circadiennes &amp; Sommeil</span>
                   <ArrowRight className="w-4 h-4" />
@@ -707,7 +707,7 @@ export default function ProtocoleDecalcificationPinealeContent({
               <div className="grid sm:grid-cols-2 gap-6 mb-8">
                 
                 {/* Matin */}
-                <div className="p-5 rounded-2xl bg-[#3E4A3D] border border-white/10 space-y-3">
+                <div className="p-5 rounded-2xl bg-[#0F261E] border border-white/10 space-y-3">
                   <div className="flex items-center gap-2.5 text-[#fbbf24] font-bold text-sm">
                     <Sun className="w-4 h-4" />
                     <span>Matin : Charge Sérotoninergique</span>
@@ -720,7 +720,7 @@ export default function ProtocoleDecalcificationPinealeContent({
                 </div>
 
                 {/* Soir */}
-                <div className="p-5 rounded-2xl bg-[#3E4A3D] border border-white/10 space-y-3">
+                <div className="p-5 rounded-2xl bg-[#0F261E] border border-white/10 space-y-3">
                   <div className="flex items-center gap-2.5 text-[#818cf8] font-bold text-sm">
                     <Moon className="w-4 h-4" />
                     <span>Soir : Sanctuaire Obscur</span>
@@ -769,7 +769,7 @@ export default function ProtocoleDecalcificationPinealeContent({
 
                 <button
                   onClick={() => onNavigate('product-detail', 'bloomlab')}
-                  className="px-6 py-2.5 rounded-xl bg-[#c9a84c] hover:bg-[#d8b85c] text-[#3E4A3D] font-bold text-xs flex items-center gap-2 transition-all cursor-pointer"
+                  className="px-6 py-2.5 rounded-xl bg-[#c9a84c] hover:bg-[#d8b85c] text-[#0F261E] font-bold text-xs flex items-center gap-2 transition-all cursor-pointer"
                 >
                   <Sparkles className="w-4 h-4" />
                   <span>Découvrir l'Extracteur BloomLab®</span>

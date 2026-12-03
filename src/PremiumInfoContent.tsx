@@ -17,6 +17,7 @@ import {
   Leaf,
 } from 'lucide-react';
 import { Language } from './translations';
+import { getBloomLabSoloPrice } from './config/christmasOffer';
 
 interface PremiumInfoProps {
   onNavigate: (view: any, param?: string) => void;
@@ -401,7 +402,7 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
           >
             <button
               onClick={() => handleSubscribe()}
-              className="w-full sm:w-auto px-8 py-4 bg-[#3E4A3D] hover:bg-[#2D372C] text-white rounded-2xl font-bold text-sm transition-all shadow-xl cursor-pointer flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-8 py-4 bg-[#0F261E] hover:bg-[#16382C] text-white rounded-2xl font-bold text-sm transition-all shadow-xl cursor-pointer flex items-center justify-center gap-2"
             >
               <span>
                 {isFR
@@ -428,16 +429,16 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
           {/* Formule 1: Bibliothèque numérique incluse avec BloomLab® */}
           <div
             className="rounded-3xl p-8 border border-[#E7DFD3] shadow-lg flex flex-col justify-between"
-            style={{ backgroundColor: '#FAF7F2', color: '#3E4A3D' }}
+            style={{ backgroundColor: '#FAF7F2', color: '#0F261E' }}
           >
             <div>
-              <div className="text-xs uppercase font-bold tracking-widest text-[#3E4A3D]/70 mb-2">
+              <div className="text-xs uppercase font-bold tracking-widest text-[#0F261E]/70 mb-2">
                 {isFR ? 'Inclus avec votre machine' : isDE ? 'Im Gerät enthalten' : 'Included with your machine'}
               </div>
-              <h3 className="text-2xl font-bold text-[#3E4A3D] mb-2" style={{ color: '#3E4A3D' }}>
+              <h3 className="text-2xl font-bold text-[#0F261E] mb-2" style={{ color: '#0F261E' }}>
                 {isFR ? 'Bibliothèque Numérique & 100 Recettes' : isDE ? 'Digitale Bibliothek & 100 Rezepte' : 'Digital Library & 100 Recipes'}
               </h3>
-              <p className="text-sm text-[#3E4A3D]/80 mb-6 leading-relaxed">
+              <p className="text-sm text-[#0F261E]/80 mb-6 leading-relaxed">
                 {isFR
                   ? "Accès complet à la Bibliothèque numérique et aux 100 recettes inclus avec votre BloomLab®, sans abonnement séparé."
                   : isDE
@@ -445,14 +446,14 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
                   : 'Full access to the Digital Library and 100 recipes included with your BloomLab®, with no separate subscription.'}
               </p>
               <div className="mb-6 flex items-baseline gap-2">
-                <span className="text-4xl font-black text-[#3E4A3D]" style={{ color: '#3E4A3D' }}>
+                <span className="text-4xl font-black text-[#0F261E]" style={{ color: '#0F261E' }}>
                   {isFR ? 'Inclus' : isDE ? 'Inklusive' : 'Included'}
                 </span>
-                <span className="text-sm text-[#3E4A3D]/70">
-                  {isFR ? 'avec BloomLab® (dès 229 €)' : isDE ? 'mit BloomLab® (ab 229 €)' : 'with BloomLab® (from 229 €)'}
+                <span className="text-sm text-[#0F261E]/70">
+                  {isFR ? `avec BloomLab® (dès ${getBloomLabSoloPrice()} €)` : isDE ? `mit BloomLab® (ab ${getBloomLabSoloPrice()} €)` : `with BloomLab® (from €${getBloomLabSoloPrice()})`}
                 </span>
               </div>
-              <ul className="space-y-3 text-sm text-[#3E4A3D]/85 mb-8">
+              <ul className="space-y-3 text-sm text-[#0F261E]/85 mb-8">
                 <li className="flex items-center gap-3">
                   <Check className="w-4 h-4 text-emerald-700 flex-shrink-0" />
                   <span>
@@ -487,7 +488,7 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
             </div>
             <button
               onClick={() => onNavigate('machine')}
-              className="w-full py-3.5 px-6 rounded-2xl border-2 border-[#3E4A3D] text-[#3E4A3D] font-bold text-sm hover:bg-[#3E4A3D] hover:text-white transition-all cursor-pointer"
+              className="w-full py-3.5 px-6 rounded-2xl border-2 border-[#0F261E] text-[#0F261E] font-bold text-sm hover:bg-[#0F261E] hover:text-white transition-all cursor-pointer"
             >
               {isFR ? 'Découvrir la BloomLab®' : isDE ? 'BloomLab® entdecken' : 'Discover BloomLab®'}
             </button>
@@ -496,7 +497,7 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
           {/* Formule 2: Bloom Complet */}
           <div
             className="rounded-3xl p-8 shadow-2xl border-2 border-[#C8AB8A] relative flex flex-col justify-between"
-            style={{ backgroundColor: '#3E4A3D', color: '#ffffff' }}
+            style={{ backgroundColor: '#0F261E', color: '#ffffff' }}
           >
             <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#C8AB8A] text-[#0F261E] text-[11px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full shadow-md">
               {isFR ? 'Accompagnement Mensuel' : isDE ? 'Monatliche Begleitung' : 'Monthly Guidance'}
@@ -614,7 +615,7 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
             <div>
               <button
                 onClick={() => handleSubscribe()}
-                className="w-full py-4 px-6 rounded-2xl bg-[#3E4A3D] hover:bg-[#2D372C] text-white font-bold text-sm transition-all shadow-lg cursor-pointer mb-4"
+                className="w-full py-4 px-6 rounded-2xl bg-[#0F261E] hover:bg-[#16382C] text-white font-bold text-sm transition-all shadow-lg cursor-pointer mb-4"
                 style={{ backgroundColor: '#C8AB8A', color: '#ffffff' }}
               >
                 {isFR ? 'Commencer avec Bloom Complet' : isDE ? 'Mit Bloom Komplett starten' : 'Start with Bloom Complete'}
@@ -638,7 +639,7 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
       {/* 3. Pourquoi choisir Bloom Complet */}
       <section className="max-w-5xl mx-auto px-6 py-16">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-[#3E4A3D] mb-4" style={{ color: '#3E4A3D' }}>
+          <h2 className="text-3xl md:text-4xl font-bold text-[#0F261E] mb-4" style={{ color: '#0F261E' }}>
             {isFR ? 'Pourquoi choisir Bloom Complet ?' : isDE ? 'Warum Bloom Komplett wählen?' : 'Why Choose Bloom Complete?'}
           </h2>
           <p className="text-lg font-semibold text-[#C8AB8A] max-w-2xl mx-auto mb-3">
@@ -648,7 +649,7 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
               ? 'Weil das Entdecken von Heilpflanzen nicht voraussetzen sollte, dass man vorab alles allein erlernen muss.'
               : "Because discovering botanicals shouldn't require learning everything alone before starting."}
           </p>
-          <p className="text-sm md:text-base text-[#3E4A3D]/75 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-sm md:text-base text-[#0F261E]/75 max-w-3xl mx-auto leading-relaxed">
             {isFR
               ? "Bloom Complet réunit une préparation botanique mensuelle, les informations nécessaires pour la découvrir, l'accès à des ressources Bloom et un parcours progressif. Vous n'achetez pas une simple fiole : vous entrez dans une pratique guidée, avec un cadre, des contenus et une continuité d'un mois à l'autre."
               : isDE
@@ -658,14 +659,14 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="p-8 bg-white rounded-3xl border border-[#3E4A3D]/10 shadow-sm space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#3E4A3D]/10 flex items-center justify-center text-[#3E4A3D]">
-              <Package className="w-6 h-6 text-[#3E4A3D]" />
+          <div className="p-8 bg-white rounded-3xl border border-[#0F261E]/10 shadow-sm space-y-4">
+            <div className="w-12 h-12 rounded-2xl bg-[#0F261E]/10 flex items-center justify-center text-[#0F261E]">
+              <Package className="w-6 h-6 text-[#0F261E]" />
             </div>
-            <h3 className="font-bold text-[#3E4A3D] text-xl">
+            <h3 className="font-bold text-[#0F261E] text-xl">
               {isFR ? 'Nous préparons' : isDE ? 'Wir bereiten vor' : 'We Prepare'}
             </h3>
-            <p className="text-sm text-[#3E4A3D]/80 leading-relaxed">
+            <p className="text-sm text-[#0F261E]/80 leading-relaxed">
               {isFR
                 ? "La préparation mensuelle est réalisée par Bloom dans le format proposé (100 ml). Vous pouvez découvrir l'univers Bloom sans devoir maîtriser l'équipement ni les étapes de préparation dès le premier jour."
                 : isDE
@@ -674,14 +675,14 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
             </p>
           </div>
 
-          <div className="p-8 bg-white rounded-3xl border border-[#3E4A3D]/10 shadow-sm space-y-4">
+          <div className="p-8 bg-white rounded-3xl border border-[#0F261E]/10 shadow-sm space-y-4">
             <div className="w-12 h-12 rounded-2xl bg-[#C8AB8A]/15 flex items-center justify-center text-[#C8AB8A]">
               <BookOpen className="w-6 h-6 text-[#C8AB8A]" />
             </div>
-            <h3 className="font-bold text-[#3E4A3D] text-xl">
+            <h3 className="font-bold text-[#0F261E] text-xl">
               {isFR ? 'Vous comprenez' : isDE ? 'Sie verstehen' : 'You Understand'}
             </h3>
-            <p className="text-sm text-[#3E4A3D]/80 leading-relaxed">
+            <p className="text-sm text-[#0F261E]/80 leading-relaxed">
               {isFR
                 ? "Chaque envoi est accompagné d'un guide présentant les ingrédients, le contexte d'usage prévu, les indications de conservation et les précautions disponibles."
                 : isDE
@@ -690,14 +691,14 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
             </p>
           </div>
 
-          <div className="p-8 bg-white rounded-3xl border border-[#3E4A3D]/10 shadow-sm space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#3E4A3D]/10 flex items-center justify-center text-[#3E4A3D]">
-              <Compass className="w-6 h-6 text-[#3E4A3D]" />
+          <div className="p-8 bg-white rounded-3xl border border-[#0F261E]/10 shadow-sm space-y-4">
+            <div className="w-12 h-12 rounded-2xl bg-[#0F261E]/10 flex items-center justify-center text-[#0F261E]">
+              <Compass className="w-6 h-6 text-[#0F261E]" />
             </div>
-            <h3 className="font-bold text-[#3E4A3D] text-xl">
+            <h3 className="font-bold text-[#0F261E] text-xl">
               {isFR ? 'Vous progressez' : isDE ? 'Sie entwickeln sich' : 'You Progress'}
             </h3>
-            <p className="text-sm text-[#3E4A3D]/80 leading-relaxed">
+            <p className="text-sm text-[#0F261E]/80 leading-relaxed">
               {isFR
                 ? "Retrouvez les méthodes, recettes et contenus inclus dans votre formule, puis avancez à votre rythme avec l'aide d'Alma pour vous orienter dans l'écosystème Bloom."
                 : isDE
@@ -709,13 +710,13 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
       </section>
 
       {/* 4. Ce qui est inclus chaque mois */}
-      <section className="bg-white py-16 px-6 border-y border-[#3E4A3D]/10">
+      <section className="bg-white py-16 px-6 border-y border-[#0F261E]/10">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-[#3E4A3D] mb-3">
+            <h2 className="text-3xl font-bold text-[#0F261E] mb-3">
               {isFR ? 'Ce qui est inclus chaque mois' : isDE ? 'Was jeden Monat enthalten ist' : 'What is Included Every Month'}
             </h2>
-            <p className="text-base text-[#3E4A3D]/70 max-w-xl mx-auto">
+            <p className="text-base text-[#0F261E]/70 max-w-xl mx-auto">
               {isFR
                 ? "Une expérience complète pour découvrir, apprendre et avancer sans partir d'une page blanche."
                 : isDE
@@ -725,14 +726,14 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="p-6 bg-[#FAF7F2] rounded-2xl border border-[#3E4A3D]/10 space-y-2">
+            <div className="p-6 bg-[#FAF7F2] rounded-2xl border border-[#0F261E]/10 space-y-2">
               <div className="flex items-center gap-3 mb-2">
                 <Package className="w-5 h-5 text-[#C8AB8A]" />
-                <h4 className="font-bold text-[#3E4A3D] text-base">
+                <h4 className="font-bold text-[#0F261E] text-base">
                   {isFR ? 'Votre préparation du mois' : isDE ? 'Ihre Monats-Zubereitung' : 'Monthly Preparation'}
                 </h4>
               </div>
-              <p className="text-xs text-[#3E4A3D]/80 leading-relaxed">
+              <p className="text-xs text-[#0F261E]/80 leading-relaxed">
                 {isFR
                   ? 'Une préparation botanique Bloom de 100 ml, dans le format prévu par votre abonnement. Sélection issue des collections disponibles.'
                   : isDE
@@ -741,14 +742,14 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
               </p>
             </div>
 
-            <div className="p-6 bg-[#FAF7F2] rounded-2xl border border-[#3E4A3D]/10 space-y-2">
+            <div className="p-6 bg-[#FAF7F2] rounded-2xl border border-[#0F261E]/10 space-y-2">
               <div className="flex items-center gap-3 mb-2">
                 <BookOpen className="w-5 h-5 text-[#C8AB8A]" />
-                <h4 className="font-bold text-[#3E4A3D] text-base">
+                <h4 className="font-bold text-[#0F261E] text-base">
                   {isFR ? 'Son guide de découverte' : isDE ? 'Ihr Entdecker-Leitfaden' : 'Discovery Guide'}
                 </h4>
               </div>
-              <p className="text-xs text-[#3E4A3D]/80 leading-relaxed">
+              <p className="text-xs text-[#0F261E]/80 leading-relaxed">
                 {isFR
                   ? "Ingrédients, contexte d'usage prévu, informations de préparation, conseils de conservation et précautions associées."
                   : isDE
@@ -757,14 +758,14 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
               </p>
             </div>
 
-            <div className="p-6 bg-[#FAF7F2] rounded-2xl border border-[#3E4A3D]/10 space-y-2">
+            <div className="p-6 bg-[#FAF7F2] rounded-2xl border border-[#0F261E]/10 space-y-2">
               <div className="flex items-center gap-3 mb-2">
                 <Leaf className="w-5 h-5 text-[#C8AB8A]" />
-                <h4 className="font-bold text-[#3E4A3D] text-base">
+                <h4 className="font-bold text-[#0F261E] text-base">
                   {isFR ? "Votre accès à l'univers Bloom" : isDE ? 'Zugang zur Bloom-Bibliothek' : 'Access to Bloom Library'}
                 </h4>
               </div>
-              <p className="text-xs text-[#3E4A3D]/80 leading-relaxed">
+              <p className="text-xs text-[#0F261E]/80 leading-relaxed">
                 {isFR
                   ? "Accédez aux recettes, méthodes, contenus pédagogiques et fiches de l'Herbier inclus dans votre formule."
                   : isDE
@@ -773,14 +774,14 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
               </p>
             </div>
 
-            <div className="p-6 bg-[#FAF7F2] rounded-2xl border border-[#3E4A3D]/10 space-y-2">
+            <div className="p-6 bg-[#FAF7F2] rounded-2xl border border-[#0F261E]/10 space-y-2">
               <div className="flex items-center gap-3 mb-2">
                 <Activity className="w-5 h-5 text-[#C8AB8A]" />
-                <h4 className="font-bold text-[#3E4A3D] text-base">
+                <h4 className="font-bold text-[#0F261E] text-base">
                   {isFR ? 'Un parcours progressif' : isDE ? 'Stufenweiser Lernpfad' : 'Progressive Journey'}
                 </h4>
               </div>
-              <p className="text-xs text-[#3E4A3D]/80 leading-relaxed">
+              <p className="text-xs text-[#0F261E]/80 leading-relaxed">
                 {isFR
                   ? 'Commencez sans posséder BloomLab, découvrez les gestes et approfondissez votre pratique à votre rythme.'
                   : isDE
@@ -789,14 +790,14 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
               </p>
             </div>
 
-            <div className="p-6 bg-[#FAF7F2] rounded-2xl border border-[#3E4A3D]/10 space-y-2">
+            <div className="p-6 bg-[#FAF7F2] rounded-2xl border border-[#0F261E]/10 space-y-2">
               <div className="flex items-center gap-3 mb-2">
                 <Compass className="w-5 h-5 text-[#C8AB8A]" />
-                <h4 className="font-bold text-[#3E4A3D] text-base">
+                <h4 className="font-bold text-[#0F261E] text-base">
                   {isFR ? 'Alma, votre orientation' : isDE ? 'Alma, Ihre Orientierung' : 'Alma, Orientation Assistant'}
                 </h4>
               </div>
-              <p className="text-xs text-[#3E4A3D]/80 leading-relaxed">
+              <p className="text-xs text-[#0F261E]/80 leading-relaxed">
                 {isFR
                   ? "Alma vous aide à retrouver les contenus pertinents, comprendre les méthodes publiées, naviguer dans l'Herbier et consulter les précautions."
                   : isDE
@@ -805,14 +806,14 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
               </p>
             </div>
 
-            <div className="p-6 bg-[#FAF7F2] rounded-2xl border border-[#3E4A3D]/10 space-y-2">
+            <div className="p-6 bg-[#FAF7F2] rounded-2xl border border-[#0F261E]/10 space-y-2">
               <div className="flex items-center gap-3 mb-2">
                 <Calendar className="w-5 h-5 text-[#C8AB8A]" />
-                <h4 className="font-bold text-[#3E4A3D] text-base">
+                <h4 className="font-bold text-[#0F261E] text-base">
                   {isFR ? 'Au fil des saisons' : isDE ? 'Im Rhythmus der Jahreszeiten' : 'Seasonal Content'}
                 </h4>
               </div>
-              <p className="text-xs text-[#3E4A3D]/80 leading-relaxed">
+              <p className="text-xs text-[#0F261E]/80 leading-relaxed">
                 {isFR
                   ? 'Découvrez des contenus et propositions éditoriales liés aux saisons lorsque ceux-ci sont disponibles dans votre formule.'
                   : isDE
@@ -827,19 +828,19 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
       {/* 5. Ideal Profile & Scope */}
       <section className="max-w-5xl mx-auto px-6 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-          <div className="p-8 bg-white rounded-3xl border border-[#3E4A3D]/10 shadow-sm space-y-6">
+          <div className="p-8 bg-white rounded-3xl border border-[#0F261E]/10 shadow-sm space-y-6">
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#C8AB8A]">
               <CheckCircle2 className="w-4 h-4 text-[#C8AB8A]" />
               <span>{isFR ? 'Profil idéal' : isDE ? 'Ideales Profil' : 'Ideal Profile'}</span>
             </div>
-            <h3 className="text-2xl font-bold text-[#3E4A3D]">
+            <h3 className="text-2xl font-bold text-[#0F261E]">
               {isFR
                 ? 'Bloom Complet est fait pour vous si…'
                 : isDE
                 ? 'Bloom Komplett passt zu Ihnen, wenn…'
                 : 'Bloom Complete is for you if...'}
             </h3>
-            <ul className="space-y-3.5 text-sm text-[#3E4A3D]/85">
+            <ul className="space-y-3.5 text-sm text-[#0F261E]/85">
               {idealProfileItems.map((text, idx) => (
                 <li key={idx} className="flex items-start gap-3">
                   <Check className="w-4 h-4 text-[#C8AB8A] shrink-0 mt-0.5" />
@@ -849,20 +850,20 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
             </ul>
           </div>
 
-          <div className="p-8 bg-[#FAF7F2] rounded-3xl border border-[#3E4A3D]/15 shadow-sm space-y-6 flex flex-col justify-between">
+          <div className="p-8 bg-[#FAF7F2] rounded-3xl border border-[#0F261E]/15 shadow-sm space-y-6 flex flex-col justify-between">
             <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#3E4A3D]/60">
-                <ShieldAlert className="w-4 h-4 text-[#3E4A3D]/60" />
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0F261E]/60">
+                <ShieldAlert className="w-4 h-4 text-[#0F261E]/60" />
                 <span>{isFR ? 'Cadre du service' : isDE ? 'Leistungsrahmen' : 'Service Scope'}</span>
               </div>
-              <h3 className="text-2xl font-bold text-[#3E4A3D]">
+              <h3 className="text-2xl font-bold text-[#0F261E]">
                 {isFR
                   ? "Bloom Complet n'est pas un suivi médical."
                   : isDE
                   ? 'Bloom Komplett ist keine medizinische Behandlung.'
                   : 'Bloom Complete is not medical care.'}
               </h3>
-              <p className="text-sm text-[#3E4A3D]/80 leading-relaxed">
+              <p className="text-sm text-[#0F261E]/80 leading-relaxed">
                 {isFR
                   ? "L'abonnement ne comprend pas de diagnostic, de prescription, de traitement personnalisé ni de recommandation destinée à traiter une maladie. Les préparations Bloom ne remplacent pas un médicament, une consultation médicale ni les conseils d'un pharmacien."
                   : isDE
@@ -871,8 +872,8 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
               </p>
             </div>
 
-            <div className="p-4 bg-white rounded-2xl border border-[#3E4A3D]/10 text-xs text-[#3E4A3D]/75 leading-relaxed">
-              <p className="font-semibold text-[#3E4A3D] mb-1">
+            <div className="p-4 bg-white rounded-2xl border border-[#0F261E]/10 text-xs text-[#0F261E]/75 leading-relaxed">
+              <p className="font-semibold text-[#0F261E] mb-1">
                 {isFR ? 'Rappel de prudence :' : isDE ? 'Wichtiger Hinweis:' : 'Safety Reminder:'}
               </p>
               <p>
@@ -890,10 +891,10 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
       {/* 6. Comparison Table */}
       <section className="max-w-5xl mx-auto px-6 py-12">
         <div className="text-center mb-10">
-          <h2 className="text-3xl font-bold text-[#3E4A3D] mb-3">
+          <h2 className="text-3xl font-bold text-[#0F261E] mb-3">
             {isFR ? 'Ce que Bloom Complet change' : isDE ? 'Was Bloom Komplett verändert' : 'What Bloom Complete Changes'}
           </h2>
-          <p className="text-sm text-[#3E4A3D]/70 max-w-xl mx-auto">
+          <p className="text-sm text-[#0F261E]/70 max-w-xl mx-auto">
             {isFR
               ? "Une alternative structurée face à l'abondance d'informations dispersées."
               : isDE
@@ -902,8 +903,8 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
           </p>
         </div>
 
-        <div className="bg-white rounded-3xl border border-[#3E4A3D]/10 overflow-hidden shadow-sm">
-          <div className="grid grid-cols-1 md:grid-cols-2 bg-[#3E4A3D] text-white p-4 font-bold text-sm tracking-wide">
+        <div className="bg-white rounded-3xl border border-[#0F261E]/10 overflow-hidden shadow-sm">
+          <div className="grid grid-cols-1 md:grid-cols-2 bg-[#0F261E] text-white p-4 font-bold text-sm tracking-wide">
             <div className="p-2 text-white/70">
               {isFR ? 'Sans accompagnement structuré' : isDE ? 'Ohne strukturierte Begleitung' : 'Without structured guidance'}
             </div>
@@ -912,14 +913,14 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
             </div>
           </div>
 
-          <div className="divide-y divide-[#3E4A3D]/10">
+          <div className="divide-y divide-[#0F261E]/10">
             {comparisonRows.map((row, idx) => (
               <div key={idx} className="grid grid-cols-1 md:grid-cols-2 p-5 text-sm gap-4 items-center">
-                <div className="flex items-start gap-2.5 text-[#3E4A3D]/70">
+                <div className="flex items-start gap-2.5 text-[#0F261E]/70">
                   <XCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
                   <span>{row.without}</span>
                 </div>
-                <div className="flex items-start gap-2.5 font-medium text-[#3E4A3D]">
+                <div className="flex items-start gap-2.5 font-medium text-[#0F261E]">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                   <span>{row.with}</span>
                 </div>
@@ -930,21 +931,21 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
       </section>
 
       {/* 7. Alma Orientation */}
-      <section className="bg-white py-16 px-6 border-y border-[#3E4A3D]/10">
+      <section className="bg-white py-16 px-6 border-y border-[#0F261E]/10">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#C8AB8A] mb-3">
               <Sparkles className="w-4 h-4 text-[#C8AB8A]" />
               <span>{isFR ? 'Orientation Pédagogique' : isDE ? 'Pädagogische Orientierung' : 'Educational Guidance'}</span>
             </div>
-            <h2 className="text-3xl font-bold text-[#3E4A3D] mb-3">
+            <h2 className="text-3xl font-bold text-[#0F261E] mb-3">
               {isFR
                 ? "Alma vous aide à vous orienter dans l'univers Bloom"
                 : isDE
                 ? 'Alma hilft Ihnen bei der Orientierung im Bloom-Universum'
                 : 'Alma Guides You Through the Bloom Universe'}
             </h2>
-            <p className="text-sm md:text-base text-[#3E4A3D]/75 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-sm md:text-base text-[#0F261E]/75 max-w-2xl mx-auto leading-relaxed">
               {isFR
                 ? "Alma est un assistant d'orientation. Il vous aide à retrouver les contenus disponibles dans votre formule, comprendre les méthodes de préparation publiées, consulter l'Herbier, retrouver vos recettes, vérifier les informations de conservation et vous orienter vers les précautions associées."
                 : isDE
@@ -985,7 +986,7 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
             </div>
           </div>
 
-          <div className="p-4 bg-[#FAF7F2] rounded-2xl border border-[#3E4A3D]/10 text-xs text-[#3E4A3D]/80 text-center italic max-w-2xl mx-auto">
+          <div className="p-4 bg-[#FAF7F2] rounded-2xl border border-[#0F261E]/10 text-xs text-[#0F261E]/80 text-center italic max-w-2xl mx-auto">
             {isFR
               ? "Pour toute question médicale, toute réaction indésirable, tout traitement ou toute situation particulière, Alma vous invite systématiquement à demander conseil à un professionnel de santé qualifié."
               : isDE
@@ -998,10 +999,10 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
       {/* 8. 5 Steps */}
       <section className="max-w-5xl mx-auto px-6 py-16">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-[#3E4A3D] mb-3">
+          <h2 className="text-3xl font-bold text-[#0F261E] mb-3">
             {isFR ? 'Comment fonctionne Bloom Complet ?' : isDE ? 'Wie funktioniert Bloom Komplett?' : 'How Bloom Complete Works'}
           </h2>
-          <p className="text-sm text-[#3E4A3D]/70 max-w-xl mx-auto">
+          <p className="text-sm text-[#0F261E]/70 max-w-xl mx-auto">
             {isFR
               ? '5 étapes claires de votre inscription à votre pratique guidée.'
               : isDE
@@ -1012,28 +1013,28 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
 
         <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
           {steps.map((item) => (
-            <div key={item.step} className="p-6 bg-white rounded-3xl border border-[#3E4A3D]/10 shadow-sm space-y-3">
+            <div key={item.step} className="p-6 bg-white rounded-3xl border border-[#0F261E]/10 shadow-sm space-y-3">
               <div className="w-8 h-8 rounded-full bg-[#C8AB8A] text-[#0F261E] font-black text-sm flex items-center justify-center">
                 {item.step}
               </div>
-              <h4 className="font-bold text-[#3E4A3D] text-base leading-snug">{item.title}</h4>
-              <p className="text-xs text-[#3E4A3D]/70 leading-relaxed">{item.desc}</p>
+              <h4 className="font-bold text-[#0F261E] text-base leading-snug">{item.title}</h4>
+              <p className="text-xs text-[#0F261E]/70 leading-relaxed">{item.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* 9. Timeline */}
-      <section className="bg-[#FAF7F2] py-16 px-6 border-y border-[#3E4A3D]/10">
+      <section className="bg-[#FAF7F2] py-16 px-6 border-y border-[#0F261E]/10">
         <div className="max-w-4xl mx-auto text-center space-y-6">
-          <h2 className="text-2xl md:text-3xl font-bold text-[#3E4A3D]">
+          <h2 className="text-2xl md:text-3xl font-bold text-[#0F261E]">
             {isFR
               ? "Après votre inscription, vous n'êtes pas seul"
               : isDE
               ? 'Nach der Anmeldung bleiben Sie nicht allein'
               : "After Subscribing, You're Not Alone"}
           </h2>
-          <p className="text-sm text-[#3E4A3D]/75 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-sm text-[#0F261E]/75 max-w-2xl mx-auto leading-relaxed">
             {isFR
               ? "Votre abonnement ouvre un parcours simple : vous recevez vos informations de démarrage, découvrez vos accès, retrouvez votre préparation et son guide, puis avancez à votre rythme dans l'univers Bloom."
               : isDE
@@ -1042,11 +1043,11 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-left pt-4">
-            <div className="p-4 bg-white rounded-2xl border border-[#3E4A3D]/10">
+            <div className="p-4 bg-white rounded-2xl border border-[#0F261E]/10">
               <span className="text-xs font-bold text-[#C8AB8A] block mb-1">
                 {isFR ? 'Jour 0' : isDE ? 'Tag 0' : 'Day 0'}
               </span>
-              <p className="text-xs text-[#3E4A3D]/80">
+              <p className="text-xs text-[#0F261E]/80">
                 {isFR
                   ? "Confirmation de l'abonnement et création de l'espace Bloom."
                   : isDE
@@ -1054,11 +1055,11 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
                   : 'Subscription confirmation and creation of your Bloom member space.'}
               </p>
             </div>
-            <div className="p-4 bg-white rounded-2xl border border-[#3E4A3D]/10">
+            <div className="p-4 bg-white rounded-2xl border border-[#0F261E]/10">
               <span className="text-xs font-bold text-[#C8AB8A] block mb-1">
                 {isFR ? 'Jour 1' : isDE ? 'Tag 1' : 'Day 1'}
               </span>
-              <p className="text-xs text-[#3E4A3D]/80">
+              <p className="text-xs text-[#0F261E]/80">
                 {isFR
                   ? 'Guide de bienvenue et rappel des limites pédagogiques du service.'
                   : isDE
@@ -1066,11 +1067,11 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
                   : 'Welcome guide and overview of educational service boundaries.'}
               </p>
             </div>
-            <div className="p-4 bg-white rounded-2xl border border-[#3E4A3D]/10">
+            <div className="p-4 bg-white rounded-2xl border border-[#0F261E]/10">
               <span className="text-xs font-bold text-[#C8AB8A] block mb-1">
                 {isFR ? 'Jour 3' : isDE ? 'Tag 3' : 'Day 3'}
               </span>
-              <p className="text-xs text-[#3E4A3D]/80">
+              <p className="text-xs text-[#0F261E]/80">
                 {isFR
                   ? "Découverte des contenus inclus et de l'assistant d'orientation Alma."
                   : isDE
@@ -1078,11 +1079,11 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
                   : 'Exploration of included Library guides and Alma orientation assistant.'}
               </p>
             </div>
-            <div className="p-4 bg-white rounded-2xl border border-[#3E4A3D]/10">
+            <div className="p-4 bg-white rounded-2xl border border-[#0F261E]/10">
               <span className="text-xs font-bold text-[#C8AB8A] block mb-1">
                 {isFR ? "Avant l'envoi" : isDE ? 'Vor Versand' : 'Before Dispatch'}
               </span>
-              <p className="text-xs text-[#3E4A3D]/80">
+              <p className="text-xs text-[#0F261E]/80">
                 {isFR
                   ? 'Informations sur la préparation mensuelle et les précautions associées.'
                   : isDE
@@ -1090,11 +1091,11 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
                   : 'Details on your monthly preparation and associated safety precautions.'}
               </p>
             </div>
-            <div className="p-4 bg-white rounded-2xl border border-[#3E4A3D]/10 sm:col-span-2">
+            <div className="p-4 bg-white rounded-2xl border border-[#0F261E]/10 sm:col-span-2">
               <span className="text-xs font-bold text-[#C8AB8A] block mb-1">
                 {isFR ? 'Chaque mois' : isDE ? 'Jeden Monat' : 'Every Month'}
               </span>
-              <p className="text-xs text-[#3E4A3D]/80">
+              <p className="text-xs text-[#0F261E]/80">
                 {isFR
                   ? 'Nouvelle préparation, guide de découverte et contenus de saison selon la formule.'
                   : isDE
@@ -1108,21 +1109,21 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
 
       {/* 10. FAQ */}
       <section className="max-w-4xl mx-auto px-6 py-16">
-        <div className="bg-white rounded-3xl p-8 md:p-12 border border-[#3E4A3D]/15 shadow-sm space-y-6">
-          <h2 className="text-2xl md:text-3xl font-bold text-[#3E4A3D] mb-6" style={{ color: '#3E4A3D' }}>
+        <div className="bg-white rounded-3xl p-8 md:p-12 border border-[#0F261E]/15 shadow-sm space-y-6">
+          <h2 className="text-2xl md:text-3xl font-bold text-[#0F261E] mb-6" style={{ color: '#0F261E' }}>
             {isFR ? 'Questions fréquentes sur Bloom Complet' : isDE ? 'Häufige Fragen zu Bloom Komplett' : 'Frequently Asked Questions'}
           </h2>
 
-          <div className="space-y-6 divide-y divide-[#3E4A3D]/10">
+          <div className="space-y-6 divide-y divide-[#0F261E]/10">
             <div className="pt-4 first:pt-0">
-              <h4 className="font-bold text-[#3E4A3D] text-base mb-2">
+              <h4 className="font-bold text-[#0F261E] text-base mb-2">
                 {isFR
                   ? "Dois-je obligatoirement posséder l'extracteur BloomLab® ?"
                   : isDE
                   ? 'Muss ich zwingend den BloomLab® Extraktor besitzen?'
                   : 'Do I need the BloomLab® machine?'}
               </h4>
-              <p className="text-sm text-[#3E4A3D]/80 leading-relaxed">
+              <p className="text-sm text-[#0F261E]/80 leading-relaxed">
                 {isFR
                   ? "Non. Bloom Complet est spécialement pensé pour vous permettre d'explorer l'univers botanique sans posséder d'équipement. Bloom prépare la sélection mensuelle et vous la livre prête à l'emploi avec son guide."
                   : isDE
@@ -1132,14 +1133,14 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
             </div>
 
             <div className="pt-4">
-              <h4 className="font-bold text-[#3E4A3D] text-base mb-2">
+              <h4 className="font-bold text-[#0F261E] text-base mb-2">
                 {isFR
                   ? "L'abonnement est-il sans engagement ?"
                   : isDE
                   ? 'Ist das Abonnement jederzeit kündbar?'
                   : 'Is the subscription without commitment?'}
               </h4>
-              <p className="text-sm text-[#3E4A3D]/80 leading-relaxed">
+              <p className="text-sm text-[#0F261E]/80 leading-relaxed">
                 {isFR
                   ? 'Oui. Vous pouvez suspendre ou résilier votre formule à tout moment depuis votre espace membre, sans frais cachés ni durée minimale.'
                   : isDE
@@ -1149,14 +1150,14 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
             </div>
 
             <div className="pt-4">
-              <h4 className="font-bold text-[#3E4A3D] text-base mb-2">
+              <h4 className="font-bold text-[#0F261E] text-base mb-2">
                 {isFR
                   ? 'La Bibliothèque numérique est-elle payante en plus de la BloomLab® ?'
                   : isDE
                   ? 'Kostet die digitale Bibliothek zusätzlich zum BloomLab® extra?'
                   : 'Does the Digital Library cost extra with BloomLab®?'}
               </h4>
-              <p className="text-sm text-[#3E4A3D]/80 leading-relaxed">
+              <p className="text-sm text-[#0F261E]/80 leading-relaxed">
                 {isFR
                   ? "Non. L'accès complet à la Bibliothèque numérique et aux 100 recettes est inclus avec votre BloomLab®, sans abonnement numérique séparé. Bloom Complet (59 €/mois) correspond quant à lui à l'envoi mensuel à domicile d'une préparation botanique physique (100 ml) et de son guide imprimé."
                   : isDE
@@ -1166,14 +1167,14 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
             </div>
 
             <div className="pt-4">
-              <h4 className="font-bold text-[#3E4A3D] text-base mb-2">
+              <h4 className="font-bold text-[#0F261E] text-base mb-2">
                 {isFR
                   ? 'Alma peut-il me conseiller sur une pathologie ou un traitement ?'
                   : isDE
                   ? 'Kann Alma mich bei Krankheiten oder Medikamenten beraten?'
                   : 'Can Alma advise me on medical conditions or treatments?'}
               </h4>
-              <p className="text-sm text-[#3E4A3D]/80 leading-relaxed">
+              <p className="text-sm text-[#0F261E]/80 leading-relaxed">
                 {isFR
                   ? "Non. Alma est strictement un assistant d'orientation dans l'écosystème Bloom. Il ne pose aucun diagnostic et ne donne aucun conseil médical. En cas de traitement ou de problème de santé, demandez toujours l'avis de votre médecin ou pharmacien."
                   : isDE
@@ -1189,7 +1190,7 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
       <section className="max-w-4xl mx-auto px-6 pb-12">
         <div
           className="rounded-3xl p-8 md:p-12 text-center text-white shadow-xl relative overflow-hidden"
-          style={{ backgroundColor: '#3E4A3D' }}
+          style={{ backgroundColor: '#0F261E' }}
         >
           <div className="max-w-2xl mx-auto space-y-4 relative z-10">
             <h2 className="text-3xl md:text-4xl font-bold">
@@ -1209,7 +1210,7 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
             <div className="pt-4">
               <button
                 onClick={() => handleSubscribe()}
-                className="px-8 py-4 bg-[#3E4A3D] hover:bg-[#2D372C] text-white rounded-2xl font-bold text-base transition-all shadow-xl cursor-pointer border border-white/25"
+                className="px-8 py-4 bg-[#0F261E] hover:bg-[#16382C] text-white rounded-2xl font-bold text-base transition-all shadow-xl cursor-pointer border border-white/25"
               >
                 {isFR ? 'Rejoindre Bloom Complet' : isDE ? 'Bloom Komplett beitreten' : 'Join Bloom Complete'}
               </button>
@@ -1234,10 +1235,10 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
 
       {/* 12. Disclaimer */}
       <section className="max-w-4xl mx-auto px-6 pb-20">
-        <div className="p-6 bg-white rounded-2xl border border-[#3E4A3D]/15 flex items-start gap-4 text-xs text-[#3E4A3D]/85 leading-relaxed shadow-sm">
+        <div className="p-6 bg-white rounded-2xl border border-[#0F261E]/15 flex items-start gap-4 text-xs text-[#0F261E]/85 leading-relaxed shadow-sm">
           <AlertCircle className="w-5 h-5 text-[#C8AB8A] flex-shrink-0 mt-0.5" />
           <div className="space-y-1 text-[#374151]">
-            <p className="font-bold text-[#3E4A3D]">
+            <p className="font-bold text-[#0F261E]">
               {isFR ? 'Information réglementaire importante :' : isDE ? 'Wichtiger rechtlicher Hinweis:' : 'Important Regulatory Information:'}
             </p>
             <p>

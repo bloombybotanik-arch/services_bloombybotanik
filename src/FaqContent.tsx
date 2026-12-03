@@ -251,10 +251,10 @@ export default function FaqContent({ onNavigate, lang = 'fr' }: FaqContentProps)
         ? "Welche Zahlungsmethoden werden angeboten?" 
         : "What payment methods are accepted?",
       a: isFR 
-        ? "Le règlement est traité par carte bancaire via Stripe et via PayPal selon les options affichées lors du passage en caisse (le paiement fractionné dépend de l'éligibilité PayPal proposée au checkout)." 
+        ? "Le règlement est traité de manière sécurisée via Stripe (carte bancaire, PayPal, Klarna 3x sans frais selon éligibilité)." 
         : isDE 
-        ? "Die Zahlung erfolgt per Kreditkarte über Stripe sowie über PayPal entsprechend den beim Checkout angezeigten Optionen." 
-        : "Payment is processed by card via Stripe and via PayPal according to the options displayed at checkout."
+        ? "Die Zahlung wird sicher über Stripe abgewickelt (Karte, PayPal, Klarna)." 
+        : "Payment is securely processed via Stripe (card, PayPal, Klarna)."
     },
     {
       id: 'q12',
@@ -322,12 +322,12 @@ export default function FaqContent({ onNavigate, lang = 'fr' }: FaqContentProps)
   return (
     <div className="animate-in fade-in duration-500 bg-[#F9F9F7] min-h-screen">
       {/* Hero Header */}
-      <section className="relative py-16 md:py-24 bg-[#3E4A3D] text-white overflow-hidden">
+      <section className="relative py-16 md:py-24 bg-[#0F261E] text-white overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60 pointer-events-none" />
         <div className="max-w-5xl mx-auto px-6 relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#A8B8A0] border border-[#D8CBB7]/30 text-[#C8AB8A] text-xs font-bold uppercase tracking-[0.2em] mb-6">
-            <HelpCircle className="w-4 h-4" />
-            <span>{isFR ? 'Support & Transmission' : isDE ? 'Support & Wissen' : 'Support & Knowledge'}</span>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#A8B8A0] border border-[#D8CBB7]/30 !text-[#0F261E] text-xs font-bold uppercase tracking-[0.2em] mb-6">
+            <HelpCircle className="w-4 h-4 text-[#0F261E]" />
+            <span className="!text-[#0F261E]">{isFR ? 'Support & Transmission' : isDE ? 'Support & Wissen' : 'Support & Knowledge'}</span>
           </div>
 
           <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6 text-white">
@@ -349,7 +349,7 @@ export default function FaqContent({ onNavigate, lang = 'fr' }: FaqContentProps)
               placeholder={isFR ? "Rechercher une réponse (température, solvant, garantie...)" : isDE ? "Antwort suchen (Temperatur, Lösungsmittel, Garantie...)" : "Search a question..."}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-14 pr-6 py-4 bg-white/10 hover:bg-white/15 focus:bg-white text-white focus:text-[#3E4A3D] placeholder-white/50 focus:placeholder-slate-400 rounded-2xl border border-white/20 focus:border-[#C8AB8A] focus:outline-hidden transition-all shadow-xl backdrop-blur-md text-base"
+              className="w-full pl-14 pr-6 py-4 bg-white/10 hover:bg-white/15 focus:bg-white text-white focus:text-[#0F261E] placeholder-white/50 focus:placeholder-slate-400 rounded-2xl border border-white/20 focus:border-[#C8AB8A] focus:outline-hidden transition-all shadow-xl backdrop-blur-md text-base"
             />
           </div>
         </div>
@@ -378,7 +378,7 @@ export default function FaqContent({ onNavigate, lang = 'fr' }: FaqContentProps)
         {filteredFaqs.length === 0 ? (
           <div className="text-center py-16 bg-white rounded-3xl border border-[#D8CBB7]/40 p-8">
             <HelpCircle className="w-12 h-12 text-[#A8B8A0]/30 mx-auto mb-4" />
-            <h3 className="text-xl font-bold text-[#3E4A3D] mb-2">
+            <h3 className="text-xl font-bold text-[#0F261E] mb-2">
               {isFR ? "Aucune réponse trouvée pour cette recherche" : isDE ? "Keine Antwort für diese Suche gefunden" : "No answer found"}
             </h3>
             <p className="text-sm text-slate-500 mb-6">
@@ -410,7 +410,7 @@ export default function FaqContent({ onNavigate, lang = 'fr' }: FaqContentProps)
                     className="w-full text-left px-6 py-5 flex items-center justify-between gap-4 cursor-pointer group"
                     aria-expanded={isOpen}
                   >
-                    <span className="font-bold text-base md:text-lg text-[#3E4A3D] group-hover:text-[#C8AB8A] transition-colors">
+                    <span className="font-bold text-base md:text-lg text-[#0F261E] group-hover:text-[#C8AB8A] transition-colors">
                       {item.q}
                     </span>
                     <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-transform shrink-0 ${
@@ -431,7 +431,7 @@ export default function FaqContent({ onNavigate, lang = 'fr' }: FaqContentProps)
         )}
 
         {/* Contact Banner */}
-        <div className="mt-16 bg-[#3E4A3D] rounded-3xl p-8 md:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-8 border border-white/10 shadow-xl">
+        <div className="mt-16 bg-[#0F261E] rounded-3xl p-8 md:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-8 border border-white/10 shadow-xl">
           <div className="space-y-2 text-center md:text-left">
             <div className="inline-flex items-center gap-2 text-[#C8AB8A] text-xs font-bold uppercase tracking-widest">
               <Sparkles className="w-4 h-4" />

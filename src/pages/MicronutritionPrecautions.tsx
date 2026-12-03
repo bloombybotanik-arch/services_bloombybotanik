@@ -88,12 +88,12 @@ export default function MicronutritionPrecautions({ onNavigate, lang = 'fr' }: M
   };
 
   return (
-    <article className="min-h-screen bg-[#FAF7F2] text-[#3E4A3D] pb-24">
+    <article className="min-h-screen bg-[#FAF7F2] text-[#0F261E] pb-24">
       <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
       <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
 
       {/* HEADER HERO */}
-      <header className="relative bg-[#3E4A3D] text-white pt-16 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-white/10">
+      <header className="relative bg-[#0F261E] text-white pt-16 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-white/10">
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#C8AB8A_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none" />
         
         <div className="max-w-5xl mx-auto relative z-10 space-y-6">
@@ -142,7 +142,7 @@ export default function MicronutritionPrecautions({ onNavigate, lang = 'fr' }: M
         <section className="bg-white rounded-3xl p-6 sm:p-10 border border-[#E7DFD3] space-y-6 shadow-xs">
           <div className="space-y-2">
             <span className="text-xs font-black uppercase tracking-widest text-[#C8AB8A]">Volet 1</span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
               Médicaments et compléments : les grandes familles à risque
             </h2>
           </div>
@@ -168,7 +168,7 @@ export default function MicronutritionPrecautions({ onNavigate, lang = 'fr' }: M
         <section className="bg-white rounded-3xl p-6 sm:p-10 border border-[#E7DFD3] space-y-6 shadow-xs">
           <div className="space-y-2">
             <span className="text-xs font-black uppercase tracking-widest text-[#C8AB8A]">Volet 2</span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
               Grossesse, allaitement et enfance : prudence absolue
             </h2>
           </div>
@@ -191,7 +191,7 @@ export default function MicronutritionPrecautions({ onNavigate, lang = 'fr' }: M
         <section className="bg-white rounded-3xl p-6 sm:p-10 border border-[#E7DFD3] space-y-6 shadow-xs">
           <div className="space-y-2">
             <span className="text-xs font-black uppercase tracking-widest text-[#C8AB8A]">Volet 3</span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
               Troubles digestifs et symptômes persistants : savoir consulter
             </h2>
           </div>
@@ -210,7 +210,7 @@ export default function MicronutritionPrecautions({ onNavigate, lang = 'fr' }: M
         <section className="bg-white rounded-3xl p-6 sm:p-10 border border-[#E7DFD3] space-y-6 shadow-xs">
           <div className="space-y-2">
             <span className="text-xs font-black uppercase tracking-widest text-[#C8AB8A]">Volet 4</span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
               Argiles, charbon, zéolithe et minéraux adsorbants
             </h2>
           </div>
@@ -238,7 +238,7 @@ export default function MicronutritionPrecautions({ onNavigate, lang = 'fr' }: M
         <section className="bg-white rounded-3xl p-6 sm:p-10 border border-[#E7DFD3] space-y-6 shadow-xs">
           <div className="space-y-2">
             <span className="text-xs font-black uppercase tracking-widest text-[#C8AB8A]">FAQ Sécurité</span>
-            <h2 className="text-2xl font-black text-[#3E4A3D]">
+            <h2 className="text-2xl font-black text-[#0F261E]">
               Questions fréquentes sur les précautions d'emploi
             </h2>
           </div>
@@ -246,7 +246,7 @@ export default function MicronutritionPrecautions({ onNavigate, lang = 'fr' }: M
           <div className="space-y-4 divide-y divide-slate-100">
             {precautionsFaqData.map((item, idx) => (
               <div key={idx} className="pt-4 first:pt-0 space-y-2">
-                <h4 className="font-bold text-sm sm:text-base text-[#3E4A3D]">
+                <h4 className="font-bold text-sm sm:text-base text-[#0F261E]">
                   {item.question}
                 </h4>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-light">
@@ -264,7 +264,7 @@ export default function MicronutritionPrecautions({ onNavigate, lang = 'fr' }: M
         <div className="text-center pt-4">
           <button
             onClick={() => onNavigate('nutrition-et-micronutrition')}
-            className="px-6 py-3 rounded-full bg-[#3E4A3D] hover:bg-[#2D372C] text-white font-bold text-xs transition-colors shadow-sm cursor-pointer"
+            className="px-6 py-3 rounded-full bg-[#0F261E] hover:bg-[#16382C] text-white font-bold text-xs transition-colors shadow-sm cursor-pointer"
           >
             ← Revenir au dossier complet Nutrition &amp; Micronutrition
           </button>

@@ -11,7 +11,7 @@ export const AmazonActivationBanner: React.FC<AmazonActivationBannerProps> = ({ 
   const isDE = lang === 'de';
 
   return (
-    <section className="bg-[#0F261E] border-y border-white/10 py-3.5 px-4">
+    <section className="bg-[#0F261E] border-y border-white/15 py-3.5 px-4">
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3 text-white">
           <div className="w-9 h-9 rounded-full bg-[#E8772E] flex items-center justify-center shrink-0">

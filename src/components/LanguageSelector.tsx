@@ -50,13 +50,13 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({ lang, setLan
         </button>
 
         {isOpen && (
-          <div className="absolute bottom-full left-0 mb-2 bg-[#A8B8A0] border border-white/15 rounded-xl overflow-hidden shadow-2xl z-50 p-1 min-w-[120px] animate-in fade-in slide-in-from-bottom-2 duration-200">
+          <div className="absolute bottom-full left-0 mb-2 bg-[#0F261E] border border-white/15 rounded-xl overflow-hidden shadow-2xl z-50 p-1 min-w-[120px] animate-in fade-in slide-in-from-bottom-2 duration-200">
             {languages.map((l) => (
               <button
                 key={l.code}
                 onClick={() => handleSelect(l.code)}
                 className={`flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-sm transition-colors hover:bg-white/10 ${
-                  lang === l.code ? 'text-[#C8AB8A] font-bold' : 'text-white/80'
+                  lang === l.code ? 'text-[#C8AB8A] font-bold' : 'text-[#FAF7F2]'
                 }`}
               >
                 <span className="text-xl select-none">{l.flag}</span>
@@ -82,7 +82,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({ lang, setLan
         </button>
 
         {isOpen && (
-          <div className="absolute top-full right-0 mt-2 bg-[#3E4A3D] border border-white/15 rounded-xl overflow-hidden shadow-2xl z-50 p-1 min-w-[130px] animate-in fade-in slide-in-from-top-2 duration-200">
+          <div className="absolute top-full right-0 mt-2 bg-[#0F261E] border border-white/15 rounded-xl overflow-hidden shadow-2xl z-50 p-1 min-w-[130px] animate-in fade-in slide-in-from-top-2 duration-200">
             {languages.map((l) => (
               <button
                 key={l.code}
@@ -120,7 +120,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({ lang, setLan
               key={l.code}
               onClick={() => handleSelect(l.code)}
               className={`flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-sm transition-colors hover:bg-black/5 ${
-                lang === l.code ? 'text-[#C8AB8A] font-bold' : 'text-[#3E4A3D]'
+                lang === l.code ? 'text-[#C8AB8A] font-bold' : 'text-[#0F261E]'
               }`}
             >
               <span className="text-xl select-none">{l.flag}</span>

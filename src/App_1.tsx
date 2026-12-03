@@ -558,7 +558,7 @@ export default function App() {
       {/* 2. Main Content Wrapper offset by 280px on md+ */}
       <div className="flex-1 flex flex-col min-w-0 w-full max-w-full overflow-x-hidden md:pl-[280px]">
         {/* Top Navigation Bar: Mobile Only (< 768px) */}
-        <header className="md:hidden sticky top-0 z-30 bg-[#3E4A3D] border-b border-white/10 transition-colors shadow-md">
+        <header className="md:hidden sticky top-0 z-30 bg-[#0F261E] border-b border-white/10 transition-colors shadow-md">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             {/* Left side: Brand Logo */}
             <a
@@ -615,7 +615,7 @@ export default function App() {
               >
                 <ShoppingBag className="w-4 h-4 text-[#FAF7F2]" />
                 {cartCount > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-[#C8AB8A] text-[#0F261E] text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center border-2 border-[#3E4A3D]">
+                  <span className="absolute -top-1 -right-1 bg-[#C8AB8A] text-[#0F261E] text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center border-2 border-[#0F261E]">
                     {cartCount}
                   </span>
                 )}
@@ -670,7 +670,7 @@ export default function App() {
             );
 
             return (
-              <div className="bg-[#3E4A3D] border-b border-white/10 px-5 py-5 max-h-[85vh] overflow-y-auto animate-in slide-in-from-top-4 duration-300">
+              <div className="bg-[#0F261E] border-b border-white/10 px-5 py-5 max-h-[85vh] overflow-y-auto animate-in slide-in-from-top-4 duration-300">
                 <div className="flex flex-col space-y-1">
                   
                   {/* SECTION: ACCUEIL */}

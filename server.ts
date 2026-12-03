@@ -24,6 +24,11 @@ import type { Firestore } from "firebase-admin/firestore";
 import { createRequire } from "module";
 import dotenv from "dotenv";
 import { ROUTES_META, getRouteMeta, type RouteMeta } from "./src/seo/routesMeta";
+import {
+  getBloomLabSoloPrice,
+  isBloomLabSoloItemId,
+  isChristmasOfferActive,
+} from "./src/config/christmasOffer";
 
 dotenv.config();
 
@@ -281,6 +286,11 @@ function ensureSsrModules() {
         ...Object.keys(productSheets),
         "duo-argiles",
         "kit-hiver",
+        "coffret-decouverte-bloomlab",
+        "kits-botaniques-reassort",
+        "complexe-mineral-trio-action",
+        "algue-sea-moss",
+        "chondrus",
       ]);
       const validHerbierSlugs = new Set<string>([
         "chaga_vitality",
@@ -552,23 +562,38 @@ Tu dois impérativement répondre au format JSON :
  * PRIX & LIVRAISON
  * -------------------------------------------------------------------------- */
 const PRODUCT_PRICES: Record<string, number> = {
-  "bloomlab": 229.00,
-  "bundle-apothicaire": 59.00,
-  "pack-signature": 289.00,
+  "coffret-decouverte-bloomlab": 269.00,
+  "kits-botaniques-reassort": 49.00,
+  "kits-botaniques-reassort-abo": 44.10,
+  "complexe-mineral-trio-action": 34.00,
+  "algue-sea-moss": 9.90,
+  "chondrus": 9.90,
+  "bundle-apothicaire": 49.00,
+  "pack-signature": 269.00,
+  "kit-souverainete": 269.00,
   "kit-starter": 12.90,
   "kit-nuit": 9.90,
   "kit-digestion": 9.90,
   "kit-articulaire": 9.90,
   "kit-hiver": 9.90,
-  "kit-reset": 44.90,
+  "kit-bouclier-hiver": 9.90,
+  "kit-reset": 34.00,
+  "duo-argiles": 34.00,
   "premium-access": 9.00,
   "freemium-access": 0.00,
 };
 
+function getOfficialProductPrice(itemId: string, fallbackPrice: number): number {
+  if (isBloomLabSoloItemId(itemId)) {
+    return getBloomLabSoloPrice();
+  }
+  return PRODUCT_PRICES[itemId] ?? fallbackPrice;
+}
+
 const getShippingPrice = (method: string, cart: any[]): number => {
-  const hasBloomLab = cart.some((i) => i.id === "bloomlab");
+  const hasBloomLab = cart.some((i) => isBloomLabSoloItemId(i.id) || i.id === "coffret-decouverte-bloomlab");
   const sachetCount = cart
-    .filter((i) => !i.isDigital && i.id !== "bloomlab")
+    .filter((i) => !i.isDigital && !isBloomLabSoloItemId(i.id) && i.id !== "coffret-decouverte-bloomlab")
     .reduce((sum, i) => sum + (i.quantity || 1), 0);
   if (hasBloomLab) {
     switch (method) {
@@ -791,7 +816,9 @@ function registerAppRoutes(app: express.Express) {
     "/qu-est-ce-que-l-infusion-botanique": "/infusion-botanique-maison-comment-ca-marche/",
     "/atelier-culinaire": "/gastronomie-botanique/",
     "/recettes-culinaires": "/recettes/culinaires/",
-    "/recettes-cosmetiques": "/recettes/cosmetiques/",
+    "/recettes-cosmetiques": "/cosmetiques-naturels-diy/",
+    "/recettes/cosmetiques": "/cosmetiques-naturels-diy/",
+    "/recettes/cosmetiques/": "/cosmetiques-naturels-diy/",
     "/recettes-parcours": "/recettes/parcours-botaniques/",
     "/recettes/01": "/recettes/culinaires/infusion-sommeil-profond/",
     "/recettes/02": "/recettes/cosmetiques/huile-massage-articulaire/",
@@ -815,6 +842,8 @@ function registerAppRoutes(app: express.Express) {
     "/recettes/cosmetiques/soin-alopecie-anti-dht-matrice-folliculaire": "/recettes/cosmetiques/lotion-capillaire-palmier-nain-ortie-ginkgo/",
     "/recettes/parcours-botaniques/parcours-botanique-guide-alopecie-anti-dht-matrice-folliculaire": "/recettes/parcours-botaniques/atelier-botanique-guide-palmier-nain-ortie-ginkgo/",
     "/cosmetique-botanique": "/cosmetiques-naturels-diy/",
+    "/cosmetique-maison": "/cosmetiques-naturels-diy/",
+    "/teintures-solvants": "/guide-solvants/",
     "/indexbis": "/",
     "/about": "/manifeste/",
     "/how-it-works-diy-natural-recipes": "/boutique/",
@@ -824,8 +853,21 @@ function registerAppRoutes(app: express.Express) {
     "/extraction-botanique-guide-complet": "/extraction-botanique/",
     "/machine": "/bloomlab/",
     "/herbier": "/academie/herbier/",
-    "/bibliotheque": "/academie/bibliotheque/",
-    "/bibliotheque-savoirs": "/academie/bibliotheque/",
+    "/herbier-botanique": "/academie/herbier/",
+    "/extracteur-botanique": "/bloomlab/",
+    "/alma": "/chat/",
+    "/legal": "/mentions-legales/",
+    "/confidentialite": "/politique-de-confidentialite/",
+    "/decouvrir": "/bloomlab/",
+    "/apprendre": "/academie/",
+    "/recettes-gratuites": "/recettes/",
+    "/preparations-avancees": "/academie/protocoles/",
+    "/ateliers": "/recettes/",
+    "/guides": "/extraction-botanique/",
+    "/qu-est-ce-que-infusion": "/infusion-botanique-maison-comment-ca-marche/",
+    "/academie/bibliotheque": "/academie/herbier/",
+    "/bibliotheque": "/academie/herbier/",
+    "/bibliotheque-savoirs": "/academie/herbier/",
     "/boutique/kit-reset": "/boutique/duo-argiles/",
     "/boutique/seve-fondamentale": "/boutique/kit-starter/",
     "/boutique/nuit-profonde": "/boutique/kit-nuit/",
@@ -848,6 +890,8 @@ function registerAppRoutes(app: express.Express) {
     "/protocoles/sibo": "/academie/protocoles/sibo/",
     "/protocoles/clarte-mentale": "/academie/protocoles/clarte-mentale/",
     "/protocoles/clarte-mentale/": "/academie/protocoles/clarte-mentale/",
+    "/protocoles/myeline": "/academie/protocoles/clarte-mentale/",
+    "/blog/vieillissement-myeline-fgf17": "/blog/vieillissement-myeline-fgf17-clarte-mentale/",
     "/academie/comprendre-le-corps/comment-lire-le-modele-bloom": "/academie/comprendre-le-modele-bloom/",
     "/abonnement": "/bloomlab/",
     "/abonnements-numeriques": "/bloomlab/",
@@ -1325,7 +1369,7 @@ RÈGLES DE VÉRIFICATION STRICTES :
       if (!cart || !userId || !userEmail) return res.status(400).json({ error: "Données de commande incomplètes" });
       let subtotal = 0;
       const validatedItems = cart.map((item: any) => {
-        const officialPrice = PRODUCT_PRICES[item.id] ?? item.price;
+        const officialPrice = getOfficialProductPrice(item.id, item.price);
         subtotal += officialPrice * (item.quantity || 1);
         return { id: item.id, name: item.name, price: officialPrice, quantity: item.quantity || 1 };
       });
@@ -1355,43 +1399,13 @@ RÈGLES DE VÉRIFICATION STRICTES :
     }
   });
 
-  /* --- PAYPAL --- */
-  app.post("/api/checkout/paypal/create-order", createRateLimiter(60_000, 20), async (req, res) => {
-    try {
-      const { cart, shippingMethod, formData, userId, userEmail } = req.body || {};
-      let subtotal = 0;
-      const validatedItems = cart.map((item: any) => {
-        const officialPrice = PRODUCT_PRICES[item.id] ?? item.price;
-        subtotal += officialPrice * (item.quantity || 1);
-        return { id: item.id, name: item.name, price: officialPrice, quantity: item.quantity || 1 };
-      });
-      const shippingPrice = getShippingPrice(shippingMethod, validatedItems);
-      const total = subtotal + shippingPrice;
-      const orderId = `BLM-${Math.random().toString(36).substr(2, 9).toUpperCase()}`;
-      await (await getDb()).collection("orders").doc(orderId).set({
-        userId, email: userEmail,
-        customerName: `${formData?.firstName ?? ""} ${formData?.lastName ?? ""}`.trim(),
-        address: `${formData?.address ?? ""}, ${formData?.zipCode ?? ""} ${formData?.city ?? ""}, ${formData?.country ?? ""}`,
-        items: validatedItems, shippingMethod, shippingPrice, total,
-        status: "pending",
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      });
-      res.json({ orderId, total });
-    } catch (error: any) {
-      res.status(500).json({ error: error.message });
-    }
+  /* --- PAYPAL (désactivé — géré via Stripe Payment Links) --- */
+  app.post("/api/checkout/paypal/create-order", (_req, res) => {
+    return res.status(410).json({ error: "PayPal via Stripe" });
   });
 
-  app.post("/api/checkout/paypal/capture", createRateLimiter(60_000, 20), async (req, res) => {
-    try {
-      const { orderId } = req.body || {};
-      const orderDoc = await (await getDb()).collection("orders").doc(orderId).get();
-      if (orderDoc.exists) await handleSuccessfulPayment(orderDoc.data(), orderId);
-      res.json({ success: true });
-    } catch (error: any) {
-      res.status(500).json({ error: error.message });
-    }
+  app.post("/api/checkout/paypal/capture", (_req, res) => {
+    return res.status(410).json({ error: "PayPal via Stripe" });
   });
 
   /* --- WEBHOOK ACHAT (simulation) --- */
@@ -1832,6 +1846,10 @@ function resolveCanonicalPath(
     return routeMeta.canonical;
   }
 
+  if (normalizedPath.startsWith("/academie/herbier/") && normalizedPath !== "/academie/herbier/") {
+    return "/academie/herbier/";
+  }
+
   // 1. BloomLab → canonique = /bloomlab/
   if (
     normalizedPath === "/bloomlab/" ||
@@ -1954,7 +1972,7 @@ function injectServerSEO(html: string, reqPath: string): { html: string; statusC
                 metaDescription: 'Cette page du catalogue botanique est introuvable.',
                 canonical: 'https://bloombybotanik.com/recettes/',
                 jsonLd: '',
-                bodyHtml: `<div class="max-w-3xl mx-auto px-6 py-20 text-center text-[#3E4A3D]"><h1>Recette introuvable — Erreur 404</h1><p>Cette page du catalogue botanique n&apos;existe pas.</p><p><a href="/recettes/">Retour au catalogue public des recettes</a></p></div>`,
+                bodyHtml: `<div class="max-w-3xl mx-auto px-6 py-20 text-center text-[#0F261E]"><h1>Recette introuvable — Erreur 404</h1><p>Cette page du catalogue botanique n&apos;existe pas.</p><p><a href="/recettes/">Retour au catalogue public des recettes</a></p></div>`,
               },
               'website',
               true,
@@ -1977,11 +1995,31 @@ function injectServerSEO(html: string, reqPath: string): { html: string; statusC
       }
 
       // 0.4 Catégories strictes & pagination bornée (/page/N/ ou ?page=N)
+      if (cleanRecipePath === '/recettes/cosmetiques/' || /^\/recettes\/cosmetiques\/page\/\d+\/$/.test(cleanRecipePath)) {
+        return {
+          html: finalizeRecipeSsrHtml(
+            html,
+            {
+              title: 'Cosmétique Botanique Maison : Macérâts, Sérums & Baumes',
+              metaDescription: 'Sérums, huiles et soins capillaires préparés avec votre BloomLab®.',
+              canonical: 'https://bloombybotanik.com/cosmetiques-naturels-diy/',
+              jsonLd: '',
+              bodyHtml: `<div class="max-w-3xl mx-auto px-6 py-20 text-center text-[#0F261E]"><h1>Cosmétique Botanique Maison</h1><p>Retrouvez l&apos;ensemble de nos formulations cosmétiques sur notre page dédiée.</p><p><a href="/cosmetiques-naturels-diy/">Accéder à Cosmétique maison</a></p></div>`,
+            },
+            'website',
+            false,
+            false,
+            '/cosmetiques-naturels-diy/'
+          ),
+          statusCode: 200,
+        };
+      }
+
       const catMatch = cleanRecipePath.match(
-        /^\/recettes\/(phytotherapie|gastronomie|culinaires|cosmetiques|parcours-botaniques)\/(?:page\/(\d+)\/)?$/
+        /^\/recettes\/(phytotherapie|gastronomie|culinaires|parcours-botaniques)\/(?:page\/(\d+)\/)?$/
       );
       if (catMatch) {
-        const category = catMatch[1] as 'phytotherapie' | 'gastronomie' | 'culinaires' | 'cosmetiques' | 'parcours-botaniques';
+        const category = catMatch[1] as 'phytotherapie' | 'gastronomie' | 'culinaires' | 'parcours-botaniques';
         const pageNum = catMatch[2] ? parseInt(catMatch[2], 10) : (queryPageNum ?? 1);
         const renderedCat =
           category === 'phytotherapie' || category === 'gastronomie'
@@ -2008,7 +2046,7 @@ function injectServerSEO(html: string, reqPath: string): { html: string; statusC
             metaDescription: 'Cette fiche recette ou page du catalogue botanique est introuvable.',
             canonical: 'https://bloombybotanik.com/recettes/',
             jsonLd: '',
-            bodyHtml: `<div class="max-w-3xl mx-auto px-6 py-20 text-center text-[#3E4A3D]"><h1>Recette introuvable — Erreur 404</h1><p>Cette fiche botanique n&apos;existe pas ou a été déplacée.</p><p><a href="/recettes/">Retour au catalogue public des recettes</a></p></div>`,
+            bodyHtml: `<div class="max-w-3xl mx-auto px-6 py-20 text-center text-[#0F261E]"><h1>Recette introuvable — Erreur 404</h1><p>Cette fiche botanique n&apos;existe pas ou a été déplacée.</p><p><a href="/recettes/">Retour au catalogue public des recettes</a></p></div>`,
           },
           'website',
           true,
@@ -2145,7 +2183,7 @@ function injectServerSEO(html: string, reqPath: string): { html: string; statusC
 
     // 5. Update Canonical link, Robots & Self-Referencing Hreflang
     const isPrivateNoindex = [
-      "/admin/", "/panier/", "/checkout/", "/commande/", "/compte/", "/activation/", "/en-attente/"
+      "/admin/", "/panier/", "/checkout/", "/commande/", "/compte/", "/activation/", "/en-attente/", "/merci/", "/en/merci/", "/de/merci/"
     ].some((prefix) => normalized.startsWith(prefix)) || normalized.startsWith("/newsletter/");
     const isPathologyNoindex = isPathologyNoindexPath(normalized) || Boolean(route.noindex);
     const isEnRoute = isEnLocalePath(normalized);
@@ -2311,8 +2349,8 @@ function injectServerSEO(html: string, reqPath: string): { html: string; statusC
           "@type": "Offer",
           "url": canonical,
           "priceCurrency": "EUR",
-          "price": route.price || "29.00",
-          "priceValidUntil": "2026-12-31",
+          "price": isBloomLabProduct ? getBloomLabSoloPrice().toFixed(2) : (route.price || "29.00"),
+          "priceValidUntil": isBloomLabProduct && isChristmasOfferActive() ? "2026-12-18" : "2026-12-31",
           "itemCondition": "https://schema.org/NewCondition",
           "availability": "https://schema.org/InStock",
           "seller": {
@@ -2488,7 +2526,7 @@ function injectServerSEO(html: string, reqPath: string): { html: string; statusC
             "name": "Quels modes de paiement sont proposés ?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Le règlement est traité par carte bancaire via Stripe et via PayPal selon les options affichées lors du passage en caisse (le paiement fractionné dépend de l'éligibilité PayPal proposée au checkout)."
+              "text": "Le règlement est traité de manière sécurisée via Stripe (carte bancaire, PayPal, Klarna 3x sans frais selon éligibilité)."
             }
           },
           {
@@ -2568,7 +2606,7 @@ function injectServerSEO(html: string, reqPath: string): { html: string; statusC
           <div class="bloom-ssr-gallery" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0;">
             ${imagesHtml}
           </div>
-          <p style="font-size:14px;color:#3E4A3D;">Bloom by BotaniK conçoit l&apos;extracteur botanique de précision BloomLab® (inox 304, régulation thermique nominale ±0,5 °C annoncée par le fabricant, agitation douce) ainsi que des dossiers pédagogiques d&apos;extraction végétale pour préserver le Totum des plantes.</p>
+          <p style="font-size:14px;color:#0F261E;">Bloom by BotaniK conçoit l&apos;extracteur botanique de précision BloomLab® (inox 304, régulation thermique nominale ±0,5 °C annoncée par le fabricant, agitation douce) ainsi que des dossiers pédagogiques d&apos;extraction végétale pour préserver le Totum des plantes.</p>
           <nav aria-label="Explorer Bloom" style="margin-top:24px;padding-top:16px;border-top:1px solid #E7DFD3;">
             <h2 style="font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:10px;">Explorer Bloom</h2>
             <ul style="list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:12px;font-size:14px;">
@@ -2629,7 +2667,7 @@ function registerCatchAll(app: express.Express, isProd: boolean) {
 
       const normCatch = (req.path.replace(/\/$/, "") + "/").replace(/^\/\/$/, "/");
       const isPrivateRoute = [
-        "/admin/", "/panier/", "/checkout/", "/commande/", "/compte/", "/activation/", "/en-attente/", "/newsletter/"
+        "/admin/", "/panier/", "/checkout/", "/commande/", "/compte/", "/activation/", "/en-attente/", "/newsletter/", "/merci/", "/en/merci/", "/de/merci/"
       ].some((prefix) => normCatch.startsWith(prefix));
       const catchRouteMeta = getRouteMeta(normCatch);
       const isStrictNoindexCatch = isPrivateRoute || isPathologyNoindexPath(normCatch) || Boolean(catchRouteMeta?.noindex);

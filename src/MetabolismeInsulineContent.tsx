@@ -407,7 +407,7 @@ export const MetabolismeInsulineContent: React.FC<MetabolismeInsulineContentProp
             {t.sec1P2}
           </p>
 
-          <div className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] text-xs text-[#3E4A3D] space-y-2">
+          <div className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] text-xs text-[#0F261E] space-y-2">
             <div className="font-bold font-mono uppercase tracking-wider flex items-center gap-2 text-[#E8772E]">
               <Compass className="w-4 h-4" />
               <span>{t.ruleBadge}</span>
@@ -611,7 +611,7 @@ export const MetabolismeInsulineContent: React.FC<MetabolismeInsulineContentProp
       {/* Footer Académie */}
       <footer className="border-t border-[#0F261E]/10 py-12 text-center text-xs text-[#4A5D4A] mt-20 max-w-2xl mx-auto space-y-3 px-4">
         <div className="text-base text-[#0F261E] font-bold">Bloom by BotaniK</div>
-        <p className="text-xs text-[#2D372C] leading-relaxed font-medium">
+        <p className="text-xs text-[#16382C] leading-relaxed font-medium">
           {lang === 'fr'
             ? 'Transmission pédagogique du vivant • Phytothérapie de haute précision'
             : lang === 'de'

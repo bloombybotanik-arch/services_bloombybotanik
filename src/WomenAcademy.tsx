@@ -81,9 +81,9 @@ export default function WomenAcademy({
   };
 
   const moduleIcons = [
-    <BookOpen key="book" className="w-5 h-5 text-[#3E4A3D]" />,
+    <BookOpen key="book" className="w-5 h-5 text-[#0F261E]" />,
     <Flower2 key="flower" className="w-5 h-5 text-[#9E6B64]" />,
-    <Droplets key="drop" className="w-5 h-5 text-[#3E4A3D]" />,
+    <Droplets key="drop" className="w-5 h-5 text-[#0F261E]" />,
     <Moon key="moon" className="w-5 h-5 text-[#9E6B64]" />,
   ];
 
@@ -117,14 +117,14 @@ export default function WomenAcademy({
               {copy.heroTitle}
             </h1>
 
-            <p className="text-base sm:text-lg text-[#3E4A3D] leading-relaxed max-w-3xl">
+            <p className="text-base sm:text-lg text-[#0F261E] leading-relaxed max-w-3xl">
               {copy.heroSubtitle}
             </p>
           </div>
 
           {/* Editorial Pull Quote (Hairline top & bottom dividers, zero thick left bar) */}
           <blockquote className="py-5 border-y border-[#E7DFD3] max-w-3xl">
-            <p className="text-lg sm:text-xl italic font-serif text-[#3E4A3D] leading-relaxed">
+            <p className="text-lg sm:text-xl italic font-serif text-[#0F261E] leading-relaxed">
               {copy.heroQuote}
             </p>
           </blockquote>
@@ -144,13 +144,13 @@ export default function WomenAcademy({
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-[#F5F0E6] text-[#3E4A3D] space-y-3">
+                <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-[#F5F0E6] text-[#0F261E] space-y-3">
                   <BookOpen className="w-10 h-10 text-[#C8AB8A]" />
                   <p className="text-sm font-semibold max-w-md">{copy.heroTitle}</p>
                 </div>
               )}
             </div>
-            <figcaption className="text-xs italic text-[#3E4A3D]/80">
+            <figcaption className="text-xs italic text-[#0F261E]/80">
               {copy.heroCaption}
             </figcaption>
           </figure>
@@ -158,7 +158,7 @@ export default function WomenAcademy({
           {/* Educational Scope & Safety Banner */}
           <div className="p-5 sm:p-6 rounded-2xl bg-[#FAF7F2] border border-[#C8AB8A] flex items-start gap-3.5">
             <ShieldAlert className="w-5 h-5 text-[#9E6B64] shrink-0 mt-0.5" />
-            <div className="space-y-1 text-xs sm:text-sm text-[#3E4A3D] leading-relaxed">
+            <div className="space-y-1 text-xs sm:text-sm text-[#0F261E] leading-relaxed">
               <p className="font-bold text-[#1E2E25]">{copy.eduNoticeTitle}</p>
               <p>{copy.eduNoticeText}</p>
             </div>
@@ -175,7 +175,7 @@ export default function WomenAcademy({
                   onClick={() => scrollToSection(card.id)}
                   className={`text-left p-5 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col justify-between gap-4 ${
                     isSelected
-                      ? 'bg-white border-[#3E4A3D] shadow-sm'
+                      ? 'bg-white border-[#0F261E] shadow-sm'
                       : 'bg-[#FAF7F2] border-[#E7DFD3] hover:bg-white hover:border-[#C8AB8A]'
                   }`}
                 >
@@ -192,12 +192,12 @@ export default function WomenAcademy({
                       <h3 className="text-sm sm:text-base font-bold text-[#1E2E25] leading-snug">
                         {card.title}
                       </h3>
-                      <p className="text-xs text-[#3E4A3D]/85 leading-relaxed">
+                      <p className="text-xs text-[#0F261E]/85 leading-relaxed">
                         {card.subtitle}
                       </p>
                     </div>
                   </div>
-                  <div className="pt-2.5 border-t border-[#E7DFD3] flex items-center justify-between text-[11px] font-semibold text-[#3E4A3D]">
+                  <div className="pt-2.5 border-t border-[#E7DFD3] flex items-center justify-between text-[11px] font-semibold text-[#0F261E]">
                     <span className="truncate pr-2">{card.keyFocus}</span>
                     <ArrowRight className="w-3.5 h-3.5 text-[#E8772E] shrink-0" />
                   </div>
@@ -219,8 +219,8 @@ export default function WomenAcademy({
               onClick={() => scrollToSection(item.id)}
               className={`px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 border transition-colors cursor-pointer ${
                 activeSection === item.id
-                  ? 'bg-[#3E4A3D] !text-white border-[#3E4A3D]'
-                  : 'bg-white text-[#3E4A3D] border-[#E7DFD3] hover:border-[#C8AB8A]'
+                  ? 'bg-[#0F261E] !text-white border-[#0F261E]'
+                  : 'bg-white text-[#0F261E] border-[#E7DFD3] hover:border-[#C8AB8A]'
               }`}
             >
               {item.label}
@@ -247,7 +247,7 @@ export default function WomenAcademy({
                 <h2 className="text-2xl sm:text-3xl font-bold text-[#1E2E25] leading-tight text-balance">
                   {copy.m1H2}
                 </h2>
-                <p className="text-sm font-semibold text-[#3E4A3D] bg-[#FAF7F2] border border-[#E7DFD3] rounded-xl px-4 py-3">
+                <p className="text-sm font-semibold text-[#0F261E] bg-[#FAF7F2] border border-[#E7DFD3] rounded-xl px-4 py-3">
                   {copy.m1Objective}
                 </p>
               </div>
@@ -261,7 +261,7 @@ export default function WomenAcademy({
                 <h3 className="text-lg sm:text-xl font-bold text-[#1E2E25]">
                   {copy.m1VoynichTitle}
                 </h3>
-                <p className="text-sm sm:text-base text-[#3E4A3D] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#0F261E] leading-relaxed">
                   {copy.m1VoynichLead}
                 </p>
                 <ul className="space-y-3 pt-1">
@@ -271,7 +271,7 @@ export default function WomenAcademy({
                       className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E7DFD3] space-y-1"
                     >
                       <p className="text-sm font-bold text-[#1E2E25]">{b.title}</p>
-                      <p className="text-xs sm:text-sm text-[#3E4A3D] leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#0F261E] leading-relaxed">
                         {b.text}
                       </p>
                     </li>
@@ -285,7 +285,7 @@ export default function WomenAcademy({
                   <h3 className="text-lg font-bold text-[#1E2E25]">
                     {copy.m1TrotulaTitle}
                   </h3>
-                  <p className="text-sm text-[#3E4A3D] leading-relaxed">
+                  <p className="text-sm text-[#0F261E] leading-relaxed">
                     {copy.m1TrotulaText}
                   </p>
                 </div>
@@ -294,7 +294,7 @@ export default function WomenAcademy({
                   <h3 className="text-lg font-bold text-[#1E2E25]">
                     {copy.m1HildegardTitle}
                   </h3>
-                  <p className="text-sm text-[#3E4A3D] leading-relaxed">
+                  <p className="text-sm text-[#0F261E] leading-relaxed">
                     {copy.m1HildegardText}
                   </p>
                 </div>
@@ -306,7 +306,7 @@ export default function WomenAcademy({
                   <Sparkles className="w-4 h-4 text-[#E8772E]" />
                   <span>{copy.m1SecretTitle}</span>
                 </p>
-                <p className="text-sm text-[#3E4A3D] leading-relaxed">
+                <p className="text-sm text-[#0F261E] leading-relaxed">
                   {copy.m1SecretText}
                 </p>
               </div>
@@ -316,7 +316,7 @@ export default function WomenAcademy({
                 <h3 className="text-lg sm:text-xl font-bold text-[#1E2E25]">
                   {copy.m1TraditionsTitle}
                 </h3>
-                <p className="text-sm sm:text-base text-[#3E4A3D] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#0F261E] leading-relaxed">
                   {copy.m1TraditionsText}
                 </p>
               </div>
@@ -337,7 +337,7 @@ export default function WomenAcademy({
                 <button
                   type="button"
                   onClick={() => onNavigate('guide-solvants')}
-                  className="px-5 py-2.5 rounded-xl bg-[#3E4A3D] hover:bg-[#1E2E25] !text-white text-xs sm:text-sm font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-[#0F261E] hover:bg-[#1E2E25] !text-white text-xs sm:text-sm font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
                 >
                   <span>{copy.m1CtaProtocols}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -345,7 +345,7 @@ export default function WomenAcademy({
                 <button
                   type="button"
                   onClick={() => onNavigate('chat')}
-                  className="px-5 py-2.5 rounded-xl bg-white hover:bg-[#FAF7F2] text-[#3E4A3D] border border-[#C8AB8A] text-xs sm:text-sm font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-white hover:bg-[#FAF7F2] text-[#0F261E] border border-[#C8AB8A] text-xs sm:text-sm font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4 text-[#9E6B64]" />
                   <span>{copy.m1CtaCommunity}</span>
@@ -368,7 +368,7 @@ export default function WomenAcademy({
                 <h2 className="text-2xl sm:text-3xl font-bold text-[#1E2E25] leading-tight text-balance">
                   {copy.m2H2}
                 </h2>
-                <p className="text-sm font-semibold text-[#3E4A3D] bg-[#FAF7F2] border border-[#E7DFD3] rounded-xl px-4 py-3">
+                <p className="text-sm font-semibold text-[#0F261E] bg-[#FAF7F2] border border-[#E7DFD3] rounded-xl px-4 py-3">
                   {copy.m2Objective}
                 </p>
               </div>
@@ -378,7 +378,7 @@ export default function WomenAcademy({
                 <h3 className="text-lg sm:text-xl font-bold text-[#1E2E25]">
                   {copy.m2GalaxyTitle}
                 </h3>
-                <p className="text-sm sm:text-base text-[#3E4A3D] leading-[1.75]">
+                <p className="text-sm sm:text-base text-[#0F261E] leading-[1.75]">
                   {copy.m2GalaxyText}
                 </p>
               </div>
@@ -388,12 +388,12 @@ export default function WomenAcademy({
                 <h3 className="text-lg sm:text-xl font-bold text-[#1E2E25]">
                   {copy.m2ImmuneTitle}
                 </h3>
-                <p className="text-sm sm:text-base text-[#3E4A3D] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#0F261E] leading-relaxed">
                   {copy.m2ImmuneText}
                 </p>
                 <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E7DFD3] flex items-start gap-2.5">
-                  <Leaf className="w-4 h-4 text-[#3E4A3D] shrink-0 mt-0.5" />
-                  <p className="text-xs sm:text-sm text-[#3E4A3D] leading-relaxed">
+                  <Leaf className="w-4 h-4 text-[#0F261E] shrink-0 mt-0.5" />
+                  <p className="text-xs sm:text-sm text-[#0F261E] leading-relaxed">
                     {copy.m2ImmuneNatureLink}
                   </p>
                 </div>
@@ -404,7 +404,7 @@ export default function WomenAcademy({
                 <h3 className="text-lg sm:text-xl font-bold text-[#1E2E25]">
                   {copy.m2BrainTitle}
                 </h3>
-                <p className="text-sm sm:text-base text-[#3E4A3D] leading-[1.75]">
+                <p className="text-sm sm:text-base text-[#0F261E] leading-[1.75]">
                   {copy.m2BrainText}
                 </p>
 
@@ -417,7 +417,7 @@ export default function WomenAcademy({
                       <p className="text-lg font-bold text-[#1E2E25] tabular-nums">
                         {shift.metric}
                       </p>
-                      <p className="text-xs text-[#3E4A3D] leading-relaxed">
+                      <p className="text-xs text-[#0F261E] leading-relaxed">
                         {shift.detail}
                       </p>
                     </div>
@@ -441,7 +441,7 @@ export default function WomenAcademy({
                 <button
                   type="button"
                   onClick={() => onNavigate('herbier')}
-                  className="px-5 py-2.5 rounded-xl bg-[#3E4A3D] hover:bg-[#1E2E25] !text-white text-xs sm:text-sm font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-[#0F261E] hover:bg-[#1E2E25] !text-white text-xs sm:text-sm font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
                 >
                   <span>{copy.m2CtaProtocols}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -449,7 +449,7 @@ export default function WomenAcademy({
                 <button
                   type="button"
                   onClick={() => onNavigate('chat')}
-                  className="px-5 py-2.5 rounded-xl bg-white hover:bg-[#FAF7F2] text-[#3E4A3D] border border-[#C8AB8A] text-xs sm:text-sm font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-white hover:bg-[#FAF7F2] text-[#0F261E] border border-[#C8AB8A] text-xs sm:text-sm font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4 text-[#9E6B64]" />
                   <span>{copy.m2CtaCommunity}</span>
@@ -472,7 +472,7 @@ export default function WomenAcademy({
                 <h2 className="text-2xl sm:text-3xl font-bold text-[#1E2E25] leading-tight text-balance">
                   {copy.m3H2}
                 </h2>
-                <p className="text-sm font-semibold text-[#3E4A3D] bg-[#FAF7F2] border border-[#E7DFD3] rounded-xl px-4 py-3">
+                <p className="text-sm font-semibold text-[#0F261E] bg-[#FAF7F2] border border-[#E7DFD3] rounded-xl px-4 py-3">
                   {copy.m3Objective}
                 </p>
               </div>
@@ -489,7 +489,7 @@ export default function WomenAcademy({
                 <h3 className="text-lg sm:text-xl font-bold text-[#1E2E25]">
                   {copy.m3CliffTitle}
                 </h3>
-                <p className="text-sm sm:text-base text-[#3E4A3D] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#0F261E] leading-relaxed">
                   {copy.m3CliffText}
                 </p>
                 <p className="text-xs sm:text-sm text-[#1E2E25] bg-[#FAF7F2] border border-[#E7DFD3] rounded-xl px-4 py-3 leading-relaxed">
@@ -503,7 +503,7 @@ export default function WomenAcademy({
                   <h3 className="text-lg font-bold text-[#1E2E25]">
                     {copy.m3DppTitle}
                   </h3>
-                  <p className="text-sm text-[#3E4A3D] leading-relaxed">
+                  <p className="text-sm text-[#0F261E] leading-relaxed">
                     {copy.m3DppText}
                   </p>
                 </div>
@@ -512,7 +512,7 @@ export default function WomenAcademy({
                   <h3 className="text-lg font-bold text-[#1E2E25]">
                     {copy.m3StealTitle}
                   </h3>
-                  <p className="text-sm text-[#3E4A3D] leading-relaxed">
+                  <p className="text-sm text-[#0F261E] leading-relaxed">
                     {copy.m3StealText}
                   </p>
                 </div>
@@ -532,13 +532,13 @@ export default function WomenAcademy({
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-[#F5F0E6] text-[#3E4A3D] space-y-2">
+                    <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-[#F5F0E6] text-[#0F261E] space-y-2">
                       <Leaf className="w-8 h-8 text-[#C8AB8A]" />
                       <p className="text-sm font-semibold">{copy.m3ProtocolTitle}</p>
                     </div>
                   )}
                 </div>
-                <figcaption className="text-xs italic text-[#3E4A3D]/80">
+                <figcaption className="text-xs italic text-[#0F261E]/80">
                   {copy.m3BotanicalCaption}
                 </figcaption>
               </figure>
@@ -553,7 +553,7 @@ export default function WomenAcademy({
                 <div className="w-full overflow-x-auto pb-2 rounded-2xl border border-[#E7DFD3] bg-white">
                   <table className="w-full min-w-[740px] table-auto text-left border-collapse">
                     <thead>
-                      <tr className="border-b border-[#E7DFD3] bg-[#FAF7F2] text-xs font-bold uppercase tracking-wider text-[#3E4A3D]">
+                      <tr className="border-b border-[#E7DFD3] bg-[#FAF7F2] text-xs font-bold uppercase tracking-wider text-[#0F261E]">
                         <th className="py-3.5 px-4 whitespace-nowrap">Plante</th>
                         <th className="py-3.5 px-4 whitespace-nowrap">Phase BloomLab</th>
                         <th className="py-3.5 px-4 whitespace-nowrap">Temp.</th>
@@ -567,14 +567,14 @@ export default function WomenAcademy({
                           <td className="py-4 px-4 font-bold text-[#1E2E25] align-top">
                             {row.plant}
                           </td>
-                          <td className="py-4 px-4 text-[#3E4A3D] align-top">
+                          <td className="py-4 px-4 text-[#0F261E] align-top">
                             <div className="font-semibold">{row.phase}</div>
-                            <div className="text-xs text-[#3E4A3D]/75">{row.solvent}</div>
+                            <div className="text-xs text-[#0F261E]/75">{row.solvent}</div>
                           </td>
                           <td className="py-4 px-4 font-mono font-bold text-[#E8772E] whitespace-nowrap tabular-nums align-top">
                             {row.temp}
                           </td>
-                          <td className="py-4 px-4 text-[#3E4A3D] leading-relaxed align-top">
+                          <td className="py-4 px-4 text-[#0F261E] leading-relaxed align-top">
                             {row.target}
                           </td>
                           <td className="py-4 px-4 text-[#9E6B64] font-medium leading-relaxed align-top">
@@ -601,7 +601,7 @@ export default function WomenAcademy({
               {/* Encadré Sécurité DPP */}
               <div className="p-5 rounded-2xl bg-white border border-[#9E6B64]/50 flex items-start gap-3">
                 <AlertTriangle className="w-5 h-5 text-[#9E6B64] shrink-0 mt-0.5" />
-                <div className="space-y-1 text-xs sm:text-sm text-[#3E4A3D] leading-relaxed">
+                <div className="space-y-1 text-xs sm:text-sm text-[#0F261E] leading-relaxed">
                   <p className="font-bold text-[#1E2E25]">{copy.m3SafetyTitle}</p>
                   <p>{copy.m3SafetyText}</p>
                 </div>
@@ -612,7 +612,7 @@ export default function WomenAcademy({
                 <button
                   type="button"
                   onClick={() => onNavigate('protocoles')}
-                  className="px-5 py-2.5 rounded-xl bg-[#3E4A3D] hover:bg-[#1E2E25] !text-white text-xs sm:text-sm font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-[#0F261E] hover:bg-[#1E2E25] !text-white text-xs sm:text-sm font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
                 >
                   <span>{copy.m3CtaProtocols}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -620,7 +620,7 @@ export default function WomenAcademy({
                 <button
                   type="button"
                   onClick={() => onNavigate('chat')}
-                  className="px-5 py-2.5 rounded-xl bg-white hover:bg-[#FAF7F2] text-[#3E4A3D] border border-[#C8AB8A] text-xs sm:text-sm font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-white hover:bg-[#FAF7F2] text-[#0F261E] border border-[#C8AB8A] text-xs sm:text-sm font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4 text-[#9E6B64]" />
                   <span>{copy.m3CtaCommunity}</span>
@@ -643,7 +643,7 @@ export default function WomenAcademy({
                 <h2 className="text-2xl sm:text-3xl font-bold text-[#1E2E25] leading-tight text-balance">
                   {copy.m4H2}
                 </h2>
-                <p className="text-sm font-semibold text-[#3E4A3D] bg-[#FAF7F2] border border-[#E7DFD3] rounded-xl px-4 py-3">
+                <p className="text-sm font-semibold text-[#0F261E] bg-[#FAF7F2] border border-[#E7DFD3] rounded-xl px-4 py-3">
                   {copy.m4Objective}
                 </p>
               </div>
@@ -653,7 +653,7 @@ export default function WomenAcademy({
                 <h3 className="text-lg sm:text-xl font-bold text-[#1E2E25]">
                   {copy.m4PeriTitle}
                 </h3>
-                <p className="text-sm sm:text-base text-[#3E4A3D] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#0F261E] leading-relaxed">
                   {copy.m4PeriText}
                 </p>
               </div>
@@ -663,7 +663,7 @@ export default function WomenAcademy({
                 <h3 className="text-lg sm:text-xl font-bold text-[#1E2E25]">
                   {copy.m4MenoTitle}
                 </h3>
-                <p className="text-sm sm:text-base text-[#3E4A3D] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#0F261E] leading-relaxed">
                   {copy.m4MenoTcm}
                 </p>
 
@@ -672,7 +672,7 @@ export default function WomenAcademy({
                     <h4 className="text-base font-bold text-[#1E2E25]">
                       {copy.m4NeuroTitle}
                     </h4>
-                    <p className="text-sm text-[#3E4A3D] leading-relaxed">
+                    <p className="text-sm text-[#0F261E] leading-relaxed">
                       {copy.m4NeuroText}
                     </p>
                   </div>
@@ -681,7 +681,7 @@ export default function WomenAcademy({
                     <h4 className="text-base font-bold text-[#1E2E25]">
                       {copy.m4PhysicalTitle}
                     </h4>
-                    <ul className="space-y-2 text-xs sm:text-sm text-[#3E4A3D] leading-relaxed list-disc pl-4">
+                    <ul className="space-y-2 text-xs sm:text-sm text-[#0F261E] leading-relaxed list-disc pl-4">
                       {copy.m4PhysicalList.map((item) => (
                         <li key={item}>{item}</li>
                       ))}
@@ -690,7 +690,7 @@ export default function WomenAcademy({
                 </div>
 
                 {/* Vol de la Prégnénolone en Ménopause */}
-                <div className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] text-sm text-[#3E4A3D] leading-relaxed">
+                <div className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] text-sm text-[#0F261E] leading-relaxed">
                   {copy.m4StealRecall}
                 </div>
               </div>
@@ -701,7 +701,7 @@ export default function WomenAcademy({
                   <Moon className="w-5 h-5 text-[#9E6B64]" />
                   <span>{copy.m4SageTitle}</span>
                 </h3>
-                <p className="text-sm sm:text-base text-[#3E4A3D] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#0F261E] leading-relaxed">
                   {copy.m4SageText}
                 </p>
               </div>
@@ -709,14 +709,14 @@ export default function WomenAcademy({
               {/* Plantes Clés de la Transition */}
               <div className="space-y-4">
                 <h3 className="text-lg sm:text-xl font-bold text-[#1E2E25] flex items-center gap-2">
-                  <Leaf className="w-5 h-5 text-[#3E4A3D]" />
+                  <Leaf className="w-5 h-5 text-[#0F261E]" />
                   <span>{copy.m4ProtocolTitle}</span>
                 </h3>
 
                 <div className="w-full overflow-x-auto pb-2 rounded-2xl border border-[#E7DFD3] bg-white">
                   <table className="w-full min-w-[760px] table-auto text-left border-collapse">
                     <thead>
-                      <tr className="border-b border-[#E7DFD3] bg-[#FAF7F2] text-xs font-bold uppercase tracking-wider text-[#3E4A3D]">
+                      <tr className="border-b border-[#E7DFD3] bg-[#FAF7F2] text-xs font-bold uppercase tracking-wider text-[#0F261E]">
                         <th className="py-3.5 px-4 whitespace-nowrap">Plante</th>
                         <th className="py-3.5 px-4 whitespace-nowrap">Phase BloomLab</th>
                         <th className="py-3.5 px-4 whitespace-nowrap">Temp.</th>
@@ -730,14 +730,14 @@ export default function WomenAcademy({
                           <td className="py-4 px-4 font-bold text-[#1E2E25] align-top">
                             {row.plant}
                           </td>
-                          <td className="py-4 px-4 text-[#3E4A3D] align-top">
+                          <td className="py-4 px-4 text-[#0F261E] align-top">
                             <div className="font-semibold">{row.phase}</div>
-                            <div className="text-xs text-[#3E4A3D]/75">{row.solvent}</div>
+                            <div className="text-xs text-[#0F261E]/75">{row.solvent}</div>
                           </td>
                           <td className="py-4 px-4 font-mono font-bold text-[#E8772E] whitespace-nowrap tabular-nums align-top">
                             {row.temp}
                           </td>
-                          <td className="py-4 px-4 text-[#3E4A3D] leading-relaxed align-top">
+                          <td className="py-4 px-4 text-[#0F261E] leading-relaxed align-top">
                             {row.target}
                           </td>
                           <td className="py-4 px-4 text-[#9E6B64] font-medium leading-relaxed align-top">
@@ -764,7 +764,7 @@ export default function WomenAcademy({
               {/* Précaution Phytoestrogènes */}
               <div className="p-5 rounded-2xl bg-white border border-[#E7DFD3] flex items-start gap-3">
                 <ShieldAlert className="w-5 h-5 text-[#9E6B64] shrink-0 mt-0.5" />
-                <p className="text-xs sm:text-sm text-[#3E4A3D] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#0F261E] leading-relaxed">
                   {copy.m4SafetyText}
                 </p>
               </div>
@@ -774,7 +774,7 @@ export default function WomenAcademy({
                 <button
                   type="button"
                   onClick={() => onNavigate('phytotherapie-reset')}
-                  className="px-5 py-2.5 rounded-xl bg-[#3E4A3D] hover:bg-[#1E2E25] !text-white text-xs sm:text-sm font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-[#0F261E] hover:bg-[#1E2E25] !text-white text-xs sm:text-sm font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
                 >
                   <span>{copy.m4CtaProtocols}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -782,7 +782,7 @@ export default function WomenAcademy({
                 <button
                   type="button"
                   onClick={() => onNavigate('chat')}
-                  className="px-5 py-2.5 rounded-xl bg-white hover:bg-[#FAF7F2] text-[#3E4A3D] border border-[#C8AB8A] text-xs sm:text-sm font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-white hover:bg-[#FAF7F2] text-[#0F261E] border border-[#C8AB8A] text-xs sm:text-sm font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4 text-[#9E6B64]" />
                   <span>{copy.m4CtaCommunity}</span>
@@ -859,8 +859,8 @@ export default function WomenAcademy({
                       onClick={() => scrollToSection(item.id)}
                       className={`w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                         isActive
-                          ? 'bg-[#3E4A3D] !text-white'
-                          : 'text-[#3E4A3D] hover:bg-[#FAF7F2]'
+                          ? 'bg-[#0F261E] !text-white'
+                          : 'text-[#0F261E] hover:bg-[#FAF7F2]'
                       }`}
                     >
                       {item.label}
@@ -873,13 +873,13 @@ export default function WomenAcademy({
                 <p className="text-xs font-semibold text-[#1E2E25]">
                   Accès libre &amp; gratuit
                 </p>
-                <p className="text-xs text-[#3E4A3D]/85 leading-relaxed">
+                <p className="text-xs text-[#0F261E]/85 leading-relaxed">
                   Dossier en lecture ouverte au sein de la Bloom Academy.
                 </p>
                 <button
                   type="button"
                   onClick={() => onNavigate('academie')}
-                  className="w-full py-2 px-3 rounded-xl bg-[#FAF7F2] hover:bg-[#F5F0E6] text-[#3E4A3D] border border-[#E7DFD3] text-xs font-semibold transition-colors cursor-pointer text-center"
+                  className="w-full py-2 px-3 rounded-xl bg-[#FAF7F2] hover:bg-[#F5F0E6] text-[#0F261E] border border-[#E7DFD3] text-xs font-semibold transition-colors cursor-pointer text-center"
                 >
                   Retour à Bloom Academy
                 </button>

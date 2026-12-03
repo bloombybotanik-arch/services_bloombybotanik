@@ -89,7 +89,7 @@ export const HerbierRecipeCard: React.FC<HerbierRecipeCardProps> = ({
   };
 
   return (
-    <article className="group bg-white rounded-3xl border border-[#EAE5D9] overflow-hidden hover:shadow-xl hover:border-[#3E4A3D]/30 transition-all duration-300 flex flex-col justify-between">
+    <article className="group bg-white rounded-3xl border border-[#EAE5D9] overflow-hidden hover:shadow-xl hover:border-[#0F261E]/30 transition-all duration-300 flex flex-col justify-between">
       <div>
         {/* Image & Badges */}
         <div className="relative aspect-16/10 overflow-hidden bg-[#FAF7F2]">
@@ -115,13 +115,13 @@ export const HerbierRecipeCard: React.FC<HerbierRecipeCardProps> = ({
               {categoryLabel}
             </span>
             {terrains.length > 0 && (
-              <span className="px-2 py-1 rounded-full text-[10px] font-mono font-bold bg-[#3E4A3D]/80 text-white backdrop-blur-xs">
+              <span className="px-2 py-1 rounded-full text-[10px] font-mono font-bold bg-[#0F261E]/80 text-white backdrop-blur-xs">
                 Terrain {String(terrains[0])}
               </span>
             )}
           </div>
-          <div className="absolute bottom-3 right-3 bg-white/90 backdrop-blur-xs px-2.5 py-1 rounded-full text-[10px] font-bold text-[#3E4A3D] flex items-center gap-1 shadow-xs">
-            <Clock className="w-3 h-3 text-[#3E4A3D]/60" />
+          <div className="absolute bottom-3 right-3 bg-white/90 backdrop-blur-xs px-2.5 py-1 rounded-full text-[10px] font-bold text-[#0F261E] flex items-center gap-1 shadow-xs">
+            <Clock className="w-3 h-3 text-[#0F261E]/60" />
             <span>{totalTimeMinutes} min</span>
           </div>
         </div>
@@ -130,31 +130,31 @@ export const HerbierRecipeCard: React.FC<HerbierRecipeCardProps> = ({
         <div className="p-5 sm:p-6">
           <div className="flex items-center justify-between text-xs mb-2">
             <span className="font-mono text-emerald-800 font-semibold" title={`Niveau : ${difficultyLabel}`}>
-              {dotsString} <span className="font-sans text-[11px] text-[#3E4A3D]/60">{difficultyLabel}</span>
+              {dotsString} <span className="font-sans text-[11px] text-[#0F261E]/60">{difficultyLabel}</span>
             </span>
-            <span className="text-[11px] font-mono text-[#3E4A3D]/50">
+            <span className="text-[11px] font-mono text-[#0F261E]/50">
               {tempSachetA} / {tempSachetB}
             </span>
           </div>
 
-          <h3 className="text-lg sm:text-xl font-bold font-serif text-[#3E4A3D] group-hover:text-emerald-900 transition-colors line-clamp-2 mb-2 leading-snug">
+          <h3 className="text-lg sm:text-xl font-bold font-serif text-[#0F261E] group-hover:text-emerald-900 transition-colors line-clamp-2 mb-2 leading-snug">
             <a href={canonicalUrl} onClick={handleClick}>
               {title}
             </a>
           </h3>
 
-          <p className="text-xs sm:text-sm text-[#3E4A3D]/70 line-clamp-2 mb-4 leading-relaxed font-light">
+          <p className="text-xs sm:text-sm text-[#0F261E]/70 line-clamp-2 mb-4 leading-relaxed font-light">
             {subtitle}
           </p>
 
           {/* Mémoire du vivant Teaser */}
           {showHeritageTeaser && recipe.heritage && (
-            <div className="p-3 rounded-xl bg-[#FAF7F2] border border-[#EAE5D9]/70 mb-4 text-xs text-[#3E4A3D]/80">
-              <div className="flex items-center gap-1.5 font-bold text-[10px] uppercase text-[#3E4A3D]/60 mb-1">
+            <div className="p-3 rounded-xl bg-[#FAF7F2] border border-[#EAE5D9]/70 mb-4 text-xs text-[#0F261E]/80">
+              <div className="flex items-center gap-1.5 font-bold text-[10px] uppercase text-[#0F261E]/60 mb-1">
                 <BookOpen className="w-3 h-3" />
                 <span>{recipe.heritage.register.split('(')[0].trim()}</span>
               </div>
-              <p className="italic font-serif line-clamp-2 text-[#3E4A3D]/90 text-[11px]">
+              <p className="italic font-serif line-clamp-2 text-[#0F261E]/90 text-[11px]">
                 {recipe.heritage.quote}
               </p>
             </div>
@@ -163,7 +163,7 @@ export const HerbierRecipeCard: React.FC<HerbierRecipeCardProps> = ({
           {/* Terrains & Axes Tags */}
           <div className="flex flex-wrap gap-1.5 pt-1">
             {terrains.map(t => (
-              <span key={String(t)} className="px-2 py-0.5 rounded-md bg-[#FAF7F2] text-[10px] font-mono font-medium text-[#3E4A3D]/70 border border-[#EAE5D9]">
+              <span key={String(t)} className="px-2 py-0.5 rounded-md bg-[#FAF7F2] text-[10px] font-mono font-medium text-[#0F261E]/70 border border-[#EAE5D9]">
                 T{String(t).replace(/\D/g, '') || String(t)}
               </span>
             ))}
@@ -178,13 +178,13 @@ export const HerbierRecipeCard: React.FC<HerbierRecipeCardProps> = ({
 
       {/* Action Footer */}
       <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-[#EAE5D9]/50 flex items-center justify-between">
-        <span className="text-[11px] text-[#3E4A3D]/50">
+        <span className="text-[11px] text-[#0F261E]/50">
           Lot {recipe.batchNumber || 1}
         </span>
         <a
           href={canonicalUrl}
           onClick={handleClick}
-          className="inline-flex items-center gap-1 text-xs font-bold text-[#3E4A3D] group-hover:text-emerald-900 group-hover:translate-x-1 transition-all"
+          className="inline-flex items-center gap-1 text-xs font-bold text-[#0F261E] group-hover:text-emerald-900 group-hover:translate-x-1 transition-all"
         >
           <span>Consulter le protocole</span>
           <ChevronRight className="w-3.5 h-3.5" />

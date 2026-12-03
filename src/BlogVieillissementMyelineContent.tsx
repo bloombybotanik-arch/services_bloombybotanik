@@ -247,7 +247,7 @@ export default function BlogVieillissementMyelineContent({
         </section>
 
         {/* CTA Card vers la recette */}
-        <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-b from-[#161b22] to-[#3E4A3D] border border-[#c9a84c]/40 text-center mb-12 shadow-2xl">
+        <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-b from-[#161b22] to-[#0F261E] border border-[#c9a84c]/40 text-center mb-12 shadow-2xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#c9a84c]/10 text-[#c9a84c] text-xs font-bold uppercase tracking-wider mb-4">
             Accès au Protocole
           </div>

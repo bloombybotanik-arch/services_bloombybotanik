@@ -24,16 +24,16 @@ export default function GuideContent({ onNavigate, lang }: GuideContentProps) {
       
       {/* Header: Mode d'Emploi */}
       <header className="mb-24 text-center">
-        <h1 className="text-5xl md:text-7xl font-black text-[#3E4A3D] mb-8 tracking-tighter leading-none">
+        <h1 className="text-5xl md:text-7xl font-black text-[#0F261E] mb-8 tracking-tighter leading-none">
           {t.seo.infusion_guide.title}
         </h1>
         <div className="max-w-3xl mx-auto">
-          <p className="text-xl text-[#3E4A3D]/70 leading-relaxed font-medium mb-8">
+          <p className="text-xl text-[#0F261E]/70 leading-relaxed font-medium mb-8">
             {t.seo.infusion_guide.summary}
           </p>
           <div className="flex flex-wrap justify-center gap-4 mb-12">
-            <span className="px-4 py-2 bg-[#E8F1EE] text-[#3E4A3D] rounded-full text-sm font-bold border border-[#D8CBB7]">Totum Absolute</span>
-            <span className="px-4 py-2 bg-[#E8F1EE] text-[#3E4A3D] rounded-full text-sm font-bold border border-[#D8CBB7]">Précision Thermique</span>
+            <span className="px-4 py-2 bg-[#E8F1EE] text-[#0F261E] rounded-full text-sm font-bold border border-[#D8CBB7]">Totum Absolute</span>
+            <span className="px-4 py-2 bg-[#E8F1EE] text-[#0F261E] rounded-full text-sm font-bold border border-[#D8CBB7]">Précision Thermique</span>
           </div>
           <div className="flex flex-wrap justify-center gap-4">
             <a 
@@ -44,7 +44,7 @@ export default function GuideContent({ onNavigate, lang }: GuideContentProps) {
                   onNavigate('machine');
                 }
               }}
-              className="px-8 py-4 bg-[#3E4A3D] hover:bg-[#C8AB8A] active:bg-[#C8AB8A] text-[#0F261E] rounded-2xl font-bold transition-all shadow-xl flex items-center gap-2 group cursor-pointer"
+              className="px-8 py-4 bg-[#0F261E] hover:bg-[#C8AB8A] active:bg-[#C8AB8A] text-[#0F261E] rounded-2xl font-bold transition-all shadow-xl flex items-center gap-2 group cursor-pointer"
             >
               {lang === 'fr' ? "Découvrir l'infuseur botanique" : "Discover the botanical infuser"} <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </a>
@@ -61,7 +61,7 @@ export default function GuideContent({ onNavigate, lang }: GuideContentProps) {
       {/* FAQ Section: Strategic SEO Visibility */}
       <section className="mb-32">
         <div className="bg-[#FAF7F2] rounded-[40px] border border-[#F3EEE6] p-8 md:p-16">
-          <h2 className="text-3xl md:text-4xl font-black text-[#3E4A3D] mb-12 flex items-center gap-4">
+          <h2 className="text-3xl md:text-4xl font-black text-[#0F261E] mb-12 flex items-center gap-4">
             <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center border border-[#F3EEE6] shadow-sm">
               <span className="text-botanik-green font-bold">?</span>
             </div>
@@ -71,12 +71,12 @@ export default function GuideContent({ onNavigate, lang }: GuideContentProps) {
           <div className="grid gap-8">
             {t.seo.infusion_guide.faq.map((item: any, index: number) => (
               <div key={index} className="bg-white rounded-3xl p-8 border border-[#F3EEE6] hover:shadow-md transition-shadow duration-300">
-                <h3 className="text-xl font-bold text-[#3E4A3D] mb-4 flex items-start gap-3">
+                <h3 className="text-xl font-bold text-[#0F261E] mb-4 flex items-start gap-3">
                   <span className="text-botanik-green opacity-50 shrink-0">Q.</span>
                   {item.q}
                 </h3>
                 <div className="pl-8 border-l-2 border-[#E8F1EE]">
-                  <p className="text-[#3E4A3D]/70 leading-relaxed">
+                  <p className="text-[#0F261E]/70 leading-relaxed">
                     {item.a}
                   </p>
                 </div>
@@ -116,7 +116,7 @@ export default function GuideContent({ onNavigate, lang }: GuideContentProps) {
               <div className="flex flex-col gap-4 mt-8">
                 <button 
                   onClick={() => onNavigate('machine')}
-                  className="w-full md:w-auto px-10 py-6 bg-[#3E4A3D] hover:bg-[#C8AB8A] active:bg-[#C8AB8A] text-[#0F261E] rounded-2xl font-bold transition-all shadow-xl flex items-center justify-center gap-3 group cursor-pointer"
+                  className="w-full md:w-auto px-10 py-6 bg-[#0F261E] hover:bg-[#C8AB8A] active:bg-[#C8AB8A] text-[#0F261E] rounded-2xl font-bold transition-all shadow-xl flex items-center justify-center gap-3 group cursor-pointer"
                 >
                   <span className="uppercase tracking-widest">{lang === 'fr' ? 'Découvrir la BloomLab' : lang === 'de' ? 'BloomLab entdecken' : 'Discover the BloomLab'}</span>
                   <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />

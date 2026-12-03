@@ -26,6 +26,7 @@ import { BloomLogo } from './components/ui/BloomLogo';
 import { NavigationSidebar } from './components/NavigationSidebar';
 import { NavigationMenuTree } from './components/NavigationMenuTree';
 import { ShippingMethod } from './lib/shippingUtils';
+import { getBloomLabSoloPrice, isBloomLabSoloItemId } from './config/christmasOffer';
 
 import HomeContent from './HomeContent';
 import HerbariumContent from './HerbariumContent';
@@ -40,6 +41,7 @@ import CosmeticsContent from './CosmeticsContent';
 import LibraryLanding from './LibraryLanding';
 import ActivationPage from './ActivationPage';
 import LegalPages from './LegalPages';
+import ThankYouPage from './ThankYouPage';
 import ChatContent from './ChatContent';
 import AccountContent from './AccountContent';
 import RecipesContent from './RecipesContent';
@@ -83,6 +85,9 @@ import ProtocolesSystemiquesContent from './ProtocolesSystemiquesContent';
 import Module0ChocParadigmeContent from './academie/Module0ChocParadigmeContent';
 import AxeA1EmonctoiresContent from './academie/AxeA1EmonctoiresContent';
 import PillarPagesContent from './PillarPagesContent';
+import MicronutritionHub from './pages/MicronutritionHub';
+import MicronutritionGuideAchat from './pages/MicronutritionGuideAchat';
+import MicronutritionPrecautions from './pages/MicronutritionPrecautions';
 import { usePageSeo } from './hooks/usePageSeo';
 import { trackAddToCart } from './utils/analytics';
 import { getProductSheets } from './data/productDetailsData';
@@ -104,6 +109,8 @@ const PATH_VIEWS: Record<string, View> = {
     })
   ),
   '/': 'indexbis',
+  '/merci': 'merci',
+  '/merci/': 'merci',
   '/academie/axes/a1-emonctoires': 'axe-a1',
   '/academie/axes/a1-emonctoires/': 'axe-a1',
   '/academie/axes/a1': 'axe-a1',
@@ -122,6 +129,10 @@ const PATH_VIEWS: Record<string, View> = {
   '/totum-vegetal/': 'totum-vegetal',
   '/cosmetiques-naturels-diy': 'cosmetiques',
   '/cosmetiques-naturels-diy/': 'cosmetiques',
+  '/cosmetique-maison': 'cosmetiques',
+  '/cosmetique-maison/': 'cosmetiques',
+  '/teintures-solvants': 'guide-solvants',
+  '/teintures-solvants/': 'guide-solvants',
   '/academie/comprendre-le-corps': '4-architectures',
   '/academie/comprendre-le-corps/': '4-architectures',
   '/academie/comprendre-le-modele-bloom': 'comment-lire-modele-bloom',
@@ -214,6 +225,18 @@ const PATH_VIEWS: Record<string, View> = {
   '/boutique/kit-hiver/': 'product-detail',
   '/boutique/duo-argiles': 'product-detail',
   '/boutique/duo-argiles/': 'product-detail',
+  '/boutique/coffret-decouverte-bloomlab': 'product-detail',
+  '/boutique/coffret-decouverte-bloomlab/': 'product-detail',
+  '/boutique/kits-botaniques-reassort': 'product-detail',
+  '/boutique/kits-botaniques-reassort/': 'product-detail',
+  '/boutique/complexe-mineral-trio-action': 'product-detail',
+  '/boutique/complexe-mineral-trio-action/': 'product-detail',
+  '/boutique/algue-sea-moss': 'product-detail',
+  '/boutique/algue-sea-moss/': 'product-detail',
+  '/boutique/chondrus': 'product-detail',
+  '/boutique/chondrus/': 'product-detail',
+  '/confidentialite': 'privacy',
+  '/confidentialite/': 'privacy',
   '/phytotherapie-reset/protocole-psoriasis': 'protocole-psoriasis',
   '/phytotherapie-reset/protocole-psoriasis/': 'protocole-psoriasis',
   '/phytotherapie-reset/protocole-sibo': 'protocole-sibo',
@@ -347,7 +370,7 @@ function resolveRouteState(rawPathname: string, rawSearch: string = ''): {
     }
     if (norm.startsWith('/recettes/cosmetiques/')) {
       if (norm === '/recettes/cosmetiques/' || /^\/recettes\/cosmetiques\/page\/\d+\/$/.test(norm)) {
-        return { view: 'recettes-cosmetiques' };
+        return { view: 'cosmetiques' };
       }
       return { view: 'recette-detail' };
     }
@@ -430,11 +453,35 @@ export default function App() {
   const [cart, setCart] = useState<any[]>(() => {
     try {
       const saved = localStorage.getItem('bloom-cart');
-      return saved ? JSON.parse(saved) : [];
+      const parsed = saved ? JSON.parse(saved) : [];
+      if (!Array.isArray(parsed)) return [];
+      const currentSoloPrice = getBloomLabSoloPrice();
+      return parsed.map((item) =>
+        isBloomLabSoloItemId(item?.id) ? { ...item, price: currentSoloPrice } : item
+      );
     } catch {
       return [];
     }
   });
+
+  useEffect(() => {
+    const currentSoloPrice = getBloomLabSoloPrice();
+    setCart((prev) => {
+      const needsSync = prev.some(
+        (item) => isBloomLabSoloItemId(item?.id) && Number(item?.price) !== currentSoloPrice
+      );
+      if (!needsSync) return prev;
+      const updated = prev.map((item) =>
+        isBloomLabSoloItemId(item?.id) ? { ...item, price: currentSoloPrice } : item
+      );
+      try {
+        localStorage.setItem('bloom-cart', JSON.stringify(updated));
+      } catch (e) {
+        console.error(e);
+      }
+      return updated;
+    });
+  }, [currentView]);
 
   // Auth and Subscription observer
   useEffect(() => {
@@ -546,11 +593,15 @@ export default function App() {
   }, [mobileMenuOpen]);
 
   // Scroll to top on view change
+  const [selectedCosmeticId, setSelectedCosmeticId] = useState<string>('');
+
   const navigateTo = (view: View, param?: string) => {
     setCurrentView(view);
     setMobileMenuOpen(false);
     if (view === 'blog' || view === 'articles') {
       setSelectedSlug(param || '');
+    } else if (view === 'cosmetiques' || view === 'cosmetique-botanique' || view === 'recettes-cosmetiques') {
+      setSelectedCosmeticId(param || '');
     } else if (param) {
       if (view === 'product-detail') setSelectedProduct(param);
       if (view === 'terrain') setSelectedTerrain(param);
@@ -561,7 +612,9 @@ export default function App() {
     mainScrollRef.current?.scrollTo({ top: 0, behavior: 'auto' });
     window.scrollTo(0, 0);
     const targetPath =
-      view === 'product-detail' && param
+      view === 'recette-detail' && param && param.startsWith('/recettes/')
+        ? param
+        : view === 'product-detail' && param
         ? `/boutique/${param}/`
         : view === 'blog' && param
         ? `/blog/${param}/`
@@ -575,22 +628,27 @@ export default function App() {
   };
 
   const addToCart = (product: any, quantity: number = 1) => {
+    const effectiveProduct = isBloomLabSoloItemId(product?.id)
+      ? { ...product, price: getBloomLabSoloPrice() }
+      : product;
     trackAddToCart({
-      id: product.id,
-      name: product.name,
-      price: Number(product.price || 0),
+      id: effectiveProduct.id,
+      name: effectiveProduct.name,
+      price: Number(effectiveProduct.price || 0),
       quantity,
-      category: product.category || 'botanical_extraction',
+      category: effectiveProduct.category || 'botanical_extraction',
     });
     setCart((prev) => {
-      const existing = prev.find((item) => item.id === product.id);
+      const existing = prev.find((item) => item.id === effectiveProduct.id);
       let updated;
       if (existing) {
         updated = prev.map((item) =>
-          item.id === product.id ? { ...item, quantity: item.quantity + quantity } : item
+          item.id === effectiveProduct.id
+            ? { ...item, price: effectiveProduct.price, quantity: item.quantity + quantity }
+            : item
         );
       } else {
-        updated = [...prev, { ...product, quantity }];
+        updated = [...prev, { ...effectiveProduct, quantity }];
       }
       try {
         localStorage.setItem('bloom-cart', JSON.stringify(updated));
@@ -667,7 +725,7 @@ export default function App() {
         className="flex-1 min-w-0 w-full h-full overflow-y-auto overflow-x-hidden flex flex-col transition-all"
       >
         {/* Top Navigation Bar: Mobile Only (< 768px) */}
-        <header className="md:hidden sticky top-0 z-[80] shrink-0 bg-[#0F261E] border-b border-white/10 transition-colors shadow-md">
+        <header className="md:hidden sticky top-0 z-[80] shrink-0 bg-[#0F261E] border-b border-white/15 transition-colors shadow-md">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             {/* Left side: Brand Logo */}
             <a
@@ -732,7 +790,7 @@ export default function App() {
               >
                 <ShoppingBag className="w-4 h-4 text-[#FAF7F2]" aria-hidden="true" />
                 {cartCount > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-[#C8AB8A] text-[#0F261E] text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center border-2 border-[#3E4A3D]">
+                  <span className="absolute -top-1 -right-1 bg-[#C8AB8A] text-[#0F261E] text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center border-2 border-[#0F261E]">
                     {cartCount}
                   </span>
                 )}
@@ -769,7 +827,7 @@ export default function App() {
                   ? 'Mobile Navigation'
                   : 'Mobile navigation'
               }
-              className="bg-[#0F261E] border-b border-white/10 px-4 pt-4 pb-24 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain animate-in slide-in-from-top-4 duration-300 shadow-2xl"
+              className="bg-[#0F261E] border-b border-white/15 px-4 pt-4 pb-24 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain animate-in slide-in-from-top-4 duration-300 shadow-2xl"
             >
               <NavigationMenuTree
                 currentView={currentView}
@@ -780,7 +838,7 @@ export default function App() {
               />
 
               {/* Persistent Utility Footer inside Mobile Drawer */}
-              <div className="mt-5 pt-4 border-t border-white/10 space-y-2.5">
+              <div className="mt-5 pt-4 border-t border-white/15 space-y-2.5">
                 <button
                   type="button"
                   onClick={() => {
@@ -814,7 +872,7 @@ export default function App() {
                         navigateTo('account');
                         setMobileMenuOpen(false);
                       }}
-                      className="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-sm font-medium text-white hover:text-[#E8772E] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8772E]"
+                      className="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-sm font-medium text-white hover:text-[#E8772E] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8772E]"
                     >
                       <User className="w-4 h-4" aria-hidden="true" />
                       <span>{selectedLanguage === 'fr' ? 'Mon Compte' : selectedLanguage === 'de' ? 'Mein Konto' : 'My Account'}</span>
@@ -826,7 +884,7 @@ export default function App() {
                         setMobileMenuOpen(false);
                         setIsAuthOpen(true);
                       }}
-                      className="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-sm font-medium text-white hover:text-[#E8772E] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8772E]"
+                      className="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-sm font-medium text-white hover:text-[#E8772E] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8772E]"
                     >
                       <User className="w-4 h-4" aria-hidden="true" />
                       <span>{selectedLanguage === 'fr' ? 'Se connecter' : selectedLanguage === 'de' ? 'Anmelden' : 'Login'}</span>
@@ -839,7 +897,7 @@ export default function App() {
                       navigateTo('cart');
                       setMobileMenuOpen(false);
                     }}
-                    className="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-sm font-medium text-white hover:text-[#E8772E] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8772E]"
+                    className="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-sm font-medium text-white hover:text-[#E8772E] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8772E]"
                   >
                     <ShoppingBag className="w-4 h-4 text-[#C8AB8A]" aria-hidden="true" />
                     <span>
@@ -855,7 +913,14 @@ export default function App() {
       {/* 3. Main Content Router */}
       <main className="flex-1 w-full min-w-0 transition-all">
         {currentView === 'home' || currentView === 'indexbis' ? (
-          <IndexBisContent onNavigate={navigateTo} lang={selectedLanguage} />
+          <IndexBisContent
+            onNavigate={navigateTo}
+            lang={selectedLanguage}
+            cart={cart}
+            onAddToCart={addToCart}
+            onUpdateCartQuantity={updateCartQuantity}
+            onRemoveFromCart={removeFromCart}
+          />
         ) : currentView === 'machine' ? (
           <MachineLanding onNavigate={navigateTo} lang={selectedLanguage} />
         ) : currentView === 'protocole-psoriasis' ? (
@@ -984,8 +1049,10 @@ export default function App() {
             lang={selectedLanguage}
             onNavigate={navigateTo}
           />
-        ) : currentView === 'cosmetiques' || currentView === 'cosmetique-botanique' ? (
+        ) : currentView === 'cosmetiques' || currentView === 'cosmetique-botanique' || currentView === 'recettes-cosmetiques' ? (
           <CosmeticsContent
+            isPremium={isSubscribed}
+            initialPlantId={selectedCosmeticId}
             onNavigate={navigateTo}
             lang={selectedLanguage}
             onRequirePremium={() => setIsPremiumOpen(true)}
@@ -1003,17 +1070,32 @@ export default function App() {
               }
             }}
           />
-        ) : currentView === 'library-landing' ? (
+        ) : currentView === 'library-landing' || currentView === 'bibliotheque' ? (
           <LibraryLanding onNavigate={navigateTo} lang={selectedLanguage} />
-        ) : currentView === 'recettes' || currentView === 'recettes-gratuites' || currentView === 'recettes-hub' || currentView === 'recettes-culinaires' || currentView === 'recettes-cosmetiques' || currentView === 'recettes-parcours' || currentView === 'recettes-phytotherapie' || currentView === 'recettes-gastronomie' || currentView === 'recette-detail' ? (
+        ) : currentView === 'nutrition-et-micronutrition' ? (
+          <MicronutritionHub onNavigate={navigateTo} lang={selectedLanguage} />
+        ) : currentView === 'micronutrition-guide-achat' ? (
+          <MicronutritionGuideAchat onNavigate={navigateTo} lang={selectedLanguage} />
+        ) : currentView === 'micronutrition-precautions' ? (
+          <MicronutritionPrecautions onNavigate={navigateTo} lang={selectedLanguage} />
+        ) : currentView === 'recettes' || currentView === 'recettes-gratuites' || currentView === 'recettes-hub' || currentView === 'recettes-culinaires' || currentView === 'recettes-parcours' || currentView === 'recettes-phytotherapie' || currentView === 'recettes-gastronomie' || currentView === 'recette-detail' ? (
           <PublicRecipeCatalog
             initialPath={currentUrlPath.split('?')[0] || '/recettes/'}
             initialSearch={currentUrlPath.includes('?') ? `?${currentUrlPath.split('?')[1]}` : ''}
+            initialPlantId={selectedCosmeticId}
+            onAppNavigate={navigateTo}
             onNavigate={(targetPath) => {
               setCurrentUrlPath(targetPath);
               const cleanOnly = targetPath.split('?')[0];
+              if (cleanOnly === '/recettes/cosmetiques' || cleanOnly === '/recettes/cosmetiques/') {
+                navigateTo('cosmetiques');
+                return;
+              }
               if (cleanOnly.startsWith('/recettes')) {
                 const resolved = resolveRouteState(cleanOnly, targetPath.includes('?') ? `?${targetPath.split('?')[1]}` : '');
+                if (resolved.view !== 'cosmetiques') {
+                  setSelectedCosmeticId('');
+                }
                 setCurrentView(resolved.view);
               } else if (cleanOnly === '/') {
                 navigateTo('indexbis');
@@ -1127,6 +1209,8 @@ export default function App() {
           <PillarOil lang={selectedLanguage} onNavigate={navigateTo} />
         ) : currentView === 'plantes-adaptogenes' ? (
           <PillarAdaptogens lang={selectedLanguage} onNavigate={navigateTo} />
+        ) : currentView === 'merci' ? (
+          <ThankYouPage lang={selectedLanguage} onNavigate={navigateTo} />
         ) : currentView === 'pending' ? (
           <PendingContent onBack={() => navigateTo('indexbis')} lang={selectedLanguage} />
         ) : currentView === 'admin' ? (
@@ -1151,7 +1235,7 @@ export default function App() {
                 ? 'mentions'
                 : currentView === 'cgu'
                 ? 'cgu'
-                : 'terms'
+                : 'mentions'
             }
             onBack={() => navigateTo('indexbis')}
             lang={selectedLanguage}

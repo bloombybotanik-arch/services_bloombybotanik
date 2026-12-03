@@ -101,7 +101,7 @@ async function runHttpAndMetadataTests() {
         expectedH1Fragment: 'BloomLab',
         requireVideoObject: true,
         forbidProductSchema: true,
-        forbiddenSubstrings: ['~3,8 mg', '3,8 mg par tasse', 'alcool chauffé en cuve suspendu', 'garantie constructeur 1 an', 'souveraineté sanitaire']
+        forbiddenSubstrings: ['~3,8 mg', '3,8 mg par tasse', 'alcool chauffé en cuve suspendu', 'garantie constructeur 1 an', 'souveraineté sanitaire', 'S4508', 'S508B']
       },
       description: "Page d'accueil / (Titre naturel, VideoObject, sans Product JSON-LD)"
     },
@@ -129,7 +129,7 @@ async function runHttpAndMetadataTests() {
         requireRootImg: true,
         requireRootH1: true,
         requireProductSchema: true,
-        forbiddenSubstrings: ['~3,8 mg', 'sans surveillance pendant', 'fonctionnement autonome sans surveillance', 'garantie constructeur 1 an', '3 mois d\'accès', 'aggregateRating', 'Black Friday', 'Acheteur Amazon']
+        forbiddenSubstrings: ['~3,8 mg', 'sans surveillance pendant', 'fonctionnement autonome sans surveillance', 'garantie constructeur 1 an', '3 mois d\'accès', 'aggregateRating', 'Black Friday', 'Acheteur Amazon', 'S4508', 'S508B']
       },
       description: 'Page produit pilier /bloomlab/ (seule route avec Product JSON-LD, sans aggregateRating)'
     },
@@ -776,7 +776,8 @@ async function runHttpAndMetadataTests() {
         }
       }
 
-      for (const forbidden of ha.forbiddenSubstrings || []) {
+      const allForbidden = [...(ha.forbiddenSubstrings || []), 'S4508', 'S508B'];
+      for (const forbidden of allForbidden) {
         if (res.body.toLowerCase().includes(forbidden.toLowerCase())) {
           throw new Error(`[FAIL] ${tc.path}: Chaîne interdite détectée "${forbidden}"`);
         }

@@ -164,7 +164,7 @@ export default function AccountContent({ user, onNavigate, onLogout, lang = 'fr'
             >
               <LogOut className="w-4 h-4" /> {t.logout}
             </button>
-            {user.email === 'bloombybotanik@gmail.com' && (
+            {user.email === 'contact@bloombybotanik.com' && (
               <button 
                 onClick={() => onNavigate('admin')}
                 className="mt-4 w-full py-3 bg-botanik-green text-white rounded-xl text-xs font-bold uppercase tracking-widest hover:bg-botanik-green/90 transition-all flex items-center justify-center gap-2"

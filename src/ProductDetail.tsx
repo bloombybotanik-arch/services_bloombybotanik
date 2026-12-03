@@ -1,6 +1,18 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { ArrowLeft, Check, ShieldCheck, Thermometer, Timer, RefreshCw, ShoppingBag, FlaskConical, Beaker, Leaf, ChefHat, X, Star, Heart, Share2, Info, Award } from 'lucide-react';
 import { translations, Language } from './translations';
+import {
+  CHRISTMAS_OFFER,
+  formatChristmasTemplate,
+  getBloomLabSoloPrice,
+  isChristmasOfferActive,
+} from './config/christmasOffer';
+import {
+  COFFRET_DECOUVERTE_LINK,
+  getBloomLabSoloLink,
+  getPaymentTrustBadgeText,
+  openStripePaymentLink,
+} from './config/paymentLinks';
 import { getProductSheets } from './data/productDetailsData';
 import { AmazonRatingBadge } from './components/AmazonSocialProof';
 import SeoHead from './components/SeoHead';
@@ -19,10 +31,15 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
   const [isZoomed, setIsZoomed] = useState(false);
   const [bloomlabOption, setBloomlabOption] = useState<'solo' | 'signature'>('solo');
   const t = translations[lang].product_detail;
+  const christmasT = translations[lang].christmasOffer;
+  const christmasActive = isChristmasOfferActive();
+  const soloPrice = getBloomLabSoloPrice();
   const productSheets = useMemo(() => getProductSheets(lang), [lang]);
   const sheet = productSheets[productId] || productSheets['bloomlab'];
   const isBloomLab = productId === 'bloomlab';
   const isArgiles = productId === 'duo-argiles' || productId === 'kit-reset';
+  const isChondrus = productId === 'algue-sea-moss' || productId === 'chondrus';
+  const isEditorialCard = isArgiles || isChondrus;
   const packSignatureSheet = productSheets['pack-signature'];
   const gallery = sheet.images.map((img: string, i: number) => ({ 
     src: img, 
@@ -72,8 +89,8 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
       "@type": "Offer",
       "url": `https://bloombybotanik.com/boutique/${productId}/`,
       "priceCurrency": "EUR",
-      "price": (sheet.price || 0).toFixed(2),
-      "priceValidUntil": "2026-12-31",
+      "price": (isBloomLab ? soloPrice : Number(sheet.price || 0)).toFixed(2),
+      "priceValidUntil": isBloomLab && christmasActive ? "2026-12-18" : "2026-12-31",
       "itemCondition": "https://schema.org/NewCondition",
       "availability": "https://schema.org/InStock",
       "seller": {
@@ -151,9 +168,17 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
         id: 'pack-signature',
         name: packSignatureSheet.name,
         subtitle: packSignatureSheet.subtitle,
-        price: 289.00,
+        price: 269.00,
         image: packSignatureSheet.images[0] || sheet.images[0]
       });
+      return;
+    }
+    if (isBloomLab && bloomlabOption === 'solo') {
+      openStripePaymentLink(getBloomLabSoloLink());
+      return;
+    }
+    if (productId === 'coffret-decouverte-bloomlab') {
+      openStripePaymentLink(COFFRET_DECOUVERTE_LINK);
       return;
     }
     onAddToCart({
@@ -180,8 +205,13 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
         schemas={isBloomLab ? [productSchema, breadcrumbSchema] : [breadcrumbSchema]}
       />
       {/* Promotional Banner */}
-      <div className="bg-[#D97706]/10 text-[#B45309] border-b border-[#D97706]/30 text-center py-2.5 px-4 text-[10px] md:text-xs font-black uppercase tracking-[0.2em]">
-        {lang === 'fr' 
+      <div className={christmasActive && isBloomLab
+        ? "bg-[#0F261E] text-[#FAF7F2] border-b border-white/15 text-center py-2.5 px-4 text-xs font-semibold tracking-wide"
+        : "bg-[#D97706]/10 text-[#B45309] border-b border-[#D97706]/30 text-center py-2.5 px-4 text-[10px] md:text-xs font-black uppercase tracking-[0.2em]"
+      }>
+        {christmasActive && isBloomLab
+          ? formatChristmasTemplate(christmasT.banner, lang)
+          : lang === 'fr' 
           ? "🇫🇷 Conception française des protocoles • Expédition 24/48h • Garantie légale de conformité 2 ans" 
           : lang === 'de'
           ? "🇫🇷 Französische Protokoll-Entwicklung • Versand 24/48h • 2 Jahre gesetzliche Gewährleistung"
@@ -241,7 +271,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
         {/* Left Side: Visual Showcase & Gallery */}
         <div 
           className={`lg:w-1/2 flex flex-col justify-between transition-all ${
-            isArgiles 
+            isEditorialCard 
               ? 'bg-[#FAF8F5] relative overflow-hidden min-h-[380px] sm:min-h-[480px] lg:min-h-full border-b lg:border-b-0 lg:border-r border-[#1B3022]/10' 
               : 'bg-[#F9F9F7] relative overflow-hidden min-h-[300px] sm:min-h-[400px] lg:min-h-[560px] items-stretch'
           }`}
@@ -251,7 +281,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
             className="relative flex-1 w-full h-full min-h-[380px] sm:min-h-[480px] lg:min-h-full flex items-center justify-center cursor-zoom-in overflow-hidden"
             onClick={() => setIsZoomed(true)}
           >
-            {isArgiles ? (
+            {isEditorialCard ? (
               <img 
                 src={gallery[activeImage].src} 
                 alt={gallery[activeImage].alt} 
@@ -260,9 +290,10 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                 loading="eager"
                 decoding="async"
                 fetchPriority="high"
+                referrerPolicy="no-referrer"
                 srcSet={`${gallery[activeImage].src} 600w, ${gallery[activeImage].src} 1200w`}
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="w-full h-full min-h-full object-cover object-center transition-transform duration-700 scale-120 sm:scale-125 hover:scale-130"
+                className={`w-full h-full min-h-full object-cover object-center transition-transform duration-700 ${isChondrus ? 'scale-105 hover:scale-110' : 'scale-120 sm:scale-125 hover:scale-130'}`}
               />
             ) : (
               <img 
@@ -278,11 +309,13 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                 className="w-full h-full object-cover transition-all duration-500 scale-105 sm:scale-110 hover:scale-125"
               />
             )}
-            {isArgiles && (
-              <div className="absolute top-4 left-4 sm:top-6 sm:left-6 bg-[#3E4A3D]/90 backdrop-blur-md text-[#C8AB8A] px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em] border border-[#C8AB8A]/30 shadow-lg z-20 whitespace-nowrap flex items-center gap-1.5">
+            {isEditorialCard && (
+              <div className="absolute top-4 left-4 sm:top-6 sm:left-6 bg-[#0F261E]/90 backdrop-blur-md text-[#C8AB8A] px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em] border border-[#C8AB8A]/30 shadow-lg z-20 whitespace-nowrap flex items-center gap-1.5">
                 <Leaf className="w-3.5 h-3.5 text-[#C8AB8A]" />
                 <span>
-                  {lang === 'fr' ? 'Argiles & Matières Premières' : lang === 'de' ? 'Heilerden & Mineralien' : 'Clays & Raw Minerals'}
+                  {isChondrus
+                    ? (lang === 'fr' ? 'Algues & Matières Premières' : lang === 'de' ? 'Algen & Rohstoffe' : 'Seaweeds & Raw Botanicals')
+                    : (lang === 'fr' ? 'Argiles & Matières Premières' : lang === 'de' ? 'Heilerden & Mineralien' : 'Clays & Raw Minerals')}
                 </span>
               </div>
             )}
@@ -295,15 +328,15 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
 
           {/* Vignettes photos bien proportionnées & élégantes (pas trop petites) */}
           {gallery.length > 1 && (
-            <div className={`${isArgiles ? 'mt-6 pt-4 border-t border-[#1B3022]/10' : 'absolute bottom-4 left-4 right-4 sm:bottom-8 sm:left-8 sm:right-8 z-20'}`}>
-              <div className={`flex items-center gap-3 sm:gap-4 overflow-x-auto p-1.5 ${isArgiles ? 'justify-center flex-wrap' : 'bg-white/20 backdrop-blur-md rounded-2xl border border-white/20 w-fit max-w-full'}`}>
+            <div className={`${isEditorialCard ? 'mt-6 pt-4 border-t border-[#1B3022]/10' : 'absolute bottom-4 left-4 right-4 sm:bottom-8 sm:left-8 sm:right-8 z-20'}`}>
+              <div className={`flex items-center gap-3 sm:gap-4 overflow-x-auto p-1.5 ${isEditorialCard ? 'justify-center flex-wrap' : 'bg-white/20 backdrop-blur-md rounded-2xl border border-white/20 w-fit max-w-full'}`}>
                 {gallery.map((img: any, i: number) => (
                   <button 
                     key={i} 
                     type="button"
                     onClick={(e) => { e.stopPropagation(); setActiveImage(i); }}
                     className={`relative rounded-2xl overflow-hidden border-2 transition-all p-1.5 bg-white cursor-pointer shadow-sm ${
-                      isArgiles ? 'w-20 h-20 sm:w-24 sm:h-24 md:w-26 md:h-26' : 'w-12 h-12 sm:w-14 sm:h-14'
+                      isEditorialCard ? 'w-20 h-20 sm:w-24 sm:h-24 md:w-26 md:h-26' : 'w-12 h-12 sm:w-14 sm:h-14'
                     } ${
                       activeImage === i 
                         ? 'border-[#C8AB8A] ring-2 ring-[#C8AB8A]/40 shadow-md scale-105' 
@@ -329,23 +362,29 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
 
         {/* Right Side: Info & Buy */}
         <div className={`lg:w-1/2 flex flex-col justify-center ${
-          isArgiles ? 'p-6 sm:p-8 lg:p-10' : isBloomLab ? 'p-6 sm:p-8 lg:p-12' : 'p-5 sm:p-8 md:p-16 lg:p-20'
+          isEditorialCard ? 'p-6 sm:p-8 lg:p-10' : isBloomLab ? 'p-6 sm:p-8 lg:p-12' : 'p-5 sm:p-8 md:p-16 lg:p-20'
         }`}>
           <div className="flex items-center gap-2 text-[#A8B8A0] font-bold uppercase tracking-widest text-[9px] sm:text-[10px] mb-2 sm:mb-2.5">
             <ShieldCheck className="w-3.5 h-3.5 text-[#C8AB8A]" /> 
-            <span>{lang === 'fr' ? 'Extraction Botanique de Précision • Inox 304' : lang === 'de' ? 'Botanische Präzisionsextraktion • Edelstahl 304' : 'Precision Botanical Extraction • 304 Steel'}</span>
+            <span>
+              {isChondrus && sheet.eyebrow
+                ? sheet.eyebrow
+                : (lang === 'fr' ? 'Extraction Botanique de Précision • Inox 304' : lang === 'de' ? 'Botanische Präzisionsextraktion • Edelstahl 304' : 'Precision Botanical Extraction • 304 Steel')}
+            </span>
           </div>
           
-          {isArgiles ? (
+          {isEditorialCard ? (
             <div className="mb-3">
               <div className="text-[#C9922B] text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] mb-1.5">
-                {sheet.subtitle}
+                {isChondrus && sheet.keywordLabel ? sheet.keywordLabel : sheet.subtitle}
               </div>
-              <h1 className="text-xl sm:text-2xl font-bold text-[#3E4A3D] tracking-tight leading-snug">
-                {lang === 'fr' ? 'Duo Argiles' : lang === 'de' ? 'Erden-Duo' : 'Clay Duo'}
+              <h1 className="text-xl sm:text-2xl font-bold text-[#0F261E] tracking-tight leading-snug">
+                {isChondrus ? sheet.name : (lang === 'fr' ? 'Duo Argiles' : lang === 'de' ? 'Erden-Duo' : 'Clay Duo')}
               </h1>
               <p className="text-xs sm:text-sm font-medium text-[#1B3022]/70 mt-1">
-                {lang === 'fr' ? 'Zéolithe & Bentonite micronisées (6 μm)' : lang === 'de' ? 'Mikronisiertes Zeolith-Bentonit (6 μm)' : 'Micronized Zeolite-Bentonite (6 μm)'}
+                {isChondrus
+                  ? sheet.subtitle
+                  : (lang === 'fr' ? 'Zéolithe & Bentonite micronisées (6 μm)' : lang === 'de' ? 'Mikronisiertes Zeolith-Bentonit (6 μm)' : 'Micronized Zeolite-Bentonite (6 μm)')}
               </p>
             </div>
           ) : isBloomLab ? (
@@ -394,14 +433,14 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
             </>
           )}
 
-          {isArgiles && (
+          {isEditorialCard && (
             <p className="text-xs sm:text-sm text-[#1B3022]/75 font-normal mb-4 leading-relaxed max-w-xl">
               {sheet.description}
             </p>
           )}
 
           <div className={`rounded-2xl sm:rounded-3xl border border-[#1B3022]/10 ${
-            isArgiles ? 'bg-[#FAF8F5] p-4 sm:p-5 mb-5 shadow-xs' : 'bg-[#F9F9F7] p-5 sm:p-7 mb-7'
+            isEditorialCard ? 'bg-[#FAF8F5] p-4 sm:p-5 mb-5 shadow-xs' : 'bg-[#F9F9F7] p-5 sm:p-7 mb-7'
           }`}>
             {isBloomLab ? (
               <div className="space-y-4">
@@ -416,8 +455,13 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                     }`}
                   >
                     <div>
-                      <div className="text-xs sm:text-sm font-black text-[#1B3022]">
-                        {lang === 'fr' ? "OPTION 1 : BloomLab® Solo" : lang === 'de' ? "OPTION 1: BloomLab® Solo" : "OPTION 1: BloomLab® Solo"}
+                      <div className="text-xs sm:text-sm font-black text-[#1B3022] flex flex-wrap items-center gap-2">
+                        <span>{lang === 'fr' ? "OPTION 1 : BloomLab® Solo" : lang === 'de' ? "OPTION 1: BloomLab® Solo" : "OPTION 1: BloomLab® Solo"}</span>
+                        {christmasActive && (
+                          <span className="text-[9px] px-2 py-0.5 rounded-full bg-[#B58428]/15 border border-[#B58428]/35 text-[#8A6118] font-black uppercase tracking-wider">
+                            {christmasT.badge}
+                          </span>
+                        )}
                       </div>
                       <div className="text-[11px] text-[#1B3022]/65">
                         {lang === 'fr'
@@ -426,9 +470,18 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                           ? "5 Zubehörteile inklusive + Voller Zugang zur digitalen Bibliothek & 100 Rezepte inklusive"
                           : "5 accessories included + Full Digital Library & 100 recipes included"}
                       </div>
+                      {christmasActive && (
+                        <div className="text-[10px] text-[#1B3022]/75 mt-1 space-y-0.5">
+                          <div>{formatChristmasTemplate(christmasT.lowestPrice30d, lang)} · {formatChristmasTemplate(christmasT.installment3x, lang)}</div>
+                          <div className="font-semibold text-[#1B3022]">{christmasT.validity}</div>
+                        </div>
+                      )}
                     </div>
                     <div className="text-right shrink-0">
-                      <div className="text-xl font-black text-[#1B3022]">229 €</div>
+                      {christmasActive && (
+                        <div className="text-xs line-through text-[#1B3022]/45 font-bold">{CHRISTMAS_OFFER.regularPrice} €</div>
+                      )}
+                      <div className="text-xl font-black text-[#1B3022]">{soloPrice} €</div>
                     </div>
                   </button>
 
@@ -453,7 +506,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                       </div>
                     </div>
                     <div className="text-right shrink-0">
-                      <div className="text-xl font-black text-[#1B3022]">289 €</div>
+                      <div className="text-xl font-black text-[#1B3022]">269 €</div>
                     </div>
                   </button>
                 </div>
@@ -461,23 +514,35 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                 <button 
                   type="button"
                   onClick={handleAddSelectedBloomLab}
+                  aria-label={
+                    bloomlabOption === 'solo' && christmasActive
+                      ? formatChristmasTemplate(christmasT.orderCta, lang)
+                      : undefined
+                  }
                   className="w-full bg-[#D97706] hover:bg-[#B45309] active:bg-[#92400E] text-white rounded-xl font-black tracking-wide transition-all flex items-center justify-center gap-2.5 shadow-lg shadow-orange-900/20 transform hover:-translate-y-0.5 cursor-pointer px-6 py-4 text-sm sm:text-base min-h-[48px]"
                 >
                   <ShoppingBag className="w-4 h-4 shrink-0" />
                   <span>
                     {bloomlabOption === 'signature'
                       ? (lang === 'fr' ? "Commander le Pack Signature — Expédition 24/48h" : lang === 'de' ? "Signature-Paket bestellen — Versand 24/48h" : "Order Signature Pack — Ships 24/48h")
+                      : christmasActive
+                      ? formatChristmasTemplate(christmasT.orderCta, lang)
                       : (lang === 'fr' ? "Ajouter au panier — Expédition 24/48h" : lang === 'de' ? "In den Warenkorb — Versand 24/48h" : "Add to Cart — Ships 24/48h")}
                   </span>
                 </button>
+                {bloomlabOption === 'solo' && christmasActive && (
+                  <p className="text-center text-xs text-[#1B3022] font-medium">
+                    {christmasT.deliveryBeforeChristmas}
+                  </p>
+                )}
                 <p className="text-center text-[11px] text-[#1B3022]/65 flex items-center justify-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-[#1B3022]/60" />
                   <span>
                     {lang === 'fr'
-                      ? "Rétractation légale 14 j • Essai 30 jours satisfait ou remboursé • Garantie légale de conformité 2 ans • Stripe & PayPal"
+                      ? `Rétractation légale 14 j • Essai 30 jours satisfait ou remboursé • Garantie légale de conformité 2 ans • ${getPaymentTrustBadgeText('fr')}`
                       : lang === 'de'
-                      ? "14 Tage gesetzl. Widerruf • 30 Tage Test • 2 Jahre gesetzliche Gewährleistung • Stripe & PayPal"
-                      : "14-day legal withdrawal • 30-day trial • 2-Year Legal Conformity Warranty • Stripe & PayPal"}
+                      ? `14 Tage gesetzl. Widerruf • 30 Tage Test • 2 Jahre gesetzliche Gewährleistung • ${getPaymentTrustBadgeText('de')}`
+                      : `14-day legal withdrawal • 30-day trial • 2-Year Legal Conformity Warranty • ${getPaymentTrustBadgeText('en')}`}
                   </span>
                 </p>
               </div>
@@ -488,25 +553,40 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                     <AmazonRatingBadge lang={lang} variant="minimal" />
                   </div>
                 )}
-                <div className="flex items-baseline gap-3 mb-3 flex-wrap">
+                <div className="flex items-baseline gap-3 mb-2 flex-wrap">
                   <span className={`${
-                    isArgiles ? 'text-2xl sm:text-3xl font-bold text-[#3E4A3D]' : 'text-2xl sm:text-3xl md:text-5xl font-bold text-[#1B3022]'
+                    isEditorialCard ? 'text-2xl sm:text-3xl font-bold text-[#0F261E]' : 'text-2xl sm:text-3xl md:text-5xl font-bold text-[#1B3022]'
                   }`}>{sheet.price.toFixed(2).replace('.', ',')} €</span>
                   <span className="text-[9px] font-bold uppercase tracking-wider bg-[#D97706]/10 text-[#B45309] border border-[#D97706]/30 px-2 py-0.5 rounded-full whitespace-nowrap">
                     {lang === 'fr' ? 'Édition 2026' : lang === 'de' ? 'Edition 2026' : '2026 Edition'}
                   </span>
                 </div>
+                {isChondrus && sheet.formatInfo && (
+                  <p className="text-xs font-medium text-[#1B3022]/75 mb-3">
+                    {sheet.formatInfo}
+                  </p>
+                )}
                 
                 <button 
-                  onClick={() => onAddToCart({
-                    id: productId,
-                    name: sheet.name,
-                    subtitle: sheet.subtitle,
-                    price: sheet.price,
-                    image: sheet.images[0]
-                  })}
+                  onClick={() => {
+                    if (productId === 'coffret-decouverte-bloomlab') {
+                      openStripePaymentLink(COFFRET_DECOUVERTE_LINK);
+                      return;
+                    }
+                    if (productId === 'bloomlab') {
+                      openStripePaymentLink(getBloomLabSoloLink());
+                      return;
+                    }
+                    onAddToCart({
+                      id: productId,
+                      name: sheet.name,
+                      subtitle: sheet.subtitle,
+                      price: sheet.price,
+                      image: sheet.images[0]
+                    });
+                  }}
                   className={`w-full bg-[#D97706] hover:bg-[#B45309] active:bg-[#92400E] text-white rounded-xl font-bold tracking-wide transition-all flex items-center justify-center gap-2.5 shadow-lg shadow-orange-900/20 transform hover:-translate-y-0.5 cursor-pointer ${
-                    isArgiles ? 'px-4 py-3 text-sm min-h-[44px]' : 'px-6 py-4 md:py-5 text-base sm:text-lg md:text-xl min-h-[48px]'
+                    isEditorialCard ? 'px-4 py-3 text-sm min-h-[44px]' : 'px-6 py-4 md:py-5 text-base sm:text-lg md:text-xl min-h-[48px]'
                   }`}
                 >
                   <ShoppingBag className="w-4 h-4" /> {t.add_to_cart}
@@ -526,7 +606,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                 </div>
                 <div className="min-w-0">
                   <div className="text-[9px] uppercase font-bold text-[#1B3022]/45 tracking-wider truncate">{spec.label}</div>
-                  <div className="text-xs font-semibold text-[#3E4A3D] truncate sm:whitespace-normal">{spec.value}</div>
+                  <div className="text-xs font-semibold text-[#0F261E] truncate sm:whitespace-normal">{spec.value}</div>
                 </div>
               </div>
             ))}
@@ -739,25 +819,49 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                   </div>
 
                   <div className="pt-4 border-t border-[#1B3022]/10 space-y-4">
-                    <div className="flex items-baseline gap-3 flex-wrap">
-                      <span className="text-xs font-black uppercase tracking-wider text-[#B45309]">
-                        {lang === 'fr' ? "Tarif net accessoires & bibliothèque inclus :" : lang === 'de' ? "Komplettpreis inkl. Zubehör & Bibliothek:" : "Net price with accessories & library included:"}
-                      </span>
-                      <span className="text-3xl font-black text-[#1B3022]">229 €</span>
+                    <div className="space-y-1">
+                      <div className="flex items-baseline gap-3 flex-wrap">
+                        <span className="text-xs font-black uppercase tracking-wider text-[#B45309]">
+                          {lang === 'fr' ? "Tarif net accessoires & bibliothèque inclus :" : lang === 'de' ? "Komplettpreis inkl. Zubehör & Bibliothek:" : "Net price with accessories & library included:"}
+                        </span>
+                        <span className="text-3xl font-black text-[#1B3022]">{soloPrice} €</span>
+                        {christmasActive && (
+                          <>
+                            <span className="text-lg line-through text-[#1B3022]/45 font-bold">{CHRISTMAS_OFFER.regularPrice} €</span>
+                            <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#B58428]/15 border border-[#B58428]/35 text-[#8A6118] font-black uppercase tracking-wider">
+                              {christmasT.badge}
+                            </span>
+                          </>
+                        )}
+                      </div>
+                      {christmasActive && (
+                        <div className="text-xs text-[#1B3022]/75 space-y-0.5">
+                          <p>{formatChristmasTemplate(christmasT.lowestPrice30d, lang)} · {formatChristmasTemplate(christmasT.installment3x, lang)}</p>
+                          <p className="font-semibold text-[#1B3022]">{christmasT.validity}</p>
+                        </div>
+                      )}
                     </div>
                     <button
                       type="button"
-                      onClick={() => onAddToCart({
-                        id: 'bloomlab',
-                        name: sheet.name,
-                        subtitle: sheet.subtitle,
-                        price: 229.00,
-                        image: sheet.images[0]
-                      })}
+                      onClick={() => openStripePaymentLink(getBloomLabSoloLink())}
+                      aria-label={
+                        christmasActive
+                          ? formatChristmasTemplate(christmasT.orderCta, lang)
+                          : undefined
+                      }
                       className="w-full py-3.5 px-5 bg-[#1B3022] hover:bg-[#132218] text-white rounded-xl font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md"
                     >
-                      <span>👉 {lang === 'fr' ? "Ajouter au panier — Expédition 24/48h" : lang === 'de' ? "In den Warenkorb — Versand 24/48h" : "Add to Cart — Ships 24/48h"}</span>
+                      <span>
+                        {christmasActive
+                          ? formatChristmasTemplate(christmasT.orderCta, lang)
+                          : (lang === 'fr' ? "👉 Ajouter au panier — Expédition 24/48h" : lang === 'de' ? "👉 In den Warenkorb — Versand 24/48h" : "👉 Add to Cart — Ships 24/48h")}
+                      </span>
                     </button>
+                    {christmasActive && (
+                      <p className="text-xs text-[#1B3022]/75 text-center">
+                        {christmasT.deliveryBeforeChristmas}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -809,7 +913,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                       <span className="text-xs font-black uppercase tracking-wider text-[#E8772E]">
                         {lang === 'fr' ? "Coffret complet :" : lang === 'de' ? "Komplettpaket:" : "Complete pack:"}
                       </span>
-                      <span className="text-3xl font-black text-white">289 €</span>
+                      <span className="text-3xl font-black text-white">269 €</span>
                     </div>
                     <button
                       type="button"
@@ -817,7 +921,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                         id: 'pack-signature',
                         name: packSignatureSheet?.name || 'Pack Signature — BloomLab®',
                         subtitle: packSignatureSheet?.subtitle || sheet.subtitle,
-                        price: 289.00,
+                        price: 269.00,
                         image: packSignatureSheet?.images?.[0] || sheet.images[0]
                       })}
                       className="w-full py-3.5 px-5 bg-[#E8772E] hover:bg-[#D4651F] text-white rounded-xl font-black text-sm sm:text-base transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg"
@@ -876,11 +980,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                     {lang === 'fr' ? "💳 Paiement Sécurisé" : lang === 'de' ? "💳 Sichere Zahlung" : "💳 Secure Payment"}
                   </div>
                   <p className="text-sm text-[#1B3022]/75">
-                    {lang === 'fr'
-                      ? "Carte bancaire (Stripe) ou PayPal selon les options affichées lors du passage en caisse."
-                      : lang === 'de'
-                      ? "Kreditkarte (Stripe) oder PayPal gemäß den im Checkout angezeigten Optionen."
-                      : "Card payment (Stripe) or PayPal depending on the options displayed at checkout."}
+                    {getPaymentTrustBadgeText(lang)}
                   </p>
                 </div>
               </div>
@@ -918,32 +1018,38 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
             </a>
 
             <a 
-              href="/recettes/"
+              href={isChondrus ? "/gastronomie-botanique/" : "/recettes/"}
               onClick={(e) => {
                 if (!e.ctrlKey && !e.metaKey && !e.shiftKey) {
                   e.preventDefault();
-                  onNavigate('recettes');
+                  onNavigate(isChondrus ? 'culinaire' : 'recettes');
                 }
               }}
               className="p-4 rounded-2xl bg-[#F9F9F7] border border-[#1B3022]/5 hover:border-[#C8AB8A]/30 transition-all group flex flex-col justify-between"
             >
               <div className="text-[10px] uppercase font-bold text-[#C8AB8A] mb-1">
-                {lang === 'fr' ? 'Protocoles' : lang === 'de' ? 'Protokolle' : 'Protocols'}
+                {isChondrus
+                  ? (lang === 'fr' ? 'Gastronomie' : lang === 'de' ? 'Kulinarik' : 'Gastronomy')
+                  : (lang === 'fr' ? 'Protocoles' : lang === 'de' ? 'Protokolle' : 'Protocols')}
               </div>
               <div className="text-sm font-bold text-[#1B3022] group-hover:text-[#C8AB8A] transition-colors mb-2">
-                {lang === 'fr' ? "Recettes & Formules d'Herboristerie" : lang === 'de' ? "Kräuterrezepte & Rezepturen" : "Herbal Recipes & Formulas"}
+                {isChondrus
+                  ? (lang === 'fr' ? 'Cuisine botanique' : lang === 'de' ? 'Botanische Küche' : 'Botanical Cuisine')
+                  : (lang === 'fr' ? "Recettes & Formules d'Herboristerie" : lang === 'de' ? "Kräuterrezepte & Rezepturen" : "Herbal Recipes & Formulas")}
               </div>
               <span className="text-xs text-[#1B3022]/50">
-                {lang === 'fr' ? 'Explorer les recettes' : lang === 'de' ? 'Rezepte entdecken' : 'Explore recipes'} &rarr;
+                {isChondrus
+                  ? (lang === 'fr' ? 'Découvrir la cuisine botanique' : lang === 'de' ? 'Entdecken' : 'Explore')
+                  : (lang === 'fr' ? 'Explorer les recettes' : lang === 'de' ? 'Rezepte entdecken' : 'Explore recipes')} &rarr;
               </span>
             </a>
 
             <a 
-              href="/infuseur-botanique/"
+              href="/bloomlab/"
               onClick={(e) => {
                 if (!e.ctrlKey && !e.metaKey && !e.shiftKey) {
                   e.preventDefault();
-                  onNavigate('infuseur-botanique');
+                  onNavigate('machine');
                 }
               }}
               className="p-4 rounded-2xl bg-[#F9F9F7] border border-[#1B3022]/5 hover:border-[#C8AB8A]/30 transition-all group flex flex-col justify-between"
@@ -1002,7 +1108,13 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
           </a>
         </div>
         <p className="text-sm text-[#1B3022]/40 italic max-w-2xl mx-auto">
-          {sheet.name} {t.disclaimer}
+          {isChondrus
+            ? (lang === 'fr'
+                ? "Chondrus est une denrée alimentaire. Elle n'est pas un médicament et n'est pas destinée à diagnostiquer, traiter ou prévenir une maladie."
+                : lang === 'de'
+                ? "Chondrus ist ein Lebensmittel und kein Arzneimittel zur Diagnose, Behandlung oder Vorbeugung von Krankheiten."
+                : "Chondrus is a food product. It is not a medicine and is not intended to diagnose, treat, or prevent any disease.")
+            : `${sheet.name} ${t.disclaimer}`}
         </p>
       </footer>
 
@@ -1013,7 +1125,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
           onClick={() => setIsZoomed(false)}
         >
           <button 
-            className="absolute top-6 right-6 p-3 bg-[#3E4A3D] hover:bg-[#2D372C] rounded-full text-white transition-colors border border-white/20"
+            className="absolute top-6 right-6 p-3 bg-[#0F261E] hover:bg-[#16382C] rounded-full text-white transition-colors border border-white/20"
             onClick={() => setIsZoomed(false)}
           >
             <X className="w-8 h-8" />
@@ -1023,7 +1135,8 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
             alt={gallery[activeImage].alt} 
             loading="lazy"
             decoding="async"
-            className={`max-w-full max-h-full object-contain ${isArgiles ? 'max-w-[420px] max-h-[420px] bg-white p-6 rounded-3xl shadow-2xl' : ''} animate-in zoom-in-95 duration-300`}
+            referrerPolicy="no-referrer"
+            className={`max-w-full max-h-full object-contain ${isEditorialCard ? 'max-w-[420px] max-h-[420px] bg-white p-6 rounded-3xl shadow-2xl' : ''} animate-in zoom-in-95 duration-300`}
           />
         </div>
       )}

@@ -60,6 +60,7 @@ export interface NavGroupItem {
   icon?: NavIconKey;
   locked?: boolean;
   defaultOpen?: boolean;
+  isStatic?: boolean;
   children: Array<NavLeafItem | NavGroupItem>;
 }
 
@@ -150,6 +151,19 @@ export const NAVIGATION_SECTIONS: NavSection[] = [
         activeViews: ['la-marque', 'manifeste'],
       },
       {
+        id: 'nav-totum-vegetal',
+        kind: 'link',
+        label: {
+          fr: 'Totum végétal',
+          en: 'Plant Totum',
+          de: 'Pflanzen-Totum',
+        },
+        view: 'totum-vegetal',
+        href: VIEW_PATHS['totum-vegetal'],
+        icon: 'leaf',
+        activeViews: ['totum-vegetal', 'totum-definition', 'totum-vegetal-comprendre'],
+      },
+      {
         id: 'nav-bloomlab-presentation',
         kind: 'link',
         label: {
@@ -186,7 +200,7 @@ export const NAVIGATION_SECTIONS: NavSection[] = [
         href: VIEW_PATHS['culinaire'],
         icon: 'utensils',
         activeViews: ['culinaire', 'gastronomie-botanique'],
-        defaultOpen: true,
+        defaultOpen: false,
         children: [
           {
             id: 'nav-infusions-culinaires',
@@ -209,11 +223,9 @@ export const NAVIGATION_SECTIONS: NavSection[] = [
               en: 'Recipes',
               de: 'Rezepte',
             },
-            view: 'recettes-culinaires',
-            href: VIEW_PATHS['recettes-culinaires'],
             icon: 'book',
-            activeViews: ['recettes-culinaires', 'recettes-gastronomie'],
             defaultOpen: true,
+            isStatic: true,
             children: [
               {
                 id: 'nav-soupe-tremella',
@@ -244,7 +256,7 @@ export const NAVIGATION_SECTIONS: NavSection[] = [
         href: VIEW_PATHS['cosmetiques'],
         icon: 'droplets',
         activeViews: ['cosmetiques', 'cosmetique-botanique', 'cosmetiques-naturels-diy'],
-        defaultOpen: true,
+        defaultOpen: false,
         children: [
           {
             id: 'nav-huiles-macerats',
@@ -258,19 +270,6 @@ export const NAVIGATION_SECTIONS: NavSection[] = [
             href: VIEW_PATHS['huile-infusee'],
             icon: 'droplets',
             activeViews: ['huile-infusee', 'maceration-plantes'],
-          },
-          {
-            id: 'nav-recettes-soins',
-            kind: 'link',
-            label: {
-              fr: 'Recettes de soins',
-              en: 'Skincare recipes',
-              de: 'Pflegerezepte',
-            },
-            view: 'recettes-cosmetiques',
-            href: VIEW_PATHS['recettes-cosmetiques'],
-            icon: 'sparkles',
-            activeViews: ['recettes-cosmetiques'],
           },
         ],
       },
@@ -469,7 +468,7 @@ export const NAVIGATION_SECTIONS: NavSection[] = [
           de: 'Inhaltsstoffe & Extrakte',
         },
         icon: 'flask',
-        defaultOpen: true,
+        defaultOpen: false,
         children: [
           {
             id: 'nav-phycocyanine-doc',
@@ -492,8 +491,8 @@ export const NAVIGATION_SECTIONS: NavSection[] = [
         ],
       },
       {
-        id: 'group-lexique',
-        kind: 'group',
+        id: 'nav-lexique',
+        kind: 'link',
         label: {
           fr: 'Lexique',
           en: 'Glossary',
@@ -503,22 +502,6 @@ export const NAVIGATION_SECTIONS: NavSection[] = [
         href: VIEW_PATHS['lexique'],
         icon: 'book',
         activeViews: ['lexique'],
-        defaultOpen: true,
-        children: [
-          {
-            id: 'nav-totum-vegetal',
-            kind: 'link',
-            label: {
-              fr: 'Totum végétal',
-              en: 'Plant Totum',
-              de: 'Pflanzen-Totum',
-            },
-            view: 'totum-vegetal',
-            href: VIEW_PATHS['totum-vegetal'],
-            icon: 'leaf',
-            activeViews: ['totum-vegetal', 'totum-definition', 'totum-vegetal-comprendre'],
-          },
-        ],
       },
       {
         id: 'nav-tous-articles',
@@ -620,7 +603,7 @@ export const NAVIGATION_SECTIONS: NavSection[] = [
               de: 'Den Körper verstehen',
             },
             icon: 'layers',
-            defaultOpen: true,
+            defaultOpen: false,
             children: [
               {
                 id: 'nav-lire-modele',

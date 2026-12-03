@@ -18,8 +18,24 @@ import {
   AlertCircle 
 } from 'lucide-react';
 import { translations, Language } from './translations';
+import {
+  CHRISTMAS_OFFER,
+  formatChristmasTemplate,
+  getBloomLabSoloPrice,
+  isBloomLabSoloItemId,
+  isChristmasOfferActive,
+} from './config/christmasOffer';
+import {
+  buildOrderMailtoHref,
+  getCartFallbackMessage,
+  getEmailOrderButtonLabel,
+  getPaymentTrustBadgeText,
+  getSingleStripePaymentLinkForCart,
+  openStripePaymentLink,
+} from './config/paymentLinks';
 import { getShippingPrice, ShippingMethod, isDigitalProduct } from './lib/shippingUtils';
 import { AmazonRatingBadge } from './components/AmazonSocialProof';
+import { PaymentBadges } from './components/PaymentBadges';
 import { trackBeginCheckout } from './utils/analytics';
 
 interface CartItem {
@@ -60,21 +76,25 @@ export default function CartContent({
   const isDE = lang === 'de';
   const tr = (fr: string, en: string, de: string) => (isFR ? fr : isDE ? de : en);
   
-  const hasBloomLab = items.some(item => item.id === 'bloomlab');
+  const hasBloomLab = items.some(item => isBloomLabSoloItemId(item.id));
   const hasBloomComplet = items.some(item => item.id === 'bloom-complet');
+  const christmasActive = isChristmasOfferActive();
+  const christmasT = translations[lang].christmasOffer;
   
-  const [promoCode, setPromoCode] = useState('');
-  const [isPromoApplied, setIsPromoApplied] = useState(false);
   const [completConsent, setCompletConsent] = useState(false);
   const [showConsentWarning, setShowConsentWarning] = useState(false);
+  const directStripeLink = getSingleStripePaymentLinkForCart(items);
   
-  const subtotal = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  const getItemUnitPrice = (item: CartItem) =>
+    isBloomLabSoloItemId(item.id) ? getBloomLabSoloPrice() : item.price;
+
+  const subtotal = items.reduce((sum, item) => sum + (getItemUnitPrice(item) * item.quantity), 0);
   const allDigital = items.length > 0 && items.every(item => isDigitalProduct(item));
   
   const shipping = allDigital ? 0 : getShippingPrice(shippingMethod, items);
   const total = subtotal + shipping;
 
-  const sachetCount = items.filter(item => item.id !== 'bloomlab' && !isDigitalProduct(item)).reduce((acc, item) => acc + item.quantity, 0);
+  const sachetCount = items.filter(item => !isBloomLabSoloItemId(item.id) && !isDigitalProduct(item)).reduce((acc, item) => acc + item.quantity, 0);
 
   const getMethodPriceLabel = (method: ShippingMethod) => {
     const price = getShippingPrice(method, items);
@@ -94,13 +114,15 @@ export default function CartContent({
       items.map((item) => ({
         id: item.id,
         name: item.name,
-        price: item.price,
+        price: getItemUnitPrice(item),
         quantity: item.quantity,
         category: 'botanical_extraction',
       })),
       total
     );
-    onCheckout();
+    if (directStripeLink) {
+      openStripePaymentLink(directStripeLink);
+    }
   };
 
   if (items.length === 0) {
@@ -143,6 +165,8 @@ export default function CartContent({
           <div className="space-y-4 sm:space-y-6">
             {items.map((item) => {
               const isComplet = item.id === 'bloom-complet';
+              const isSolo = isBloomLabSoloItemId(item.id);
+              const displayUnitPrice = getItemUnitPrice(item);
 
               return (
                 <div 
@@ -183,12 +207,27 @@ export default function CartContent({
                           {tr("Abonnement Mensuel", "Monthly Subscription", "Monatsabo")}
                         </span>
                       )}
+                      {isSolo && christmasActive && (
+                        <span className="text-[9px] font-black uppercase tracking-wider bg-[#B58428]/15 border border-[#B58428]/35 text-[#8A6118] px-2.5 py-0.5 rounded-full">
+                          {christmasT.badge}
+                        </span>
+                      )}
                     </div>
                     <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#1B3022] leading-tight">{item.name}</h3>
-                    <div className="text-lg sm:text-xl font-bold text-[#1B3022] whitespace-nowrap">
-                      {item.price.toFixed(2).replace('.', ',')} €
+                    <div className="text-lg sm:text-xl font-bold text-[#1B3022] whitespace-nowrap flex items-baseline gap-2 justify-center sm:justify-start flex-wrap">
+                      <span>{displayUnitPrice.toFixed(2).replace('.', ',')} €</span>
+                      {isSolo && christmasActive && (
+                        <span className="text-sm line-through text-[#1B3022]/45 font-semibold">
+                          {CHRISTMAS_OFFER.regularPrice.toFixed(2).replace('.', ',')} €
+                        </span>
+                      )}
                       {isComplet && <span className="text-xs font-normal text-[#1B3022]/60 ml-1">{tr("/mois", "/mo", "/Monat")}</span>}
                     </div>
+                    {isSolo && christmasActive && (
+                      <p className="text-[11px] text-[#1B3022]/70">
+                        {formatChristmasTemplate(christmasT.lowestPrice30d, lang)} · {formatChristmasTemplate(christmasT.installment3x, lang)} · {christmasT.validity}
+                      </p>
+                    )}
                     {isComplet && (
                       <p className="text-xs text-[#1B3022]/70 italic pt-1">
                         {tr(
@@ -235,10 +274,10 @@ export default function CartContent({
               </div>
               
               <div>
-                <h3 className="text-2xl font-bold text-[#3E4A3D] mb-2">
+                <h3 className="text-2xl font-bold text-[#0F261E] mb-2">
                   {tr("L'accompagnement botanique mensuel guidé", "Guided Monthly Botanical Journey", "Die geführte monatliche Pflanzenbegleitung")}
                 </h3>
-                <p className="text-sm text-[#3E4A3D]/80 leading-relaxed">
+                <p className="text-sm text-[#0F261E]/80 leading-relaxed">
                   {tr(
                     "Bloom Complet réunit une préparation botanique mensuelle préparée par Bloom, les informations pour la découvrir et l'accès à nos ressources, sans obligation d'équipement.",
                     "Bloom Complete brings together a monthly preparation created by Bloom, information to discover it, and access to resources, with no equipment required.",
@@ -249,48 +288,48 @@ export default function CartContent({
 
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="p-4 bg-white rounded-2xl border border-[#C8AB8A]/20 space-y-1">
-                  <div className="font-bold text-xs text-[#3E4A3D] flex items-center gap-2">
+                  <div className="font-bold text-xs text-[#0F261E] flex items-center gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#C8AB8A]" />
                     <span>{tr("Préparation mensuelle (100 ml)", "Monthly preparation (100 ml)", "Monatliche Zubereitung (100 ml)")}</span>
                   </div>
-                  <p className="text-xs text-[#3E4A3D]/70 pl-5">
+                  <p className="text-xs text-[#0F261E]/70 pl-5">
                     {tr("Sélection botanique préparée par Bloom et livrée à domicile.", "Botanical blend prepared by Bloom and delivered to your door.", "Von Bloom zubereitete Pflanzenmischung direkt zu Ihnen nach Hause.")}
                   </p>
                 </div>
 
                 <div className="p-4 bg-white rounded-2xl border border-[#C8AB8A]/20 space-y-1">
-                  <div className="font-bold text-xs text-[#3E4A3D] flex items-center gap-2">
+                  <div className="font-bold text-xs text-[#0F261E] flex items-center gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#C8AB8A]" />
                     <span>{tr("Guide clair de découverte", "Discovery Guide", "Klarer Entdeckungs-Guide")}</span>
                   </div>
-                  <p className="text-xs text-[#3E4A3D]/70 pl-5">
+                  <p className="text-xs text-[#0F261E]/70 pl-5">
                     {tr("Ingrédients, contexte d'usage prévu, conservation et précautions.", "Ingredients, context of use, storage advice, and precautions.", "Zutaten, Anwendungshinweise, Aufbewahrung und Vorsichtsmaßnahmen.")}
                   </p>
                 </div>
 
                 <div className="p-4 bg-white rounded-2xl border border-[#C8AB8A]/20 space-y-1">
-                  <div className="font-bold text-xs text-[#3E4A3D] flex items-center gap-2">
+                  <div className="font-bold text-xs text-[#0F261E] flex items-center gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#C8AB8A]" />
                     <span>{tr("Accès recettes et méthodes", "Recipe & method access", "Zugang zu Rezepten & Methoden")}</span>
                   </div>
-                  <p className="text-xs text-[#3E4A3D]/70 pl-5">
+                  <p className="text-xs text-[#0F261E]/70 pl-5">
                     {tr("Bibliothèque complète de fiches botaniques et techniques d'extraction.", "Complete library of monographs and extraction techniques.", "Komplette Bibliothek botanischer Datenblätter und Extraktionstechniken.")}
                   </p>
                 </div>
 
                 <div className="p-4 bg-white rounded-2xl border border-[#C8AB8A]/20 space-y-1">
-                  <div className="font-bold text-xs text-[#3E4A3D] flex items-center gap-2">
+                  <div className="font-bold text-xs text-[#0F261E] flex items-center gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#C8AB8A]" />
                     <span>{tr("Alma, assistant d'orientation", "Alma Orientation Assistant", "Alma, Ihr Orientierungsassistent")}</span>
                   </div>
-                  <p className="text-xs text-[#3E4A3D]/70 pl-5">
+                  <p className="text-xs text-[#0F261E]/70 pl-5">
                     {tr("Pour vous orienter vers les contenus, recettes et précautions publiées.", "Guides you to published recipes, methods, and precautions.", "Führt Sie zu veröffentlichten Rezepten, Methoden und Hinweisen.")}
                   </p>
                 </div>
               </div>
 
-              <div className="p-4 bg-white/80 rounded-2xl border border-[#C8AB8A]/20 text-xs text-[#3E4A3D]/80 space-y-1">
-                <span className="font-bold text-[#3E4A3D] block">
+              <div className="p-4 bg-white/80 rounded-2xl border border-[#C8AB8A]/20 text-xs text-[#0F261E]/80 space-y-1">
+                <span className="font-bold text-[#0F261E] block">
                   {tr("Facturation et résiliation sans engagement :", "Billing & Commitment-free Terms:", "Abrechnung & flexible Kündigung:")}
                 </span>
                 <p>
@@ -443,41 +482,11 @@ export default function CartContent({
           <div className="bg-[#1B3022] text-white p-5 sm:p-8 rounded-3xl sm:rounded-[40px] sticky top-24">
             <h2 className="text-2xl font-bold mb-6">{t.summary.title}</h2>
             
-            {/* Promo Code Field */}
-            <div className="mb-6">
-              <div className="flex gap-2">
-                <input 
-                  type="text" 
-                  value={promoCode}
-                  onChange={(e) => setPromoCode(e.target.value.toUpperCase())}
-                  placeholder={tr("CODE PROMO", "PROMO CODE", "GUTSCHEINCODE")}
-                  className="flex-1 bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-sm focus:border-[#C8AB8A] outline-none transition-all placeholder:text-white/20"
-                />
-                <button 
-                  onClick={() => setIsPromoApplied(true)}
-                  className="bg-[#D97706] text-white hover:bg-[#B45309] px-4 rounded-xl text-xs font-bold transition-all shadow-md shadow-orange-900/20 cursor-pointer"
-                >
-                  {tr("Appliquer", "Apply", "Einlösen")}
-                </button>
-              </div>
-              {isPromoApplied && (
-                <div className="mt-2 text-[10px] text-[#C8AB8A] flex items-center gap-2">
-                  <Sparkles className="w-3 h-3" /> {tr("Code activé avec succès", "Code applied successfully", "Code erfolgreich aktiviert")}
-                </div>
-              )}
-            </div>
-
             <div className="space-y-4 mb-6">
               <div className="flex justify-between text-white/60 whitespace-nowrap">
                 <span>{hasBloomComplet ? tr("Abonnement mensuel", "Monthly plan", "Monatsabo") : t.summary.subtotal}</span>
                 <span className="font-bold text-white">{subtotal.toFixed(2).replace('.', ',')} €</span>
               </div>
-              {isPromoApplied && (
-                <div className="flex justify-between text-[#C8AB8A] whitespace-nowrap">
-                  <span>{tr("Remise (Code Promo)", "Discount (Promo Code)", "Rabatt (Gutscheincode)")}</span>
-                  <span className="font-bold">-{ (subtotal * 0.1).toFixed(2).replace('.', ',') } €</span>
-                </div>
-              )}
               <div className="flex justify-between text-white/60 whitespace-nowrap">
                 <span>{hasBloomComplet ? tr("Livraison mensuelle", "Monthly shipping", "Monatlicher Versand") : (allDigital ? tr('Livraison', 'Delivery', 'Lieferung') : t.summary.shipping)}</span>
                 <span className="font-bold text-white">
@@ -489,7 +498,7 @@ export default function CartContent({
               <div className="pt-4 border-t border-white/10 flex justify-between items-center whitespace-nowrap">
                 <span className="text-lg font-bold">{t.summary.total}</span>
                 <span className="text-3xl font-bold text-[#C8AB8A]">
-                  {(isPromoApplied ? total * 0.9 : total).toFixed(2).replace('.', ',')} €
+                  {total.toFixed(2).replace('.', ',')} €
                   {hasBloomComplet && <span className="text-xs font-normal text-white/70 ml-1">{tr("/mois", "/mo", "/Monat")}</span>}
                 </span>
               </div>
@@ -525,12 +534,47 @@ export default function CartContent({
               </div>
             )}
 
-            <button 
-              onClick={handleProceedCheckout}
-              className="w-full bg-[#D97706] text-white py-5 rounded-2xl font-bold text-lg hover:bg-[#B45309] transition-all flex items-center justify-center gap-3 shadow-lg shadow-orange-900/20 mb-6 cursor-pointer"
-            >
-              {t.summary.checkout} <ChevronRight className="w-5 h-5" />
-            </button>
+            {directStripeLink ? (
+              <button 
+                onClick={handleProceedCheckout}
+                className="w-full bg-[#D97706] text-white py-5 rounded-2xl font-bold text-lg hover:bg-[#B45309] transition-all flex items-center justify-center gap-3 shadow-lg shadow-orange-900/20 mb-4 cursor-pointer"
+              >
+                {t.summary.checkout} <ChevronRight className="w-5 h-5" />
+              </button>
+            ) : (
+              <div className="space-y-3 mb-4">
+                <a
+                  href={buildOrderMailtoHref(items)}
+                  onClick={(e) => {
+                    if (hasBloomComplet && !completConsent) {
+                      e.preventDefault();
+                      setShowConsentWarning(true);
+                    }
+                  }}
+                  className="w-full bg-[#D97706] text-white py-5 px-4 rounded-2xl font-bold text-base sm:text-lg hover:bg-[#B45309] transition-all flex items-center justify-center gap-3 shadow-lg shadow-orange-900/20 cursor-pointer text-center"
+                >
+                  <span>{getEmailOrderButtonLabel(lang)}</span> <ChevronRight className="w-5 h-5 shrink-0" />
+                </a>
+                <div
+                  role="status"
+                  className="p-4 rounded-2xl border bg-white/10 border-white/20 text-white/90 text-xs leading-relaxed"
+                >
+                  <p>{getCartFallbackMessage(lang)}</p>
+                  <a
+                    href="mailto:contact@bloombybotanik.com"
+                    className="inline-block mt-2 font-bold underline text-[#C8AB8A]"
+                  >
+                    contact@bloombybotanik.com
+                  </a>
+                </div>
+              </div>
+            )}
+
+            {hasBloomLab && christmasActive && (
+              <p className="text-xs text-white/90 text-center mb-6 leading-relaxed">
+                {christmasT.deliveryBeforeChristmas}
+              </p>
+            )}
 
             <div className="text-center mb-6">
               <p className="text-[10px] text-white/50 leading-relaxed">
@@ -546,15 +590,11 @@ export default function CartContent({
             </div>
 
             <div className="space-y-4">
-              <div className="flex items-center gap-3 text-sm opacity-60">
-                <Lock className="w-4 h-4" /> {t.summary.secure}
+              <div className="flex items-center gap-2.5 text-xs text-white/80">
+                <Lock className="w-4 h-4 text-[#C8AB8A] shrink-0" />
+                <span>{getPaymentTrustBadgeText(lang)}</span>
               </div>
-              <div className="flex flex-wrap gap-4 grayscale opacity-50 brightness-200">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal" className="h-4" />
-                <img src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Stripe_Logo%2C_revised_2016.svg" alt="Stripe" className="h-6" />
-                <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa" className="h-4" />
-                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" className="h-6" />
-              </div>
+              <PaymentBadges />
 
               {/* Garanties */}
               <div className="pt-6 border-t border-white/10 space-y-4">
@@ -587,16 +627,16 @@ export default function CartContent({
 
           {/* Legal Footer for Cart */}
           <div className="bg-[#F5F3EB] p-6 rounded-3xl space-y-3">
-            <h4 className="text-xs font-black uppercase tracking-widest text-[#3E4A3D]/50">{t.engagement.title}</h4>
-            <div className="space-y-2 text-[10px] text-[#3E4A3D]/70 leading-relaxed">
+            <h4 className="text-xs font-black uppercase tracking-widest text-[#0F261E]/50">{t.engagement.title}</h4>
+            <div className="space-y-2 text-[10px] text-[#0F261E]/70 leading-relaxed">
               <div>
-                <span className="font-bold text-[#3E4A3D]">{t.engagement.refund_title}</span> {t.engagement.refund_desc}
+                <span className="font-bold text-[#0F261E]">{t.engagement.refund_title}</span> {t.engagement.refund_desc}
               </div>
               <div>
-                <span className="font-bold text-[#3E4A3D]">{t.engagement.data_title}</span> {t.engagement.data_desc}
+                <span className="font-bold text-[#0F261E]">{t.engagement.data_title}</span> {t.engagement.data_desc}
               </div>
               <div>
-                <span className="font-bold text-[#3E4A3D]">{t.engagement.support_title}</span> {t.engagement.support_desc}
+                <span className="font-bold text-[#0F261E]">{t.engagement.support_title}</span> {t.engagement.support_desc}
               </div>
             </div>
           </div>
@@ -607,7 +647,7 @@ export default function CartContent({
       <div className="mt-16 p-6 bg-white rounded-3xl border border-[#1B3022]/10 shadow-sm flex items-start gap-4 text-xs text-[#1B3022]/80 leading-relaxed">
         <AlertCircle className="w-5 h-5 text-[#C8AB8A] shrink-0 mt-0.5" />
         <div className="space-y-1">
-          <p className="font-bold text-[#3E4A3D]">
+          <p className="font-bold text-[#0F261E]">
             {tr("Information importante et sécurité :", "Important Safety Information:", "Wichtiger Sicherheitshinweis:")}
           </p>
           <p>

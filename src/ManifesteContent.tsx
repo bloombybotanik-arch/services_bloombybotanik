@@ -91,7 +91,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
 
   return (
     <GlossaryProvider pageKey="manifeste">
-      <div className="min-h-screen w-full bg-[#FAF7F2] text-[#3E4A3D]">
+      <div className="min-h-screen w-full bg-[#FAF7F2] text-[#0F261E]">
         {/* Inject FAQ Schema */}
         <script
           type="application/ld+json"
@@ -110,7 +110,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
               {isFR ? 'La Troisième Voie de la préparation botanique' : isDE ? 'Der Dritte Weg der botanischen Zubereitung' : 'The Third Way of botanical preparation'}
             </div>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-[#3E4A3D] mb-6 leading-[1.15] tracking-tight">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-[#0F261E] mb-6 leading-[1.15] tracking-tight">
               {isFR 
                 ? "Bloom by BotaniK : la Troisième Voie de la préparation botanique" 
                 : isDE
@@ -139,38 +139,38 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
           {/* Deux images réelles produit & préparation indexables (RÈGLE V1) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12">
             <div className="flex flex-col gap-2">
-              <div className="relative w-full aspect-[4/3] overflow-hidden rounded-[24px] border border-[#E7DFD3] bg-[#FAF7F2] shadow-sm">
+              <div className="relative w-full aspect-[3/4] max-h-[540px] overflow-hidden rounded-[24px] border border-[#E7DFD3] bg-[#FAF7F2] shadow-sm">
                 <img
-                  src="/img/produit/bloomlab-face-1200x1200.jpg"
-                  alt={isFR ? "L'instrument BloomLab® — Rigueur d'extraction et autonomie botanique" : isDE ? "Das BloomLab®-Instrument — Extraktionspräzision und botanische Autonomie" : "The BloomLab® instrument — Extraction rigor and botanical autonomy"}
-                  width={1200}
-                  height={1200}
+                  src="/images/BloomLAB_recipe.png"
+                  alt={isFR ? "L'instrument BloomLab® et préparation botanique — Autonomie et précision" : isDE ? "Das BloomLab®-Instrument und botanische Zubereitung" : "The BloomLab® instrument and botanical preparation"}
+                  width={942}
+                  height={1669}
                   loading="eager"
                   fetchPriority="high"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-[50%_68%]"
                 />
               </div>
-              <div className="p-3 bg-white rounded-xl border border-[#E7DFD3] flex items-center justify-between text-xs text-[#3E4A3D]/80 shadow-xs">
+              <div className="p-3 bg-white rounded-xl border border-[#E7DFD3] flex items-center justify-between text-xs text-[#0F261E]/80 shadow-xs">
                 <span className="font-semibold">{isFR ? "BloomLab® — Instrument d'autonomie" : isDE ? "BloomLab® — Instrument der Autonomie" : "BloomLab® — Autonomy instrument"}</span>
                 <span className="text-[10px] text-[#C8AB8A] font-bold uppercase tracking-wider">{isFR ? "Autonomie" : isDE ? "Autonomie" : "Autonomy"}</span>
               </div>
             </div>
 
             <div className="flex flex-col gap-2">
-              <div className="relative w-full aspect-[4/3] overflow-hidden rounded-[24px] border border-[#E7DFD3] bg-[#FAF7F2] shadow-sm">
+              <div className="relative w-full aspect-[3/4] max-h-[540px] overflow-hidden rounded-[24px] border border-[#E7DFD3] bg-[#FAF7F2] shadow-sm">
                 <img
-                  src="/images/BloomLab_Labo.jpeg"
-                  alt={isFR ? "Exemple d'atelier botanique maison : rigueur scientifique et sagesses végétales" : isDE ? "Beispiel einer botanischen Heimwerkstatt" : "Example of home botanical workshop"}
-                  width={2048}
-                  height={2048}
+                  src="/images/Vid_2.jpeg"
+                  alt={isFR ? "Atelier & préparation botanique Bloom by BotaniK" : isDE ? "Botanische Werkstatt & Zubereitung Bloom by BotaniK" : "Bloom by BotaniK botanical workshop & preparation"}
+                  width={770}
+                  height={1363}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-center"
                 />
               </div>
-              <div className="p-3 bg-white rounded-xl border border-[#E7DFD3] flex items-center justify-between text-xs text-[#3E4A3D]/80 shadow-xs">
+              <div className="p-3 bg-white rounded-xl border border-[#E7DFD3] flex items-center justify-between text-xs text-[#0F261E]/80 shadow-xs">
                 <span className="font-semibold">{isFR ? "Atelier & laboratoire d'herboristerie" : isDE ? "Botanische Werkstatt & Kräuterlabor" : "Botanical herbal laboratory"}</span>
-                <span className="text-[10px] text-[#3E4A3D] font-bold uppercase tracking-wider">{isFR ? "Pratique Vivante" : isDE ? "Lebendige Praxis" : "Living Practice"}</span>
+                <span className="text-[10px] text-[#0F261E] font-bold uppercase tracking-wider">{isFR ? "Pratique Vivante" : isDE ? "Lebendige Praxis" : "Living Practice"}</span>
               </div>
             </div>
           </div>
@@ -185,7 +185,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                     <div className="w-10 h-10 rounded-xl bg-[#FAF7F2] border border-[#E7DFD3] flex items-center justify-center text-[#C8AB8A]">
                       <Compass className="w-5 h-5" />
                     </div>
-                    <h2 className="text-xl sm:text-2xl font-black text-[#3E4A3D]">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#0F261E]">
                       1. Le Postulat Fondateur : Écouter le Signal, Éteindre le Bruit
                     </h2>
                   </div>
@@ -195,7 +195,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                   <p>
                     Chez <strong>Bloom by BotaniK</strong>, nous refusons cette vision mécanique.
                   </p>
-                  <div className="p-5 rounded-2xl bg-[#FAF7F2] border-l-4 border-[#C8AB8A] text-[#3E4A3D] font-medium">
+                  <div className="p-5 rounded-2xl bg-[#FAF7F2] border-l-4 border-[#C8AB8A] text-[#0F261E] font-medium">
                     « Le corps ne vous trahit jamais. Il vous informe. »
                   </div>
                   <p>
@@ -211,7 +211,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                     </div>
                     <div>
                       <span className="text-xs font-black uppercase tracking-wider text-[#C8AB8A] block">Biologie Fondamentale</span>
-                      <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#3E4A3D]">
+                      <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#0F261E]">
                         La charge allostatique : le poids que votre corps porte en silence
                       </h2>
                     </div>
@@ -224,7 +224,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                       <span>En langage simple</span>
                     </div>
                     <p className="text-slate-800 leading-relaxed font-medium">
-                      La <strong className="text-[#3E4A3D]">charge allostatique</strong> est l'usure accumulée par le corps lorsqu'il doit s'adapter trop souvent, trop longtemps, à trop de stress à la fois (émotionnels, hormonaux, inflammatoires, toxiques, métaboliques). Quand cette charge dépasse sa capacité de récupération, le corps ne revient plus à l'équilibre : c'est là que les symptômes s'installent.
+                      La <strong className="text-[#0F261E]">charge allostatique</strong> est l'usure accumulée par le corps lorsqu'il doit s'adapter trop souvent, trop longtemps, à trop de stress à la fois (émotionnels, hormonaux, inflammatoires, toxiques, métaboliques). Quand cette charge dépasse sa capacité de récupération, le corps ne revient plus à l'équilibre : c'est là que les symptômes s'installent.
                     </p>
                     <div className="p-4 rounded-xl bg-white border border-[#E7DFD3] text-[#1B3022] font-medium italic text-sm">
                       <span className="not-italic mr-1 text-[#1B3022]">“</span>
@@ -236,7 +236,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                   {/* Grille des 6 familles de stress */}
                   <div className="space-y-4">
                     <div className="space-y-1">
-                      <div className="text-xs font-black uppercase tracking-wider text-[#3E4A3D]">
+                      <div className="text-xs font-black uppercase tracking-wider text-[#0F261E]">
                         Les 6 familles de stress qui saturent votre adaptabilité :
                       </div>
                       <p className="text-xs sm:text-sm text-slate-600">
@@ -247,7 +247,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                       {FAMILLES_DE_STRESS.map((f) => (
                         <div key={f.id} className="p-4 sm:p-5 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] space-y-2">
-                          <div className="flex items-center gap-2.5 font-bold text-[#3E4A3D] text-sm sm:text-base">
+                          <div className="flex items-center gap-2.5 font-bold text-[#0F261E] text-sm sm:text-base">
                             {getFamilleIcon(f.icone)}
                             <span>{f.titre}</span>
                           </div>
@@ -261,13 +261,13 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
 
                   {/* Tableau Comparatif 3 colonnes : Homéostasie / Allostasie / Charge allostatique */}
                   <div className="space-y-3">
-                    <div className="text-xs font-black uppercase tracking-wider text-[#3E4A3D]">
+                    <div className="text-xs font-black uppercase tracking-wider text-[#0F261E]">
                       Comprendre la dynamique du vivant :
                     </div>
                     <div className="my-6 md:overflow-x-auto md:rounded-3xl md:border md:border-[#E7DFD3] md:bg-white md:shadow-xs">
                       <table className="totum-table block md:table w-full text-left border-collapse">
                         <thead className="hidden md:table-header-group">
-                          <tr className="bg-[#FAF7F2] border-b border-[#E7DFD3] text-xs font-bold uppercase tracking-wider text-[#3E4A3D]">
+                          <tr className="bg-[#FAF7F2] border-b border-[#E7DFD3] text-xs font-bold uppercase tracking-wider text-[#0F261E]">
                             <th className="p-4 sm:p-5 md:w-[18%]">Concept</th>
                             <th className="p-4 sm:p-5 md:w-[54%]">Définition canonique</th>
                             <th className="p-4 sm:p-5 md:w-[28%]">Analogie concrète</th>
@@ -279,7 +279,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                               data-label="Concept"
                               className="flex md:table-cell justify-between items-center gap-3 py-2 md:px-4 md:py-3 border-b border-[#EEEEEE] md:border-b-0 text-sm font-semibold md:font-bold text-left whitespace-nowrap break-keep before:content-[attr(data-label)] before:w-1/3 before:shrink-0 before:font-semibold before:text-[#666666] md:before:content-none"
                             >
-                              <span className="w-2/3 md:w-auto font-bold text-[#3E4A3D] md:text-[#A8B8A0] whitespace-nowrap break-keep text-left">
+                              <span className="w-2/3 md:w-auto font-bold text-[#0F261E] md:text-[#A8B8A0] whitespace-nowrap break-keep text-left">
                                 <TooltipLexique terme="homeostasie">Homéostasie</TooltipLexique>
                               </span>
                             </td>
@@ -358,7 +358,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                   </div>
 
                   {/* Encadré Transparence Épistémique */}
-                  <div className="p-6 rounded-2xl bg-[#3E4A3D] text-white space-y-3">
+                  <div className="p-6 rounded-2xl bg-[#0F261E] text-white space-y-3">
                     <div className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#C8AB8A]">
                       <ShieldCheck className="w-4 h-4 text-[#C8AB8A]" />
                       <span>Transparence épistémique : ce que nous savons, ce que nous continuons à affiner</span>
@@ -372,7 +372,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                   <div className="flex flex-col sm:flex-row items-center gap-4 pt-2">
                     <button
                       onClick={() => navigate('lexique', 'charge-allostatique')}
-                      className="w-full sm:w-auto px-6 py-3.5 bg-white hover:bg-[#FAF7F2] text-[#3E4A3D] border border-[#E7DFD3] rounded-full font-bold text-xs sm:text-sm shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full sm:w-auto px-6 py-3.5 bg-white hover:bg-[#FAF7F2] text-[#0F261E] border border-[#E7DFD3] rounded-full font-bold text-xs sm:text-sm shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <BookOpen className="w-4 h-4 text-[#C8AB8A]" />
                       <span>Explorer le Lexique complet</span>
@@ -380,7 +380,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
 
                     <button
                       onClick={() => navigate('chat')}
-                      className="w-full sm:w-auto px-6 py-3.5 bg-[#3E4A3D] hover:bg-[#2D372C] text-white rounded-full font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full sm:w-auto px-6 py-3.5 bg-[#0F261E] hover:bg-[#16382C] text-white rounded-full font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <HeartPulse className="w-4 h-4" />
                       <span>Évaluer ma charge avec ALMA</span>
@@ -395,7 +395,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                     <div className="w-10 h-10 rounded-xl bg-[#FAF7F2] border border-[#E7DFD3] flex items-center justify-center text-[#A8B8A0]">
                       <BookOpen className="w-5 h-5" />
                     </div>
-                    <h2 className="text-xl sm:text-2xl font-black text-[#3E4A3D]">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#0F261E]">
                       3. Le Premier Problème : Vous avez des plantes, mais les connaissez-vous vraiment ?
                     </h2>
                   </div>
@@ -407,7 +407,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                     <li>• L'ortie en tisane ne se prépare pas comme l'ortie en teinture.</li>
                     <li>• Et certaines plantes, mal préparées ou mal dosées, peuvent présenter des risques.</li>
                   </ul>
-                  <p className="font-semibold text-[#3E4A3D]">
+                  <p className="font-semibold text-[#0F261E]">
                     Le premier problème n'est pas l'outil. C'est le manque de connaissance.
                   </p>
                   <p>
@@ -430,7 +430,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                     <div className="w-10 h-10 rounded-xl bg-[#FAF7F2] border border-[#E7DFD3] flex items-center justify-center text-[#C8AB8A]">
                       <Layers className="w-5 h-5" />
                     </div>
-                    <h2 className="text-xl sm:text-2xl font-black text-[#3E4A3D]">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#0F261E]">
                       4. Le Deuxième Problème : Les Méthodes Traditionnelles Sous-Exploitent la Puissance de Vos Plantes
                     </h2>
                   </div>
@@ -439,14 +439,14 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                   </p>
 
                   <div className="space-y-3">
-                    <div className="text-sm font-black text-[#3E4A3D] uppercase tracking-wider">
+                    <div className="text-sm font-black text-[#0F261E] uppercase tracking-wider">
                       Les 3 barrières invisibles des méthodes traditionnelles :
                     </div>
                     
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       {/* Barrière 1 */}
                       <div className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] space-y-2">
-                        <div className="flex items-center gap-2 font-bold text-[#3E4A3D]">
+                        <div className="flex items-center gap-2 font-bold text-[#0F261E]">
                           <Flame className="w-5 h-5 text-amber-600" />
                           <span>1. Le Choc Thermique</span>
                         </div>
@@ -458,7 +458,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
 
                       {/* Barrière 2 */}
                       <div className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] space-y-2">
-                        <div className="flex items-center gap-2 font-bold text-[#3E4A3D]">
+                        <div className="flex items-center gap-2 font-bold text-[#0F261E]">
                           <Droplets className="w-5 h-5 text-sky-600" />
                           <span>2. La Barrière de Polarité</span>
                         </div>
@@ -470,7 +470,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
 
                       {/* Barrière 3 */}
                       <div className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] space-y-2">
-                        <div className="flex items-center gap-2 font-bold text-[#3E4A3D]">
+                        <div className="flex items-center gap-2 font-bold text-[#0F261E]">
                           <Wind className="w-5 h-5 text-teal-600" />
                           <span>3. L'Oxydation</span>
                         </div>
@@ -482,7 +482,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] text-center font-bold text-[#3E4A3D]">
+                  <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] text-center font-bold text-[#0F261E]">
                     Le problème n'est pas la plante. C'est l'outil qui ne sait pas la révéler.
                   </div>
                 </section>
@@ -493,7 +493,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                     <div className="w-10 h-10 rounded-xl bg-[#FAF7F2] border border-[#E7DFD3] flex items-center justify-center text-[#A8B8A0]">
                       <Cpu className="w-5 h-5" />
                     </div>
-                    <h2 className="text-xl sm:text-2xl font-black text-[#3E4A3D]">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#0F261E]">
                       5. La Solution BloomLab : La Fin de l'Improvisation. Le Début de la Précision.
                     </h2>
                   </div>
@@ -508,7 +508,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                   <div className="w-full overflow-x-auto my-6 rounded-2xl border border-[#E7DFD3]">
                     <table className="w-full min-w-[600px] text-left border-collapse text-xs sm:text-sm">
                       <thead>
-                        <tr className="bg-[#FAF7F2] border-b border-[#E7DFD3] text-[#3E4A3D]">
+                        <tr className="bg-[#FAF7F2] border-b border-[#E7DFD3] text-[#0F261E]">
                           <th className="px-4 py-3 font-black uppercase tracking-wider whitespace-nowrap">Phase</th>
                           <th className="px-4 py-3 font-black uppercase tracking-wider whitespace-nowrap">Solvant</th>
                           <th className="px-4 py-3 font-black uppercase tracking-wider whitespace-nowrap">Température</th>
@@ -543,7 +543,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                     <div className="w-10 h-10 rounded-xl bg-[#FAF7F2] border border-[#E7DFD3] flex items-center justify-center text-[#C8AB8A]">
                       <FlaskConical className="w-5 h-5" />
                     </div>
-                    <h2 className="text-xl sm:text-2xl font-black text-[#3E4A3D]">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#0F261E]">
                       6. Ce Que Vous Extrayez Détermine Ce Que Votre Corps Reçoit
                     </h2>
                   </div>
@@ -561,7 +561,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                     <div className="w-10 h-10 rounded-xl bg-[#FAF7F2] border border-[#E7DFD3] flex items-center justify-center text-[#A8B8A0]">
                       <HeartPulse className="w-5 h-5" />
                     </div>
-                    <h2 className="text-xl sm:text-2xl font-black text-[#3E4A3D]">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#0F261E]">
                       7. Les Protocoles Systémiques Bloom : L'Ingénierie du Terrain Biologique
                     </h2>
                   </div>
@@ -575,7 +575,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] space-y-1.5">
                       <div className="text-xs font-black uppercase tracking-wider text-[#A8B8A0]">Phase 0</div>
-                      <div className="font-bold text-[#3E4A3D]">L'Ouverture des Émonctoires</div>
+                      <div className="font-bold text-[#0F261E]">L'Ouverture des Émonctoires</div>
                       <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                         Mobiliser, conjuguer et capturer les charges circulantes en accompagnant les voies d'élimination physiologiques (<TooltipLexique terme="emonctoires">émonctoires</TooltipLexique> : foie, reins, intestins, peau) pour alléger le terrain avant toute étape profonde.
                       </p>
@@ -583,7 +583,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
 
                     <div className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] space-y-1.5">
                       <div className="text-xs font-black uppercase tracking-wider text-[#A8B8A0]">Phase 1</div>
-                      <div className="font-bold text-[#3E4A3D]">La Capture et la Neutralisation</div>
+                      <div className="font-bold text-[#0F261E]">La Capture et la Neutralisation</div>
                       <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                         Utiliser la force adsorbante des argiles et <TooltipLexique terme="binder-adsorbant">binders</TooltipLexique> minéraux pour capter les endotoxines (<TooltipLexique terme="lps-endotoxines">LPS</TooltipLexique>) dans la lumière digestive et éviter les réactions de surcharge.
                       </p>
@@ -591,7 +591,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
 
                     <div className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] space-y-1.5">
                       <div className="text-xs font-black uppercase tracking-wider text-[#C8AB8A]">Phase 2</div>
-                      <div className="font-bold text-[#3E4A3D]">La Modulation et l'Apaisement</div>
+                      <div className="font-bold text-[#0F261E]">La Modulation et l'Apaisement</div>
                       <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                         Apaiser les cascades d'<TooltipLexique terme="inflammation-de-bas-grade">inflammation de bas grade</TooltipLexique> grâce à la synergie des <TooltipLexique terme="polyphenols-flavonoides">polyphénols</TooltipLexique> et des plantes <TooltipLexique terme="adaptogenes">adaptogènes</TooltipLexique>, respectant l'intégrité de la barrière intestinale.
                       </p>
@@ -599,7 +599,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
 
                     <div className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] space-y-1.5">
                       <div className="text-xs font-black uppercase tracking-wider text-[#C8AB8A]">Phase 3</div>
-                      <div className="font-bold text-[#3E4A3D]">La Consolidation et la Vitalité</div>
+                      <div className="font-bold text-[#0F261E]">La Consolidation et la Vitalité</div>
                       <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                         Nourrir le <TooltipLexique terme="microbiote-dysbiose">microbiote</TooltipLexique>, soutenir la production d'énergie mitochondriale (<TooltipLexique terme="mitochondrie-atp">ATP</TooltipLexique>) et offrir au corps les cofacteurs nécessaires pour qu'il retrouve sa pleine capacité d'autorégulation.
                       </p>
@@ -613,7 +613,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                     <div className="w-10 h-10 rounded-xl bg-[#FAF7F2] border border-[#E7DFD3] flex items-center justify-center text-[#C8AB8A]">
                       <ShieldCheck className="w-5 h-5" />
                     </div>
-                    <h2 className="text-xl sm:text-2xl font-black text-[#3E4A3D]">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#0F261E]">
                       8. Engagement d'Éthique, de Transparence et de Rigueur
                     </h2>
                   </div>
@@ -625,7 +625,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                   </p>
 
                   <div className="p-6 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] space-y-3">
-                    <div className="text-xs font-black uppercase tracking-widest text-[#3E4A3D]">Notre serment :</div>
+                    <div className="text-xs font-black uppercase tracking-widest text-[#0F261E]">Notre serment :</div>
                     <div className="space-y-2 text-xs sm:text-sm text-slate-700">
                       <div className="flex items-start gap-2.5">
                         <CheckCircle2 className="w-4 h-4 text-[#A8B8A0] shrink-0 mt-0.5" />
@@ -660,7 +660,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                 </section>
 
                 {/* Le Pont Final (Conclusion) */}
-                <section className="p-8 sm:p-12 bg-[#3E4A3D] text-white rounded-3xl shadow-xl space-y-4 text-center">
+                <section className="p-8 sm:p-12 bg-[#0F261E] text-white rounded-3xl shadow-xl space-y-4 text-center">
                   <div className="text-xs font-black uppercase tracking-[0.25em] text-[#C8AB8A]">
                     Le Pont Final
                   </div>
@@ -684,14 +684,14 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                 <section className="p-8 sm:p-10 bg-white rounded-3xl border border-[#E7DFD3] shadow-xs space-y-4">
                   <div className="flex items-center gap-3">
                     <Compass className="w-5 h-5 text-[#C8AB8A]" />
-                    <h2 className="text-xl sm:text-2xl font-black text-[#3E4A3D]">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#0F261E]">
                       1. Das Grundpostulat: Dem Signal lauschen, den Lärm abschalten
                     </h2>
                   </div>
                   <p>
                     In unserer beschleunigten Gesellschaft wird jedes Signal unseres Körpers — anhaltende Müdigkeit, schwere Verdauung, mentale Trübheit, Spannungen — sofort als Panne interpretiert, die möglichst schnell zum Schweigen gebracht werden muss.
                   </p>
-                  <div className="p-5 rounded-2xl bg-[#FAF7F2] border-l-4 border-[#C8AB8A] text-[#3E4A3D] font-medium">
+                  <div className="p-5 rounded-2xl bg-[#FAF7F2] border-l-4 border-[#C8AB8A] text-[#0F261E] font-medium">
                     « Ihr Körper betrügt Sie nicht. Er informiert Sie. »
                   </div>
                   <p>
@@ -702,7 +702,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                 <section className="p-8 sm:p-10 bg-white rounded-3xl border border-[#E7DFD3] shadow-xs space-y-4">
                   <div className="flex items-center gap-3">
                     <Scale className="w-5 h-5 text-[#C8AB8A]" />
-                    <h2 className="text-xl sm:text-2xl font-black text-[#3E4A3D]">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#0F261E]">
                       2. Die allostatische Last: Das unsichtbare Gewicht Ihres Körpers
                     </h2>
                   </div>
@@ -714,7 +714,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                 <section className="p-8 sm:p-10 bg-white rounded-3xl border border-[#E7DFD3] shadow-xs space-y-4">
                   <div className="flex items-center gap-3">
                     <BookOpen className="w-5 h-5 text-[#A8B8A0]" />
-                    <h2 className="text-xl sm:text-2xl font-black text-[#3E4A3D]">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#0F261E]">
                       3. Das erste Problem: Kennen Sie Ihre Pflanzen wirklich?
                     </h2>
                   </div>
@@ -726,7 +726,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                 <section className="p-8 sm:p-10 bg-white rounded-3xl border border-[#E7DFD3] shadow-xs space-y-4">
                   <div className="flex items-center gap-3">
                     <Cpu className="w-5 h-5 text-[#C8AB8A]" />
-                    <h2 className="text-xl sm:text-2xl font-black text-[#3E4A3D]">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#0F261E]">
                       4. Die BloomLab-Lösung: Sequentielle A/B-Extraktion
                     </h2>
                   </div>
@@ -741,14 +741,14 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                 <section className="p-8 sm:p-10 bg-white rounded-3xl border border-[#E7DFD3] shadow-xs space-y-4">
                   <div className="flex items-center gap-3">
                     <Compass className="w-5 h-5 text-[#C8AB8A]" />
-                    <h2 className="text-xl sm:text-2xl font-black text-[#3E4A3D]">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#0F261E]">
                       1. The Founding Postulate: Listening to the Signal, Silencing the Noise
                     </h2>
                   </div>
                   <p>
                     In our hyper-accelerated society, every signal sent by our organism — persistent fatigue, sluggish digestion, brain fog, tension — is immediately perceived as a malfunction to be suppressed.
                   </p>
-                  <div className="p-5 rounded-2xl bg-[#FAF7F2] border-l-4 border-[#C8AB8A] text-[#3E4A3D] font-medium">
+                  <div className="p-5 rounded-2xl bg-[#FAF7F2] border-l-4 border-[#C8AB8A] text-[#0F261E] font-medium">
                     “Your body never betrays you. It informs you.”
                   </div>
                   <p>
@@ -759,7 +759,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                 <section className="p-8 sm:p-10 bg-white rounded-3xl border border-[#E7DFD3] shadow-xs space-y-4">
                   <div className="flex items-center gap-3">
                     <Scale className="w-5 h-5 text-[#C8AB8A]" />
-                    <h2 className="text-xl sm:text-2xl font-black text-[#3E4A3D]">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#0F261E]">
                       2. Allostatic Load: The Weight Your Body Carries in Silence
                     </h2>
                   </div>
@@ -771,7 +771,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                 <section className="p-8 sm:p-10 bg-white rounded-3xl border border-[#E7DFD3] shadow-xs space-y-4">
                   <div className="flex items-center gap-3">
                     <BookOpen className="w-5 h-5 text-[#A8B8A0]" />
-                    <h2 className="text-xl sm:text-2xl font-black text-[#3E4A3D]">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#0F261E]">
                       3. The First Problem: You have plants, but do you truly know them?
                     </h2>
                   </div>
@@ -783,7 +783,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                 <section className="p-8 sm:p-10 bg-white rounded-3xl border border-[#E7DFD3] shadow-xs space-y-4">
                   <div className="flex items-center gap-3">
                     <Cpu className="w-5 h-5 text-[#C8AB8A]" />
-                    <h2 className="text-xl sm:text-2xl font-black text-[#3E4A3D]">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#0F261E]">
                       4. The BloomLab Solution: Sequential A/B Extraction
                     </h2>
                   </div>
@@ -801,7 +801,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
               <div className="text-xs font-black uppercase tracking-[0.25em] text-[#C8AB8A]">
                 {isFR ? "Passer à l'Action" : isDE ? "Jetzt Handeln" : "Take Action"}
               </div>
-              <h3 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+              <h3 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
                 {isFR ? "Trois façons d'entrer dans la démarche Bloom" : isDE ? "Drei Wege in den Bloom-Ansatz" : "Three ways to begin your Bloom journey"}
               </h3>
             </div>
@@ -820,7 +820,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
               {/* CTA 2 : Explorer l'Herbier Scientifique */}
               <button 
                 onClick={() => navigate('herbier')}
-                className="w-full sm:w-auto px-7 py-4 bg-white hover:bg-[#F3EEE6] active:bg-[#E7DFD3] text-[#3E4A3D] border border-[#3E4A3D]/30 hover:border-[#3E4A3D] rounded-full font-bold text-sm sm:text-base shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto px-7 py-4 bg-white hover:bg-[#F3EEE6] active:bg-[#E7DFD3] text-[#0F261E] border border-[#0F261E]/30 hover:border-[#0F261E] rounded-full font-bold text-sm sm:text-base shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <BookOpen className="w-4 h-4 text-[#A8B8A0]" />
                 <span>{isFR ? "Explorer l'Herbier Scientifique" : isDE ? 'Wissenschaftliches Herbarium' : 'Explore Scientific Herbarium'}</span>
@@ -829,7 +829,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
               {/* CTA 3 : Commencer mon parcours */}
               <button 
                 onClick={() => navigate('phytotherapie-reset')}
-                className="w-full sm:w-auto px-7 py-4 bg-[#3E4A3D] hover:bg-[#2D372C] active:bg-black text-white rounded-full font-bold text-sm sm:text-base shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto px-7 py-4 bg-[#0F261E] hover:bg-[#16382C] active:bg-black text-white rounded-full font-bold text-sm sm:text-base shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <HeartPulse className="w-4 h-4 text-[#C8AB8A]" />
                 <span>{isFR ? 'Commencer mon parcours' : isDE ? 'Meinen Weg beginnen' : 'Begin my journey'}</span>

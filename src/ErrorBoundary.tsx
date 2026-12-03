@@ -78,9 +78,9 @@ export class ErrorBoundary extends Component<Props, State> {
             <div className="pt-6 border-t border-white/10 text-xs text-white/60">
               <span className="block mb-3 font-semibold uppercase tracking-wider text-white/40">Navigation d'urgence :</span>
               <div className="flex flex-wrap justify-center gap-4">
-                <a href="/bloomlab" className="hover:text-white underline underline-offset-4">L'Extracteur BloomLab®</a>
+                <a href="/bloomlab/" className="hover:text-white underline underline-offset-4">L'Extracteur BloomLab®</a>
                 <a href="/boutique/" className="hover:text-white underline underline-offset-4">La Boutique</a>
-                <a href="/herbier/" className="hover:text-white underline underline-offset-4">L'Herbier</a>
+                <a href="/academie/herbier/" className="hover:text-white underline underline-offset-4">L'Herbier</a>
                 <a href="/manifeste/" className="hover:text-white underline underline-offset-4">Le Manifeste</a>
               </div>
             </div>

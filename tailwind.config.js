@@ -18,7 +18,7 @@ export default {
         'botanik-cream': '#F5F0E6',
         'botanik-tan': '#D4C5B9',
         'botanik-ash': '#8A8177',
-        'botanik-green': '#3E4A3D',
+        'botanik-green': '#0F261E',
         'botanik-sage': '#A8B8A0',
         'botanik-orange': '#C8AB8A',
         'botanik-clay': '#C8AB8A',

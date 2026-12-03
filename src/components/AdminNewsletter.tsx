@@ -88,7 +88,7 @@ export const AdminNewsletter: React.FC<{ lang: string }> = ({ lang }) => {
       <div className="max-w-7xl mx-auto space-y-10">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-1">
-            <h1 className="text-3xl font-black text-[#3E4A3D]">Orchestrateur Newsletter</h1>
+            <h1 className="text-3xl font-black text-[#0F261E]">Orchestrateur Newsletter</h1>
             <p className="text-slate-500 font-medium">Système multi-agents Bloom by BotaniK</p>
           </div>
           <div className="flex items-center gap-3">
@@ -113,7 +113,7 @@ export const AdminNewsletter: React.FC<{ lang: string }> = ({ lang }) => {
               {/* Campaigns Drafts */}
               <div className="bg-white rounded-[32px] border border-slate-200 overflow-hidden shadow-sm">
                 <div className="p-6 border-b border-slate-100 flex items-center justify-between">
-                  <h3 className="font-bold text-[#3E4A3D] flex items-center gap-2">
+                  <h3 className="font-bold text-[#0F261E] flex items-center gap-2">
                     <FileText className="w-5 h-5 text-emerald-600" />
                     Brouillons & Validations
                   </h3>
@@ -123,7 +123,7 @@ export const AdminNewsletter: React.FC<{ lang: string }> = ({ lang }) => {
                     <div key={camp.id} className="p-6 flex items-center justify-between hover:bg-slate-50/50 transition-all">
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
-                          <span className="text-sm font-black text-[#3E4A3D]">{camp.subject || camp.theme}</span>
+                          <span className="text-sm font-black text-[#0F261E]">{camp.subject || camp.theme}</span>
                           <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
                             camp.status === 'approved' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'
                           }`}>
@@ -156,7 +156,7 @@ export const AdminNewsletter: React.FC<{ lang: string }> = ({ lang }) => {
               {/* Sessions Audit */}
               <div className="bg-white rounded-[32px] border border-slate-200 overflow-hidden shadow-sm">
                 <div className="p-6 border-b border-slate-100 flex items-center justify-between">
-                  <h3 className="font-bold text-[#3E4A3D] flex items-center gap-2">
+                  <h3 className="font-bold text-[#0F261E] flex items-center gap-2">
                     <History className="w-5 h-5 text-indigo-600" />
                     Journal des Agents
                   </h3>
@@ -166,7 +166,7 @@ export const AdminNewsletter: React.FC<{ lang: string }> = ({ lang }) => {
                     <div key={sess.id} className="p-6 flex items-center justify-between hover:bg-slate-50/50 transition-all">
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
-                          <span className="text-sm font-bold text-[#3E4A3D]">Session Agent - {sess.shared_memory?.selected_topic?.selected_topic || 'En cours'}</span>
+                          <span className="text-sm font-bold text-[#0F261E]">Session Agent - {sess.shared_memory?.selected_topic?.selected_topic || 'En cours'}</span>
                           <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
                             sess.risk_level === 'low' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'
                           }`}>
@@ -190,7 +190,7 @@ export const AdminNewsletter: React.FC<{ lang: string }> = ({ lang }) => {
             <div className="space-y-8">
               {/* Stats & Health */}
               <div className="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-6">
-                <h3 className="font-bold text-[#3E4A3D]">Statut Réseau</h3>
+                <h3 className="font-bold text-[#0F261E]">Statut Réseau</h3>
                 <div className="space-y-4">
                   {[
                     { label: 'Orchestrateur', status: 'OK' },
@@ -215,13 +215,13 @@ export const AdminNewsletter: React.FC<{ lang: string }> = ({ lang }) => {
         {view === 'generate' && (
           <div className="max-w-3xl mx-auto bg-white p-10 rounded-[40px] border border-slate-200 shadow-xl space-y-10">
             <div className="space-y-2">
-              <h2 className="text-2xl font-black text-[#3E4A3D]">Nouvelle Génération</h2>
+              <h2 className="text-2xl font-black text-[#0F261E]">Nouvelle Génération</h2>
               <p className="text-slate-500 font-medium">Configurez le contexte pour la chaîne multi-agents.</p>
             </div>
 
             <div className="space-y-8">
               <div className="space-y-3">
-                <label className="text-xs font-black text-[#3E4A3D] uppercase tracking-widest pl-1">Saison Actuelle</label>
+                <label className="text-xs font-black text-[#0F261E] uppercase tracking-widest pl-1">Saison Actuelle</label>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                   {['Hiver', 'Printemps', 'Été', 'Automne'].map(s => (
                     <button 
@@ -236,7 +236,7 @@ export const AdminNewsletter: React.FC<{ lang: string }> = ({ lang }) => {
               </div>
 
               <div className="space-y-3">
-                <label className="text-xs font-black text-[#3E4A3D] uppercase tracking-widest pl-1 flex items-center gap-2">
+                <label className="text-xs font-black text-[#0F261E] uppercase tracking-widest pl-1 flex items-center gap-2">
                   <Search className="w-3 h-3" />
                   Besoins du Public (Questions Manuelles)
                 </label>
@@ -249,7 +249,7 @@ export const AdminNewsletter: React.FC<{ lang: string }> = ({ lang }) => {
               </div>
 
               <div className="space-y-3">
-                <label className="text-xs font-black text-[#3E4A3D] uppercase tracking-widest pl-1 flex items-center gap-2">
+                <label className="text-xs font-black text-[#0F261E] uppercase tracking-widest pl-1 flex items-center gap-2">
                   <TrendingUp className="w-3 h-3" />
                   Tendances & Buzz
                 </label>
@@ -264,7 +264,7 @@ export const AdminNewsletter: React.FC<{ lang: string }> = ({ lang }) => {
               <button 
                 onClick={handleGenerate}
                 disabled={generating}
-                className="w-full py-5 rounded-2xl bg-[#3E4A3D] hover:bg-[#2D372C] text-white font-black text-xl shadow-lg hover:shadow-xl transition-all disabled:opacity-50 flex items-center justify-center gap-3"
+                className="w-full py-5 rounded-2xl bg-[#0F261E] hover:bg-[#16382C] text-white font-black text-xl shadow-lg hover:shadow-xl transition-all disabled:opacity-50 flex items-center justify-center gap-3"
               >
                 {generating ? <Loader2 className="w-6 h-6 animate-spin" /> : <Send className="w-6 h-6" />}
                 Lancer la Chaîne Collaborative
@@ -301,7 +301,7 @@ export const AdminNewsletter: React.FC<{ lang: string }> = ({ lang }) => {
                       <div className="w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center">
                         <step.icon className="w-4 h-4 text-[#A8B8A0]" />
                       </div>
-                      <span className="text-sm font-bold text-[#3E4A3D]">{step.label}</span>
+                      <span className="text-sm font-bold text-[#0F261E]">{step.label}</span>
                     </div>
                   </div>
                 ))}
@@ -311,7 +311,7 @@ export const AdminNewsletter: React.FC<{ lang: string }> = ({ lang }) => {
                 {/* Draft Preview */}
                 <div className="bg-white p-10 rounded-[40px] border border-slate-200 shadow-xl space-y-6">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-2xl font-black text-[#3E4A3D]">Draft Editorial</h3>
+                    <h3 className="text-2xl font-black text-[#0F261E]">Draft Editorial</h3>
                     <span className="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-xs font-black uppercase tracking-widest">Vérifié</span>
                   </div>
                   <div className="prose max-w-none prose-slate">
@@ -329,7 +329,7 @@ export const AdminNewsletter: React.FC<{ lang: string }> = ({ lang }) => {
 
                 {/* Agent Raw Data Accordion (Simplified) */}
                 <div className="bg-white p-10 rounded-[40px] border border-slate-200 shadow-sm space-y-6">
-                  <h3 className="font-bold text-[#3E4A3D]">Données Agents (Brut)</h3>
+                  <h3 className="font-bold text-[#0F261E]">Données Agents (Brut)</h3>
                   <pre className="text-[10px] bg-slate-50 p-6 rounded-2xl overflow-auto max-h-96 text-slate-500 border border-slate-100">
                     {JSON.stringify(selectedSession.shared_memory, null, 2)}
                   </pre>

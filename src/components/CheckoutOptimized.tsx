@@ -1,6 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { ShieldCheck, Lock, Truck, CreditCard, ArrowLeft, Tag, X, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, Lock, Truck, CreditCard, ArrowLeft } from 'lucide-react';
 import { PaymentBadges } from './PaymentBadges';
+import {
+  getCartFallbackMessage,
+  getPaymentTrustBadgeText,
+  getSingleStripePaymentLinkForCart,
+  openStripePaymentLink,
+} from '../config/paymentLinks';
 import styles from './CheckoutOptimized.module.css';
 
 interface CartItem {
@@ -50,14 +56,8 @@ export const CheckoutOptimized: React.FC<CheckoutOptimizedProps> = ({
   });
 
   const [shippingMethod, setShippingMethod] = useState<'colissimo' | 'express'>('colissimo');
-  const [promoCode, setPromoCode] = useState('');
-  const [discountPercent, setDiscountPercent] = useState<number>(0);
-  const [discountMessage, setDiscountMessage] = useState<string | null>(null);
   const [validationError, setValidationError] = useState<string | null>(null);
-  const [showExitModal, setShowExitModal] = useState(false);
-  const [recoveryEmail, setRecoveryEmail] = useState('');
-  const [recoverySent, setRecoverySent] = useState(false);
-  const [isProcessing, setIsProcessing] = useState(false);
+  const [isProcessing] = useState(false);
 
   useEffect(() => {
     try {
@@ -65,79 +65,23 @@ export const CheckoutOptimized: React.FC<CheckoutOptimizedProps> = ({
     } catch {}
   }, [formData]);
 
-  useEffect(() => {
-    const handleMouseLeave = (e: MouseEvent) => {
-      if (e.clientY <= 10 && !discountPercent && cart.length > 0) {
-        setShowExitModal(true);
-      }
-    };
-    document.addEventListener('mouseleave', handleMouseLeave);
-    return () => document.removeEventListener('mouseleave', handleMouseLeave);
-  }, [discountPercent, cart.length]);
-
   const shippingPrice = shippingMethod === 'express' ? 12.9 : total >= 200 ? 0 : 7.9;
   const rawSubtotal = cart.reduce((acc, item) => acc + item.price * (item.quantity || 1), 0);
-  const discountAmount = discountPercent > 0 ? (rawSubtotal * discountPercent) / 100 : 0;
-  const finalTotal = Math.max(0, rawSubtotal - discountAmount + shippingPrice);
-
-  const applyPromo = (code: string) => {
-    const clean = code.trim().toUpperCase();
-    if (clean === 'BIENVENUE5' || clean === 'SOLEIL5' || clean === 'BLOOM5') {
-      setDiscountPercent(5);
-      setDiscountMessage(tr("Code de 5% appliqué avec succès !", "5% discount applied!", "5 % Rabatt erfolgreich angewendet!"));
-      setShowExitModal(false);
-    } else {
-      setDiscountMessage(tr("Code non valide.", "Invalid discount code.", "Ungültiger Gutscheincode."));
-    }
-  };
+  const finalTotal = Math.max(0, rawSubtotal + shippingPrice);
 
   const handleInputChange = (field: string, value: string) => {
     if (validationError) setValidationError(null);
     setFormData((prev: any) => ({ ...prev, [field]: value }));
   };
 
+  const directStripeLink = getSingleStripePaymentLinkForCart(cart);
+
   const handleCompleteOrder = () => {
-    if (!formData.email || !formData.firstName || !formData.address) {
-      setValidationError(tr(
-        "Veuillez remplir vos coordonnées de livraison (e-mail, prénom et adresse).",
-        "Please fill in your shipping details (email, first name, and address).",
-        "Bitte füllen Sie Ihre Lieferdaten aus (E-Mail, Vorname und Adresse)."
-      ));
+    if (directStripeLink) {
+      openStripePaymentLink(directStripeLink);
       return;
     }
-    setValidationError(null);
-
-    setIsProcessing(true);
-    setTimeout(() => {
-      setIsProcessing(false);
-      onSuccess({
-        orderId: `BL-${Date.now().toString().slice(-6)}`,
-        items: cart,
-        total: finalTotal,
-        customer: formData,
-      });
-    }, 1200);
-  };
-
-  const handleSendRecoveryEmail = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (recoveryEmail) {
-      setRecoverySent(true);
-      try {
-        const recoveryData = {
-          email: recoveryEmail,
-          cart,
-          discountCode: 'BIENVENUE5',
-          timestamp: Date.now(),
-          scheduledReminders: ['H+1', 'H+24', 'H+72'],
-        };
-        localStorage.setItem('bloom_abandoned_cart_sequence', JSON.stringify(recoveryData));
-      } catch {}
-      applyPromo('BIENVENUE5');
-      setTimeout(() => {
-        setShowExitModal(false);
-      }, 1500);
-    }
+    setValidationError(getCartFallbackMessage(lang));
   };
 
   return (
@@ -150,52 +94,30 @@ export const CheckoutOptimized: React.FC<CheckoutOptimizedProps> = ({
           <button
             type="button"
             onClick={onCancel}
-            className="inline-flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-[#3E4A3D] mb-2 cursor-pointer w-fit"
+            className="inline-flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-[#0F261E] mb-2 cursor-pointer w-fit"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>{tr("Retourner à la boutique", "Back to store", "Zurück zum Shop")}</span>
           </button>
 
           {/* Express Checkout Options */}
-          <div className={styles.expressSection}>
-            <div className={styles.expressTitle}>
-              {tr("Paiement Express en 1 Clic", "Express 1-Click Checkout", "1-Klick-Expresszahlung")}
+          {directStripeLink && (
+            <div className={styles.expressSection}>
+              <div className={styles.expressTitle}>
+                {tr("Paiement Express en 1 Clic", "Express 1-Click Checkout", "1-Klick-Expresszahlung")}
+              </div>
+              <div className={styles.expressButtons}>
+                <button
+                  type="button"
+                  onClick={() => openStripePaymentLink(directStripeLink)}
+                  className={styles.expressBtnApple}
+                >
+                  <span>Pay</span>
+                  <span className="text-xs">Express</span>
+                </button>
+              </div>
             </div>
-            <div className={styles.expressButtons}>
-              <button
-                type="button"
-                onClick={() => {
-                  handleInputChange('email', formData.email || 'express@applepay.com');
-                  handleInputChange('firstName', 'Client');
-                  handleInputChange('lastName', 'ApplePay');
-                  handleInputChange('address', '1 Rue de la Paix');
-                  handleInputChange('city', 'Paris');
-                  handleInputChange('postalCode', '75001');
-                  handleCompleteOrder();
-                }}
-                className={styles.expressBtnApple}
-              >
-                <span>Pay</span>
-                <span className="text-xs">Express</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  handleInputChange('email', formData.email || 'express@paypal.com');
-                  handleInputChange('firstName', 'Client');
-                  handleInputChange('lastName', 'PayPal');
-                  handleInputChange('address', '1 Rue de la Paix');
-                  handleInputChange('city', 'Paris');
-                  handleInputChange('postalCode', '75001');
-                  handleCompleteOrder();
-                }}
-                className={styles.expressBtnPaypal}
-              >
-                <span>PayPal</span>
-                <span className="text-xs font-medium">Checkout</span>
-              </button>
-            </div>
-          </div>
+          )}
 
           <div className={styles.divider}>
             <span>{tr("Ou coordonnées standard", "Or standard details", "Oder Standardangaben")}</span>
@@ -320,7 +242,7 @@ export const CheckoutOptimized: React.FC<CheckoutOptimizedProps> = ({
                     className="accent-[#C8AB8A]"
                   />
                   <div>
-                    <div className="font-bold text-sm text-[#3E4A3D]">
+                    <div className="font-bold text-sm text-[#0F261E]">
                       {tr("Colissimo Suivi Domicile (24-48h)", "Tracked Standard Delivery (48-72h)", "Standardversand mit Sendungsverfolgung (48-72 Std.)")}
                     </div>
                     <div className="text-xs text-slate-500">
@@ -328,7 +250,7 @@ export const CheckoutOptimized: React.FC<CheckoutOptimizedProps> = ({
                     </div>
                   </div>
                 </div>
-                <div className="font-bold text-sm text-[#3E4A3D]">
+                <div className="font-bold text-sm text-[#0F261E]">
                   {total >= 200 ? (
                     <span className="text-emerald-600 uppercase font-black text-xs">{tr("Gratuit", "Free", "Kostenlos")}</span>
                   ) : (
@@ -350,7 +272,7 @@ export const CheckoutOptimized: React.FC<CheckoutOptimizedProps> = ({
                     className="accent-[#C8AB8A]"
                   />
                   <div>
-                    <div className="font-bold text-sm text-[#3E4A3D]">
+                    <div className="font-bold text-sm text-[#0F261E]">
                       {tr("Chronopost Express 24h Garanti", "Express 24h Delivery", "Expressversand 24 Std.")}
                     </div>
                     <div className="text-xs text-slate-500">
@@ -358,7 +280,7 @@ export const CheckoutOptimized: React.FC<CheckoutOptimizedProps> = ({
                     </div>
                   </div>
                 </div>
-                <div className="font-bold text-sm text-[#3E4A3D]">12,90 €</div>
+                <div className="font-bold text-sm text-[#0F261E]">12,90 €</div>
               </div>
             </div>
           </div>
@@ -374,43 +296,35 @@ export const CheckoutOptimized: React.FC<CheckoutOptimizedProps> = ({
             </div>
 
             <div className="space-y-4">
-              <div className="p-4 bg-[#FAF7F2] rounded-xl border border-[#D8CBB7] space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-bold text-[#3E4A3D] flex items-center gap-2">
-                    <CreditCard className="w-4 h-4 text-[#C8AB8A]" />
-                    <span>{tr("Carte Bancaire / Visa / Mastercard", "Credit Card / Visa / Mastercard", "Kreditkarte / Visa / Mastercard")}</span>
-                  </span>
-                  <span className="text-[10px] uppercase font-black bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
-                    3D Secure 2.0
-                  </span>
+              {directStripeLink ? (
+                <div className="p-4 bg-[#FAF7F2] rounded-xl border border-[#D8CBB7] space-y-3">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <span className="text-sm font-bold text-[#0F261E] flex items-center gap-2">
+                      <CreditCard className="w-4 h-4 text-[#C8AB8A]" />
+                      <span>{getPaymentTrustBadgeText(lang)}</span>
+                    </span>
+                    <span className="text-[10px] uppercase font-black bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
+                      3D Secure 2.0
+                    </span>
+                  </div>
+                  <PaymentBadges className="justify-start" />
                 </div>
-
-                <div className="grid grid-cols-2 gap-3 pt-2">
-                  <input
-                    type="text"
-                    placeholder={tr("Numéro de carte (4242 •••• •••• ••••)", "Card number (4242 •••• •••• ••••)", "Kartennummer (4242 •••• •••• ••••)")}
-                    className={`${styles.input} col-span-2`}
-                  />
-                  <input
-                    type="text"
-                    placeholder={tr("MM / AA", "MM / YY", "MM / JJ")}
-                    className={styles.input}
-                  />
-                  <input
-                    type="text"
-                    placeholder="CVC"
-                    className={styles.input}
-                  />
+              ) : (
+                <div role="status" className="p-4 rounded-xl bg-[#FFF8EB] border border-[#C8AB8A] text-sm text-[#0F261E] leading-relaxed">
+                  <p>{getCartFallbackMessage(lang)}</p>
+                  <a href="mailto:contact@bloombybotanik.com" className="inline-block mt-1.5 font-bold underline text-[#0F261E]">
+                    contact@bloombybotanik.com
+                  </a>
                 </div>
-              </div>
+              )}
 
               <div className="text-xs text-slate-500 flex items-center gap-2">
                 <Lock className="w-3.5 h-3.5 text-emerald-600" />
                 <span>
                   {tr(
-                    "Chiffrement AES-256. Vos données bancaires ne transitent jamais sur nos serveurs.",
-                    "AES-256 bank-level encryption. Your card details are never stored on our servers.",
-                    "AES-256-Verschlüsselung. Ihre Zahlungsdaten werden niemals auf unseren Servern gespeichert."
+                    "Chiffrement AES-256. Paiement hébergé sur Stripe.",
+                    "AES-256 bank-level encryption. Hosted checkout via Stripe.",
+                    "AES-256-Verschlüsselung. Gehostete Zahlung über Stripe."
                   )}
                 </span>
               </div>
@@ -446,43 +360,12 @@ export const CheckoutOptimized: React.FC<CheckoutOptimizedProps> = ({
               ))}
             </div>
 
-            {/* Promo code box */}
-            <div className={styles.promoBox}>
-              <input
-                type="text"
-                placeholder={tr("Code promo (ex: BIENVENUE5)", "Promo code (e.g. BIENVENUE5)", "Gutscheincode (z. B. BIENVENUE5)")}
-                value={promoCode}
-                onChange={(e) => setPromoCode(e.target.value)}
-                className={styles.promoInput}
-              />
-              <button
-                type="button"
-                onClick={() => applyPromo(promoCode)}
-                className={styles.promoBtn}
-              >
-                {tr("Appliquer", "Apply", "Einlösen")}
-              </button>
-            </div>
-
-            {discountMessage && (
-              <div className="mb-4 text-xs font-semibold text-emerald-700 bg-emerald-50 p-2.5 rounded-lg border border-emerald-200">
-                {discountMessage}
-              </div>
-            )}
-
             {/* Financial calculation */}
             <div className="space-y-2 text-sm text-slate-600 pt-2 border-t border-slate-100">
               <div className="flex justify-between">
                 <span>{tr("Sous-total articles", "Items subtotal", "Zwischensumme")}</span>
                 <span className="font-semibold text-slate-800">{rawSubtotal} €</span>
               </div>
-
-              {discountPercent > 0 && (
-                <div className="flex justify-between text-emerald-600 font-bold">
-                  <span>{tr(`Remise privilège (-${discountPercent}%)`, `Discount (-${discountPercent}%)`, `Rabatt (-${discountPercent}%)`)}</span>
-                  <span>- {discountAmount.toFixed(2)} €</span>
-                </div>
-              )}
 
               <div className="flex justify-between">
                 <span>{tr("Frais de livraison", "Shipping", "Versandkosten")}</span>
@@ -520,6 +403,9 @@ export const CheckoutOptimized: React.FC<CheckoutOptimizedProps> = ({
             </button>
 
             <div className="mt-6 pt-6 border-t border-slate-100 flex flex-col items-center gap-3">
+              <p className="text-[11px] font-semibold text-[#0F261E]/80 text-center">
+                {getPaymentTrustBadgeText(lang)}
+              </p>
               <PaymentBadges />
               <div className="text-[11px] text-slate-400 text-center space-y-1">
                 <p>✓ {tr("Expédition garantie sous 24/48h", "Guaranteed dispatch within 24/48h", "Garantierter Versand in 24/48 Std.")}</p>
@@ -531,81 +417,6 @@ export const CheckoutOptimized: React.FC<CheckoutOptimizedProps> = ({
         </div>
 
       </div>
-
-      {/* Exit-Intent & Abandoned Cart Recovery Modal */}
-      {showExitModal && (
-        <div className={styles.recoveryModalBackdrop}>
-          <div className={styles.recoveryModalCard}>
-            <button
-              type="button"
-              onClick={() => setShowExitModal(false)}
-              className="absolute top-4 right-4 text-white/70 hover:text-white"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            <div className="w-12 h-12 rounded-full bg-[#C8AB8A] text-[#0F261E] flex items-center justify-center mx-auto mb-4 shadow-lg shadow-black/20">
-              <Tag className="w-6 h-6" />
-            </div>
-
-            <h3 className="text-xl sm:text-2xl font-black mb-2">
-              {tr("Attendez ! Ne partez pas les mains vides", "Wait! Exclusive Offer", "Warten Sie! Exklusives Angebot")}
-            </h3>
-
-            <p className="text-sm text-white/80 mb-6 leading-relaxed">
-              {tr(
-                "Vos plantes méritent le meilleur. Profitez de 5% de réduction immédiate sur votre BloomLab® avec le code privilège :",
-                "Save 5% immediately on your BloomLab® with your private code:",
-                "Sichern Sie sich sofort 5 % Rabatt auf Ihr BloomLab® mit diesem Gutscheincode:"
-              )}
-            </p>
-
-            <div className="p-3 bg-white/10 rounded-xl border border-[#C8AB8A] mb-6 flex items-center justify-center gap-3">
-              <span className="text-lg font-black tracking-widest text-[#FBBF24]">BIENVENUE5</span>
-              <button
-                type="button"
-                onClick={() => applyPromo('BIENVENUE5')}
-                className="px-3 py-1 bg-[#3E4A3D] hover:bg-[#2D372C] text-white text-xs font-bold rounded-lg cursor-pointer"
-              >
-                {tr("Appliquer immédiatement", "Apply now", "Sofort einlösen")}
-              </button>
-            </div>
-
-            {!recoverySent ? (
-              <form onSubmit={handleSendRecoveryEmail} className="space-y-3">
-                <p className="text-xs text-white/70">
-                  {tr(
-                    "Ou recevez votre panier réservé et votre réduction par email :",
-                    "Or receive your reserved cart and code via email:",
-                    "Oder erhalten Sie Ihren Warenkorb & Rabattcode per E-Mail:"
-                  )}
-                </p>
-                <div className="flex gap-2">
-                  <input
-                    type="email"
-                    value={recoveryEmail}
-                    onChange={(e) => setRecoveryEmail(e.target.value)}
-                    placeholder={tr("votre.email@exemple.com", "your.email@example.com", "ihre.email@beispiel.de")}
-                    className="flex-1 px-3 py-2 rounded-lg bg-black/40 border border-white/20 text-white text-xs"
-                    required
-                  />
-                  <button
-                    type="submit"
-                    className="px-4 py-2 bg-[#3E4A3D] hover:bg-[#2D372C] text-white font-bold text-xs rounded-lg whitespace-nowrap cursor-pointer"
-                  >
-                    {tr("Sauvegarder", "Save cart", "Speichern")}
-                  </button>
-                </div>
-              </form>
-            ) : (
-              <div className="p-3 bg-emerald-900/60 border border-emerald-500 rounded-xl text-xs text-emerald-200 flex items-center justify-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                <span>{tr("Votre panier et votre code ont été envoyés !", "Cart and code saved!", "Warenkorb & Code gesichert!")}</span>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
     </div>
   );
 };

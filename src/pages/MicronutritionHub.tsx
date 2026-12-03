@@ -97,12 +97,12 @@ export default function MicronutritionHub({ onNavigate, lang = 'fr' }: Micronutr
   };
 
   return (
-    <article className="min-h-screen bg-[#FAF7F2] text-[#3E4A3D] pb-24">
+    <article className="min-h-screen bg-[#FAF7F2] text-[#0F261E] pb-24">
       <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
       <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
 
       {/* HEADER HERO */}
-      <header className="relative bg-[#3E4A3D] text-white pt-16 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-white/10">
+      <header className="relative bg-[#0F261E] text-white pt-16 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-white/10">
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#C8AB8A_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none" />
         
         <div className="max-w-5xl mx-auto relative z-10 space-y-6">
@@ -149,7 +149,7 @@ export default function MicronutritionHub({ onNavigate, lang = 'fr' }: Micronutr
         <section id="avant-de-commencer" className="bg-white rounded-3xl p-6 sm:p-10 border border-[#E7DFD3] space-y-6 shadow-xs">
           <div className="space-y-2">
             <span className="text-xs font-black uppercase tracking-widest text-[#C8AB8A]">Fondations</span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
               Avant toute supplémentation
             </h2>
           </div>
@@ -160,7 +160,7 @@ export default function MicronutritionHub({ onNavigate, lang = 'fr' }: Micronutr
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
             <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] space-y-2">
-              <div className="font-bold text-sm text-[#3E4A3D] flex items-center gap-2">
+              <div className="font-bold text-sm text-[#0F261E] flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span>1. Faire le point global</span>
               </div>
@@ -170,7 +170,7 @@ export default function MicronutritionHub({ onNavigate, lang = 'fr' }: Micronutr
             </div>
 
             <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] space-y-2">
-              <div className="font-bold text-sm text-[#3E4A3D] flex items-center gap-2">
+              <div className="font-bold text-sm text-[#0F261E] flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span>2. Prendre en compte le terrain individuel</span>
               </div>
@@ -180,7 +180,7 @@ export default function MicronutritionHub({ onNavigate, lang = 'fr' }: Micronutr
             </div>
 
             <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] space-y-2">
-              <div className="font-bold text-sm text-[#3E4A3D] flex items-center gap-2">
+              <div className="font-bold text-sm text-[#0F261E] flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span>3. Distinguer apport de référence et dose active</span>
               </div>
@@ -190,7 +190,7 @@ export default function MicronutritionHub({ onNavigate, lang = 'fr' }: Micronutr
             </div>
 
             <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] space-y-2">
-              <div className="font-bold text-sm text-[#3E4A3D] flex items-center gap-2">
+              <div className="font-bold text-sm text-[#0F261E] flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span>4. Vigilance sur les cumuls</span>
               </div>
@@ -227,7 +227,7 @@ export default function MicronutritionHub({ onNavigate, lang = 'fr' }: Micronutr
               <span className="text-xs font-bold uppercase tracking-widest text-[#C8AB8A]">Guide Pratique d'Achat</span>
               <ArrowRight className="w-4 h-4 text-[#C8AB8A] group-hover:translate-x-1 transition-transform" />
             </div>
-            <h3 className="text-xl font-bold text-[#3E4A3D]">
+            <h3 className="text-xl font-bold text-[#0F261E]">
               Comment lire l'étiquette d'un complément ?
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -243,7 +243,7 @@ export default function MicronutritionHub({ onNavigate, lang = 'fr' }: Micronutr
               <span className="text-xs font-bold uppercase tracking-widest text-amber-800">Sécurité & Pharmacologie</span>
               <ArrowRight className="w-4 h-4 text-amber-700 group-hover:translate-x-1 transition-transform" />
             </div>
-            <h3 className="text-xl font-bold text-[#3E4A3D]">
+            <h3 className="text-xl font-bold text-[#0F261E]">
               Précautions, Interactions & Situations à Risque
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -256,7 +256,7 @@ export default function MicronutritionHub({ onNavigate, lang = 'fr' }: Micronutr
         <section id="fondamentaux" className="space-y-6">
           <div className="space-y-2">
             <span className="text-xs font-black uppercase tracking-widest text-[#C8AB8A]">Fiches Détaillées</span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
               Les fondamentaux à connaître : 9 fiches nutriments
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 max-w-2xl font-light">
@@ -275,7 +275,7 @@ export default function MicronutritionHub({ onNavigate, lang = 'fr' }: Micronutr
         <section id="choisir" className="bg-white rounded-3xl p-6 sm:p-10 border border-[#E7DFD3] space-y-8 shadow-xs">
           <div className="space-y-2">
             <span className="text-xs font-black uppercase tracking-widest text-[#C8AB8A]">Méthodologie</span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
               Comment évaluer un complément : la checklist en 7 points
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 font-light">
@@ -286,7 +286,7 @@ export default function MicronutritionHub({ onNavigate, lang = 'fr' }: Micronutr
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {EVALUATION_CHECKLIST.map((item, i) => (
               <div key={i} className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] space-y-1.5">
-                <h4 className="font-bold text-sm text-[#3E4A3D]">{item.title}</h4>
+                <h4 className="font-bold text-sm text-[#0F261E]">{item.title}</h4>
                 <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
               </div>
             ))}
@@ -297,7 +297,7 @@ export default function MicronutritionHub({ onNavigate, lang = 'fr' }: Micronutr
         <section id="interactions" className="space-y-6">
           <div className="space-y-2">
             <span className="text-xs font-black uppercase tracking-widest text-[#C8AB8A]">Sécurité Active</span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
               Interactions médicamenteuses et erreurs fréquentes
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 font-light max-w-2xl">
@@ -308,7 +308,7 @@ export default function MicronutritionHub({ onNavigate, lang = 'fr' }: Micronutr
           <div className="space-y-4">
             {FREQUENT_INTERACTIONS_DATA.map((item, i) => (
               <div key={i} className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 space-y-2">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#3E4A3D]">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#0F261E]">
                   <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
                   <span>{item.category}</span>
                 </div>
@@ -327,7 +327,7 @@ export default function MicronutritionHub({ onNavigate, lang = 'fr' }: Micronutr
         <section className="bg-white rounded-3xl p-6 sm:p-10 border border-[#E7DFD3] space-y-6 shadow-xs">
           <div className="space-y-2">
             <span className="text-xs font-black uppercase tracking-widest text-[#C8AB8A]">Foire Aux Questions</span>
-            <h2 className="text-2xl font-black text-[#3E4A3D]">
+            <h2 className="text-2xl font-black text-[#0F261E]">
               Questions fréquentes sur la micronutrition
             </h2>
           </div>
@@ -335,7 +335,7 @@ export default function MicronutritionHub({ onNavigate, lang = 'fr' }: Micronutr
           <div className="space-y-4 divide-y divide-slate-100">
             {faqData.map((item, idx) => (
               <div key={idx} className="pt-4 first:pt-0 space-y-2">
-                <h4 className="font-bold text-sm sm:text-base text-[#3E4A3D]">
+                <h4 className="font-bold text-sm sm:text-base text-[#0F261E]">
                   {item.question}
                 </h4>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-light">
@@ -351,7 +351,7 @@ export default function MicronutritionHub({ onNavigate, lang = 'fr' }: Micronutr
 
         {/* SECTION 7 : MAILLAGE INTERNE & ORIENTATION */}
         <section className="bg-[#FAF7F2] p-8 rounded-3xl border border-[#E7DFD3] space-y-6">
-          <h3 className="text-lg font-bold text-[#3E4A3D]">
+          <h3 className="text-lg font-bold text-[#0F261E]">
             Pour continuer votre lecture éducative sur Bloom :
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-xs font-semibold">

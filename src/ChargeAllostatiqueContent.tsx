@@ -636,14 +636,14 @@ export const ChargeAllostatiqueContent: React.FC<ChargeAllostatiqueContentProps>
           <div className="flex flex-wrap items-center gap-3">
             <button
               onClick={() => onNavigate('4-architectures')}
-              className="text-xs font-bold text-[#3E4A3D] hover:text-[#E8772E] transition-colors"
+              className="text-xs font-bold text-[#0F261E] hover:text-[#E8772E] transition-colors"
             >
               &larr; Les 4 Architectures
             </button>
             <span className="text-slate-300">|</span>
             <button
               onClick={() => onNavigate('9-axes')}
-              className="text-xs font-bold text-[#3E4A3D] hover:text-[#E8772E] transition-colors"
+              className="text-xs font-bold text-[#0F261E] hover:text-[#E8772E] transition-colors"
             >
               Les 9 Axes historiques &rarr;
             </button>
@@ -655,7 +655,7 @@ export const ChargeAllostatiqueContent: React.FC<ChargeAllostatiqueContentProps>
       {/* Footer Académie */}
       <footer className="border-t border-[#0F261E]/10 py-12 text-center text-xs text-[#4A5D4A] mt-20 max-w-2xl mx-auto space-y-3 px-4">
         <div className="text-base text-[#0F261E] font-bold">Bloom by BotaniK</div>
-        <p className="text-xs text-[#2D372C] leading-relaxed font-medium">
+        <p className="text-xs text-[#16382C] leading-relaxed font-medium">
           {lang === 'fr'
             ? 'Transmission pédagogique du vivant • Phytothérapie de haute précision'
             : lang === 'de'

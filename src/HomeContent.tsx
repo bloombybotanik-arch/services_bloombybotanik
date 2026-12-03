@@ -13,6 +13,12 @@ import img9 from './assets/images/home_lab_vibe_cleaned_1786616854146.jpg';
 import { translations, Language } from './translations';
 import { OptimizedImage } from './components/OptimizedImage';
 import AmazonSocialProof from './components/AmazonSocialProof';
+import {
+  CHRISTMAS_OFFER,
+  formatChristmasTemplate,
+  getBloomLabSoloPrice,
+  isChristmasOfferActive,
+} from './config/christmasOffer';
 
 interface HomeContentProps {
   onNavigate: (view: any, id?: string) => void;
@@ -190,7 +196,7 @@ export default function HomeContent({ onNavigate, lang }: HomeContentProps) {
               </div>
               <button 
                 onClick={() => onNavigate('guide')}
-                className="px-8 py-4 bg-white text-botanik-green rounded-2xl font-bold hover:bg-[#2D372C] hover:text-white transition-all shadow-xl shadow-black/10 flex items-center gap-2 cursor-pointer"
+                className="px-8 py-4 bg-white text-botanik-green rounded-2xl font-bold hover:bg-[#16382C] hover:text-white transition-all shadow-xl shadow-black/10 flex items-center gap-2 cursor-pointer"
               >
                 {h.solution.cta} <ArrowRight className="w-4 h-4" />
               </button>
@@ -282,7 +288,7 @@ export default function HomeContent({ onNavigate, lang }: HomeContentProps) {
                   const viewMap: any = { culinaire: 'culinaire', cosmetique: 'cosmetiques', phytotherapie: 'phytotherapie-reset' };
                   onNavigate(viewMap[universe.id]);
                 }}
-                className="w-full py-4 bg-[#0F261E] hover:bg-[#3E4A3D] text-white rounded-2xl font-bold transition-all flex items-center justify-center gap-2 group cursor-pointer shadow-md"
+                className="w-full py-4 bg-[#0F261E] hover:bg-[#0F261E] text-white rounded-2xl font-bold transition-all flex items-center justify-center gap-2 group cursor-pointer shadow-md"
               >
                 {universe.cta} <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
@@ -343,19 +349,37 @@ export default function HomeContent({ onNavigate, lang }: HomeContentProps) {
             <div className="flex justify-between items-start mb-8">
               <div>
                 <h3 className="text-2xl font-bold text-botanik-green mb-2">{h.offers.solo.title}</h3>
-                <span className="inline-block px-3 py-1 bg-botanik-green/5 text-botanik-green text-[10px] font-black uppercase tracking-widest rounded-full">{h.offers.solo.tag}</span>
+                <span className="inline-block px-3 py-1 bg-botanik-green/5 text-botanik-green text-[10px] font-black uppercase tracking-widest rounded-full">
+                  {isChristmasOfferActive() ? t.christmasOffer.badge : h.offers.solo.tag}
+                </span>
               </div>
-              <div className="text-3xl font-black text-botanik-green">{h.offers.solo.price}</div>
+              <div className="text-right">
+                {isChristmasOfferActive() && (
+                  <div className="text-sm line-through text-botanik-green/45 font-bold">{CHRISTMAS_OFFER.regularPrice} €</div>
+                )}
+                <div className="text-3xl font-black text-botanik-green">{getBloomLabSoloPrice()} €</div>
+              </div>
             </div>
-            <p className="text-botanik-green/60 mb-8 flex-grow">
+            <p className="text-botanik-green/60 mb-4 flex-grow">
               {h.offers.solo.desc}
             </p>
+            {isChristmasOfferActive() && (
+              <div className="text-xs text-botanik-green/75 space-y-0.5 mb-6">
+                <p>{formatChristmasTemplate(t.christmasOffer.lowestPrice30d, lang)} · {formatChristmasTemplate(t.christmasOffer.installment3x, lang)}</p>
+                <p className="font-semibold text-botanik-green">{t.christmasOffer.validity}</p>
+              </div>
+            )}
             <button 
               onClick={() => onNavigate('product-detail', 'bloomlab')}
-              className="w-full py-4 bg-[#0F261E] hover:bg-[#3E4A3D] text-white rounded-2xl font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md"
+              className="w-full py-4 bg-[#0F261E] hover:bg-[#0F261E] text-white rounded-2xl font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md"
             >
-              <ShoppingBag className="w-5 h-5" /> {h.offers.solo.cta}
+              <ShoppingBag className="w-5 h-5" /> {isChristmasOfferActive() ? formatChristmasTemplate(t.christmasOffer.orderCta, lang) : h.offers.solo.cta}
             </button>
+            {isChristmasOfferActive() && (
+              <p className="text-xs text-botanik-green/75 text-center mt-2">
+                {t.christmasOffer.deliveryBeforeChristmas}
+              </p>
+            )}
           </div>
           
           {/* Offer 2: Signature */}

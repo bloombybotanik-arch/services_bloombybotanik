@@ -133,7 +133,7 @@ export default function LibraryLanding({ onNavigate, lang }: { onNavigate: (view
                   fetchPriority="high"
                   className="w-full h-full flex-1 object-cover opacity-100 group-hover:scale-105 transition-transform duration-700" 
                 />
-                <div className="absolute bottom-4 left-4 right-4 bg-[#3E4A3D]/85 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-white/20 shadow-lg flex items-center justify-between">
+                <div className="absolute bottom-4 left-4 right-4 bg-[#0F261E]/85 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-white/20 shadow-lg flex items-center justify-between">
                   <div className="text-xs font-bold text-white tracking-wide">
                     {lang === 'fr' ? "BloomLab® • Infusion de Romarin" : lang === 'de' ? "BloomLab® • Rosmarin-Aufguss" : "BloomLab® • Rosemary Infusion"}
                   </div>
@@ -178,7 +178,7 @@ export default function LibraryLanding({ onNavigate, lang }: { onNavigate: (view
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 bg-[#A8B8A0]/30 group-hover:bg-[#3E4A3D] text-[#0F261E] group-hover:text-white border border-[#A8B8A0]/40 group-hover:border-[#3E4A3D] rounded-2xl flex items-center justify-center group-hover:scale-105 transition-all duration-300 shadow-sm">
+                    <div className="w-12 h-12 bg-[#A8B8A0]/30 group-hover:bg-[#0F261E] text-[#0F261E] group-hover:text-white border border-[#A8B8A0]/40 group-hover:border-[#0F261E] rounded-2xl flex items-center justify-center group-hover:scale-105 transition-all duration-300 shadow-sm">
                       <Icon className="w-5 h-5 transition-colors duration-300" />
                     </div>
                     <span className="text-[11px] font-black uppercase tracking-widest text-[#A8B8A0] bg-[#A8B8A0]/10 px-3 py-1 rounded-full border border-[#A8B8A0]/15">
@@ -280,7 +280,7 @@ export default function LibraryLanding({ onNavigate, lang }: { onNavigate: (view
       </section>
 
       {/* Content description */}
-      <section className="py-24 bg-[#3E4A3D] text-white border-t border-white/5">
+      <section className="py-24 bg-[#0F261E] text-white border-t border-white/5">
         <div className="container mx-auto px-6">
           <div className="text-center mb-20">
             <span className="inline-block px-4 py-1.5 rounded-full bg-[#A8B8A0] border border-[#D8CBB7]/40 text-[#C8AB8A] text-[10px] font-black uppercase tracking-[0.3em] mb-4">

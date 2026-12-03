@@ -25,7 +25,7 @@ export function PremiumModal({ isOpen, onClose, onUpgrade }: PremiumModalProps) 
             <Star className="w-8 h-8 text-botanik-orange" />
           </div>
           
-          <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D] mb-3">
+          <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E] mb-3">
             Débloquez l'Intégralité du Totum Botanique
           </h2>
           <p className="text-slate-600 mb-8 leading-relaxed text-sm sm:text-base">
@@ -77,7 +77,7 @@ export function PremiumModal({ isOpen, onClose, onUpgrade }: PremiumModalProps) 
               onUpgrade();
               onClose();
             }}
-            className="w-full py-4 bg-[#3E4A3D] hover:bg-[#2D372C] active:bg-[#1B231B] text-white rounded-xl font-bold transition-colors shadow-lg cursor-pointer"
+            className="w-full py-4 bg-[#0F261E] hover:bg-[#16382C] active:bg-[#1B231B] text-white rounded-xl font-bold transition-colors shadow-lg cursor-pointer"
           >
             Essayer 7 jours gratuitement
           </button>

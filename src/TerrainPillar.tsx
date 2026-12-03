@@ -359,10 +359,10 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
   };
 
   return (
-    <article className="min-h-screen bg-[#FAF7F2] text-[#3E4A3D] selection:bg-[#c9a84c]/20 font-sans pb-24">
+    <article className="min-h-screen bg-[#FAF7F2] text-[#0F261E] selection:bg-[#c9a84c]/20 font-sans pb-24">
       
       {/* 1. TOP 7-TERRAINS BANDEAU (FOND VERT DU MENU + BOUTONS INVERSÉS AU SURVOL) */}
-      <div className="bg-[#3E4A3D] border-b border-white/10 sticky top-0 z-30 shadow-md">
+      <div className="bg-[#0F261E] border-b border-white/10 sticky top-0 z-30 shadow-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4 overflow-x-auto no-scrollbar">
           <button
             onClick={() => onNavigate('academie')}
@@ -380,8 +380,8 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
                   onClick={() => scrollToTerrain(terrain.id)}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
                     isSelected
-                      ? 'bg-[#3E4A3D] text-white border-2 border-white shadow-md font-black'
-                      : 'bg-white text-[#3E4A3D] hover:bg-[#3E4A3D] hover:text-white border border-white hover:border-white'
+                      ? 'bg-[#0F261E] text-white border-2 border-white shadow-md font-black'
+                      : 'bg-white text-[#0F261E] hover:bg-[#0F261E] hover:text-white border border-white hover:border-white'
                   }`}
                 >
                   <span>{terrain.code}</span>
@@ -437,7 +437,7 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
             <span>COMPRENDRE LE CORPS</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-[#3E4A3D] tracking-tight leading-[1.1]">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-[#0F261E] tracking-tight leading-[1.1]">
             Les 7 Terrains
           </h1>
 
@@ -451,7 +451,7 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
               <Sparkles className="w-4 h-4 text-[#C8AB8A]" />
               <span>Porte d’entrée de l’Académie</span>
             </div>
-            <p className="text-sm sm:text-base text-[#3E4A3D] font-medium leading-relaxed">
+            <p className="text-sm sm:text-base text-[#0F261E] font-medium leading-relaxed">
               Les 7 Terrains Bloom sont 7 portes d’entrée pour apprendre. Vous n’avez pas besoin de tout maîtriser. Choisissez le sujet qui vous parle le plus aujourd’hui.
             </p>
           </div>
@@ -470,7 +470,7 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="p-3 bg-[#FAF7F2] border-t border-[#D8CBB7]/40 flex items-center justify-between text-xs text-[#3E4A3D]/80">
+              <div className="p-3 bg-[#FAF7F2] border-t border-[#D8CBB7]/40 flex items-center justify-between text-xs text-[#0F261E]/80">
                 <span className="font-semibold">{lang === 'fr' ? "BloomLab® — Extraction de précision" : lang === 'de' ? "BloomLab® — Präzisionsextraktion" : "BloomLab® — Precision extraction"}</span>
                 <span className="text-[10px] text-[#C8AB8A] font-bold uppercase">Totum Végétal</span>
               </div>
@@ -488,7 +488,7 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="p-3 bg-[#FAF7F2] border-t border-[#D8CBB7]/40 flex items-center justify-between text-xs text-[#3E4A3D]/80">
+              <div className="p-3 bg-[#FAF7F2] border-t border-[#D8CBB7]/40 flex items-center justify-between text-xs text-[#0F261E]/80">
                 <span className="font-semibold">{lang === 'fr' ? "Exemple de préparations et extraits maison" : lang === 'de' ? "Beispiel für Hauszubereitungen" : "Example of home botanical preparations"}</span>
                 <span className="text-[10px] text-[#A8B8A0] font-bold uppercase">Herboristerie</span>
               </div>
@@ -504,7 +504,7 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
                 className="p-2.5 rounded-xl bg-white border border-[#E7DFD3] hover:border-[#A8B8A0] hover:shadow-xs transition-all text-center space-y-1 cursor-pointer group"
               >
                 <span className="text-[10px] font-mono font-bold text-[#C8AB8A] block">{t.code}</span>
-                <span className="text-xs font-bold text-[#3E4A3D] group-hover:text-[#A8B8A0] line-clamp-1 block">
+                <span className="text-xs font-bold text-[#0F261E] group-hover:text-[#A8B8A0] line-clamp-1 block">
                   {t.title.split('&')[0].trim()}
                 </span>
               </button>
@@ -540,7 +540,7 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
             <div className="text-[10px] font-mono text-[#C8AB8A] uppercase tracking-widest font-bold">
               Vision Systémique
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
               Comprendre le corps comme un ensemble
             </h2>
             <div className="space-y-4 text-base sm:text-lg text-slate-700 leading-relaxed font-light">
@@ -548,9 +548,9 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
                 Le corps n’est pas une somme d’organes qui fonctionneraient séparément. La digestion influence l’énergie. Le sommeil modifie la manière dont nous gérons le stress. Le stress peut transformer l’appétit, le transit, la récupération et notre rapport à l’effort.
               </p>
               <p>
-                Chez Bloom, nous appelons <strong className="text-[#3E4A3D] font-semibold">terrains</strong> les grands ensembles qui permettent de lire ces interactions.
+                Chez Bloom, nous appelons <strong className="text-[#0F261E] font-semibold">terrains</strong> les grands ensembles qui permettent de lire ces interactions.
               </p>
-              <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#D8CBB7]/60 text-sm text-[#3E4A3D] space-y-2">
+              <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#D8CBB7]/60 text-sm text-[#0F261E] space-y-2">
                 <p className="font-semibold text-[#A8B8A0]">
                   Ce ne sont pas des diagnostics. Ce ne sont pas des maladies. Ce ne sont pas non plus des cases dans lesquelles enfermer une personne.
                 </p>
@@ -571,7 +571,7 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
             <div className="text-[10px] font-mono text-[#C8AB8A] uppercase tracking-widest font-bold">
               Origines &amp; Biologie Moderne
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
               Pourquoi parler de terrains ?
             </h2>
           </div>
@@ -584,7 +584,7 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
               La biologie contemporaine décrit elle aussi un organisme fait d’interactions : système digestif, système nerveux, immunité, métabolisme, rythmes circadiens, tissus et environnement communiquent en permanence.
             </p>
             <p>
-              Le modèle Bloom ne remplace ni une consultation ni un diagnostic médical. Il propose une manière d’organiser cette complexité en <strong className="text-[#3E4A3D] font-semibold">sept repères accessibles</strong> :
+              Le modèle Bloom ne remplace ni une consultation ni un diagnostic médical. Il propose une manière d’organiser cette complexité en <strong className="text-[#0F261E] font-semibold">sept repères accessibles</strong> :
             </p>
           </div>
 
@@ -601,7 +601,7 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
                     0{item.number}
                   </span>
                   <div>
-                    <h3 className="font-bold text-sm text-[#3E4A3D] group-hover:text-[#A8B8A0] transition-colors">
+                    <h3 className="font-bold text-sm text-[#0F261E] group-hover:text-[#A8B8A0] transition-colors">
                       {item.title}
                     </h3>
                     <span className="text-[11px] text-slate-500 line-clamp-1">{item.subtitle}</span>
@@ -636,7 +636,7 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
             <div className="text-[10px] font-mono text-[#C8AB8A] uppercase tracking-widest font-bold">
               Grille d’Observation
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
               Les 7 Terrains Bloom en Détail
             </h2>
             <p className="text-slate-600 text-sm">
@@ -668,7 +668,7 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
                           </span>
                           <span className="text-[10px] font-medium text-slate-400">• {terrain.internalReference}</span>
                         </div>
-                        <h3 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+                        <h3 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
                           {terrain.title}
                         </h3>
                         <p className="text-sm font-medium text-[#A8B8A0]">{terrain.subtitle}</p>
@@ -727,7 +727,7 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
                         <button
                           key={pIdx}
                           onClick={() => onNavigate('herbarium')}
-                          className="px-2.5 py-1 rounded-lg bg-white border border-[#D8CBB7] hover:border-[#A8B8A0] text-xs font-medium text-[#3E4A3D] hover:text-[#A8B8A0] transition-colors cursor-pointer"
+                          className="px-2.5 py-1 rounded-lg bg-white border border-[#D8CBB7] hover:border-[#A8B8A0] text-xs font-medium text-[#0F261E] hover:text-[#A8B8A0] transition-colors cursor-pointer"
                         >
                           {plantName}
                         </button>
@@ -756,7 +756,7 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
               <div className="text-[10px] font-mono text-[#C8AB8A] uppercase tracking-widest font-bold">
                 Interconnexions Vivantes
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
                 Les terrains ne fonctionnent pas séparément
               </h2>
             </div>
@@ -770,7 +770,7 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
             </p>
 
             {/* Objectif pédagogique en 5 points */}
-            <div className="p-6 rounded-2xl bg-[#3E4A3D] text-white space-y-4">
+            <div className="p-6 rounded-2xl bg-[#0F261E] text-white space-y-4">
               <h3 className="text-xs font-mono font-bold uppercase tracking-widest text-[#C8AB8A]">
                 L’objectif pédagogique Bloom
               </h3>
@@ -790,7 +790,7 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
                 Deux thématiques transversales majeures
               </h4>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Dans les grilles de santé naturelle, certaines notions comme l’inflammation et le sommeil sont souvent recherchées de manière isolée. Chez Bloom, nous les traitons comme des <strong className="text-[#3E4A3D]">axes transversaux</strong> qui traversent plusieurs terrains :
+                Dans les grilles de santé naturelle, certaines notions comme l’inflammation et le sommeil sont souvent recherchées de manière isolée. Chez Bloom, nous les traitons comme des <strong className="text-[#0F261E]">axes transversaux</strong> qui traversent plusieurs terrains :
               </p>
               <div className="grid sm:grid-cols-2 gap-3 pt-1 text-xs text-slate-700">
                 <div className="p-3 rounded-xl bg-white border border-[#E7DFD3]">
@@ -813,7 +813,7 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
               <div className="text-[10px] font-mono text-[#C8AB8A] uppercase tracking-widest font-bold">
                 Parcours d'Apprentissage
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
                 Comment utiliser cette grille
               </h2>
               <p className="text-slate-600 text-sm sm:text-base">
@@ -828,7 +828,7 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
                 </p>
                 <button
                   onClick={() => scrollToTerrain('digestion_microbiome')}
-                  className="px-3.5 py-1.5 rounded-lg bg-[#3E4A3D] hover:bg-[#2D372C] text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
+                  className="px-3.5 py-1.5 rounded-lg bg-[#0F261E] hover:bg-[#16382C] text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
                 >
                   Commencez par Digestion &amp; microbiome
                 </button>
@@ -840,7 +840,7 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
                 </p>
                 <button
                   onClick={() => scrollToTerrain('liver_metabolic_balance')}
-                  className="px-3.5 py-1.5 rounded-lg bg-[#3E4A3D] hover:bg-[#2D372C] text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
+                  className="px-3.5 py-1.5 rounded-lg bg-[#0F261E] hover:bg-[#16382C] text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
                 >
                   Explorez Foie &amp; équilibre métabolique
                 </button>
@@ -852,7 +852,7 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
                 </p>
                 <button
                   onClick={() => scrollToTerrain('immune_regulation')}
-                  className="px-3.5 py-1.5 rounded-lg bg-[#3E4A3D] hover:bg-[#2D372C] text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
+                  className="px-3.5 py-1.5 rounded-lg bg-[#0F261E] hover:bg-[#16382C] text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
                 >
                   Consultez Défenses &amp; régulation immunitaire
                 </button>
@@ -864,7 +864,7 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
                 </p>
                 <button
                   onClick={() => scrollToTerrain('stress_adaptation')}
-                  className="px-3.5 py-1.5 rounded-lg bg-[#3E4A3D] hover:bg-[#2D372C] text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
+                  className="px-3.5 py-1.5 rounded-lg bg-[#0F261E] hover:bg-[#16382C] text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
                 >
                   Découvrez Stress &amp; adaptation
                 </button>
@@ -876,7 +876,7 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
                 </p>
                 <button
                   onClick={() => scrollToTerrain('energy_recovery')}
-                  className="px-3.5 py-1.5 rounded-lg bg-[#3E4A3D] hover:bg-[#2D372C] text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
+                  className="px-3.5 py-1.5 rounded-lg bg-[#0F261E] hover:bg-[#16382C] text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
                 >
                   Explorez Énergie &amp; récupération
                 </button>
@@ -888,7 +888,7 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
                 </p>
                 <button
                   onClick={() => scrollToTerrain('elimination_circulation')}
-                  className="px-3.5 py-1.5 rounded-lg bg-[#3E4A3D] hover:bg-[#2D372C] text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
+                  className="px-3.5 py-1.5 rounded-lg bg-[#0F261E] hover:bg-[#16382C] text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
                 >
                   Commencez par Élimination &amp; circulation
                 </button>
@@ -900,7 +900,7 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
                 </p>
                 <button
                   onClick={() => scrollToTerrain('serenity_sleep_recovery')}
-                  className="px-3.5 py-1.5 rounded-lg bg-[#3E4A3D] hover:bg-[#2D372C] text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
+                  className="px-3.5 py-1.5 rounded-lg bg-[#0F261E] hover:bg-[#16382C] text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
                 >
                   Consultez Sérénité, sommeil &amp; récupération nerveuse
                 </button>
@@ -935,7 +935,7 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
             <div className="text-[10px] font-mono text-[#C8AB8A] uppercase tracking-widest font-bold">
               Modules Recommandés
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
               Poursuivre dans l’Académie
             </h2>
             <p className="text-slate-600 text-sm">
@@ -952,7 +952,7 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
               <span className="text-[10px] uppercase font-bold tracking-widest text-[#C8AB8A] bg-amber-50 px-2 py-0.5 rounded">
                 Fondement
               </span>
-              <h4 className="font-bold text-sm text-[#3E4A3D] group-hover:text-[#A8B8A0] transition-colors">
+              <h4 className="font-bold text-sm text-[#0F261E] group-hover:text-[#A8B8A0] transition-colors">
                 Les 4 Architectures
               </h4>
               <p className="text-xs text-slate-500 line-clamp-2">
@@ -971,7 +971,7 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
               <span className="text-[10px] uppercase font-bold tracking-widest text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">
                 Méthode
               </span>
-              <h4 className="font-bold text-sm text-[#3E4A3D] group-hover:text-[#A8B8A0] transition-colors">
+              <h4 className="font-bold text-sm text-[#0F261E] group-hover:text-[#A8B8A0] transition-colors">
                 Le Reset Homéostasique
               </h4>
               <p className="text-xs text-slate-500 line-clamp-2">
@@ -990,7 +990,7 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
               <span className="text-[10px] uppercase font-bold tracking-widest text-blue-800 bg-blue-50 px-2 py-0.5 rounded">
                 Extraction
               </span>
-              <h4 className="font-bold text-sm text-[#3E4A3D] group-hover:text-[#A8B8A0] transition-colors">
+              <h4 className="font-bold text-sm text-[#0F261E] group-hover:text-[#A8B8A0] transition-colors">
                 L’Infusion de Précision
               </h4>
               <p className="text-xs text-slate-500 line-clamp-2">
@@ -1009,7 +1009,7 @@ export default function TerrainPillar({ terrainId, lang, onNavigate }: TerrainPi
               <span className="text-[10px] uppercase font-bold tracking-widest text-teal-800 bg-teal-50 px-2 py-0.5 rounded">
                 Matière
               </span>
-              <h4 className="font-bold text-sm text-[#3E4A3D] group-hover:text-[#A8B8A0] transition-colors">
+              <h4 className="font-bold text-sm text-[#0F261E] group-hover:text-[#A8B8A0] transition-colors">
                 L’Herbier de Précision
               </h4>
               <p className="text-xs text-slate-500 line-clamp-2">

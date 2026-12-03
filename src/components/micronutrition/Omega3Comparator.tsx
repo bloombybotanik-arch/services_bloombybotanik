@@ -75,7 +75,7 @@ export function Omega3Comparator() {
             <Calculator className="w-3.5 h-3.5 text-[#C8AB8A]" />
             <span>Outil d'Aide à la Décision</span>
           </div>
-          <h3 className="text-xl sm:text-2xl font-black text-[#3E4A3D]">
+          <h3 className="text-xl sm:text-2xl font-black text-[#0F261E]">
             Comparateur de Valeur Réelle Oméga-3 (EPA + DHA)
           </h3>
           <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl">
@@ -88,7 +88,7 @@ export function Omega3Comparator() {
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs border-collapse">
           <thead>
-            <tr className="bg-[#FAF7F2] text-[#3E4A3D] border-b border-[#E7DFD3]">
+            <tr className="bg-[#FAF7F2] text-[#0F261E] border-b border-[#E7DFD3]">
               <th className="p-3 font-bold">Produit type</th>
               <th className="p-3 font-bold">Prix</th>
               <th className="p-3 font-bold">Portions</th>
@@ -105,7 +105,7 @@ export function Omega3Comparator() {
               const costPerG = totalActiveGrams > 0 ? (p.price / totalActiveGrams).toFixed(2) : '0';
               return (
                 <tr key={p.id} className="hover:bg-slate-50/60 transition-colors">
-                  <td className="p-3 font-semibold text-[#3E4A3D]">{p.name}</td>
+                  <td className="p-3 font-semibold text-[#0F261E]">{p.name}</td>
                   <td className="p-3 whitespace-nowrap">{p.price.toFixed(2)} €</td>
                   <td className="p-3">{p.servings}</td>
                   <td className="p-3 font-medium text-emerald-800">{p.epaPerServingMg} mg</td>
@@ -127,7 +127,7 @@ export function Omega3Comparator() {
 
       {/* Simulateur Produit Personnalisé */}
       <div className="bg-[#FAF7F2] p-5 sm:p-6 rounded-2xl border border-[#E7DFD3] space-y-4">
-        <h4 className="font-bold text-sm text-[#3E4A3D] flex items-center gap-2">
+        <h4 className="font-bold text-sm text-[#0F261E] flex items-center gap-2">
           <span>Tester avec l'étiquette de votre produit :</span>
         </h4>
 
@@ -139,7 +139,7 @@ export function Omega3Comparator() {
               min="1"
               value={customPrice}
               onChange={(e) => setCustomPrice(Math.max(0, parseFloat(e.target.value) || 0))}
-              className="w-full px-3 py-2 bg-white rounded-xl border border-[#E7DFD3] text-xs font-bold text-[#3E4A3D]"
+              className="w-full px-3 py-2 bg-white rounded-xl border border-[#E7DFD3] text-xs font-bold text-[#0F261E]"
             />
           </div>
           <div>
@@ -149,7 +149,7 @@ export function Omega3Comparator() {
               min="1"
               value={customServings}
               onChange={(e) => setCustomServings(Math.max(1, parseInt(e.target.value) || 1))}
-              className="w-full px-3 py-2 bg-white rounded-xl border border-[#E7DFD3] text-xs font-bold text-[#3E4A3D]"
+              className="w-full px-3 py-2 bg-white rounded-xl border border-[#E7DFD3] text-xs font-bold text-[#0F261E]"
             />
           </div>
           <div>
@@ -159,7 +159,7 @@ export function Omega3Comparator() {
               min="0"
               value={customEpa}
               onChange={(e) => setCustomEpa(Math.max(0, parseInt(e.target.value) || 0))}
-              className="w-full px-3 py-2 bg-white rounded-xl border border-[#E7DFD3] text-xs font-bold text-[#3E4A3D]"
+              className="w-full px-3 py-2 bg-white rounded-xl border border-[#E7DFD3] text-xs font-bold text-[#0F261E]"
             />
           </div>
           <div>
@@ -169,7 +169,7 @@ export function Omega3Comparator() {
               min="0"
               value={customDha}
               onChange={(e) => setCustomDha(Math.max(0, parseInt(e.target.value) || 0))}
-              className="w-full px-3 py-2 bg-white rounded-xl border border-[#E7DFD3] text-xs font-bold text-[#3E4A3D]"
+              className="w-full px-3 py-2 bg-white rounded-xl border border-[#E7DFD3] text-xs font-bold text-[#0F261E]"
             />
           </div>
         </div>
@@ -177,12 +177,12 @@ export function Omega3Comparator() {
         <div className="pt-3 border-t border-[#E7DFD3] flex flex-wrap items-center justify-between gap-4 text-xs">
           <div>
             <span className="text-slate-600 font-medium">Actifs par portion : </span>
-            <strong className="text-[#3E4A3D]">{customCalculations.totalActivePerServingMg} mg (EPA + DHA)</strong>
+            <strong className="text-[#0F261E]">{customCalculations.totalActivePerServingMg} mg (EPA + DHA)</strong>
             <span className="text-slate-400 ml-2">({customCalculations.totalActiveGrams.toFixed(1)} g par flacon)</span>
           </div>
           <div className="flex items-center gap-2">
             <span className="text-slate-600 font-medium">Coût de l'actif réel :</span>
-            <span className="px-3 py-1 rounded-lg bg-[#3E4A3D] text-white font-black text-sm">
+            <span className="px-3 py-1 rounded-lg bg-[#0F261E] text-white font-black text-sm">
               {customCalculations.costPerGramActive.toFixed(2)} € / gramme
             </span>
           </div>

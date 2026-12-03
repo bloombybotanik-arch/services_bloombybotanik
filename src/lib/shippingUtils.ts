@@ -55,9 +55,20 @@ export const getShippingPrice = (
     return 0; // Inclus dans l'abonnement 59€/mois
   }
 
-  const hasBloomLab = physicalItems.some(item => item.id === 'bloomlab');
+  const hasBloomLab = physicalItems.some(
+    (item) =>
+      item.id === 'bloomlab' ||
+      item.id === 'bloomlab-solo' ||
+      item.id === 'coffret-decouverte-bloomlab'
+  );
   const sachetCount = physicalItems
-    .filter(item => item.id !== 'bloomlab' && item.id !== 'bloom-complet')
+    .filter(
+      (item) =>
+        item.id !== 'bloomlab' &&
+        item.id !== 'bloomlab-solo' &&
+        item.id !== 'coffret-decouverte-bloomlab' &&
+        item.id !== 'bloom-complet'
+    )
     .reduce((sum, item) => sum + (item.quantity || 1), 0);
 
   if (hasBloomLab) {

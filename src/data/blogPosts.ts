@@ -24,8 +24,8 @@ export const blogPosts: BlogPost[] = [
     category: 'Science & Précision',
     author: 'L\'équipe Bloom',
     readTime: '8 min',
-    image: 'https://bloombybotanik.com/images/og/article-infuseur-vs-theiere-tisane-1200x630.jpg',
-    imageSquare: 'https://bloombybotanik.com/images/og/article-infuseur-vs-theiere-tisane-1080x1080.jpg',
+    image: '/images/articles/article-infusion-extraction.jpg',
+    imageSquare: '/images/articles/article-infusion-extraction.jpg',
     imageAlt: 'Infuseur botanique vs théière classique pour l extraction des principes actifs',
     tags: ['infuseur botanique', 'infusion végétale', 'totum végétal', 'phytothérapie'],
     metaTitle: {
@@ -74,15 +74,15 @@ export const blogPosts: BlogPost[] = [
 <h3>4. Bilan comparatif : rendement thérapeutique</h3>
 <p>Les analyses phytochimiques comparatives sont sans appel : là où une infusion en théière libère entre 5% et 12% des polyphénols totaux d'une plante médicinale, l'extraction assistée par infuseur végétal en libère plus de 90% dans un temps réduit de moitié. Le résultat n'est plus une simple eau aromatisée, mais une véritable <em>infusion végétale concentrée</em> capable de soutenir le terrain et de mobiliser la pharmacie intérieure de l'organisme.</p>
 
-<p>Pour explorer les détails techniques des solvants et des courbes de chauffe, consultez notre <a href="/infuseur-botanique">page dédiée à l'infuseur botanique</a> et notre <a href="/extraction-botanique">guide complet de l'extraction botanique</a>.</p>
+<p>Pour explorer les détails techniques des solvants et des courbes de chauffe, consultez notre <a href="/bloomlab/">page dédiée à l'infuseur botanique</a> et notre <a href="/extraction-botanique/">guide complet de l'extraction botanique</a>.</p>
       `,
       en: `
 <p>Every day, millions of people brew tea by pouring boiling water over plants. Yet, boiling water degrades a substantial share of volatile and heat-sensitive active compounds. Discover how a precision botanical infuser optimizes thermal stability, vortex kinetics, and closed-chamber retention to unleash the plant's true healing potential.</p>
-<p>Read our full guide on <a href="/infuseur-botanique">botanical infusers</a> and <a href="/extraction-botanique">botanical extraction methods</a>.</p>
+<p>Read our full guide on <a href="/bloomlab/">botanical infusers</a> and <a href="/extraction-botanique/">botanical extraction methods</a>.</p>
       `,
       de: `
 <p>Täglich gießen Millionen Menschen kochendes Wasser über Kräutertees. Kochendes Wasser baut jedoch einen großen Teil der empfindlichen Wirkstoffe ab. Entdecken Sie, wie ein Präzisions-Infuser mit geschlossener Kammer und kontrollierter Temperatur das volle Potenzial der Heilpflanzen freisetzt.</p>
-<p>Erfahren Sie mehr auf unserer Seite über den <a href="/infuseur-botanique">botanischen Infuser</a>.</p>
+<p>Erfahren Sie mehr auf unserer Seite über den <a href="/bloomlab/">botanischen Infuser</a>.</p>
       `
     }
   },
@@ -92,8 +92,8 @@ export const blogPosts: BlogPost[] = [
     category: 'Science du Totum',
     author: 'L\'équipe Bloom',
     readTime: '9 min',
-    image: 'https://bloombybotanik.com/images/og/article-extraction-froid-chaud-totum-1200x630.jpg',
-    imageSquare: 'https://bloombybotanik.com/images/og/article-extraction-froid-chaud-totum-1080x1080.jpg',
+    image: '/images/articles/article-infusion-extraction.jpg',
+    imageSquare: '/images/articles/article-infusion-extraction.jpg',
     imageAlt: 'Extraction à froid vs extraction à chaud du Totum végétal en chambre close',
     tags: ['totum végétal', 'extraction botanique', 'plantes médicinales', 'phytothérapie'],
     metaTitle: {
@@ -147,11 +147,11 @@ export const blogPosts: BlogPost[] = [
 </ol>
 <p>Cette approche séquentielle et contrôlée aide à obtenir des préparations botaniques maison constantes et fidèles au Totum de la plante (contenu à vocation éducative, sans promesse thérapeutique).</p>
 
-<p>Découvrez notre protocole complet dans notre <a href="/extraction-botanique">guide de l'extraction botanique</a> et notre dossier sur les <a href="/academie/reset-homeostasique">approches botaniques documentaires</a>.</p>
+<p>Découvrez notre protocole complet dans notre <a href="/extraction-botanique/">guide de l'extraction botanique</a> et notre dossier sur les <a href="/academie/reset-homeostasique/">approches botaniques documentaires</a>.</p>
       `,
       en: `
 <p>Should you extract plants cold or with gentle heat? While traditional cold maceration remains an established herbalism technique, excessive boiling degrades delicate aromatic molecules. Controlled domestic thermo-kinetics (45°C to 60°C under gentle closed-chamber stirring) offers repeatable home preparations preserving the plant Totum (educational content, not medical claims).</p>
-<p>Explore our research on the <a href="/extraction-botanique">botanical extraction pillar</a>.</p>
+<p>Explore our research on the <a href="/extraction-botanique/">botanical extraction pillar</a>.</p>
       `,
       de: `
 <p>Kalt- oder Heißextraktion? Die moderne Biochemie belegt, dass kochendes Wasser wertvolle Wirkstoffe zerstört, während reine Kälte feste Fasern nicht aufschließen kann. Die ideale Lösung ist eine kontrollierte Thermokinetik bei 45°C bis 60°C.</p>
@@ -164,8 +164,8 @@ export const blogPosts: BlogPost[] = [
     category: 'Savoir Ancestral & Science',
     author: 'L\'équipe Bloom',
     readTime: '10 min',
-    image: 'https://bloombybotanik.com/images/og/article-remedes-grand-mere-science-1200x630.jpg',
-    imageSquare: 'https://bloombybotanik.com/images/og/article-remedes-grand-mere-science-1080x1080.jpg',
+    image: '/images/articles/article-herboristerie-macerats.jpg',
+    imageSquare: '/images/articles/article-herboristerie-macerats.jpg',
     imageAlt: 'Remèdes de grand-mère et phytothérapie revisités par la science moderne',
     tags: ['remèdes de grand-mère', 'remède naturel', 'remède maison', 'recettes ancestrales', 'savoir ancestral', 'herboristerie maison'],
     metaTitle: {
@@ -210,11 +210,11 @@ export const blogPosts: BlogPost[] = [
 <h3>De la tradition à la précision : l'herboristerie maison moderne</h3>
 <p>Pour préparer ces <strong>recettes d'herboristerie traditionnelle</strong> avec régularité, l'amateur éclairé s'appuie sur la maîtrise des températures douces et du milieu fermé, directement au quotidien (contenu éducatif, sans allégation médicale).</p>
 
-<p>Découvrez nos fiches détaillées dans notre <a href="/herbier-botanique">herbier des plantes médicinales</a> et préparez vos propres macérats avec notre <a href="/extracteur-botanique">extracteur de plantes maison</a>.</p>
+<p>Découvrez nos fiches détaillées dans notre <a href="/academie/herbier/">herbier des plantes médicinales</a> et préparez vos propres macérats avec notre <a href="/bloomlab/">extracteur de plantes maison</a>.</p>
       `,
       en: `
 <p>Grandmother remedies and ancestral folk herbalism are finding strong validation in modern pharmacognosy. Meadowsweet, thyme, chamomile, rosemary, and mallow are 5 time-tested medicinal plants whose therapeutic active compounds require precise temperature extraction to work effectively.</p>
-<p>Explore our <a href="/herbier-botanique">botanical herbarium</a> to learn more about each medicinal species.</p>
+<p>Explore our <a href="/academie/herbier/">botanical herbarium</a> to learn more about each medicinal species.</p>
       `,
       de: `
 <p>Omas Hausmittel im Lichte moderner Wissenschaft: Mädesüß, Thymian, Kamille, Rosmarin und Malve bieten wissenschaftlich nachgewiesene therapeutische Vorteile, wenn sie mit kontrollierter Temperatur und geschlossener Kammer extrahiert werden.</p>
@@ -227,8 +227,8 @@ export const blogPosts: BlogPost[] = [
     category: 'Tutoriel & Pratique',
     author: 'L\'équipe Bloom',
     readTime: '11 min',
-    image: 'https://bloombybotanik.com/images/og/article-fabriquer-huiles-infusees-teintures-1200x630.jpg',
-    imageSquare: 'https://bloombybotanik.com/images/og/article-fabriquer-huiles-infusees-teintures-1080x1080.jpg',
+    image: '/images/articles/article-herboristerie-macerats.jpg',
+    imageSquare: '/images/articles/article-herboristerie-macerats.jpg',
     imageAlt: 'Guide de fabrication d huiles infusées et teintures végétales à la maison',
     tags: ['huiles infusées', 'teinture mère', 'herboristerie maison', 'macération huileuse', 'appareil extraction plante', 'extracteur de plantes maison'],
     metaTitle: {
@@ -283,11 +283,11 @@ export const blogPosts: BlogPost[] = [
   <li><strong>Flaconnage ambré :</strong> Conservez vos extraits dans des flacons ambrés propres à l'abri de la lumière et de la chaleur (les préparations maison sans analyse ne garantissent pas une durée fixe chiffrée), à l'abri de la lumière et de la chaleur.</li>
 </ul>
 
-<p>Retrouvez toutes les recettes pas à pas dans notre section <a href="/cosmetique-botanique">cosmétique botanique</a> et notre dossier sur les <a href="/huile-infusee">huiles infusées de précision</a>.</p>
+<p>Retrouvez toutes les recettes pas à pas dans notre section <a href="/cosmetiques-naturels-diy/">cosmétique botanique</a> et notre dossier sur les <a href="/huile-infusee/">huiles infusées de précision</a>.</p>
       `,
       en: `
 <p>Mastering home herbalism requires understanding solvent polarity, alcohol strengths, and thermal thresholds. Learn how to craft infused oils, glycerin macerates, and mother tinctures (using Oil or waterless ≥75% ABV Tincture modes in BloomLab® under strict ventilation, flame-free, and continuous attendance rules, or sealed glass jars for water-diluted tinctures).</p>
-<p>Discover our dedicated <a href="/cosmetique-botanique">botanical cosmetics</a> recipes.</p>
+<p>Discover our dedicated <a href="/cosmetiques-naturels-diy/">botanical cosmetics</a> recipes.</p>
       `,
       de: `
 <p>Hausgemachte Ölauszüge und Tinkturen: Verstehen Sie Lösungsmittelpolarität, Alkoholstärken und Temperaturschwellen. Erfahren Sie, wie Sie Ölauszüge, Glycerinmazerate (Oil) und Urtinkturen mit wasserfreiem Alkohol ≥ 75 % im Tincture-Modus unter strengen Sicherheits- und Aufsichtsregeln oder im verschlossenen Glas außerhalb des Geräts zubereiten.</p>
@@ -300,8 +300,8 @@ export const blogPosts: BlogPost[] = [
     category: 'Système Nerveux & Énergie',
     author: 'ALMA & L\'équipe Bloom',
     readTime: '12 min',
-    image: 'https://bloombybotanik.com/images/og/article-plantes-adaptogenes-systeme-nerveux-1200x630.jpg',
-    imageSquare: 'https://bloombybotanik.com/images/og/article-plantes-adaptogenes-systeme-nerveux-1080x1080.jpg',
+    image: '/images/articles/article-adaptogenes-equilibre.jpg',
+    imageSquare: '/images/articles/article-adaptogenes-equilibre.jpg',
     imageAlt: 'Guide complet des plantes adaptogènes pour rééquilibrer le système nerveux',
     tags: ['plantes adaptogènes', 'plantes médicinales', 'phytothérapie', 'totum végétal', 'reset homéostasique'],
     metaTitle: {
@@ -352,14 +352,14 @@ export const blogPosts: BlogPost[] = [
 <p>Les extraits standardisés du commerce se concentrent souvent sur une seule molécule isolée. Or, dans les racines d'Ashwagandha ou de Rhodiola, ce sont les polysaccharides et les composés phénoliques mineurs qui tamponnent la puissance des principes forts et assurent leur assimilation digestive.</p>
 <p>Grâce à l'<strong>extraction botanique séquentielle</strong> à 55°C en milieu clos, on préserve l'équilibre naturel de la racine, offrant une efficacité décuplée sans agitation ni accoutumance.</p>
 
-<p>Découvrez comment intégrer les adaptogènes dans votre routine sur notre page <a href="/phytotherapie-reset">Reset Homéostasique</a> et réalisez votre propre bilan personnalisé avec l'assistante <a href="/alma">ALMA</a>.</p>
+<p>Découvrez comment intégrer les adaptogènes dans votre routine sur notre page <a href="/academie/reset-homeostasique/">Reset Homéostasique</a> et réalisez votre propre bilan personnalisé avec l'assistante <a href="/chat/">ALMA</a>.</p>
       `,
       en: `
 <p>Chronic stress and modern lifestyle often lock the nervous system into fight-or-flight mode. Adaptogenic plants (Ashwagandha, Rhodiola, Eleuthero, Tulsi) modulate the hypothalamic-pituitary-adrenal (HPA) axis, restoring cellular homeostasis without jitters or crashes.</p>
-<p>Discover our <a href="/phytotherapie-reset">homeostatic reset protocols</a> and consult with <a href="/alma">ALMA</a>.</p>
+<p>Discover our <a href="/academie/reset-homeostasique/">homeostatic reset protocols</a> and consult with <a href="/chat/">ALMA</a>.</p>
       `,
       de: `
-<p>Adaptogene Heilpflanzen (Ashwagandha, Rhodiola, Eleutherococcus) regulieren die HPA-Achse und bringen das Nervensystem wieder ins Gleichgewicht. Entdecken Sie unser <a href="/phytotherapie-reset">Reset-Protokoll</a>.</p>
+<p>Adaptogene Heilpflanzen (Ashwagandha, Rhodiola, Eleutherococcus) regulieren die HPA-Achse und bringen das Nervensystem wieder ins Gleichgewicht. Entdecken Sie unser <a href="/academie/reset-homeostasique/">Reset-Protokoll</a>.</p>
       `
     }
   },
@@ -369,8 +369,8 @@ export const blogPosts: BlogPost[] = [
     category: 'Stress & Anxiété',
     author: 'Collège Scientifique Bloom',
     readTime: '9 min',
-    image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1200&q=80',
-    imageSquare: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80',
+    image: '/images/articles/article-adaptogenes-equilibre.jpg',
+    imageSquare: '/images/articles/article-adaptogenes-equilibre.jpg',
     imageAlt: 'Plantes adaptogènes pour soulager le stress chronique naturellement',
     tags: ['plantes adaptogènes stress', 'cortisol', 'ashwagandha', 'rhodiola', 'système nerveux'],
     metaTitle: {
@@ -408,9 +408,9 @@ export const blogPosts: BlogPost[] = [
 </ul>
 
 <h3>3. Comment extraire les principes adaptogènes à domicile</h3>
-<p>Les withanolides et les rosavines sont des molécules complexes, sensibles aux excès thermiques. Pour extraire le Totum sans dégradation, l'utilisation d'une <a href="/guide-complet-extraction-botanique-maison">extraction botanique à 55°C sous vortex doux</a> permet de préserver l'ensemble des cofacteurs régulateurs.</p>
+<p>Les withanolides et les rosavines sont des molécules complexes, sensibles aux excès thermiques. Pour extraire le Totum sans dégradation, l'utilisation d'une <a href="/extraction-botanique/">extraction botanique à 55°C sous vortex doux</a> permet de préserver l'ensemble des cofacteurs régulateurs.</p>
 
-<p>Pour en savoir plus, consultez notre <a href="/remedes-naturels-maison-guide">guide complet des remèdes naturels maison</a> et découvrez le kit de plantes <a href="/boutique/kit-starter">Starter Renaissance Bloom</a>.</p>
+<p>Pour en savoir plus, consultez notre <a href="/remedes-naturels/">guide complet des remèdes naturels maison</a> et découvrez le kit de plantes <a href="/boutique/kit-starter/">Starter Renaissance Bloom</a>.</p>
       `,
       en: `<p>Chronic stress leads to allostatic overload. Adaptogens modulate the HPA axis and normalize cortisol levels naturally.</p>`,
       de: `<p>Chronischer Stress überlastet das Nervensystem. Adaptogene modulieren die HPA-Achse und normalisieren das Cortisol.</p>`
@@ -422,8 +422,8 @@ export const blogPosts: BlogPost[] = [
     category: 'Stress & Anxiété',
     author: 'Collège Scientifique Bloom',
     readTime: '7 min',
-    image: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1200&q=80',
-    imageSquare: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=80',
+    image: '/images/articles/article-rhodiola-energie.jpg',
+    imageSquare: '/images/articles/article-rhodiola-energie.jpg',
     imageAlt: 'Rhodiola Rosea plante adaptogène anti-fatigue chronique',
     tags: ['rhodiola fatigue', 'énergie cellulaire', 'salidroside', 'concentration'],
     metaTitle: {
@@ -466,8 +466,8 @@ export const blogPosts: BlogPost[] = [
     category: 'Stress & Anxiété',
     author: 'Collège Scientifique Bloom',
     readTime: '8 min',
-    image: 'https://images.unsplash.com/photo-1512290900672-1f4864c39121?auto=format&fit=crop&w=1200&q=80',
-    imageSquare: 'https://images.unsplash.com/photo-1512290900672-1f4864c39121?auto=format&fit=crop&w=800&q=80',
+    image: '/images/articles/article-adaptogenes-equilibre.jpg',
+    imageSquare: '/images/articles/article-adaptogenes-equilibre.jpg',
     imageAlt: 'Ashwagandha Withania somnifera en phytothérapie ayurvédique et extraction du totum',
     tags: ['ashwagandha', 'adaptogènes', 'withanolides', 'herboristerie'],
     metaTitle: {
@@ -498,7 +498,7 @@ export const blogPosts: BlogPost[] = [
 <p>La racine séchée associe des fractions hydrosolubles et des composés plus peu polaires étudiés dans la littérature phytochimique internationale.</p>
 
 <h3>2. Extraction respectueuse du Totum</h3>
-<p>Dans notre guide sur <a href="/totum-vegetal">le Totum végétal expliqué</a>, nous présentons les repères de température douce (sans ébullition prolongée) pour préparer des extraits aqueux ou glycérinés fidèles à la racine entière.</p>
+<p>Dans notre guide sur <a href="/totum-vegetal/">le Totum végétal expliqué</a>, nous présentons les repères de température douce (sans ébullition prolongée) pour préparer des extraits aqueux ou glycérinés fidèles à la racine entière.</p>
       `,
       en: `<p>Educational monograph on Ashwagandha (Withania somnifera) traditional botanical use and controlled temperature extraction.</p>`,
       de: `<p>Dokumentarischer Überblick zu Ashwagandha (Withania somnifera) und kontrollierter Temperaturextraktion.</p>`
@@ -510,8 +510,8 @@ export const blogPosts: BlogPost[] = [
     category: 'Rituels du Soir',
     author: 'Collège Scientifique Bloom',
     readTime: '8 min',
-    image: 'https://images.unsplash.com/photo-1511295742362-92c96b124e52?auto=format&fit=crop&w=1200&q=80',
-    imageSquare: 'https://images.unsplash.com/photo-1511295742362-92c96b124e52?auto=format&fit=crop&w=800&q=80',
+    image: '/images/articles/article-rituels-soir.jpg',
+    imageSquare: '/images/articles/article-rituels-soir.jpg',
     imageAlt: '5 plantes traditionnelles d herboristerie du soir (valériane, passiflore, mélisse)',
     tags: ['plantes du soir', 'herboristerie', 'valériane', 'passiflore', 'mélisse'],
     metaTitle: {
@@ -544,7 +544,7 @@ export const blogPosts: BlogPost[] = [
   <li><strong>L'Eschscholtzia (Pavot de Californie) :</strong> Plante fleurie décrite dans les monographies traditionnelles d'herboristerie.</li>
   <li><strong>La Camomille Matricaire :</strong> Capitules riches en apigénine, préparés à chaleur modérée sans ébullition.</li>
 </ol>
-<p>Découvrez notre assemblage botanique dans l'<a href="/boutique/kit-nuit">Infusion Douceur du Soir Bloom</a> (mélange alimentaire traditionnel de plantes sèches).</p>
+<p>Découvrez notre assemblage botanique dans l'<a href="/boutique/kit-nuit/">Infusion Douceur du Soir Bloom</a> (mélange alimentaire traditionnel de plantes sèches).</p>
       `,
       en: `<p>Educational overview of 5 traditional evening botanicals and their gentle brewing temperatures.</p>`,
       de: `<p>Dokumentarischer Überblick zu 5 traditionellen Abendpflanzen und ihren Aufgusstemperaturen.</p>`
@@ -556,8 +556,8 @@ export const blogPosts: BlogPost[] = [
     category: 'Rituels du Soir',
     author: 'Collège Scientifique Bloom',
     readTime: '6 min',
-    image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1200&q=80',
-    imageSquare: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80',
+    image: '/images/articles/article-rituels-soir.jpg',
+    imageSquare: '/images/articles/article-rituels-soir.jpg',
     imageAlt: 'Mélisse et valériane en herboristerie traditionnelle du soir',
     tags: ['mélisse valériane', 'herboristerie', 'infusion du soir', 'phytothérapie'],
     metaTitle: {
@@ -583,7 +583,7 @@ export const blogPosts: BlogPost[] = [
     content: {
       fr: `
 <p>L'association de la <strong>Mélisse</strong> et de la <strong>Valériane</strong> figure parmi les mélanges les plus anciens des herboristeries européennes. La valériane apporte ses acides valéréniques terreux tandis que la mélisse tempère son profil aromatique par ses notes citronnées et son acide rosmarinique (contenu documentaire, sans allégation thérapeutique).</p>
-<p>Apprenez à calibrer la température de cette infusion dans notre <a href="/extraction-botanique">guide d'extraction à domicile</a>.</p>
+<p>Apprenez à calibrer la température de cette infusion dans notre <a href="/extraction-botanique/">guide d'extraction à domicile</a>.</p>
       `,
       en: `<p>Lemon balm and valerian represent a classic European botanical pairing suited to moderate infusion temperatures.</p>`,
       de: `<p>Melisse und Baldrian bilden ein klassisches europäisches Kräuterpaar für schonende Aufgusstemperaturen.</p>`
@@ -595,8 +595,8 @@ export const blogPosts: BlogPost[] = [
     category: 'Phytochimie',
     author: 'Rédaction Bloom',
     readTime: '9 min',
-    image: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=1200&q=80',
-    imageSquare: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80',
+    image: '/images/articles/article-curcuma-phytochimie.jpg',
+    imageSquare: '/images/articles/article-curcuma-phytochimie.jpg',
     imageAlt: 'Curcuma, boswellia et gingembre en herboristerie traditionnelle',
     tags: ['curcuma', 'reine des prés', 'boswellia', 'gingembre', 'phytochimie'],
     metaTitle: {
@@ -626,7 +626,7 @@ export const blogPosts: BlogPost[] = [
 <h3>1. Curcuma, Gingembre et Boswellia : des polarités différentes</h3>
 <p>Les curcuminoïdes du curcuma, les gingérols du gingembre et les acides boswelliques de la résine de boswellia sont majoritairement lipophiles ou hydroalcooliques selon le degré utilisé : une simple tisane à l'eau chaude n'en solubilise qu'une fraction limitée.</p>
 
-<p>Découvrez notre <a href="/phytotherapie-moderne-scientifique">dossier sur la phytothérapie moderne</a> et nos minéraux volcaniques avec le <a href="/boutique/duo-argiles">Duo Argiles Bloom</a>.</p>
+<p>Découvrez notre <a href="/phytotherapie-moderne-scientifique/">dossier sur la phytothérapie moderne</a> et nos minéraux volcaniques avec le <a href="/boutique/duo-argiles/">Duo Argiles Bloom</a>.</p>
       `,
       en: `<p>Exploratory phytochemistry studies the lipophilic and hydroalcoholic solubility of turmeric, ginger, and boswellia compounds. Educational content only, non-medical.</p>`,
       de: `<p>Die Phytochemie beschreibt die lipophile und hydroalkoholische Löslichkeit der Inhaltsstoffe von Kurkuma, Ingwer und Boswellia. Nur zu Bildungszwecken.</p>`
@@ -638,8 +638,8 @@ export const blogPosts: BlogPost[] = [
     category: 'Phytochimie',
     author: 'Rédaction Bloom',
     readTime: '7 min',
-    image: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=1200&q=80',
-    imageSquare: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80',
+    image: '/images/articles/article-curcuma-phytochimie.jpg',
+    imageSquare: '/images/articles/article-curcuma-phytochimie.jpg',
     imageAlt: 'Curcuma et poivre noir en extraction lipidique',
     tags: ['curcuma', 'pipérine', 'poivre noir', 'solubilité lipidique', 'totum'],
     metaTitle: {
@@ -669,7 +669,7 @@ export const blogPosts: BlogPost[] = [
   <li><strong>Association Culinaire au Poivre Noir :</strong> La pipérine interagit avec certaines voies enzymatiques ; par prudence, demander un avis médical en cas de traitement médicamenteux ou de sensibilité gastrique.</li>
   <li><strong>Un Solvant Lipidique Alimentaire :</strong> Les curcuminoïdes étant lipophiles, une macération dans une huile vierge culinaire assure une meilleure dispersion physique que l'eau seule.</li>
 </ul>
-<p>Pour maîtriser ces paramètres, consultez notre <a href="/guide-complet-extraction-botanique-maison">guide complet de l'extraction botanique à domicile</a>.</p>
+<p>Pour maîtriser ces paramètres, consultez notre <a href="/extraction-botanique/">guide complet de l'extraction botanique à domicile</a>.</p>
       `,
       en: `<p>Curcuminoids are lipophilic compounds poorly soluble in water, traditionally prepared with dietary oils and black pepper. Caution with medications (medical advice recommended).</p>`,
       de: `<p>Curcuminoide sind lipophile Pflanzenstoffe und traditionell mit Speiseöl sowie schwarzem Pfeffer kombiniert. Bei Medikamenteneinnahme ärztlichen Rat einholen.</p>`

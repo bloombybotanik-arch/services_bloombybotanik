@@ -287,7 +287,7 @@ export const translations = {
         },
         signature: {
           title: "Pack Signature",
-          price: "289 €",
+          price: "269 €",
           tag: "Le plus populaire",
           desc: "Machine BloomLab® + Kit apothicaire + L'Herbier Complet + Duo Argiles + 3 mois Premium Académie",
           cta: "Commander le Pack"
@@ -1003,7 +1003,7 @@ export const translations = {
         data_title: "Données Personnelles :",
         data_desc: "Vos informations sont traitées conformément à notre Politique de Confidentialité et au RGPD.",
         support_title: "SAV & Support :",
-        support_desc: "Une question ? Contactez-nous à bloombybotanik@gmail.com."
+        support_desc: "Une question ? Contactez-nous à contact@bloombybotanik.com."
       }
     },
     checkout: {
@@ -1173,7 +1173,7 @@ export const translations = {
         sections: [
           {
             title: "1. Responsable de traitement",
-            text: "Les données personnelles collectées sur le site bloombybotanik.com sont traitées par : Bloom by BotaniK / Globsell. Email de contact : bloombybotanik@gmail.com"
+            text: "Les données personnelles collectées sur le site bloombybotanik.com sont traitées par : Bloom by BotaniK / Globsell. Email de contact : contact@bloombybotanik.com"
           },
           {
             title: "2. Données collectées",
@@ -1193,7 +1193,7 @@ export const translations = {
           },
           {
             title: "6. Droits des personnes",
-            text: "Conformément au RGPD, vous disposez des droits suivants :\n- Droit d’accès à vos données.\n- Droit de rectification de données inexactes ou incomplètes.\n- Droit d’effacement (dans les limites légales).\n- Droit d’opposition au traitement de vos données pour la prospection.\n- Droit à la limitation du traitement.\n- Droit à la portabilité de certaines données.\nPour exercer ces droits, vous pouvez contacter bloombybotanik@gmail.com ou écrire au siège social."
+            text: "Conformément au RGPD, vous disposez des droits suivants :\n- Droit d’accès à vos données.\n- Droit de rectification de données inexactes ou incomplètes.\n- Droit d’effacement (dans les limites légales).\n- Droit d’opposition au traitement de vos données pour la prospection.\n- Droit à la limitation du traitement.\n- Droit à la portabilité de certaines données.\nPour exercer ces droits, vous pouvez contacter contact@bloombybotanik.com ou écrire au siège social."
           },
           {
             title: "7. Cookies et traceurs",
@@ -1217,7 +1217,7 @@ export const translations = {
         },
         director: {
           title: "Directeur de publication",
-          text: "Direction de la publication : Équipe Bloom by BotaniK\nContact : bloombybotanik@gmail.com"
+          text: "Direction de la publication : Équipe Bloom by BotaniK\nContact : contact@bloombybotanik.com"
         },
         hosting: {
           title: "Hébergement",
@@ -1238,7 +1238,7 @@ export const translations = {
           },
           {
             title: "2. Exercice du droit de rétractation",
-            text: "Pour exercer son droit de rétractation, le client doit notifier à Bloom by BotaniK / Globsell sa décision de se rétracter avant l’expiration du délai de 14 jours par e-mail à bloombybotanik@gmail.com ou par courrier au siège social."
+            text: "Pour exercer son droit de rétractation, le client doit notifier à Bloom by BotaniK / Globsell sa décision de se rétracter avant l’expiration du délai de 14 jours par e-mail à contact@bloombybotanik.com ou par courrier au siège social."
           },
           {
             title: "3. Formulaire type de rétractation",
@@ -1677,6 +1677,15 @@ export const translations = {
       status_draft: "Brouillon",
       status_sent: "Envoyé",
       status_scheduled: "Planifié"
+    },
+    christmasOffer: {
+      banner: "🎄 Offre de Noël : BloomLab® Solo à {offerPrice} € au lieu de {regularPrice} €, jusqu'au 18 décembre",
+      badge: "Offre de Noël",
+      lowestPrice30d: "Prix le plus bas des 30 derniers jours : {regularPrice} €",
+      validity: "Offre valable du 3 au 18 décembre 2026 inclus",
+      installment3x: "3 × {installment} € sans frais",
+      orderCta: "Je commande ma BloomLab — {offerPrice} €",
+      deliveryBeforeChristmas: "Commandez avant le 19 décembre pour une livraison avant Noël (France métropolitaine)."
     }
   },
   en: {
@@ -1920,7 +1929,7 @@ export const translations = {
         },
         signature: {
           title: "Signature Pack",
-          price: "289 €",
+          price: "269 €",
           tag: "Most Popular",
           desc: "BloomLab® + Apothecary kit + Complete Herbarium + Clay Duo + 3 months Premium Academy",
           cta: "Order the Pack"
@@ -2632,7 +2641,7 @@ export const translations = {
         data_title: "Personal Data:",
         data_desc: "Your information is processed in accordance with our Privacy Policy and GDPR.",
         support_title: "After-Sales & Support:",
-        support_desc: "A question? Contact us at bloombybotanik@gmail.com."
+        support_desc: "A question? Contact us at contact@bloombybotanik.com."
       }
     },
     checkout: {
@@ -2754,7 +2763,7 @@ export const translations = {
           },
           {
             title: "4. Your Rights",
-            text: "You have a total right of access, rectification, and deletion of your data upon simple request to bloombybotanik@gmail.com."
+            text: "You have a total right of access, rectification, and deletion of your data upon simple request to contact@bloombybotanik.com."
           }
         ]
       },
@@ -2766,7 +2775,7 @@ export const translations = {
         },
         director: {
           title: "Publication Director",
-          text: "Publication direction: Bloom by BotaniK Team\nContact: bloombybotanik@gmail.com"
+          text: "Publication direction: Bloom by BotaniK Team\nContact: contact@bloombybotanik.com"
         },
         hosting: {
           title: "Hosting",
@@ -3192,6 +3201,15 @@ export const translations = {
       status_draft: "Draft",
       status_sent: "Sent",
       status_scheduled: "Scheduled"
+    },
+    christmasOffer: {
+      banner: "🎄 Christmas Offer: BloomLab® Solo at €{offerPrice} instead of €{regularPrice}, until December 18",
+      badge: "Christmas Offer",
+      lowestPrice30d: "Lowest price in the last 30 days: €{regularPrice}",
+      validity: "Offer valid from December 3 to 18, 2026",
+      installment3x: "3 × €{installment} fee-free",
+      orderCta: "Order BloomLab Solo — €{offerPrice}",
+      deliveryBeforeChristmas: "Order by December 19 for delivery before Christmas (mainland France)."
     }
   },
   de: {
@@ -3435,7 +3453,7 @@ export const translations = {
         },
         signature: {
           title: "Signatur-Paket",
-          price: "289 €",
+          price: "269 €",
           tag: "Am beliebtesten",
           desc: "BloomLab® + Apotheker-Set + Vollständiges Herbarium + Tonerde-Duo + 3 Monate Premium",
           cta: "Paket bestellen"
@@ -4147,7 +4165,7 @@ export const translations = {
         data_title: "Persönliche Daten:",
         data_desc: "Ihre Informationen werden in Übereinstimmung mit unserer Datenschutzrichtlinie und der DSGVO verarbeitet.",
         support_title: "Kundendienst & Support:",
-        support_desc: "Eine Frage? Kontaktieren Sie uns unter bloombybotanik@gmail.com."
+        support_desc: "Eine Frage? Kontaktieren Sie uns unter contact@bloombybotanik.com."
       }
     },
     checkout: {
@@ -4269,7 +4287,7 @@ export const translations = {
           },
           {
             title: "4. Ihre Rechte",
-            text: "Sie haben ein uneingeschränktes Recht auf Auskunft, Berichtigung und Löschung Ihrer Daten auf einfache Anfrage an bloombybotanik@gmail.com."
+            text: "Sie haben ein uneingeschränktes Recht auf Auskunft, Berichtigung und Löschung Ihrer Daten auf einfache Anfrage an contact@bloombybotanik.com."
           }
         ]
       },
@@ -4281,7 +4299,7 @@ export const translations = {
         },
         director: {
           title: "Verantwortlich für die Veröffentlichung",
-          text: "Verantwortlich für die Veröffentlichung: Team Bloom by BotaniK\nKontakt: bloombybotanik@gmail.com"
+          text: "Verantwortlich für die Veröffentlichung: Team Bloom by BotaniK\nKontakt: contact@bloombybotanik.com"
         },
         hosting: {
           title: "Hosting",
@@ -4707,6 +4725,15 @@ export const translations = {
       status_draft: "Entwurf",
       status_sent: "Gesendet",
       status_scheduled: "Geplant"
+    },
+    christmasOffer: {
+      banner: "🎄 Weihnachtsangebot: BloomLab® Solo für {offerPrice} € statt {regularPrice} €, bis 18. Dezember",
+      badge: "Weihnachtsangebot",
+      lowestPrice30d: "Niedrigster Preis der letzten 30 Tage: {regularPrice} €",
+      validity: "Angebot gültig vom 3. bis 18. Dezember 2026",
+      installment3x: "3 × {installment} € zinsfrei",
+      orderCta: "BloomLab Solo bestellen — {offerPrice} €",
+      deliveryBeforeChristmas: "Bestellen Sie bis zum 19. Dezember für eine Lieferung vor Weihnachten (Frankreich, Festland)."
     }
   }
 };

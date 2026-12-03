@@ -14,6 +14,8 @@
       <g:image_link>https://bloombybotanik.com/products/bloomlab.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:price>229.00 EUR</g:price>
+      <g:sale_price>209.00 EUR</g:sale_price>
+      <g:sale_price_effective_date>2026-12-03T00:00+01:00/2026-12-18T23:59+01:00</g:sale_price_effective_date>
       <g:brand>Bloom by BotaniK</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
@@ -34,7 +36,7 @@
       <g:link>https://bloombybotanik.com/boutique/pack-signature/</g:link>
       <g:image_link>https://bloombybotanik.com/products/pack-signature.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>289.00 EUR</g:price>
+      <g:price>269.00 EUR</g:price>
       <g:brand>Bloom by BotaniK</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
@@ -179,6 +181,27 @@
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>Food, Beverages &amp; Tobacco &gt; Beverages &gt; Tea &amp; Infusions</g:google_product_category>
+      <g:shipping>
+        <g:country>FR</g:country>
+        <g:service>Livraison 48h France Métropolitaine</g:service>
+        <g:price>4.90 EUR</g:price>
+      </g:shipping>
+    </item>
+
+    <!-- 10. Chondrus — Mousse de Bretagne -->
+    <item>
+      <g:id>algue-sea-moss</g:id>
+      <g:title>Chondrus — Mousse de Bretagne, algue entière séchée 50 g — Bloom by BotaniK</g:title>
+      <g:description>Chondrus crispus entier, séché, 50 g (50 portions de 1 g). Lot analysé en laboratoire (métaux lourds, iode 224 µg/g, microbiologie).</g:description>
+      <g:link>https://bloombybotanik.com/boutique/chondrus/</g:link>
+      <g:image_link>https://bloombybotanik.com/images/Chondrus_rouge.webp</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>9.90 EUR</g:price>
+      <g:brand>Bloom by BotaniK</g:brand>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:mpn>CHONDRUS-50G</g:mpn>
+      <g:google_product_category>Food, Beverages &amp; Tobacco &gt; Food Items</g:google_product_category>
       <g:shipping>
         <g:country>FR</g:country>
         <g:service>Livraison 48h France Métropolitaine</g:service>

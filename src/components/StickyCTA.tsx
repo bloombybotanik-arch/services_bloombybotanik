@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ShoppingBag, ArrowRight, Zap, Sparkles } from 'lucide-react';
+import { getBloomLabSoloPrice } from '../config/christmasOffer';
+import { getBloomLabSoloLink, openStripePaymentLink } from '../config/paymentLinks';
 import styles from './StickyCTA.module.css';
 
 interface StickyCTAProps {
@@ -45,26 +47,20 @@ export const StickyCTA: React.FC<StickyCTAProps> = ({
 
   const handleClick = (e: React.MouseEvent) => {
     e.preventDefault();
-    if (onAction) {
-      onAction();
-      return;
-    }
-    const el = document.getElementById(targetSectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    openStripePaymentLink(getBloomLabSoloLink());
   };
 
   if (!isVisible || isInsideOffers) {
     return null;
   }
 
+  const soloPrice = getBloomLabSoloPrice();
   const text = {
     desktopTitle: "BloomLab® v2",
-    desktopPrice: isFR ? "Dès 229€ • En stock 24/48h" : isDE ? "Ab 229€ • Auf Lager 24/48h" : "From 229€ • In Stock 24/48h",
+    desktopPrice: isFR ? `Dès ${soloPrice}€ • En stock 24/48h` : isDE ? `Ab ${soloPrice}€ • Auf Lager 24/48h` : `From €${soloPrice} • In Stock 24/48h`,
     cta: isFR ? "Acheter" : isDE ? "Kaufen" : "Order Now",
     mobileTitle: "BloomLab®",
-    mobileStarting: isFR ? "Dès 229€" : isDE ? "Ab 229€" : "From 229€",
+    mobileStarting: isFR ? `Dès ${soloPrice}€` : isDE ? `Ab ${soloPrice}€` : `From €${soloPrice}`,
     stock: isFR ? "• Expédition 24/48h" : isDE ? "• Versand 24/48h" : "• 24/48h Shipping"
   };
 

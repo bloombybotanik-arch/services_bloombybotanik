@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
 import {
   Home,
   HeartHandshake,
@@ -129,16 +129,15 @@ export const NavigationMenuTree: React.FC<NavigationMenuTreeProps> = ({
 }) => {
   const pathname = typeof window !== 'undefined' ? window.location.pathname : '';
 
-  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() => {
-    const initial: Record<string, boolean> = {};
-    for (const section of NAVIGATION_SECTIONS) {
-      collectDefaultOpenGroups(section.items, currentView, pathname, initial);
-    }
-    return initial;
-  });
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
+  const hasMountedRef = useRef(false);
 
-  // Auto-open ancestor groups when the active route changes
+  // Auto-open ancestor groups only when navigating after initial mount
   useEffect(() => {
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
     const activeIds: string[] = [];
     for (const section of NAVIGATION_SECTIONS) {
       collectActiveGroupIds(section.items, currentView, pathname, activeIds);
@@ -192,12 +191,12 @@ export const NavigationMenuTree: React.FC<NavigationMenuTreeProps> = ({
     } ${extraPaddingLeft} rounded-xl font-semibold transition-all group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8772E] focus-visible:ring-offset-1 focus-visible:ring-offset-[#0F261E] ${
       active
         ? 'bg-white/15 text-white font-bold border border-white/25 shadow-xs'
-        : 'text-white/85 hover:text-white hover:bg-white/10 border border-transparent'
+        : 'text-white/90 hover:text-white hover:bg-white/10 border border-transparent'
     }`;
 
   const iconClass = (active: boolean) =>
     `${isSidebar ? 'w-3.5 h-3.5' : 'w-4 h-4'} shrink-0 transition-colors ${
-      active ? 'text-[#E8772E]' : 'text-white/60 group-hover:text-white'
+      active ? 'text-[#E8772E]' : 'text-white/70 group-hover:text-white'
     }`;
 
   const renderLeaf = (item: NavLeafItem, depth: number) => {
@@ -221,7 +220,7 @@ export const NavigationMenuTree: React.FC<NavigationMenuTreeProps> = ({
             <span
               aria-hidden="true"
               className={`font-mono text-[10.5px] shrink-0 ${
-                item.highlightGold ? 'text-[#F59E0B]' : 'text-[#8b949e]'
+                item.highlightGold ? 'text-[#F59E0B]' : 'text-white/50'
               }`}
             >
               {item.treePrefix}
@@ -234,7 +233,7 @@ export const NavigationMenuTree: React.FC<NavigationMenuTreeProps> = ({
               item.highlightGold
                 ? 'text-[#F59E0B] font-black'
                 : item.isSubtle
-                ? 'text-white/65 italic'
+                ? 'text-white/75 italic'
                 : depth >= 2
                 ? 'text-[11px]'
                 : ''
@@ -276,7 +275,7 @@ export const NavigationMenuTree: React.FC<NavigationMenuTreeProps> = ({
   };
 
   const renderGroup = (group: NavGroupItem, depth: number): React.ReactNode => {
-    const isOpen = Boolean(openGroups[group.id]);
+    const isOpen = group.isStatic ? true : Boolean(openGroups[group.id]);
     const panelId = `${variant}-submenu-${group.id}`;
     const label = getText(group.label, lang);
     const activeSelf = isNavItemActive(group, currentView, pathname);
@@ -289,6 +288,29 @@ export const NavigationMenuTree: React.FC<NavigationMenuTreeProps> = ({
         : lang === 'de'
         ? `${label} ${isOpen ? 'einklappen' : 'ausklappen'}`
         : `${isOpen ? 'Collapse' : 'Expand'} ${label}`;
+
+    // Static non-clickable category (e.g. Recettes inside Cuisine botanique)
+    if (group.isStatic) {
+      const indentPad = depth === 0 ? '' : depth === 1 ? 'pl-3' : 'pl-4';
+      return (
+        <div key={group.id} className="space-y-0.5 pt-1">
+          <div
+            className={`flex items-center gap-2 ${
+              isSidebar ? 'px-3 py-1.5 text-xs' : 'px-3 py-2 text-sm'
+            } ${indentPad} text-white/65 font-semibold select-none`}
+          >
+            {group.icon && renderIcon(group.icon, `${isSidebar ? 'w-3.5 h-3.5' : 'w-4 h-4'} shrink-0 text-white/55`)}
+            <span className="truncate uppercase tracking-wider text-[10px] font-bold">{label}</span>
+          </div>
+          <div
+            id={panelId}
+            className="space-y-0.5 ml-2 pl-2 border-l border-white/15"
+          >
+            {group.children.map((child) => renderNode(child, depth + 1))}
+          </div>
+        </div>
+      );
+    }
 
     // Special styling for top-level Académie card (distinct sibling link + toggle button)
     if (isAcademyRoot && group.href && group.view) {
@@ -363,8 +385,8 @@ export const NavigationMenuTree: React.FC<NavigationMenuTreeProps> = ({
                 activeSelf
                   ? 'bg-white/15 text-white font-bold border border-white/25 shadow-xs'
                   : activeWithin
-                  ? 'bg-white/5 text-white border border-white/10'
-                  : 'text-white/85 hover:text-white hover:bg-white/10 border border-transparent'
+                  ? 'bg-white/10 text-white border border-white/15'
+                  : 'text-white/90 hover:text-white hover:bg-white/10 border border-transparent'
               }`}
             >
               {group.icon && renderIcon(group.icon, iconClass(activeSelf || activeWithin))}
@@ -378,12 +400,12 @@ export const NavigationMenuTree: React.FC<NavigationMenuTreeProps> = ({
               aria-controls={panelId}
               aria-label={toggleActionLabel}
               title={toggleActionLabel}
-              className="p-1.5 rounded-lg text-white/70 hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8772E]"
+              className="p-1.5 rounded-lg text-white/75 hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8772E]"
             >
               {isOpen ? (
                 <ChevronDown className="w-3.5 h-3.5 text-[#E8772E]" aria-hidden="true" />
               ) : (
-                <ChevronRight className="w-3.5 h-3.5 text-white/60" aria-hidden="true" />
+                <ChevronRight className="w-3.5 h-3.5 text-white/70" aria-hidden="true" />
               )}
             </button>
           </div>
@@ -391,7 +413,7 @@ export const NavigationMenuTree: React.FC<NavigationMenuTreeProps> = ({
           {isOpen && (
             <div
               id={panelId}
-              className="space-y-0.5 ml-2 pl-2 border-l border-white/10 animate-in fade-in slide-in-from-top-1 duration-150"
+              className="space-y-0.5 ml-2 pl-2 border-l border-white/15 animate-in fade-in slide-in-from-top-1 duration-150"
             >
               {group.children.map((child) => renderNode(child, depth + 1))}
             </div>
@@ -419,7 +441,7 @@ export const NavigationMenuTree: React.FC<NavigationMenuTreeProps> = ({
         >
           <span className="flex items-center gap-2 min-w-0 overflow-hidden text-left">
             {isNineAxes && (
-              <span aria-hidden="true" className="text-[#8b949e] font-mono text-[10.5px] shrink-0">
+              <span aria-hidden="true" className="text-white/50 font-mono text-[10.5px] shrink-0">
                 ├──
               </span>
             )}
@@ -439,7 +461,7 @@ export const NavigationMenuTree: React.FC<NavigationMenuTreeProps> = ({
             ) : (
               <ChevronRight
                 aria-hidden="true"
-                className={`w-3.5 h-3.5 ${isBodySection ? 'text-[#E8772E]/80' : 'text-white/60'}`}
+                className={`w-3.5 h-3.5 ${isBodySection ? 'text-[#E8772E]/80' : 'text-white/70'}`}
               />
             )}
           </span>
@@ -452,7 +474,7 @@ export const NavigationMenuTree: React.FC<NavigationMenuTreeProps> = ({
               isNineAxes
                 ? 'pl-3 border-l-2 border-[#c9a84c]/30 ml-3'
                 : !isBodySection
-                ? 'ml-2 pl-2 border-l border-white/10'
+                ? 'ml-2 pl-2 border-l border-white/15'
                 : ''
             }`}
           >

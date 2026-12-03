@@ -36,17 +36,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bloombybotanik.com/infuseur-botanique/</loc>
-    <image:image>
-      <image:loc>https://bloombybotanik.com/images/og/infuseur-botanique-precision-bloomlab-1200x630.jpg</image:loc>
-      <image:title>Infuseur botanique de précision BloomLab®</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://bloombybotanik.com/img/produit/bloomlab-3quarts-1200x1200.jpg</image:loc>
-      <image:title>BloomLab® vue trois-quarts</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://bloombybotanik.com/boutique/</loc>
     <image:image>
       <image:loc>https://bloombybotanik.com/images/product_bloomlab.jpg</image:loc>
@@ -269,13 +258,6 @@
     <image:image>
       <image:loc>https://bloombybotanik.com/images/og/phytotherapie-reset-homeostasie-terrain-1200x630.jpg</image:loc>
       <image:title>Reset Homéostasique en 6 phases Bloom by BotaniK</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://bloombybotanik.com/academie/bibliotheque/</loc>
-    <image:image>
-      <image:loc>https://bloombybotanik.com/images/og/articles-savoirs-herboristerie-botanique-1200x630.jpg</image:loc>
-      <image:title>Bibliothèque des savoirs botaniques Bloom</image:title>
     </image:image>
   </url>
   <url>

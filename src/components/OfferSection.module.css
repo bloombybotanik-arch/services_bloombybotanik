@@ -39,7 +39,7 @@
 }
 
 .title {
-  color: #3E4A3D;
+  color: #0F261E;
   font-size: 2.25rem;
   font-weight: 900;
   line-height: 1.2;
@@ -91,7 +91,7 @@
 }
 
 .cardFeatured {
-  background: #3E4A3D;
+  background: #0F261E;
   color: #FFFFFF;
   border: 2px solid #C8AB8A;
   box-shadow: 0 25px 50px -12px rgba(62, 74, 61, 0.35);
@@ -150,7 +150,7 @@
 .offerTitle {
   font-size: 1.55rem;
   font-weight: 900;
-  color: #3E4A3D;
+  color: #0F261E;
   margin-bottom: 0.5rem;
 }
 
@@ -180,7 +180,7 @@
 .currentPrice {
   font-size: 2.75rem;
   font-weight: 950;
-  color: #3E4A3D;
+  color: #0F261E;
   line-height: 1;
 }
 
@@ -354,7 +354,7 @@
 }
 
 .orderButtonSecondary:hover {
-  background: #3E4A3D;
+  background: #0F261E;
   transform: translateY(-2px);
 }
 

@@ -146,24 +146,24 @@ export function renderRecipePageHtml(recipe: CanonicalRecipe): {
 
   // 2. Initial Body HTML (Crawled by Googlebot)
   const bodyHtml = `
-  <div class="bloom-recipe-container max-w-5xl mx-auto px-4 sm:px-6 py-10 md:py-16 text-[#3E4A3D]">
+  <div class="bloom-recipe-container max-w-5xl mx-auto px-4 sm:px-6 py-10 md:py-16 text-[#0F261E]">
     <!-- Fil d'Ariane Crawlable -->
-    <nav aria-label="Fil d'Ariane" class="mb-8 text-xs sm:text-sm text-[#3E4A3D]/60">
+    <nav aria-label="Fil d'Ariane" class="mb-8 text-xs sm:text-sm text-[#0F261E]/60">
       <ol class="flex flex-wrap items-center gap-2">
-        <li><a href="/" class="hover:text-[#3E4A3D] underline">Accueil</a></li>
+        <li><a href="/" class="hover:text-[#0F261E] underline">Accueil</a></li>
         <li aria-hidden="true">/</li>
-        <li><a href="/recettes/" class="hover:text-[#3E4A3D] underline">Recettes botaniques</a></li>
+        <li><a href="/recettes/" class="hover:text-[#0F261E] underline">Recettes botaniques</a></li>
         <li aria-hidden="true">/</li>
-        <li><a href="/recettes/${recipe.categorySlug}/" class="hover:text-[#3E4A3D] underline">${recipe.categoryLabel}</a></li>
+        <li><a href="/recettes/${recipe.categorySlug}/" class="hover:text-[#0F261E] underline">${recipe.categoryLabel}</a></li>
         <li aria-hidden="true">/</li>
-        <li class="text-[#3E4A3D] font-medium" aria-current="page">${recipe.title}</li>
+        <li class="text-[#0F261E] font-medium" aria-current="page">${recipe.title}</li>
       </ol>
     </nav>
 
     <!-- En-tête Recette -->
     <header class="mb-10">
       <div class="flex flex-wrap items-center gap-3 mb-4">
-        <a href="/recettes/${recipe.categorySlug}/" class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-[#EAE5D9] text-[#3E4A3D] hover:bg-[#ded7c8] transition-colors">
+        <a href="/recettes/${recipe.categorySlug}/" class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-[#EAE5D9] text-[#0F261E] hover:bg-[#ded7c8] transition-colors">
           ${recipe.categoryLabel}
         </a>
         <span class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-full bg-emerald-50 text-emerald-900 border border-emerald-300" aria-label="Difficulté technique : ${recipe.difficultyLabel} (${recipe.difficultyLevel} sur 5)">
@@ -174,31 +174,31 @@ export function renderRecipePageHtml(recipe: CanonicalRecipe): {
         ${recipe.category === 'parcours-guide' ? '<span class="inline-block px-3 py-1 text-xs font-bold rounded-full bg-amber-50 text-amber-800 border border-amber-200">Atelier éducatif non médical</span>' : ''}
       </div>
 
-      <h1 class="text-3xl sm:text-5xl font-serif font-bold text-[#3E4A3D] tracking-tight mb-4">
+      <h1 class="text-3xl sm:text-5xl font-serif font-bold text-[#0F261E] tracking-tight mb-4">
         ${recipe.title}
       </h1>
 
-      <p class="text-lg sm:text-xl text-[#3E4A3D]/80 leading-relaxed font-light max-w-3xl mb-6">
+      <p class="text-lg sm:text-xl text-[#0F261E]/80 leading-relaxed font-light max-w-3xl mb-6">
         ${recipe.summary}
       </p>
 
       <!-- Métriques Clés -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 p-5 rounded-2xl bg-[#FAF7F2] border border-[#EAE5D9]">
         <div>
-          <span class="block text-xs uppercase tracking-wider text-[#3E4A3D]/50 font-bold">Temps actif</span>
-          <span class="text-lg font-bold text-[#3E4A3D]">${recipe.activeTimeMinutes} min</span>
+          <span class="block text-xs uppercase tracking-wider text-[#0F261E]/50 font-bold">Temps actif</span>
+          <span class="text-lg font-bold text-[#0F261E]">${recipe.activeTimeMinutes} min</span>
         </div>
         <div>
-          <span class="block text-xs uppercase tracking-wider text-[#3E4A3D]/50 font-bold">Cycle BloomLab®</span>
-          <span class="text-lg font-bold text-[#3E4A3D]">${recipe.machineTimeMinutes} min</span>
+          <span class="block text-xs uppercase tracking-wider text-[#0F261E]/50 font-bold">Cycle BloomLab®</span>
+          <span class="text-lg font-bold text-[#0F261E]">${recipe.machineTimeMinutes} min</span>
         </div>
         <div>
-          <span class="block text-xs uppercase tracking-wider text-[#3E4A3D]/50 font-bold">Durée totale</span>
-          <span class="text-lg font-bold text-[#3E4A3D]">${recipe.totalTimeMinutes} min</span>
+          <span class="block text-xs uppercase tracking-wider text-[#0F261E]/50 font-bold">Durée totale</span>
+          <span class="text-lg font-bold text-[#0F261E]">${recipe.totalTimeMinutes} min</span>
         </div>
         <div>
-          <span class="block text-xs uppercase tracking-wider text-[#3E4A3D]/50 font-bold">Température</span>
-          <span class="text-lg font-bold text-[#3E4A3D]">${recipe.temperatures}</span>
+          <span class="block text-xs uppercase tracking-wider text-[#0F261E]/50 font-bold">Température</span>
+          <span class="text-lg font-bold text-[#0F261E]">${recipe.temperatures}</span>
         </div>
       </div>
     </header>
@@ -220,19 +220,19 @@ export function renderRecipePageHtml(recipe: CanonicalRecipe): {
       <!-- Ingrédients & Matériel -->
       <aside class="md:col-span-1 space-y-8">
         <section class="p-6 rounded-2xl bg-[#FAF7F2] border border-[#EAE5D9]">
-          <h2 class="text-xl font-serif font-bold text-[#3E4A3D] mb-4 flex items-center gap-2">
+          <h2 class="text-xl font-serif font-bold text-[#0F261E] mb-4 flex items-center gap-2">
             Ingrédients (${recipe.ingredientCount})
           </h2>
-          <ul class="space-y-2.5 text-sm text-[#3E4A3D]/80">
+          <ul class="space-y-2.5 text-sm text-[#0F261E]/80">
             ${recipe.ingredients.map(ing => `<li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">•</span><span>${ing}</span></li>`).join('\n')}
           </ul>
         </section>
 
         <section class="p-6 rounded-2xl bg-white border border-[#EAE5D9]">
-          <h3 class="text-lg font-serif font-bold text-[#3E4A3D] mb-3">
+          <h3 class="text-lg font-serif font-bold text-[#0F261E] mb-3">
             Matériel requis
           </h3>
-          <ul class="space-y-2 text-sm text-[#3E4A3D]/80">
+          <ul class="space-y-2 text-sm text-[#0F261E]/80">
             ${recipe.materialsNeeded.map(m => `<li class="flex items-start gap-2"><span class="text-[#c9a84c]">✔</span><span>${m}</span></li>`).join('\n')}
           </ul>
         </section>
@@ -265,16 +265,16 @@ export function renderRecipePageHtml(recipe: CanonicalRecipe): {
       <!-- Protocole Pas à Pas -->
       <section class="md:col-span-2 space-y-6">
         <div class="p-6 sm:p-8 rounded-2xl bg-white border border-[#EAE5D9] shadow-xs">
-          <h2 class="text-2xl font-serif font-bold text-[#3E4A3D] mb-6">
+          <h2 class="text-2xl font-serif font-bold text-[#0F261E] mb-6">
             Protocole d&apos;extraction pas à pas
           </h2>
           <ol class="space-y-5">
             ${recipe.instructions.map((step, idx) => `
               <li class="flex items-start gap-4">
-                <span class="flex-shrink-0 w-8 h-8 rounded-full bg-[#EAE5D9] text-[#3E4A3D] font-bold text-sm flex items-center justify-center">
+                <span class="flex-shrink-0 w-8 h-8 rounded-full bg-[#EAE5D9] text-[#0F261E] font-bold text-sm flex items-center justify-center">
                   ${idx + 1}
                 </span>
-                <div class="flex-1 pt-1 text-sm sm:text-base text-[#3E4A3D]/85 leading-relaxed">
+                <div class="flex-1 pt-1 text-sm sm:text-base text-[#0F261E]/85 leading-relaxed">
                   ${step}
                 </div>
               </li>
@@ -283,8 +283,8 @@ export function renderRecipePageHtml(recipe: CanonicalRecipe): {
 
           ${recipe.dosageOrUsage ? `
             <div class="mt-8 pt-6 border-t border-[#EAE5D9]">
-              <h3 class="text-lg font-bold text-[#3E4A3D] mb-2">Conseils d&apos;utilisation &amp; dosage</h3>
-              <p class="text-sm text-[#3E4A3D]/80">${recipe.dosageOrUsage}</p>
+              <h3 class="text-lg font-bold text-[#0F261E] mb-2">Conseils d&apos;utilisation &amp; dosage</h3>
+              <p class="text-sm text-[#0F261E]/80">${recipe.dosageOrUsage}</p>
             </div>
           ` : ''}
 
@@ -295,13 +295,13 @@ export function renderRecipePageHtml(recipe: CanonicalRecipe): {
           ` : ''}
 
           <div class="mt-6 p-4 rounded-xl bg-[#FAF7F2] border border-[#EAE5D9] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <span class="text-xs sm:text-sm text-[#3E4A3D]/85">Réalisez cette préparation avec la précision thermique de l&apos;extracteur BloomLab®.</span>
+            <span class="text-xs sm:text-sm text-[#0F261E]/85">Réalisez cette préparation avec la précision thermique de l&apos;extracteur BloomLab®.</span>
             <a href="/bloomlab/" class="text-xs sm:text-sm font-bold text-emerald-800 hover:underline shrink-0">Découvrir BloomLab® &rarr;</a>
           </div>
         </div>
 
         <!-- Décharge Légale Vocation Éducative -->
-        <div class="p-5 rounded-2xl bg-[#FAF7F2] border border-[#EAE5D9] text-xs text-[#3E4A3D]/60 leading-relaxed">
+        <div class="p-5 rounded-2xl bg-[#FAF7F2] border border-[#EAE5D9] text-xs text-[#0F261E]/60 leading-relaxed">
           <p><strong>Avertissement :</strong> ${LEGAL_DISCLAIMER}</p>
         </div>
       </section>
@@ -311,7 +311,7 @@ export function renderRecipePageHtml(recipe: CanonicalRecipe): {
     ${related.length > 0 ? `
       <section class="mt-16 pt-12 border-t border-[#EAE5D9]">
         <div class="flex items-center justify-between mb-8">
-          <h2 class="text-2xl font-serif font-bold text-[#3E4A3D]">
+          <h2 class="text-2xl font-serif font-bold text-[#0F261E]">
             Autres recettes de la catégorie ${recipe.categoryLabel}
           </h2>
           <a href="/recettes/${recipe.categorySlug}/" class="text-sm font-bold text-emerald-800 hover:underline">
@@ -326,11 +326,11 @@ export function renderRecipePageHtml(recipe: CanonicalRecipe): {
                   <img src="${r.image}" alt="${r.imageAlt}" width="400" height="250" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
                 </div>
                 <div class="p-5">
-                  <div class="flex items-center justify-between text-xs text-[#3E4A3D]/60 mb-2">
+                  <div class="flex items-center justify-between text-xs text-[#0F261E]/60 mb-2">
                     <span>${r.difficultyLabel}</span>
                     <span>${r.totalTimeMinutes} min</span>
                   </div>
-                  <h3 class="font-serif font-bold text-base text-[#3E4A3D] group-hover:text-emerald-800 transition-colors line-clamp-2">
+                  <h3 class="font-serif font-bold text-base text-[#0F261E] group-hover:text-emerald-800 transition-colors line-clamp-2">
                     ${r.title}
                   </h3>
                 </div>
@@ -411,49 +411,49 @@ export function renderCategoryPageHtml(categoryKey: 'culinaires' | 'cosmetiques'
   const jsonLd = `<script type="application/ld+json" id="category-itemlist-jsonld">\n${JSON.stringify(itemListSchema, null, 2)}\n</script>\n<script type="application/ld+json" id="category-breadcrumb-jsonld">\n${JSON.stringify(breadcrumbSchema, null, 2)}\n</script>`;
 
   const bodyHtml = `
-  <div class="bloom-category-container max-w-7xl mx-auto px-4 sm:px-6 py-10 md:py-16 text-[#3E4A3D]">
+  <div class="bloom-category-container max-w-7xl mx-auto px-4 sm:px-6 py-10 md:py-16 text-[#0F261E]">
     <!-- Fil d'Ariane -->
-    <nav aria-label="Fil d'Ariane" class="mb-8 text-xs sm:text-sm text-[#3E4A3D]/60">
+    <nav aria-label="Fil d'Ariane" class="mb-8 text-xs sm:text-sm text-[#0F261E]/60">
       <ol class="flex flex-wrap items-center gap-2">
-        <li><a href="/" class="hover:text-[#3E4A3D] underline">Accueil</a></li>
+        <li><a href="/" class="hover:text-[#0F261E] underline">Accueil</a></li>
         <li aria-hidden="true">/</li>
-        <li><a href="/recettes/" class="hover:text-[#3E4A3D] underline">Recettes botaniques</a></li>
+        <li><a href="/recettes/" class="hover:text-[#0F261E] underline">Recettes botaniques</a></li>
         <li aria-hidden="true">/</li>
-        <li class="text-[#3E4A3D] font-medium" aria-current="page">${catMeta.h1}</li>
+        <li class="text-[#0F261E] font-medium" aria-current="page">${catMeta.h1}</li>
       </ol>
     </nav>
 
     <!-- En-tête Catégorie -->
     <header class="mb-12">
       <div class="flex flex-wrap items-center gap-4 mb-4">
-        <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-[#EAE5D9] text-[#3E4A3D]">
+        <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-[#EAE5D9] text-[#0F261E]">
           Catégorie Botanique • ${totalRecipes} préparations
         </span>
         ${catMeta.id === 'cosmetique' ? '<span class="inline-block px-3 py-1 text-xs font-bold rounded-full bg-rose-50 text-rose-800 border border-rose-200">Usage externe</span>' : ''}
         ${catMeta.id === 'parcours-guide' ? '<span class="inline-block px-3 py-1 text-xs font-bold rounded-full bg-amber-50 text-amber-800 border border-amber-200">Ateliers éducatifs</span>' : ''}
       </div>
 
-      <h1 class="text-3xl sm:text-5xl font-serif font-bold text-[#3E4A3D] mb-6">
+      <h1 class="text-3xl sm:text-5xl font-serif font-bold text-[#0F261E] mb-6">
         ${catMeta.h1}
       </h1>
 
-      <p class="text-base sm:text-lg text-[#3E4A3D]/80 leading-relaxed font-light max-w-4xl mb-8">
+      <p class="text-base sm:text-lg text-[#0F261E]/80 leading-relaxed font-light max-w-4xl mb-8">
         ${catMeta.intro}
       </p>
 
       <!-- Navigation Catégories Sœurs & Hub -->
       <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-[#EAE5D9]">
-        <span class="text-xs uppercase tracking-wider font-bold text-[#3E4A3D]/50 mr-2">Catégories :</span>
-        <a href="/recettes/" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#EAE5D9] text-[#3E4A3D] hover:border-emerald-600 transition-colors">
+        <span class="text-xs uppercase tracking-wider font-bold text-[#0F261E]/50 mr-2">Catégories :</span>
+        <a href="/recettes/" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#EAE5D9] text-[#0F261E] hover:border-emerald-600 transition-colors">
           Toutes (${CANONICAL_RECIPES.length})
         </a>
-        <a href="/recettes/culinaires/" class="px-3.5 py-1.5 rounded-full text-xs font-semibold ${catMeta.slug === 'culinaires' ? 'bg-[#3E4A3D] text-white' : 'bg-white border border-[#EAE5D9] text-[#3E4A3D] hover:border-emerald-600'} transition-colors">
+        <a href="/recettes/culinaires/" class="px-3.5 py-1.5 rounded-full text-xs font-semibold ${catMeta.slug === 'culinaires' ? 'bg-[#0F261E] text-white' : 'bg-white border border-[#EAE5D9] text-[#0F261E] hover:border-emerald-600'} transition-colors">
           Culinaires (${CATEGORY_METADATA.culinaires.totalRecipes})
         </a>
-        <a href="/recettes/cosmetiques/" class="px-3.5 py-1.5 rounded-full text-xs font-semibold ${catMeta.slug === 'cosmetiques' ? 'bg-[#3E4A3D] text-white' : 'bg-white border border-[#EAE5D9] text-[#3E4A3D] hover:border-emerald-600'} transition-colors">
-          Cosmétiques (${CATEGORY_METADATA.cosmetiques.totalRecipes})
+        <a href="/cosmetiques-naturels-diy/" class="px-3.5 py-1.5 rounded-full text-xs font-semibold ${catMeta.slug === 'cosmetiques' ? 'bg-[#0F261E] text-white' : 'bg-white border border-[#EAE5D9] text-[#0F261E] hover:border-emerald-600'} transition-colors">
+          Cosmétique maison (${CATEGORY_METADATA.cosmetiques.totalRecipes})
         </a>
-        <a href="/recettes/parcours-botaniques/" class="px-3.5 py-1.5 rounded-full text-xs font-semibold ${catMeta.slug === 'parcours-botaniques' ? 'bg-[#3E4A3D] text-white' : 'bg-white border border-[#EAE5D9] text-[#3E4A3D] hover:border-emerald-600'} transition-colors">
+        <a href="/recettes/parcours-botaniques/" class="px-3.5 py-1.5 rounded-full text-xs font-semibold ${catMeta.slug === 'parcours-botaniques' ? 'bg-[#0F261E] text-white' : 'bg-white border border-[#EAE5D9] text-[#0F261E] hover:border-emerald-600'} transition-colors">
           Parcours guidés (${CATEGORY_METADATA['parcours-botaniques'].totalRecipes})
         </a>
       </div>
@@ -476,7 +476,7 @@ export function renderCategoryPageHtml(categoryKey: 'culinaires' | 'cosmetiques'
                 loading="lazy" 
               />
               <div class="absolute top-3 left-3 flex flex-wrap gap-2">
-                <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-white/95 text-[#3E4A3D] shadow-xs">
+                <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-white/95 text-[#0F261E] shadow-xs">
                   ${r.subcategory || r.categoryLabel}
                 </span>
               </div>
@@ -484,7 +484,7 @@ export function renderCategoryPageHtml(categoryKey: 'culinaires' | 'cosmetiques'
 
             <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
               <div>
-                <div class="flex items-center justify-between text-xs text-[#3E4A3D]/70 mb-2.5 font-medium">
+                <div class="flex items-center justify-between text-xs text-[#0F261E]/70 mb-2.5 font-medium">
                   <span class="inline-flex items-center gap-1">
                     <span class="font-mono text-emerald-700">${dots}</span>
                     <span>${r.difficultyLabel}</span>
@@ -492,19 +492,19 @@ export function renderCategoryPageHtml(categoryKey: 'culinaires' | 'cosmetiques'
                   <span>${r.totalTimeMinutes} min • ${r.ingredientCount} ing.</span>
                 </div>
 
-                <h2 class="text-xl font-serif font-bold text-[#3E4A3D] group-hover:text-emerald-800 transition-colors mb-2 line-clamp-2">
+                <h2 class="text-xl font-serif font-bold text-[#0F261E] group-hover:text-emerald-800 transition-colors mb-2 line-clamp-2">
                   <a href="${r.canonicalUrl}">
                     ${r.title}
                   </a>
                 </h2>
 
-                <p class="text-xs sm:text-sm text-[#3E4A3D]/70 line-clamp-2 leading-relaxed">
+                <p class="text-xs sm:text-sm text-[#0F261E]/70 line-clamp-2 leading-relaxed">
                   ${r.summary}
                 </p>
               </div>
 
               <div class="pt-4 border-t border-[#EAE5D9] flex items-center justify-between">
-                <span class="text-[11px] font-mono text-[#3E4A3D]/40 font-bold uppercase">
+                <span class="text-[11px] font-mono text-[#0F261E]/40 font-bold uppercase">
                   ${r.temperatures}
                 </span>
                 <a href="${r.canonicalUrl}" class="text-xs sm:text-sm font-bold text-emerald-800 hover:text-emerald-950 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
@@ -521,20 +521,20 @@ export function renderCategoryPageHtml(categoryKey: 'culinaires' | 'cosmetiques'
       ${totalPages > 1 ? `
         <nav aria-label="Pagination des recettes" class="flex items-center justify-between pt-8 border-t border-[#EAE5D9] text-sm">
           <div>
-            ${prevUrl ? `<a href="${prevUrl}" rel="prev" class="px-4 py-2 rounded-xl bg-white border border-[#EAE5D9] font-medium text-[#3E4A3D] hover:bg-[#FAF7F2] transition-colors">&larr; Page précédente</a>` : '<span class="text-[#3E4A3D]/30">&larr; Page précédente</span>'}
+            ${prevUrl ? `<a href="${prevUrl}" rel="prev" class="px-4 py-2 rounded-xl bg-white border border-[#EAE5D9] font-medium text-[#0F261E] hover:bg-[#FAF7F2] transition-colors">&larr; Page précédente</a>` : '<span class="text-[#0F261E]/30">&larr; Page précédente</span>'}
           </div>
-          <div class="text-[#3E4A3D]/70 font-medium">
+          <div class="text-[#0F261E]/70 font-medium">
             Page ${currentPage} sur ${totalPages}
           </div>
           <div>
-            ${nextUrl ? `<a href="${nextUrl}" rel="next" class="px-4 py-2 rounded-xl bg-white border border-[#EAE5D9] font-medium text-[#3E4A3D] hover:bg-[#FAF7F2] transition-colors">Page suivante &rarr;</a>` : '<span class="text-[#3E4A3D]/30">Page suivante &rarr;</span>'}
+            ${nextUrl ? `<a href="${nextUrl}" rel="next" class="px-4 py-2 rounded-xl bg-white border border-[#EAE5D9] font-medium text-[#0F261E] hover:bg-[#FAF7F2] transition-colors">Page suivante &rarr;</a>` : '<span class="text-[#0F261E]/30">Page suivante &rarr;</span>'}
           </div>
         </nav>
       ` : ''}
     </main>
 
     <!-- Disclaimer légal -->
-    <footer class="mt-16 p-5 rounded-2xl bg-[#FAF7F2] border border-[#EAE5D9] text-xs text-[#3E4A3D]/60 leading-relaxed">
+    <footer class="mt-16 p-5 rounded-2xl bg-[#FAF7F2] border border-[#EAE5D9] text-xs text-[#0F261E]/60 leading-relaxed">
       <p><strong>Avertissement :</strong> ${LEGAL_DISCLAIMER}</p>
     </footer>
   </div>
@@ -568,25 +568,25 @@ export function renderHubPageHtml(): {
   const featuredRecipes = CANONICAL_RECIPES.slice(0, 12);
 
   const bodyHtml = `
-  <div class="bloom-hub-container max-w-7xl mx-auto px-4 sm:px-6 py-10 md:py-16 text-[#3E4A3D]">
+  <div class="bloom-hub-container max-w-7xl mx-auto px-4 sm:px-6 py-10 md:py-16 text-[#0F261E]">
     <!-- Fil d'Ariane -->
-    <nav aria-label="Fil d'Ariane" class="mb-8 text-xs sm:text-sm text-[#3E4A3D]/60">
+    <nav aria-label="Fil d'Ariane" class="mb-8 text-xs sm:text-sm text-[#0F261E]/60">
       <ol class="flex flex-wrap items-center gap-2">
-        <li><a href="/" class="hover:text-[#3E4A3D] underline">Accueil</a></li>
+        <li><a href="/" class="hover:text-[#0F261E] underline">Accueil</a></li>
         <li aria-hidden="true">/</li>
-        <li class="text-[#3E4A3D] font-medium" aria-current="page">Recettes botaniques</li>
+        <li class="text-[#0F261E] font-medium" aria-current="page">Recettes botaniques</li>
       </ol>
     </nav>
 
     <!-- En-tête Hub -->
     <header class="mb-14">
-      <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-[#EAE5D9] text-[#3E4A3D] mb-4">
+      <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-[#EAE5D9] text-[#0F261E] mb-4">
         Bibliothèque de formulations • ${CANONICAL_RECIPES.length} recettes publiques
       </span>
-      <h1 class="text-3xl sm:text-5xl font-serif font-bold text-[#3E4A3D] mb-6">
+      <h1 class="text-3xl sm:text-5xl font-serif font-bold text-[#0F261E] mb-6">
         Recettes botaniques : cuisine et cosmétique maison
       </h1>
-      <p class="text-base sm:text-xl text-[#3E4A3D]/80 leading-relaxed font-light max-w-3xl">
+      <p class="text-base sm:text-xl text-[#0F261E]/80 leading-relaxed font-light max-w-3xl">
         Explorez nos protocoles d'extraction végétale à domicile. Du totum des plantes aux huiles de finition gastronomiques, en passant par les macérats de soin cutané, chaque recette est calibrée pour restituer la quintessence des principes actifs grâce à la précision thermique et cinétique de BloomLab®.
       </p>
     </header>
@@ -599,12 +599,12 @@ export function renderHubPageHtml(): {
           <span class="inline-block px-3 py-1 text-xs font-bold rounded-full bg-[#92400e]/10 text-[#92400e] mb-4">
             ${CATEGORY_METADATA.culinaires.totalRecipes} recettes
           </span>
-          <h2 class="text-2xl font-serif font-bold text-[#3E4A3D] mb-3">
+          <h2 class="text-2xl font-serif font-bold text-[#0F261E] mb-3">
             <a href="/recettes/culinaires/" class="hover:underline">
               Recettes culinaires botaniques
             </a>
           </h2>
-          <p class="text-sm text-[#3E4A3D]/75 leading-relaxed mb-6">
+          <p class="text-sm text-[#0F261E]/75 leading-relaxed mb-6">
             Huiles aromatiques de finition, vinaigres vivants, beurres infusés et miels botaniques sans dégradation thermique des arômes.
           </p>
         </div>
@@ -619,17 +619,17 @@ export function renderHubPageHtml(): {
           <span class="inline-block px-3 py-1 text-xs font-bold rounded-full bg-rose-100 text-rose-800 mb-4">
             ${CATEGORY_METADATA.cosmetiques.totalRecipes} soins • Usage externe
           </span>
-          <h2 class="text-2xl font-serif font-bold text-[#3E4A3D] mb-3">
-            <a href="/recettes/cosmetiques/" class="hover:underline">
-              Recettes cosmétiques botaniques
+          <h2 class="text-2xl font-serif font-bold text-[#0F261E] mb-3">
+            <a href="/cosmetiques-naturels-diy/" class="hover:underline">
+              Cosmétique botanique maison
             </a>
           </h2>
-          <p class="text-sm text-[#3E4A3D]/75 leading-relaxed mb-6">
+          <p class="text-sm text-[#0F261E]/75 leading-relaxed mb-6">
             Sérums bi-phase, huiles de soin, baumes protecteurs et macérats actifs pour nourrir et régénérer la peau sans conservateurs agressifs.
           </p>
         </div>
-        <a href="/recettes/cosmetiques/" class="inline-flex items-center gap-2 font-bold text-sm text-rose-900 hover:text-rose-950">
-          Explorer les soins cosmétiques &rarr;
+        <a href="/cosmetiques-naturels-diy/" class="inline-flex items-center gap-2 font-bold text-sm text-rose-900 hover:text-rose-950">
+          Explorer la cosmétique maison &rarr;
         </a>
       </article>
 
@@ -639,12 +639,12 @@ export function renderHubPageHtml(): {
           <span class="inline-block px-3 py-1 text-xs font-bold rounded-full bg-emerald-100 text-emerald-900 mb-4">
             ${CATEGORY_METADATA['parcours-botaniques'].totalRecipes} parcours guidés
           </span>
-          <h2 class="text-2xl font-serif font-bold text-[#3E4A3D] mb-3">
+          <h2 class="text-2xl font-serif font-bold text-[#0F261E] mb-3">
             <a href="/recettes/parcours-botaniques/" class="hover:underline">
               Parcours botaniques guidés
             </a>
           </h2>
-          <p class="text-sm text-[#3E4A3D]/75 leading-relaxed mb-6">
+          <p class="text-sm text-[#0F261E]/75 leading-relaxed mb-6">
             Ateliers techniques et éducatifs pour appréhender l'extraction séquentielle, les solvants multiples et le totum végétal à la maison.
           </p>
         </div>
@@ -657,10 +657,10 @@ export function renderHubPageHtml(): {
     <!-- Sélection de Formulations Publiques -->
     <section>
       <div class="flex items-center justify-between mb-8">
-        <h2 class="text-2xl sm:text-3xl font-serif font-bold text-[#3E4A3D]">
+        <h2 class="text-2xl sm:text-3xl font-serif font-bold text-[#0F261E]">
           Sélection de recettes récentes
         </h2>
-        <span class="text-sm text-[#3E4A3D]/60">Affichage de 12 recettes</span>
+        <span class="text-sm text-[#0F261E]/60">Affichage de 12 recettes</span>
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -678,7 +678,7 @@ export function renderHubPageHtml(): {
                 loading="lazy" 
               />
               <div class="absolute top-3 left-3">
-                <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-white/95 text-[#3E4A3D] shadow-xs">
+                <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-white/95 text-[#0F261E] shadow-xs">
                   ${r.categoryLabel}
                 </span>
               </div>
@@ -686,26 +686,26 @@ export function renderHubPageHtml(): {
 
             <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
               <div>
-                <div class="flex items-center justify-between text-xs text-[#3E4A3D]/70 mb-2 font-medium">
+                <div class="flex items-center justify-between text-xs text-[#0F261E]/70 mb-2 font-medium">
                   <span class="inline-flex items-center gap-1 font-mono text-emerald-700">
                     ${dots} ${r.difficultyLabel}
                   </span>
                   <span>${r.totalTimeMinutes} min</span>
                 </div>
 
-                <h3 class="text-xl font-serif font-bold text-[#3E4A3D] group-hover:text-emerald-800 transition-colors mb-2 line-clamp-2">
+                <h3 class="text-xl font-serif font-bold text-[#0F261E] group-hover:text-emerald-800 transition-colors mb-2 line-clamp-2">
                   <a href="${r.canonicalUrl}">
                     ${r.title}
                   </a>
                 </h3>
 
-                <p class="text-xs sm:text-sm text-[#3E4A3D]/70 line-clamp-2 leading-relaxed">
+                <p class="text-xs sm:text-sm text-[#0F261E]/70 line-clamp-2 leading-relaxed">
                   ${r.summary}
                 </p>
               </div>
 
               <div class="pt-4 border-t border-[#EAE5D9] flex items-center justify-between">
-                <span class="text-xs text-[#3E4A3D]/50 font-bold">
+                <span class="text-xs text-[#0F261E]/50 font-bold">
                   ${r.ingredientCount} ingrédients
                 </span>
                 <a href="${r.canonicalUrl}" class="text-xs sm:text-sm font-bold text-emerald-800 hover:text-emerald-950 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
@@ -720,7 +720,7 @@ export function renderHubPageHtml(): {
     </section>
 
     <!-- Footer Disclaimers -->
-    <footer class="mt-16 p-5 rounded-2xl bg-[#FAF7F2] border border-[#EAE5D9] text-xs text-[#3E4A3D]/60 leading-relaxed">
+    <footer class="mt-16 p-5 rounded-2xl bg-[#FAF7F2] border border-[#EAE5D9] text-xs text-[#0F261E]/60 leading-relaxed">
       <p><strong>Avertissement :</strong> ${LEGAL_DISCLAIMER}</p>
     </footer>
   </div>

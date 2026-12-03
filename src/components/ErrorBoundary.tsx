@@ -29,7 +29,7 @@ export class ErrorBoundary extends Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <div style={{ padding: 24, fontFamily: 'monospace', background: '#FAF7F2', color: '#3E4A3D', minHeight: '100vh' }}>
+        <div style={{ padding: 24, fontFamily: 'monospace', background: '#FAF7F2', color: '#0F261E', minHeight: '100vh' }}>
           <h1 style={{ fontSize: 20 }}>Erreur d'affichage Bloom by Botanik</h1>
           <pre style={{ whiteSpace: 'pre-wrap', background: '#fff', padding: 16, borderRadius: 8, border: '1px solid #E7DFD3' }}>
             {this.state.error?.message}

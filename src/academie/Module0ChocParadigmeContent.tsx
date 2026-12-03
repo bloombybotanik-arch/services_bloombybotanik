@@ -46,7 +46,7 @@ export default function Module0ChocParadigmeContent({
 
   return (
     <div 
-      className="min-h-screen bg-[#3E4A3D] text-[#FAF7F2] font-sans selection:bg-[#c9a84c]/30 selection:text-white pb-24"
+      className="min-h-screen bg-[#0F261E] text-[#FAF7F2] font-sans selection:bg-[#c9a84c]/30 selection:text-white pb-24"
       data-bloom-academie="true"
     >
       {/* 1. Header & Secondary Navigation */}
@@ -59,7 +59,7 @@ export default function Module0ChocParadigmeContent({
       />
 
       {/* 2. Hero Section */}
-      <header className="relative border-b border-white/10 bg-gradient-to-b from-[#3E4A3D] via-[#16352B] to-[#3E4A3D] pt-14 pb-16 px-4 sm:px-6">
+      <header className="relative border-b border-white/10 bg-gradient-to-b from-[#0F261E] via-[#16352B] to-[#0F261E] pt-14 pb-16 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto text-center space-y-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#c9a84c]/10 border border-[#c9a84c]/30 text-[#c9a84c] text-xs font-bold uppercase tracking-widest shadow-sm">
             <Sparkles className="w-4 h-4 text-[#c9a84c]" />
@@ -77,7 +77,7 @@ export default function Module0ChocParadigmeContent({
           <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
             <button
               onClick={() => onNavigate('axe-a1')}
-              className="px-6 py-3.5 rounded-xl bg-[#c9a84c] hover:bg-[#d8b85c] text-[#3E4A3D] font-black text-xs uppercase tracking-wider transition-all shadow-lg hover:shadow-xl flex items-center gap-2 cursor-pointer"
+              className="px-6 py-3.5 rounded-xl bg-[#c9a84c] hover:bg-[#d8b85c] text-[#0F261E] font-black text-xs uppercase tracking-wider transition-all shadow-lg hover:shadow-xl flex items-center gap-2 cursor-pointer"
             >
               <span>Continuer vers l'Axe A1 (Émonctoires)</span>
               <ArrowRight className="w-4 h-4" />
@@ -103,7 +103,7 @@ export default function Module0ChocParadigmeContent({
       <main className="max-w-4xl mx-auto px-4 sm:px-6 pt-16 space-y-16">
 
         {/* Foundational Axiom (Aperçu libre) */}
-        <div className="p-8 rounded-3xl bg-gradient-to-r from-[#A8B8A0] via-[#16352B] to-[#3E4A3D] border border-[#c9a84c]/40 text-center space-y-3 shadow-xl">
+        <div className="p-8 rounded-3xl bg-gradient-to-r from-[#A8B8A0] via-[#16352B] to-[#0F261E] border border-[#c9a84c]/40 text-center space-y-3 shadow-xl">
           <p className="text-xs uppercase tracking-[0.25em] text-[#c9a84c] font-mono font-bold">
             Axiome Fondateur Bloom
           </p>
@@ -152,7 +152,7 @@ export default function Module0ChocParadigmeContent({
                 <p>
                   En 1910, commandité par la Fondation Carnegie avec l'appui financier du trust pétrolier et chimique Rockefeller, Abraham Flexner publie le rapport *Medical Education in the United States and Canada* (Bulletin numéro 4). L'objectif affiché : normaliser les cursus médicaux.
                 </p>
-                <div className="p-5 rounded-2xl bg-[#3E4A3D] border-l-4 border-[#c9a84c] font-mono text-xs space-y-2 text-[#FAF7F2]/75">
+                <div className="p-5 rounded-2xl bg-[#0F261E] border-l-4 border-[#c9a84c] font-mono text-xs space-y-2 text-[#FAF7F2]/75">
                   <p className="text-[#FAF7F2] font-bold">Les faits historiques vérifiables :</p>
                   <ul className="space-y-1.5 list-disc list-inside">
                     <li>Fermeture immédiate de plus de la moitié des facultés de médecine nord-américaines qui enseignaient la phytothérapie clinique.</li>
@@ -189,7 +189,7 @@ export default function Module0ChocParadigmeContent({
                 <p>
                   Durant les années 1970, la chercheuse chinoise Tu Youyou teste sans succès des centaines d'extraits d'armoise annuelle (*Artemisia annua*) bouillis selon les méthodes modernes de laboratoire. L'activité antiparasitaire est systématiquement détruite.
                 </p>
-                <div className="p-5 rounded-2xl bg-[#3E4A3D] border border-white/10 space-y-3">
+                <div className="p-5 rounded-2xl bg-[#0F261E] border border-white/10 space-y-3">
                   <div className="flex items-center gap-2 text-xs font-bold text-[#86efac]">
                     <BookOpen className="w-4 h-4" />
                     <span>Le manuscrit de Ge Hong — <em>Zhouhou Beiji Fang</em> (340 ap. J.-C.)</span>
@@ -229,7 +229,7 @@ export default function Module0ChocParadigmeContent({
                 </p>
                 
                 <div className="grid sm:grid-cols-2 gap-4 my-4 font-sans">
-                  <div className="p-5 rounded-2xl bg-[#3E4A3D] border border-rose-500/30 space-y-2">
+                  <div className="p-5 rounded-2xl bg-[#0F261E] border border-rose-500/30 space-y-2">
                     <span className="text-[10px] font-mono uppercase text-rose-400 font-bold">Approche Isolée Réductionniste</span>
                     <h4 className="text-sm font-bold text-[#FAF7F2]">La Molécule Unique</h4>
                     <p className="text-xs text-[#FAF7F2]/70">
@@ -237,7 +237,7 @@ export default function Module0ChocParadigmeContent({
                     </p>
                   </div>
 
-                  <div className="p-5 rounded-2xl bg-[#3E4A3D] border border-emerald-500/30 space-y-2">
+                  <div className="p-5 rounded-2xl bg-[#0F261E] border border-emerald-500/30 space-y-2">
                     <span className="text-[10px] font-mono uppercase text-emerald-400 font-bold">Approche Systémique Bloom</span>
                     <h4 className="text-sm font-bold text-[#FAF7F2]">Le Totum Végétal Intégral</h4>
                     <p className="text-xs text-[#FAF7F2]/70">
@@ -255,7 +255,7 @@ export default function Module0ChocParadigmeContent({
             {/* SECTION 4: LA TROISIÈME VOIE BLOOM */}
             <section className="p-8 rounded-3xl bg-[#16352B] border-2 border-[#c9a84c]/50 space-y-6">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#c9a84c] text-[#3E4A3D] flex items-center justify-center shrink-0 font-bold">
+                <div className="w-10 h-10 rounded-xl bg-[#c9a84c] text-[#0F261E] flex items-center justify-center shrink-0 font-bold">
                   <Scale className="w-5 h-5" />
                 </div>
                 <div>

@@ -10,6 +10,7 @@ import { PageIntroHeader } from './components/ui/PageIntroHeader';
 
 export default function CosmeticsContent({ 
   isPremium = false, 
+  unlockAll = false,
   onRequirePremium,
   onNavigate,
   onNavigatePending,
@@ -19,8 +20,9 @@ export default function CosmeticsContent({
   lang
 }: { 
   isPremium?: boolean, 
+  unlockAll?: boolean,
   onRequirePremium?: () => void,
-  onNavigate?: (view: any) => void,
+  onNavigate?: (view: any, param?: string) => void,
   onNavigatePending?: () => void,
   initialPlantId?: string,
   favorites?: string[],
@@ -33,14 +35,36 @@ export default function CosmeticsContent({
   const [filterCategorie, setFilterCategorie] = useState(t.filters.all);
   const [filterPeau, setFilterPeau] = useState(t.filters.all);
   const [filterDifficulty, setFilterDifficulty] = useState('All');
-  const [selectedRecipe, setSelectedRecipe] = useState(cosmeticsRecipes[0]);
+  const [selectedRecipe, setSelectedRecipe] = useState(() => {
+    if (initialPlantId) {
+      const normalized = initialPlantId.replace(/^herbier-cosmetic-/, '').replace(/^cosmetique-/, '');
+      const match = cosmeticsRecipes.find(
+        (r) =>
+          r.plant_id === initialPlantId ||
+          r.plant_id === normalized ||
+          r.id === initialPlantId ||
+          r.herbier_id === initialPlantId ||
+          r.slug === initialPlantId
+      );
+      if (match) return match;
+    }
+    return cosmeticsRecipes[0];
+  });
 
   const detailRef = React.useRef<HTMLDivElement>(null);
 
   // Handle initial plant selection safely without triggering loops
   React.useEffect(() => {
     if (initialPlantId) {
-      const recipe = cosmeticsRecipes.find(r => r.plant_id === initialPlantId);
+      const normalized = initialPlantId.replace(/^herbier-cosmetic-/, '').replace(/^cosmetique-/, '');
+      const recipe = cosmeticsRecipes.find(
+        (r) =>
+          r.plant_id === initialPlantId ||
+          r.plant_id === normalized ||
+          r.id === initialPlantId ||
+          r.herbier_id === initialPlantId ||
+          r.slug === initialPlantId
+      );
       if (recipe && recipe.plant_id !== selectedRecipe?.plant_id) {
         setSelectedRecipe(recipe);
         if (typeof window !== 'undefined') {
@@ -54,7 +78,7 @@ export default function CosmeticsContent({
         }
       }
     }
-  }, [initialPlantId]);
+  }, [initialPlantId, cosmeticsRecipes]);
 
   const categories = useMemo(() => [
     t.filters.all,
@@ -69,7 +93,8 @@ export default function CosmeticsContent({
   const filteredRecipes = useMemo(() => {
     return cosmeticsRecipes.filter(recipe => {
       const matchesSearch = recipe.nom_commun.toLowerCase().includes(searchTerm.toLowerCase()) || 
-                           recipe.cible.toLowerCase().includes(searchTerm.toLowerCase());
+                           recipe.cible.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                           recipe.type_produit.toLowerCase().includes(searchTerm.toLowerCase());
       const matchesCategorie = filterCategorie === t.filters.all || recipe.categorie === filterCategorie;
       const matchesPeau = filterPeau === t.filters.all || recipe.peau === filterPeau;
       const meta = getRecipeDifficulty(recipe.plant_id);
@@ -79,28 +104,70 @@ export default function CosmeticsContent({
     });
   }, [searchTerm, filterCategorie, filterPeau, filterDifficulty, t.filters.all, cosmeticsRecipes]);
 
+  const herbierCount = useMemo(() => cosmeticsRecipes.filter(r => r.isHerbier24).length, [cosmeticsRecipes]);
+
   return (
     <div className="w-full min-h-screen bg-[#FAF7F2] pb-20">
-      {/* En-tête contextuel PageIntroHeader harmonisé Vert Forêt */}
+      {/* En-tête contextuel PageIntroHeader harmonisé Vert Profond */}
       <PageIntroHeader
-        breadcrumb="Accueil / Votre Pratique / Cosmétique Maison"
-        badge="VOTRE PRATIQUE • SOINS TOPIQUES"
-        title={lang === 'fr' ? "Cosmétique Botanique Maison : Macérâts, Sérums & Baumes" : lang === 'de' ? "Botanische Hauskosmetik: Mazerate, Seren & Balsame" : "Homemade Botanical Cosmetics: Macerates, Serums & Balms"}
-        subtitle="Nourrir la peau et la barrière cutanée par le Totum médicinal"
-        context="Vous êtes dans l'espace formulatoire cosmétique de Bloom by BotaniK. Apprenez à réaliser des baumes, sérums huileux, huiles précieuses et soins d'argiles pures sans perturbateurs endocriniens ni conservateurs chimiques de synthèse."
+        breadcrumb="Accueil / Préparations / Cosmétique maison"
+        badge={`SOINS TOPIQUES • ${herbierCount} RECETTES HERBIER + ${cosmeticsRecipes.length - herbierCount} ATELIERS`}
+        title={
+          lang === 'fr'
+            ? "Cosmétique Botanique Maison : Macérâts, Sérums & Baumes"
+            : lang === 'de'
+            ? "Botanische Hauskosmetik: Mazerate, Seren & Balsame"
+            : "Homemade Botanical Cosmetics: Macerates, Serums & Balms"
+        }
+        subtitle={
+          lang === 'fr'
+            ? `Nourrir la peau et la barrière cutanée par le Totum médicinal — ${cosmeticsRecipes.length} formulations étape par étape`
+            : "Nourish the skin and cutaneous barrier with the medicinal Totum"
+        }
+        context="Retrouvez ici l'intégralité des 24 recettes de soins cosmétiques répertoriées dans l'Herbier Bloom ainsi que nos préparations d'atelier : sérums visage, huiles de massage, baumes, lotions capillaires et soins d'hygiène douce sans perturbateurs endocriniens ni conservateurs chimiques de synthèse."
+        actions={
+          <div className="flex flex-wrap items-center justify-start gap-3">
+            <button
+              type="button"
+              onClick={() => onNavigate?.('huile-infusee')}
+              className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 !text-white border border-white/20 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+            >
+              {lang === 'fr' ? "Guide : L'huile infusée (solvant gras)" : lang === 'de' ? 'Leitfaden: Ölmazerate' : 'Guide: Infused Oils'}
+            </button>
+          </div>
+        }
+        media={
+          <div className="rounded-2xl sm:rounded-3xl overflow-hidden border border-white/15 bg-[#15211A] shadow-xl flex flex-col">
+            <div className="relative aspect-[16/10] lg:aspect-[4/3] overflow-hidden bg-[#FAF7F2]">
+              <img
+                src="/assets/images/Bloom_Soins.jpg"
+                alt={lang === 'fr' ? "BloomLab® et les soins cosmétiques botaniques naturels faits maison" : lang === 'de' ? "BloomLab® und selbstgemachte natürliche botanische Kosmetik" : "BloomLab® and homemade natural botanical cosmetics"}
+                width={1200}
+                height={630}
+                loading="eager"
+                fetchPriority="high"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="px-4 py-3 bg-[#15211A] border-t border-white/10 flex items-center justify-between text-xs text-white/90">
+              <span className="font-semibold">{lang === 'fr' ? "Sérums botaniques & rituels Bloom" : "Botanical serums & Bloom rituals"}</span>
+              <span className="text-[10px] text-[#C8AB8A] font-bold uppercase tracking-wider">Cosmétique Maison</span>
+            </div>
+          </div>
+        }
       />
 
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 animate-in fade-in duration-700">
         
         {/* Header */}
         <header className="mb-16">
-        <div className="flex gap-4 text-sm font-medium text-[#3E4A3D]/60 mb-6 uppercase tracking-widest flex-wrap">
+        <div className="flex gap-4 text-sm font-medium text-[#0F261E]/60 mb-6 uppercase tracking-widest flex-wrap">
           <span>{t.header.badge}</span>
           <span>•</span>
           <span>{t.header.badge_alt}</span>
         </div>
-        <h2 className="leading-[1.1] tracking-tight mb-8 font-black" style={{ color: '#3E4A3D' }}>
-          <span className="block text-3xl md:text-6xl font-black mb-2" style={{ color: '#3E4A3D' }}>
+        <h2 className="leading-[1.1] tracking-tight mb-8 font-black" style={{ color: '#0F261E' }}>
+          <span className="block text-3xl md:text-6xl font-black mb-2" style={{ color: '#0F261E' }}>
             {lang === 'fr' 
               ? "Cosmétique Botanique — Macérats Huileux & Sérums Précieux" 
               : lang === 'de'
@@ -119,8 +186,8 @@ export default function CosmeticsContent({
 
         {/* SEO Pillars H2 */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-          <div className="bg-white p-6 rounded-3xl border border-[#3E4A3D]/10 shadow-xs space-y-2">
-            <h2 className="text-lg md:text-xl font-black tracking-tight flex items-center gap-2" style={{ color: '#3E4A3D' }}>
+          <div className="bg-white p-6 rounded-3xl border border-[#0F261E]/10 shadow-xs space-y-2">
+            <h2 className="text-lg md:text-xl font-black tracking-tight flex items-center gap-2" style={{ color: '#0F261E' }}>
               <Leaf className="w-5 h-5 text-[#C8AB8A]" />
               {lang === 'fr' ? "Macération Huileuse Calendula" : "Calendula Oil Maceration"}
             </h2>
@@ -128,35 +195,14 @@ export default function CosmeticsContent({
               Extraction douce des flavonoïdes et du faradiol des fleurs de souci officinal dans une huile de jojoba ou d'amande douce à 45°C. Répare la barrière lipidique cutanée sans rancissement.
             </p>
           </div>
-          <div className="bg-white p-6 rounded-3xl border border-[#3E4A3D]/10 shadow-xs space-y-2">
-            <h2 className="text-lg md:text-xl font-black tracking-tight flex items-center gap-2" style={{ color: '#3E4A3D' }}>
+          <div className="bg-white p-6 rounded-3xl border border-[#0F261E]/10 shadow-xs space-y-2">
+            <h2 className="text-lg md:text-xl font-black tracking-tight flex items-center gap-2" style={{ color: '#0F261E' }}>
               <Droplet className="w-5 h-5 text-[#C8AB8A]" />
               {lang === 'fr' ? "Huiles Infusées Précision" : "Precision Infused Oils"}
             </h2>
             <p className="leading-relaxed text-sm" style={{ color: '#2D3E35' }}>
               Grâce au contrôle thermo-cinétique en milieu clos, capturez les principes actifs liposolubles des plantes fraîches ou sèches pour créer des sérums visage concentrés et purs.
             </p>
-          </div>
-        </div>
-
-        {/* Image réelle rituel & soins indexable */}
-        <div className="mt-8 max-w-2xl mx-auto">
-          <div className="rounded-2xl sm:rounded-3xl overflow-hidden border border-botanik-green/10 bg-white shadow-sm flex flex-col">
-            <div className="relative aspect-[16/10] overflow-hidden bg-[#FAF7F2]">
-              <img
-                src="/assets/images/Bloom_Soins.jpg"
-                alt={lang === 'fr' ? "BloomLab® et les soins cosmétiques botaniques naturels faits maison" : lang === 'de' ? "BloomLab® und selbstgemachte natürliche botanische Kosmetik" : "BloomLab® and homemade natural botanical cosmetics"}
-                width={1200}
-                height={630}
-                loading="eager"
-                fetchPriority="high"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="p-3 bg-[#FAF7F2] border-t border-botanik-green/5 flex items-center justify-between text-xs text-botanik-green/80">
-              <span className="font-semibold">{lang === 'fr' ? "Sérums botaniques & rituels Bloom" : "Botanical serums & Bloom rituals"}</span>
-              <span className="text-[10px] text-[#C8AB8A] font-bold uppercase">Cosmétique Maison</span>
-            </div>
           </div>
         </div>
       </header>
@@ -229,7 +275,8 @@ export default function CosmeticsContent({
             {filteredRecipes.length > 0 ? (
               filteredRecipes.map((recipe) => {
                 const globalIndex = cosmeticsRecipes.findIndex(r => r.plant_id === recipe.plant_id);
-                const isLocked = globalIndex >= 9 && !isPremium;
+                const isLocked = !unlockAll && globalIndex >= 9 && !isPremium;
+                const isSelected = selectedRecipe.plant_id === recipe.plant_id;
                 return (
                   <div
                     key={recipe.plant_id}
@@ -244,8 +291,8 @@ export default function CosmeticsContent({
                       }
                     }}
                     className={`w-full text-left p-4 rounded-xl transition-all duration-300 relative cursor-pointer ${
-                      selectedRecipe.plant_id === recipe.plant_id 
-                        ? 'bg-[#1E2E25] text-white font-bold shadow-md border border-[#1E2E25]' 
+                      isSelected 
+                        ? 'bg-[#1E2E25] !text-white font-bold shadow-md border border-[#1E2E25]' 
                         : 'bg-white text-botanik-green hover:bg-[#F5F3EB] border border-botanik-green/10'
                     }`}
                   >
@@ -253,8 +300,8 @@ export default function CosmeticsContent({
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-1">
                           <h4 className={`font-bold ${
-                            selectedRecipe.plant_id === recipe.plant_id 
-                              ? 'text-white' 
+                            isSelected 
+                              ? '!text-white' 
                               : isLocked ? 'text-botanik-green/60' : 'text-botanik-green'
                           }`}>
                             {recipe.nom_commun.split('—')[0].trim()}
@@ -262,7 +309,7 @@ export default function CosmeticsContent({
                         </div>
                         <div className="flex flex-wrap gap-1.5 items-center mb-1.5">
                           <span className={`text-[10px] font-bold uppercase px-1.5 py-0.5 rounded ${
-                            selectedRecipe.plant_id === recipe.plant_id ? 'bg-white/20 text-white border border-white/20' : 'bg-botanik-green/5 text-botanik-green/40'
+                            isSelected ? 'bg-white/20 !text-white border border-white/20' : 'bg-botanik-green/5 text-botanik-green/60'
                           }`}>
                             {recipe.categorie}
                           </span>
@@ -270,13 +317,13 @@ export default function CosmeticsContent({
                             recipeId={recipe.plant_id}
                             variant="compact"
                             fallback={{ isCosmetic: true, category: 'cosmetique' }}
-                            className={selectedRecipe.plant_id === recipe.plant_id ? '!bg-white/20 !text-white !border-white/20 !font-bold' : ''}
+                            className={isSelected ? '!bg-white/20 !text-white !border-white/20 !font-bold' : ''}
                           />
                         </div>
                         <p className={`text-xs ${
-                          selectedRecipe.plant_id === recipe.plant_id 
-                            ? 'text-white/90 font-medium' 
-                            : isLocked ? 'text-botanik-green/40' : 'text-botanik-green/60'
+                          isSelected 
+                            ? '!text-white/90 font-medium' 
+                            : isLocked ? 'text-botanik-green/40' : 'text-botanik-green/65'
                         }`}>
                           {recipe.nom_commun.split('—')[1]?.trim() || recipe.type_produit}
                         </p>
@@ -354,7 +401,7 @@ export default function CosmeticsContent({
             </div>
 
             <div className="flex items-center justify-between gap-4 mb-4">
-              <h2 className="text-2xl md:text-4xl font-black tracking-tight leading-tight" style={{ color: '#3E4A3D' }}>{wrapTitle(selectedRecipe.nom_commun)}</h2>
+              <h2 className="text-2xl md:text-4xl font-black tracking-tight leading-tight" style={{ color: '#0F261E' }}>{wrapTitle(selectedRecipe.nom_commun)}</h2>
               <button 
                 onClick={() => onToggleFavorite?.(selectedRecipe.plant_id)}
                 className={`p-3 rounded-full transition-colors ${favorites.includes(selectedRecipe.plant_id) ? 'text-botanik-orange bg-botanik-orange/10' : 'text-botanik-green/20 hover:text-botanik-orange hover:bg-botanik-orange/5'}`}
@@ -363,8 +410,37 @@ export default function CosmeticsContent({
               </button>
             </div>
             <p className="leading-relaxed text-lg max-w-3xl" style={{ color: '#2D3E35' }}>
-              {t.details.intro}
+              {selectedRecipe.cible || t.details.intro}
             </p>
+            <div className="mt-4 flex flex-wrap items-center gap-4 text-xs font-semibold">
+              {selectedRecipe.canonicalUrl && (
+                <a
+                  href={selectedRecipe.canonicalUrl}
+                  onClick={(e) => {
+                    if (onNavigate && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+                      e.preventDefault();
+                      onNavigate('recette-detail', selectedRecipe.canonicalUrl);
+                    }
+                  }}
+                  className="inline-flex items-center gap-1.5 text-[#1E2E25] hover:text-[#E8772E] underline underline-offset-4 transition-colors"
+                >
+                  <span>{lang === 'fr' ? 'Ouvrir la fiche complète imprimable' : 'Open full recipe sheet'}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+              )}
+              <a
+                href="/huile-infusee/"
+                onClick={(e) => {
+                  if (onNavigate && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+                    e.preventDefault();
+                    onNavigate('huile-infusee');
+                  }
+                }}
+                className="inline-flex items-center gap-1.5 text-[#0F261E]/80 hover:text-[#E8772E] underline underline-offset-4 transition-colors"
+              >
+                <span>{lang === 'fr' ? 'Choisir son huile végétale (Guide)' : 'Carrier oil selection guide'}</span>
+              </a>
+            </div>
           </div>
 
           {/* Bloc Avant de commencer (Indicateur de difficulté & Pré-requis techniques cosmétiques) */}
@@ -455,8 +531,8 @@ export default function CosmeticsContent({
               {/* Phase A Protocol */}
               <div className="pl-6 border-l-2 border-botanik-green/20 relative">
                 <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-botanik-green"></div>
-                <h4 className="font-bold text-lg mb-4 text-[#3E4A3D]">{t.details.protocol.step1}</h4>
-                <ul className="space-y-3 text-[#3E4A3D]/80">
+                <h4 className="font-bold text-lg mb-4 text-[#0F261E]">{t.details.protocol.step1}</h4>
+                <ul className="space-y-3 text-[#0F261E]/80">
                   {selectedRecipe.recette_pas_a_pas.phase_A_instructions.map((step, idx) => (
                     <li key={idx} className="flex gap-3">
                       <span className="font-bold text-botanik-magenta/40 min-w-[20px]">{idx + 1}.</span>
@@ -470,11 +546,11 @@ export default function CosmeticsContent({
               <div className="pl-6 border-l-2 border-botanik-orange bg-botanik-orange/5 py-6 rounded-r-2xl relative">
                 <div className="absolute -left-[9px] top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-botanik-orange"></div>
                 <h4 className="font-bold text-lg mb-4 text-botanik-orange">{t.details.protocol.step2}</h4>
-                <ul className="space-y-3 text-[#3E4A3D]/80">
+                <ul className="space-y-3 text-[#0F261E]/80">
                   {selectedRecipe.recette_pas_a_pas.transition.map((step, idx) => (
                     <li key={idx} className={`flex gap-3 ${step.includes('⚠️') ? 'font-semibold text-botanik-orange' : ''}`}>
                       <Check className="w-4 h-4 mt-1 flex-shrink-0" />
-                      <span>{step}</span>
+                      <span>{step.replace(/^\d+\.\s*/, '')}</span>
                     </li>
                   ))}
                 </ul>
@@ -482,9 +558,9 @@ export default function CosmeticsContent({
 
               {/* Phase B Protocol */}
               <div className="pl-6 border-l-2 border-botanik-green/20 relative">
-                <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-[#3E4A3D]"></div>
-                <h4 className="font-bold text-lg mb-4 text-[#3E4A3D]">{t.details.protocol.step3}</h4>
-                <ul className="space-y-3 text-[#3E4A3D]/80">
+                <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-[#0F261E]"></div>
+                <h4 className="font-bold text-lg mb-4 text-[#0F261E]">{t.details.protocol.step3}</h4>
+                <ul className="space-y-3 text-[#0F261E]/80">
                   {selectedRecipe.recette_pas_a_pas.phase_B_instructions.map((step, idx) => (
                     <li key={idx} className="flex gap-3">
                       <span className="font-bold text-botanik-magenta/40 min-w-[20px]">{idx + 1}.</span>
@@ -496,13 +572,13 @@ export default function CosmeticsContent({
 
               {/* Filtration */}
               <div className="pl-6 border-l-2 border-botanik-green/20 relative">
-                <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-[#3E4A3D]"></div>
-                <h4 className="font-bold text-lg mb-4 text-[#3E4A3D]">{t.details.protocol.step4}</h4>
-                <ul className="space-y-3 text-[#3E4A3D]/80">
+                <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-[#0F261E]"></div>
+                <h4 className="font-bold text-lg mb-4 text-[#0F261E]">{t.details.protocol.step4}</h4>
+                <ul className="space-y-3 text-[#0F261E]/80">
                   {selectedRecipe.recette_pas_a_pas.filtration_et_finition.map((step, idx) => (
                     <li key={idx} className="flex gap-3">
                       <div className="w-1.5 h-1.5 rounded-full bg-botanik-magenta mt-2 flex-shrink-0"></div>
-                      <span>{step}</span>
+                      <span>{step.replace(/^\d+\.\s*/, '')}</span>
                     </li>
                   ))}
                 </ul>
@@ -511,42 +587,42 @@ export default function CosmeticsContent({
           </div>
 
           {/* Usage & Conservation Footer */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 bg-[#3E4A3D]/[0.02] border border-[#3E4A3D]/10 p-8 rounded-3xl">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 bg-[#0F261E]/[0.02] border border-[#0F261E]/10 p-8 rounded-3xl">
             <div>
-              <h4 className="font-bold text-[#3E4A3D] mb-4 uppercase text-xs tracking-widest flex items-center gap-2">
+              <h4 className="font-bold text-[#0F261E] mb-4 uppercase text-xs tracking-widest flex items-center gap-2">
                 <Check className="w-4 h-4 text-botanik-magenta" /> {t.details.footer.usage}
               </h4>
               <div className="space-y-4">
-                <p className="text-sm text-[#3E4A3D]/80 leading-relaxed">
-                  <strong className="block text-[#3E4A3D]/50 uppercase text-[10px] mb-1">{lang === 'fr' ? 'Format' : lang === 'de' ? 'Format' : 'Format'}</strong>
+                <p className="text-sm text-[#0F261E]/80 leading-relaxed">
+                  <strong className="block text-[#0F261E]/50 uppercase text-[10px] mb-1">{lang === 'fr' ? 'Format' : lang === 'de' ? 'Format' : 'Format'}</strong>
                   {selectedRecipe.conditionnement}
                 </p>
-                <p className="text-sm text-[#3E4A3D]/80 leading-relaxed">
-                  <strong className="block text-[#3E4A3D]/50 uppercase text-[10px] mb-1">{lang === 'fr' ? 'Application' : lang === 'de' ? 'Anwendung' : 'Application'}</strong>
+                <p className="text-sm text-[#0F261E]/80 leading-relaxed">
+                  <strong className="block text-[#0F261E]/50 uppercase text-[10px] mb-1">{lang === 'fr' ? 'Application' : lang === 'de' ? 'Anwendung' : 'Application'}</strong>
                   {selectedRecipe.mode_utilisation}
                 </p>
               </div>
             </div>
             <div>
-              <h4 className="font-bold text-[#3E4A3D] mb-4 uppercase text-xs tracking-widest flex items-center gap-2">
+              <h4 className="font-bold text-[#0F261E] mb-4 uppercase text-xs tracking-widest flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-botanik-magenta" /> {t.details.footer.safety}
               </h4>
               <div className="space-y-4">
-                <p className="text-sm text-[#3E4A3D]/80 leading-relaxed">
-                  <strong className="block text-[#3E4A3D]/50 uppercase text-[10px] mb-1">{lang === 'fr' ? 'Durée' : lang === 'de' ? 'Dauer' : 'Duration'}</strong>
+                <p className="text-sm text-[#0F261E]/80 leading-relaxed">
+                  <strong className="block text-[#0F261E]/50 uppercase text-[10px] mb-1">{lang === 'fr' ? 'Durée' : lang === 'de' ? 'Dauer' : 'Duration'}</strong>
                   {selectedRecipe.conservation}
                 </p>
-                <p className="text-sm text-[#3E4A3D]/80 leading-relaxed">
-                  <strong className="block text-[#3E4A3D]/50 uppercase text-[10px] mb-1">{lang === 'fr' ? 'Avertissement' : lang === 'de' ? 'Warnung' : 'Warning'}</strong>
+                <p className="text-sm text-[#0F261E]/80 leading-relaxed">
+                  <strong className="block text-[#0F261E]/50 uppercase text-[10px] mb-1">{lang === 'fr' ? 'Avertissement' : lang === 'de' ? 'Warnung' : 'Warning'}</strong>
                   {selectedRecipe.precautions}
                 </p>
               </div>
             </div>
-            <div className="md:col-span-2 pt-6 border-t border-[#3E4A3D]/10 mt-2">
+            <div className="md:col-span-2 pt-6 border-t border-[#0F261E]/10 mt-2">
               <h4 className="font-bold text-botanik-magenta mb-3 uppercase text-xs tracking-widest flex items-center gap-2">
                 <Activity className="w-4 h-4" /> {t.details.footer.synergy}
               </h4>
-              <p className="text-sm text-[#3E4A3D]/80 leading-relaxed bg-botanik-magenta/[0.03] p-4 rounded-xl border border-botanik-magenta/10">
+              <p className="text-sm text-[#0F261E]/80 leading-relaxed bg-botanik-magenta/[0.03] p-4 rounded-xl border border-botanik-magenta/10">
                 {selectedRecipe.synergies_kits_internes}
               </p>
             </div>

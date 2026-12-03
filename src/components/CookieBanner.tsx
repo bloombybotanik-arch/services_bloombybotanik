@@ -92,7 +92,7 @@ export const CookieBanner = ({ lang }: { lang: Language }) => {
             <div className="flex gap-3">
               <button
                 onClick={handleAccept}
-                className="flex-1 bg-[#3E4A3D] hover:bg-[#C8AB8A] hover:text-[#0F261E] active:bg-[#C8AB8A] text-white py-3 rounded-xl font-bold transition-all cursor-pointer"
+                className="flex-1 bg-[#0F261E] hover:bg-[#C8AB8A] hover:text-[#0F261E] active:bg-[#C8AB8A] text-white py-3 rounded-xl font-bold transition-all cursor-pointer"
               >
                 {lang === 'fr' ? 'Accepter' : lang === 'en' ? 'Accept' : 'Akzeptieren'}
               </button>

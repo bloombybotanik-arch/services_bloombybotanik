@@ -122,7 +122,7 @@ export const NewsletterSection: React.FC<NewsletterSectionProps> = ({ lang }) =>
                 <div className="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6">
                   <Check className="w-10 h-10 text-emerald-600" />
                 </div>
-                <h3 className="text-2xl font-black text-[#3E4A3D]">{lang === 'fr' ? 'Presque fini !' : lang === 'de' ? 'Fast fertig!' : 'Almost there!'}</h3>
+                <h3 className="text-2xl font-black text-[#0F261E]">{lang === 'fr' ? 'Presque fini !' : lang === 'de' ? 'Fast fertig!' : 'Almost there!'}</h3>
                 <p className="text-slate-600">
                   {t.success}
                 </p>
@@ -131,7 +131,7 @@ export const NewsletterSection: React.FC<NewsletterSectionProps> = ({ lang }) =>
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <label className="text-xs font-bold text-[#3E4A3D] uppercase tracking-wider pl-1">{t.placeholderName}</label>
+                    <label className="text-xs font-bold text-[#0F261E] uppercase tracking-wider pl-1">{t.placeholderName}</label>
                     <input 
                       type="text" 
                       value={firstName}
@@ -141,7 +141,7 @@ export const NewsletterSection: React.FC<NewsletterSectionProps> = ({ lang }) =>
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs font-bold text-[#3E4A3D] uppercase tracking-wider pl-1">{t.placeholderEmail}</label>
+                    <label className="text-xs font-bold text-[#0F261E] uppercase tracking-wider pl-1">{t.placeholderEmail}</label>
                     <input 
                       type="email" 
                       required

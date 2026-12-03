@@ -40,7 +40,7 @@ export default function PillarInfusion({ lang, onNavigate }: PillarInfusionProps
   };
 
   return (
-    <main className="bg-[#FAF7F2] text-[#3E4A3D] min-h-screen w-full">
+    <main className="bg-[#FAF7F2] text-[#0F261E] min-h-screen w-full">
       {/* SECTION 0 — EN-TÊTE & INTRODUCTION VERT SAUGE FONCÉ #1E2E25 */}
       <header className="w-full bg-[#1E2E25] text-white border-b border-white/10">
         {/* Barre de fil d'Ariane tout en haut : Vert Profond du Menu #0F261E */}
@@ -128,7 +128,7 @@ export default function PillarInfusion({ lang, onNavigate }: PillarInfusionProps
                     className="w-full h-full object-contain"
                   />
                 </div>
-                <div className="p-3.5 bg-[#FAF7F2] border-t border-[#3E4A3D]/10 flex items-center justify-between gap-3 text-xs text-[#3E4A3D]/85">
+                <div className="p-3.5 bg-[#FAF7F2] border-t border-[#0F261E]/10 flex items-center justify-between gap-3 text-xs text-[#0F261E]/85">
                   <span className="font-medium">
                     {isFR 
                       ? "Exemple de préparation maison : extraction active en chambre close avec BloomLab®" 
@@ -151,12 +151,12 @@ export default function PillarInfusion({ lang, onNavigate }: PillarInfusionProps
         <section id="comprendre-infusion-botanique" className="space-y-6">
           <div className="space-y-2">
             <span className="text-xs font-bold uppercase tracking-widest text-[#C8AB8A]">{t.section1.badge}</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#3E4A3D] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0F261E] tracking-tight">
               {t.section1.title}
             </h2>
           </div>
 
-          <div className="prose prose-slate max-w-none text-[#3E4A3D]/90 leading-relaxed space-y-4">
+          <div className="prose prose-slate max-w-none text-[#0F261E]/90 leading-relaxed space-y-4">
             <p>{t.section1.p1}</p>
             <p>{t.section1.p2Intro}</p>
             <ul className="list-disc pl-5 space-y-2">
@@ -172,8 +172,8 @@ export default function PillarInfusion({ lang, onNavigate }: PillarInfusionProps
             <p>{t.section1.p3}</p>
           </div>
 
-          <div className="bg-[#3E4A3D]/5 border-l-4 border-[#3E4A3D] p-5 rounded-r-2xl space-y-1 text-sm text-[#3E4A3D]">
-            <p className="font-semibold text-[#3E4A3D]">{t.section1.calloutTitle}</p>
+          <div className="bg-[#0F261E]/5 border-l-4 border-[#0F261E] p-5 rounded-r-2xl space-y-1 text-sm text-[#0F261E]">
+            <p className="font-semibold text-[#0F261E]">{t.section1.calloutTitle}</p>
             <p className="italic leading-relaxed">{t.section1.calloutText}</p>
           </div>
         </section>
@@ -182,48 +182,48 @@ export default function PillarInfusion({ lang, onNavigate }: PillarInfusionProps
         <section id="pourquoi-parametres" className="space-y-6">
           <div className="space-y-2">
             <span className="text-xs font-bold uppercase tracking-widest text-[#C8AB8A]">{t.section2.badge}</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#3E4A3D] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0F261E] tracking-tight">
               {t.section2.title}
             </h2>
           </div>
 
-          <p className="text-[#3E4A3D]/90 leading-relaxed">{t.section2.intro}</p>
+          <p className="text-[#0F261E]/90 leading-relaxed">{t.section2.intro}</p>
 
           <div className="grid sm:grid-cols-2 gap-5">
-            <div className="bg-white p-5 rounded-2xl border border-[#3E4A3D]/10 shadow-xs space-y-2">
+            <div className="bg-white p-5 rounded-2xl border border-[#0F261E]/10 shadow-xs space-y-2">
               <div className="flex items-center gap-2 text-[#C8AB8A] font-bold text-sm">
                 <Thermometer className="w-4 h-4" />
                 <span>{t.section2.tempTitle}</span>
               </div>
-              <p className="text-sm text-[#3E4A3D]/85 leading-relaxed">{t.section2.tempText}</p>
+              <p className="text-sm text-[#0F261E]/85 leading-relaxed">{t.section2.tempText}</p>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-[#3E4A3D]/10 shadow-xs space-y-2">
+            <div className="bg-white p-5 rounded-2xl border border-[#0F261E]/10 shadow-xs space-y-2">
               <div className="flex items-center gap-2 text-[#C8AB8A] font-bold text-sm">
                 <Clock className="w-4 h-4" />
                 <span>{t.section2.timeTitle}</span>
               </div>
-              <p className="text-sm text-[#3E4A3D]/85 leading-relaxed">{t.section2.timeText}</p>
+              <p className="text-sm text-[#0F261E]/85 leading-relaxed">{t.section2.timeText}</p>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-[#3E4A3D]/10 shadow-xs space-y-2">
+            <div className="bg-white p-5 rounded-2xl border border-[#0F261E]/10 shadow-xs space-y-2">
               <div className="flex items-center gap-2 text-[#C8AB8A] font-bold text-sm">
                 <Sparkles className="w-4 h-4" />
                 <span>{t.section2.agitationTitle}</span>
               </div>
-              <p className="text-sm text-[#3E4A3D]/85 leading-relaxed">{t.section2.agitationText}</p>
+              <p className="text-sm text-[#0F261E]/85 leading-relaxed">{t.section2.agitationText}</p>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-[#3E4A3D]/10 shadow-xs space-y-2">
+            <div className="bg-white p-5 rounded-2xl border border-[#0F261E]/10 shadow-xs space-y-2">
               <div className="flex items-center gap-2 text-[#C8AB8A] font-bold text-sm">
                 <Layers className="w-4 h-4" />
                 <span>{t.section2.ratioTitle}</span>
               </div>
-              <p className="text-sm text-[#3E4A3D]/85 leading-relaxed">{t.section2.ratioText}</p>
+              <p className="text-sm text-[#0F261E]/85 leading-relaxed">{t.section2.ratioText}</p>
             </div>
           </div>
 
-          <div className="bg-white p-5 rounded-2xl border border-[#3E4A3D]/10 text-sm text-[#3E4A3D]/90 italic">
+          <div className="bg-white p-5 rounded-2xl border border-[#0F261E]/10 text-sm text-[#0F261E]/90 italic">
             {t.section2.callout}
           </div>
         </section>
@@ -232,22 +232,22 @@ export default function PillarInfusion({ lang, onNavigate }: PillarInfusionProps
         <section id="differences-methodes" className="space-y-6">
           <div className="space-y-2">
             <span className="text-xs font-bold uppercase tracking-widest text-[#C8AB8A]">{t.section3.badge}</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#3E4A3D] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0F261E] tracking-tight">
               {t.section3.title}
             </h2>
           </div>
 
-          <p className="text-[#3E4A3D]/90 leading-relaxed">{t.section3.intro}</p>
+          <p className="text-[#0F261E]/90 leading-relaxed">{t.section3.intro}</p>
 
           <div className="grid md:grid-cols-3 gap-5">
             {/* Infusion Card */}
-            <div className="bg-white p-6 rounded-2xl border border-[#3E4A3D]/10 space-y-4 shadow-xs">
-              <h3 className="text-lg font-bold text-[#3E4A3D] flex items-center gap-2">
+            <div className="bg-white p-6 rounded-2xl border border-[#0F261E]/10 space-y-4 shadow-xs">
+              <h3 className="text-lg font-bold text-[#0F261E] flex items-center gap-2">
                 <Leaf className="w-5 h-5 text-[#C8AB8A]" />
                 <span>{t.section3.infusion.title}</span>
               </h3>
-              <p className="text-xs text-[#3E4A3D]/80 leading-relaxed">{t.section3.infusion.desc}</p>
-              <ul className="text-xs space-y-2 border-t border-[#3E4A3D]/5 pt-3 text-[#3E4A3D]/85">
+              <p className="text-xs text-[#0F261E]/80 leading-relaxed">{t.section3.infusion.desc}</p>
+              <ul className="text-xs space-y-2 border-t border-[#0F261E]/5 pt-3 text-[#0F261E]/85">
                 <li><strong>{isFR ? 'Température :' : lang === 'de' ? 'Temperatur:' : 'Temperature:'}</strong> {t.section3.infusion.temp}</li>
                 <li><strong>{isFR ? 'Durée :' : lang === 'de' ? 'Dauer:' : 'Duration:'}</strong> {t.section3.infusion.duration}</li>
                 <li><strong>{isFR ? 'Parties :' : lang === 'de' ? 'Teile:' : 'Parts:'}</strong> {t.section3.infusion.parts}</li>
@@ -256,13 +256,13 @@ export default function PillarInfusion({ lang, onNavigate }: PillarInfusionProps
             </div>
 
             {/* Décoction Card */}
-            <div className="bg-white p-6 rounded-2xl border border-[#3E4A3D]/10 space-y-4 shadow-xs">
-              <h3 className="text-lg font-bold text-[#3E4A3D] flex items-center gap-2">
+            <div className="bg-white p-6 rounded-2xl border border-[#0F261E]/10 space-y-4 shadow-xs">
+              <h3 className="text-lg font-bold text-[#0F261E] flex items-center gap-2">
                 <FlaskConical className="w-5 h-5 text-[#C8AB8A]" />
                 <span>{t.section3.decoction.title}</span>
               </h3>
-              <p className="text-xs text-[#3E4A3D]/80 leading-relaxed">{t.section3.decoction.desc}</p>
-              <ul className="text-xs space-y-2 border-t border-[#3E4A3D]/5 pt-3 text-[#3E4A3D]/85">
+              <p className="text-xs text-[#0F261E]/80 leading-relaxed">{t.section3.decoction.desc}</p>
+              <ul className="text-xs space-y-2 border-t border-[#0F261E]/5 pt-3 text-[#0F261E]/85">
                 <li><strong>{isFR ? 'Température :' : lang === 'de' ? 'Temperatur:' : 'Temperature:'}</strong> {t.section3.decoction.temp}</li>
                 <li><strong>{isFR ? 'Durée :' : lang === 'de' ? 'Dauer:' : 'Duration:'}</strong> {t.section3.decoction.duration}</li>
                 <li><strong>{isFR ? 'Parties :' : lang === 'de' ? 'Teile:' : 'Parts:'}</strong> {t.section3.decoction.parts}</li>
@@ -271,13 +271,13 @@ export default function PillarInfusion({ lang, onNavigate }: PillarInfusionProps
             </div>
 
             {/* Macération Card */}
-            <div className="bg-white p-6 rounded-2xl border border-[#3E4A3D]/10 space-y-4 shadow-xs">
-              <h3 className="text-lg font-bold text-[#3E4A3D] flex items-center gap-2">
+            <div className="bg-white p-6 rounded-2xl border border-[#0F261E]/10 space-y-4 shadow-xs">
+              <h3 className="text-lg font-bold text-[#0F261E] flex items-center gap-2">
                 <Droplets className="w-5 h-5 text-[#C8AB8A]" />
                 <span>{t.section3.maceration.title}</span>
               </h3>
-              <p className="text-xs text-[#3E4A3D]/80 leading-relaxed">{t.section3.maceration.desc}</p>
-              <ul className="text-xs space-y-2 border-t border-[#3E4A3D]/5 pt-3 text-[#3E4A3D]/85">
+              <p className="text-xs text-[#0F261E]/80 leading-relaxed">{t.section3.maceration.desc}</p>
+              <ul className="text-xs space-y-2 border-t border-[#0F261E]/5 pt-3 text-[#0F261E]/85">
                 <li><strong>{isFR ? 'Température :' : lang === 'de' ? 'Temperatur:' : 'Temperature:'}</strong> {t.section3.maceration.temp}</li>
                 <li><strong>{isFR ? 'Durée :' : lang === 'de' ? 'Dauer:' : 'Duration:'}</strong> {t.section3.maceration.duration}</li>
                 <li><strong>{isFR ? 'Parties :' : lang === 'de' ? 'Teile:' : 'Parts:'}</strong> {t.section3.maceration.parts}</li>
@@ -286,8 +286,8 @@ export default function PillarInfusion({ lang, onNavigate }: PillarInfusionProps
             </div>
           </div>
 
-          <div className="bg-[#3E4A3D]/5 border-l-4 border-[#3E4A3D] p-5 rounded-r-2xl space-y-1 text-sm text-[#3E4A3D]">
-            <p className="font-semibold text-[#3E4A3D]">{t.section3.synthesisTitle}</p>
+          <div className="bg-[#0F261E]/5 border-l-4 border-[#0F261E] p-5 rounded-r-2xl space-y-1 text-sm text-[#0F261E]">
+            <p className="font-semibold text-[#0F261E]">{t.section3.synthesisTitle}</p>
             <p className="italic leading-relaxed">{t.section3.synthesisText}</p>
           </div>
         </section>
@@ -296,38 +296,38 @@ export default function PillarInfusion({ lang, onNavigate }: PillarInfusionProps
         <section id="demarche-bloom" className="space-y-6">
           <div className="space-y-2">
             <span className="text-xs font-bold uppercase tracking-widest text-[#C8AB8A]">{t.section4.badge}</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#3E4A3D] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0F261E] tracking-tight">
               {t.section4.title}
             </h2>
           </div>
 
-          <p className="text-[#3E4A3D]/90 leading-relaxed">{t.section4.intro}</p>
+          <p className="text-[#0F261E]/90 leading-relaxed">{t.section4.intro}</p>
 
           <div className="grid sm:grid-cols-3 gap-5">
             {t.section4.steps.map((step) => (
-              <div key={step.num} className="bg-white p-5 rounded-2xl border border-[#3E4A3D]/10 space-y-2 shadow-xs">
-                <div className="w-8 h-8 rounded-full bg-[#3E4A3D] text-white flex items-center justify-center font-bold text-sm">
+              <div key={step.num} className="bg-white p-5 rounded-2xl border border-[#0F261E]/10 space-y-2 shadow-xs">
+                <div className="w-8 h-8 rounded-full bg-[#0F261E] text-white flex items-center justify-center font-bold text-sm">
                   {step.num}
                 </div>
-                <h3 className="font-bold text-base text-[#3E4A3D]">{step.title}</h3>
-                <p className="text-xs text-[#3E4A3D]/80 leading-relaxed">{step.desc}</p>
+                <h3 className="font-bold text-base text-[#0F261E]">{step.title}</h3>
+                <p className="text-xs text-[#0F261E]/80 leading-relaxed">{step.desc}</p>
               </div>
             ))}
           </div>
 
-          <p className="text-sm sm:text-base text-[#3E4A3D]/90 leading-relaxed bg-[#FAF7F2] p-5 rounded-2xl border border-[#3E4A3D]/10 italic">
+          <p className="text-sm sm:text-base text-[#0F261E]/90 leading-relaxed bg-[#FAF7F2] p-5 rounded-2xl border border-[#0F261E]/10 italic">
             {t.section4.quote}
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2 text-xs font-semibold">
-            <span className="text-[#3E4A3D]/70">{t.section4.linksTitle}</span>
+            <span className="text-[#0F261E]/70">{t.section4.linksTitle}</span>
             {t.section4.links.map((link, idx) => (
               <React.Fragment key={link.view}>
                 {idx > 0 && <span>•</span>}
                 <a 
                   href={`/${lang === 'fr' ? '' : lang + '/'}${link.view}/`} 
                   onClick={(e) => handleLinkClick(e, link.view)}
-                  className="inline-flex items-center gap-1 text-[#3E4A3D] underline hover:text-[#C8AB8A]"
+                  className="inline-flex items-center gap-1 text-[#0F261E] underline hover:text-[#C8AB8A]"
                 >
                   {link.label}
                 </a>
@@ -337,16 +337,16 @@ export default function PillarInfusion({ lang, onNavigate }: PillarInfusionProps
         </section>
 
         {/* SECTION 5 — BLOOMLAB */}
-        <section id="decouvrir-bloomlab" className="bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-[#3E4A3D]/10 shadow-sm space-y-8">
+        <section id="decouvrir-bloomlab" className="bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-[#0F261E]/10 shadow-sm space-y-8">
           <div className="space-y-2">
             <span className="text-xs font-bold uppercase tracking-widest text-[#C8AB8A]">{t.section5.badge}</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#3E4A3D] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0F261E] tracking-tight">
               {t.section5.title}
             </h2>
           </div>
 
           <div className="grid md:grid-cols-12 gap-6 items-center">
-            <div className="md:col-span-7 space-y-4 text-sm text-[#3E4A3D]/90 leading-relaxed">
+            <div className="md:col-span-7 space-y-4 text-sm text-[#0F261E]/90 leading-relaxed">
               <p>{t.section5.intro}</p>
               <ul className="space-y-2 list-disc pl-5">
                 {t.section5.features.map((feat, idx) => (
@@ -355,11 +355,11 @@ export default function PillarInfusion({ lang, onNavigate }: PillarInfusionProps
                   </li>
                 ))}
               </ul>
-              <p className="italic text-[#3E4A3D] font-medium pt-1">{t.section5.quote}</p>
+              <p className="italic text-[#0F261E] font-medium pt-1">{t.section5.quote}</p>
             </div>
 
             <div className="md:col-span-5">
-              <div className="rounded-2xl overflow-hidden border border-[#3E4A3D]/10 shadow-sm aspect-square bg-[#FAF7F2]">
+              <div className="rounded-2xl overflow-hidden border border-[#0F261E]/10 shadow-sm aspect-square bg-[#FAF7F2]">
                 <img
                   src="/images/3-1.png"
                   alt={isFR ? "BloomLab® — Extracteur et infuseur de plantes médicinales Totum" : lang === 'de' ? "BloomLab® — Präzisionsextraktor für Heilpflanzen-Totum" : "BloomLab® — Precision Botanical Totum Extractor"}
@@ -373,12 +373,12 @@ export default function PillarInfusion({ lang, onNavigate }: PillarInfusionProps
             </div>
           </div>
 
-          <div className="bg-[#FAF7F2] p-5 sm:p-6 rounded-2xl border border-[#3E4A3D]/10 space-y-3">
-            <h3 className="font-bold text-sm sm:text-base text-[#3E4A3D] flex items-center gap-2">
+          <div className="bg-[#FAF7F2] p-5 sm:p-6 rounded-2xl border border-[#0F261E]/10 space-y-3">
+            <h3 className="font-bold text-sm sm:text-base text-[#0F261E] flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-[#C8AB8A]" />
               <span>{t.section5.limitsTitle}</span>
             </h3>
-            <ul className="text-xs sm:text-sm text-[#3E4A3D]/80 space-y-1.5 list-disc pl-5 leading-relaxed">
+            <ul className="text-xs sm:text-sm text-[#0F261E]/80 space-y-1.5 list-disc pl-5 leading-relaxed">
               {t.section5.limits.map((limit, idx) => (
                 <li key={idx}>{limit}</li>
               ))}
@@ -389,7 +389,7 @@ export default function PillarInfusion({ lang, onNavigate }: PillarInfusionProps
             <a
               href={lang === 'fr' ? '/bloomlab/' : `/${lang}/bloomlab/`}
               onClick={(e) => handleLinkClick(e, 'machine')}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#3E4A3D] text-white text-sm font-bold hover:bg-[#3E4A3D] transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0F261E] text-white text-sm font-bold hover:bg-[#0F261E] transition-all"
             >
               <span>{t.section5.cta}</span>
               <ArrowRight className="w-4 h-4 text-[#C8AB8A]" />
@@ -401,59 +401,59 @@ export default function PillarInfusion({ lang, onNavigate }: PillarInfusionProps
         <section id="comparatif-bain-marie" className="space-y-6">
           <div className="space-y-2">
             <span className="text-xs font-bold uppercase tracking-widest text-[#C8AB8A]">{t.section6.badge}</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#3E4A3D] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0F261E] tracking-tight">
               {t.section6.title}
             </h2>
           </div>
 
-          <p className="text-[#3E4A3D]/90 leading-relaxed">{t.section6.intro}</p>
+          <p className="text-[#0F261E]/90 leading-relaxed">{t.section6.intro}</p>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse bg-white rounded-2xl overflow-hidden border border-[#3E4A3D]/10 shadow-xs">
+            <table className="w-full text-left border-collapse bg-white rounded-2xl overflow-hidden border border-[#0F261E]/10 shadow-xs">
               <thead>
-                <tr className="bg-[#3E4A3D] text-white text-[10px] sm:text-xs uppercase tracking-normal sm:tracking-wider">
+                <tr className="bg-[#0F261E] text-white text-[10px] sm:text-xs uppercase tracking-normal sm:tracking-wider">
                   <th className="px-2.5 py-3 sm:p-4 font-bold break-normal hyphens-none">{t.section6.table.headers.criterion}</th>
                   <th className="px-2.5 py-3 sm:p-4 font-bold break-normal hyphens-none">{t.section6.table.headers.traditional}</th>
                   <th className="px-2.5 py-3 sm:p-4 font-bold bg-[#C8AB8A] text-[#0F261E] break-normal hyphens-none">{t.section6.table.headers.bloomlab}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#3E4A3D]/10 text-[11px] sm:text-sm text-[#3E4A3D]/90">
+              <tbody className="divide-y divide-[#0F261E]/10 text-[11px] sm:text-sm text-[#0F261E]/90">
                 {t.section6.table.rows.map((row, idx) => (
                   <tr key={idx} className="hover:bg-[#FAF7F2]/60 transition-colors">
-                    <td className="px-2.5 py-3 sm:p-4 font-bold text-[#3E4A3D] break-normal">{row.criterion}</td>
-                    <td className="px-2.5 py-3 sm:p-4 text-[#3E4A3D]/75 break-normal">{row.traditional}</td>
-                    <td className="px-2.5 py-3 sm:p-4 font-medium text-[#3E4A3D] bg-[#C8AB8A]/5 break-normal">{row.bloomlab}</td>
+                    <td className="px-2.5 py-3 sm:p-4 font-bold text-[#0F261E] break-normal">{row.criterion}</td>
+                    <td className="px-2.5 py-3 sm:p-4 text-[#0F261E]/75 break-normal">{row.traditional}</td>
+                    <td className="px-2.5 py-3 sm:p-4 font-medium text-[#0F261E] bg-[#C8AB8A]/5 break-normal">{row.bloomlab}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
 
-          <p className="text-xs text-[#3E4A3D]/60 italic">{t.section6.footnote}</p>
+          <p className="text-xs text-[#0F261E]/60 italic">{t.section6.footnote}</p>
         </section>
 
         {/* SECTION 7 — QUELS SOLVANTS UTILISER ? */}
         <section id="solvants-botaniques" className="space-y-6">
           <div className="space-y-2">
             <span className="text-xs font-bold uppercase tracking-widest text-[#C8AB8A]">{t.section7.badge}</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#3E4A3D] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0F261E] tracking-tight">
               {t.section7.title}
             </h2>
           </div>
 
-          <p className="text-[#3E4A3D]/90 leading-relaxed">{t.section7.intro}</p>
+          <p className="text-[#0F261E]/90 leading-relaxed">{t.section7.intro}</p>
 
           <div className="grid md:grid-cols-3 gap-5">
             {t.section7.solvents.map((solv, idx) => (
-              <div key={idx} className="bg-white p-6 rounded-2xl border border-[#3E4A3D]/10 space-y-3 shadow-xs flex flex-col justify-between">
+              <div key={idx} className="bg-white p-6 rounded-2xl border border-[#0F261E]/10 space-y-3 shadow-xs flex flex-col justify-between">
                 <div>
-                  <h3 className="font-bold text-base text-[#3E4A3D]">{solv.title}</h3>
-                  <span className="inline-block text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#3E4A3D]/5 text-[#3E4A3D] mt-1 mb-2">
+                  <h3 className="font-bold text-base text-[#0F261E]">{solv.title}</h3>
+                  <span className="inline-block text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#0F261E]/5 text-[#0F261E] mt-1 mb-2">
                     {solv.polarity}
                   </span>
-                  <p className="text-xs text-[#3E4A3D]/80 leading-relaxed">{solv.desc}</p>
+                  <p className="text-xs text-[#0F261E]/80 leading-relaxed">{solv.desc}</p>
                 </div>
-                <div className="border-t border-[#3E4A3D]/5 pt-3 text-xs space-y-1 text-[#3E4A3D]/85">
+                <div className="border-t border-[#0F261E]/5 pt-3 text-xs space-y-1 text-[#0F261E]/85">
                   <p><strong>{isFR ? 'Affinité :' : lang === 'de' ? 'Affinität:' : 'Affinity:'}</strong> {solv.affinity}</p>
                   <p><strong>{isFR ? 'Exemples :' : lang === 'de' ? 'Beispiele:' : 'Examples:'}</strong> {solv.examples}</p>
                   <p><strong>{isFR ? 'Conservation :' : lang === 'de' ? 'Haltbarkeit:' : 'Shelf life:'}</strong> {solv.shelfLife}</p>
@@ -462,8 +462,8 @@ export default function PillarInfusion({ lang, onNavigate }: PillarInfusionProps
             ))}
           </div>
 
-          <div className="bg-[#FAF7F2] p-4 rounded-xl border border-[#3E4A3D]/10 text-xs text-[#3E4A3D]/85">
-            <strong className="text-[#3E4A3D]">{t.section7.precautionTitle}</strong> {t.section7.precautionText}
+          <div className="bg-[#FAF7F2] p-4 rounded-xl border border-[#0F261E]/10 text-xs text-[#0F261E]/85">
+            <strong className="text-[#0F261E]">{t.section7.precautionTitle}</strong> {t.section7.precautionText}
           </div>
         </section>
 
@@ -471,18 +471,18 @@ export default function PillarInfusion({ lang, onNavigate }: PillarInfusionProps
         <section id="exemples-recettes" className="space-y-6">
           <div className="space-y-2">
             <span className="text-xs font-bold uppercase tracking-widest text-[#C8AB8A]">{t.section8.badge}</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#3E4A3D] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0F261E] tracking-tight">
               {t.section8.title}
             </h2>
           </div>
 
-          <p className="text-[#3E4A3D]/90 leading-relaxed">{t.section8.intro}</p>
+          <p className="text-[#0F261E]/90 leading-relaxed">{t.section8.intro}</p>
 
           <div className="space-y-6">
             {t.section8.recipes.map((rec) => (
-              <div key={rec.num} className="bg-white p-6 sm:p-8 rounded-3xl border border-[#3E4A3D]/10 shadow-xs space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#3E4A3D]/5 pb-3">
-                  <h3 className="font-bold text-lg text-[#3E4A3D] flex items-center gap-2">
+              <div key={rec.num} className="bg-white p-6 sm:p-8 rounded-3xl border border-[#0F261E]/10 shadow-xs space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#0F261E]/5 pb-3">
+                  <h3 className="font-bold text-lg text-[#0F261E] flex items-center gap-2">
                     <span className="w-6 h-6 rounded-full bg-[#C8AB8A] text-[#0F261E] flex items-center justify-center text-xs font-bold">{rec.num}</span>
                     <span>{rec.title}</span>
                   </h3>
@@ -493,25 +493,25 @@ export default function PillarInfusion({ lang, onNavigate }: PillarInfusionProps
 
                 <div className="grid sm:grid-cols-2 gap-4 text-xs sm:text-sm">
                   <div>
-                    <span className="font-bold text-[#3E4A3D]">{isFR ? 'Ingrédients :' : lang === 'de' ? 'Zutaten:' : 'Ingredients:'}</span>
-                    <p className="text-[#3E4A3D]/80 mt-1">{rec.ingredients}</p>
+                    <span className="font-bold text-[#0F261E]">{isFR ? 'Ingrédients :' : lang === 'de' ? 'Zutaten:' : 'Ingredients:'}</span>
+                    <p className="text-[#0F261E]/80 mt-1">{rec.ingredients}</p>
                   </div>
                   <div>
-                    <span className="font-bold text-[#3E4A3D]">{isFR ? 'Paramètres :' : lang === 'de' ? 'Parameter:' : 'Parameters:'}</span>
-                    <p className="text-[#3E4A3D]/80 mt-1">{rec.parameters}</p>
+                    <span className="font-bold text-[#0F261E]">{isFR ? 'Paramètres :' : lang === 'de' ? 'Parameter:' : 'Parameters:'}</span>
+                    <p className="text-[#0F261E]/80 mt-1">{rec.parameters}</p>
                   </div>
                 </div>
 
                 <div>
-                  <span className="font-bold text-xs sm:text-sm text-[#3E4A3D]">{isFR ? 'Protocole pas à pas :' : lang === 'de' ? 'Schritt-für-Schritt:' : 'Step-by-step protocol:'}</span>
-                  <ol className="list-decimal pl-5 space-y-1 text-xs sm:text-sm text-[#3E4A3D]/80 mt-1">
+                  <span className="font-bold text-xs sm:text-sm text-[#0F261E]">{isFR ? 'Protocole pas à pas :' : lang === 'de' ? 'Schritt-für-Schritt:' : 'Step-by-step protocol:'}</span>
+                  <ol className="list-decimal pl-5 space-y-1 text-xs sm:text-sm text-[#0F261E]/80 mt-1">
                     {rec.steps.map((st, sidx) => (
                       <li key={sidx}>{st}</li>
                     ))}
                   </ol>
                 </div>
 
-                <div className="bg-[#FAF7F2] p-3 rounded-xl flex flex-wrap items-center justify-between gap-2 text-xs text-[#3E4A3D]/85">
+                <div className="bg-[#FAF7F2] p-3 rounded-xl flex flex-wrap items-center justify-between gap-2 text-xs text-[#0F261E]/85">
                   <span><strong>{isFR ? 'Conservation :' : lang === 'de' ? 'Haltbarkeit:' : 'Shelf life:'}</strong> {rec.shelfLife}</span>
                   <span className="text-amber-800"><strong>{isFR ? 'Précautions :' : lang === 'de' ? 'Hinweis:' : 'Precaution:'}</strong> {rec.safety}</span>
                 </div>
@@ -524,26 +524,26 @@ export default function PillarInfusion({ lang, onNavigate }: PillarInfusionProps
         <section id="securite-bonnes-pratiques" className="space-y-6">
           <div className="space-y-2">
             <span className="text-xs font-bold uppercase tracking-widest text-[#C8AB8A]">{t.section9.badge}</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#3E4A3D] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0F261E] tracking-tight">
               {t.section9.title}
             </h2>
           </div>
 
-          <p className="text-[#3E4A3D]/90 leading-relaxed">{t.section9.intro}</p>
+          <p className="text-[#0F261E]/90 leading-relaxed">{t.section9.intro}</p>
 
           <div className="grid sm:grid-cols-2 gap-4">
             {t.section9.rules.map((rule, idx) => (
-              <div key={idx} className="bg-white p-5 rounded-2xl border border-[#3E4A3D]/10 space-y-1.5 shadow-xs">
-                <h3 className="font-bold text-sm text-[#3E4A3D] flex items-center gap-2">
+              <div key={idx} className="bg-white p-5 rounded-2xl border border-[#0F261E]/10 space-y-1.5 shadow-xs">
+                <h3 className="font-bold text-sm text-[#0F261E] flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#C8AB8A]" />
                   <span>{rule.title}</span>
                 </h3>
-                <p className="text-xs text-[#3E4A3D]/80 leading-relaxed">{rule.desc}</p>
+                <p className="text-xs text-[#0F261E]/80 leading-relaxed">{rule.desc}</p>
               </div>
             ))}
           </div>
 
-          <div className="bg-[#3E4A3D]/5 border border-[#3E4A3D]/15 p-5 rounded-2xl text-xs text-[#3E4A3D]/85 italic text-center">
+          <div className="bg-[#0F261E]/5 border border-[#0F261E]/15 p-5 rounded-2xl text-xs text-[#0F261E]/85 italic text-center">
             {t.section9.disclaimer}
           </div>
         </section>
@@ -552,23 +552,23 @@ export default function PillarInfusion({ lang, onNavigate }: PillarInfusionProps
         <section id="ou-aller-ensuite" className="space-y-6">
           <div className="space-y-2">
             <span className="text-xs font-bold uppercase tracking-widest text-[#C8AB8A]">{t.section10.badge}</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#3E4A3D] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0F261E] tracking-tight">
               {t.section10.title}
             </h2>
           </div>
 
           <div className="grid sm:grid-cols-2 gap-5">
             {t.section10.profiles.map((prof, idx) => (
-              <div key={idx} className="bg-white p-5 rounded-2xl border border-[#3E4A3D]/10 space-y-3 flex flex-col justify-between shadow-xs">
+              <div key={idx} className="bg-white p-5 rounded-2xl border border-[#0F261E]/10 space-y-3 flex flex-col justify-between shadow-xs">
                 <div>
                   <span className="text-xs font-bold text-[#C8AB8A] uppercase tracking-wider">{prof.badge}</span>
-                  <h3 className="font-bold text-base text-[#3E4A3D] mt-1">{prof.title}</h3>
-                  <p className="text-xs text-[#3E4A3D]/80 mt-1 leading-relaxed">{prof.desc}</p>
+                  <h3 className="font-bold text-base text-[#0F261E] mt-1">{prof.title}</h3>
+                  <p className="text-xs text-[#0F261E]/80 mt-1 leading-relaxed">{prof.desc}</p>
                 </div>
                 <a
                   href={`/${lang === 'fr' ? '' : lang + '/'}${prof.view}/`}
                   onClick={(e) => handleLinkClick(e, prof.view)}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#3E4A3D] hover:text-[#C8AB8A]"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F261E] hover:text-[#C8AB8A]"
                 >
                   <span>{prof.cta}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -582,7 +582,7 @@ export default function PillarInfusion({ lang, onNavigate }: PillarInfusionProps
         <section id="faq-infusion" className="space-y-6">
           <div className="space-y-2">
             <span className="text-xs font-bold uppercase tracking-widest text-[#C8AB8A]">{t.section11.badge}</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#3E4A3D] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0F261E] tracking-tight">
               {t.section11.title}
             </h2>
           </div>
@@ -593,19 +593,19 @@ export default function PillarInfusion({ lang, onNavigate }: PillarInfusionProps
               return (
                 <div 
                   key={idx} 
-                  className="bg-white rounded-2xl border border-[#3E4A3D]/10 overflow-hidden shadow-2xs transition-colors"
+                  className="bg-white rounded-2xl border border-[#0F261E]/10 overflow-hidden shadow-2xs transition-colors"
                 >
                   <button
                     type="button"
                     onClick={() => toggleFaq(idx)}
-                    className="w-full flex items-center justify-between p-4 sm:p-5 text-left font-bold text-sm sm:text-base text-[#3E4A3D] hover:text-[#C8AB8A] transition-colors"
+                    className="w-full flex items-center justify-between p-4 sm:p-5 text-left font-bold text-sm sm:text-base text-[#0F261E] hover:text-[#C8AB8A] transition-colors"
                     aria-expanded={isOpen}
                   >
                     <span>{idx + 1}. {item.q}</span>
-                    <ChevronDown className={`w-4 h-4 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-[#C8AB8A]' : 'text-[#3E4A3D]/50'}`} />
+                    <ChevronDown className={`w-4 h-4 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-[#C8AB8A]' : 'text-[#0F261E]/50'}`} />
                   </button>
                   {isOpen && (
-                    <div className="px-4 pb-4 sm:px-5 sm:pb-5 text-xs sm:text-sm text-[#3E4A3D]/85 leading-relaxed border-t border-[#3E4A3D]/5 pt-3">
+                    <div className="px-4 pb-4 sm:px-5 sm:pb-5 text-xs sm:text-sm text-[#0F261E]/85 leading-relaxed border-t border-[#0F261E]/5 pt-3">
                       {item.a}
                     </div>
                   )}
@@ -616,7 +616,7 @@ export default function PillarInfusion({ lang, onNavigate }: PillarInfusionProps
         </section>
 
         {/* SECTION 12 — CONVERSION FINALE */}
-        <section id="conversion-finale" className="bg-[#3E4A3D] text-white rounded-3xl p-8 sm:p-10 md:p-12 text-center space-y-6 shadow-xl border border-white/10">
+        <section id="conversion-finale" className="bg-[#0F261E] text-white rounded-3xl p-8 sm:p-10 md:p-12 text-center space-y-6 shadow-xl border border-white/10">
           <div className="max-w-2xl mx-auto space-y-4">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight">
               {t.section12.title}

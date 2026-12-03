@@ -38,7 +38,7 @@ const PlantAccordion: React.FC<{
       <div className="flex items-center justify-between mb-6">
         <span 
           className="px-3.5 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest text-white shadow-xs border border-white/10"
-          style={{ backgroundColor: '#3E4A3D', color: '#ffffff' }}
+          style={{ backgroundColor: '#0F261E', color: '#ffffff' }}
         >
           {family}
         </span>
@@ -95,6 +95,9 @@ const STRATEGIC_FREE_SLUGS = [
 ];
 
 function getPrimaryPlantKey(plant: UnifiedPlant): string {
+  if (plant.source === 'cosmetic') {
+    return plant.id;
+  }
   const rawId = (plant.id || '').toLowerCase();
   const rawName = (plant.name || '').toLowerCase()
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -396,7 +399,7 @@ export default function HerbariumContent({
       const plantId = parts[1];
       onNavigate('culinaire', plantId);
     } else if (plant.source === 'cosmetic') {
-      const plantId = plant.id.replace('cosmetic-', '');
+      const plantId = plant.id.replace(/^herbier-cosmetic-/, '').replace(/^cosmetic-/, '');
       onNavigate('cosmetiques', plantId);
     }
   };
@@ -422,7 +425,7 @@ export default function HerbariumContent({
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
         <button 
           onClick={() => setSelectedPlant(null)}
-          className="flex items-center gap-2 text-[#3E4A3D]/70 hover:text-[#C8AB8A] active:text-[#C8AB8A] font-bold mb-12 group transition-colors cursor-pointer"
+          className="flex items-center gap-2 text-[#0F261E]/70 hover:text-[#C8AB8A] active:text-[#C8AB8A] font-bold mb-12 group transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" /> {t.details.back}
         </button>
@@ -474,7 +477,7 @@ export default function HerbariumContent({
             </section>
 
             {/* 2. INGÉNIERIE BLOOMLAB */}
-            <section className="bg-[#3E4A3D] text-white p-10 md:p-16 rounded-[60px] relative overflow-hidden shadow-xl" style={{ backgroundColor: '#3E4A3D', color: '#ffffff' }}>
+            <section className="bg-[#0F261E] text-white p-10 md:p-16 rounded-[60px] relative overflow-hidden shadow-xl" style={{ backgroundColor: '#0F261E', color: '#ffffff' }}>
               <div className="absolute top-0 right-0 p-12 opacity-5">
                 <FlaskConical className="w-64 h-64" />
               </div>
@@ -876,23 +879,23 @@ export default function HerbariumContent({
       />
 
       {/* Search & Filter Header */}
-      <div className="bg-white pt-6 md:pt-8 pb-4 border-b border-[#3E4A3D]/5">
+      <div className="bg-white pt-6 md:pt-8 pb-4 border-b border-[#0F261E]/5">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-2">
           <div>
-            <h1 className="text-2xl md:text-3xl font-bold text-[#3E4A3D] mb-1">
+            <h1 className="text-2xl md:text-3xl font-bold text-[#0F261E] mb-1">
               Herbier Bloom — Plantes Médicinales & Adaptogènes Documentés
             </h1>
-            <p className="text-[10px] md:text-xs font-black uppercase tracking-widest text-[#3E4A3D]/70 mb-1">
+            <p className="text-[10px] md:text-xs font-black uppercase tracking-widest text-[#0F261E]/70 mb-1">
               COMPRENDRE LES PLANTES, LEURS PRINCIPES ACTIFS ET LEURS EXTRACTIONS MAISON
             </p>
-            <p className="text-sm text-[#3E4A3D]/60 max-w-3xl">
+            <p className="text-sm text-[#0F261E]/60 max-w-3xl">
               Chaque fiche d'herboristerie recense le nom latin, les principes actifs du Totum végétal, les usages traditionnels ancestraux et les mécanismes d'action validés par la phytothérapie moderne.
             </p>
           </div>
           <button
             onClick={() => onNavigate('extraction-botanique')}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#3E4A3D]/5 hover:bg-[#3E4A3D] hover:text-white text-[#3E4A3D] rounded-xl text-xs font-bold transition-all border border-[#3E4A3D]/10 self-start md:self-auto cursor-pointer shadow-xs"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#0F261E]/5 hover:bg-[#0F261E] hover:text-white text-[#0F261E] rounded-xl text-xs font-bold transition-all border border-[#0F261E]/10 self-start md:self-auto cursor-pointer shadow-xs"
           >
             <BookOpen className="w-4 h-4 text-[#C8AB8A]" />
             <span>Guide : L'Extraction Botanique & le Totum →</span>
@@ -901,50 +904,50 @@ export default function HerbariumContent({
 
         {/* Familles Botaniques Majeures - H2 Structure SEO */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 my-4 pt-2">
-          <div className="bg-[#FAF7F2] p-4 rounded-2xl border border-[#3E4A3D]/10">
-            <h2 className="text-xs sm:text-sm font-bold text-[#3E4A3D] uppercase tracking-wide flex items-center gap-1.5 mb-1">
+          <div className="bg-[#FAF7F2] p-4 rounded-2xl border border-[#0F261E]/10">
+            <h2 className="text-xs sm:text-sm font-bold text-[#0F261E] uppercase tracking-wide flex items-center gap-1.5 mb-1">
               <Sparkles className="w-3.5 h-3.5 text-[#C8AB8A]" />
               Plantes Adaptogènes (Ashwagandha, Rhodiola)
             </h2>
-            <p className="text-[11px] text-[#3E4A3D]/70 leading-snug">
+            <p className="text-[11px] text-[#0F261E]/70 leading-snug">
               Withanolides & rosavines régulant l'axe HPA et le cortisol pour restaurer la vitalité sans excitation.
             </p>
           </div>
-          <div className="bg-[#FAF7F2] p-4 rounded-2xl border border-[#3E4A3D]/10">
-            <h2 className="text-xs sm:text-sm font-bold text-[#3E4A3D] uppercase tracking-wide flex items-center gap-1.5 mb-1">
+          <div className="bg-[#FAF7F2] p-4 rounded-2xl border border-[#0F261E]/10">
+            <h2 className="text-xs sm:text-sm font-bold text-[#0F261E] uppercase tracking-wide flex items-center gap-1.5 mb-1">
               <Activity className="w-3.5 h-3.5 text-[#C8AB8A]" />
               Plantes Hépatoprotectrices
             </h2>
-            <p className="text-[11px] text-[#3E4A3D]/70 leading-snug">
+            <p className="text-[11px] text-[#0F261E]/70 leading-snug">
               Silybine du Chardon-Marie et desmodine pour soutenir l'épuration hépatique et le métabolisme de phase II.
             </p>
           </div>
-          <div className="bg-[#FAF7F2] p-4 rounded-2xl border border-[#3E4A3D]/10">
-            <h2 className="text-xs sm:text-sm font-bold text-[#3E4A3D] uppercase tracking-wide flex items-center gap-1.5 mb-1">
+          <div className="bg-[#FAF7F2] p-4 rounded-2xl border border-[#0F261E]/10">
+            <h2 className="text-xs sm:text-sm font-bold text-[#0F261E] uppercase tracking-wide flex items-center gap-1.5 mb-1">
               <Leaf className="w-3.5 h-3.5 text-[#C8AB8A]" />
               Plantes Anti-inflammatoires
             </h2>
-            <p className="text-[11px] text-[#3E4A3D]/70 leading-snug">
+            <p className="text-[11px] text-[#0F261E]/70 leading-snug">
               Salicyline de la Reine-des-Prés, curcuminoïdes et flavonoïdes pour apaiser les terrains d'inflammation de bas grade.
             </p>
           </div>
         </div>
 
         <div className="relative mt-4 mb-4 max-w-2xl">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 md:w-5 h-4 md:h-5 text-[#3E4A3D]/40" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 md:w-5 h-4 md:h-5 text-[#0F261E]/40" />
           <input
             type="text"
             placeholder="Chercher une plante, un actif..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-11 md:pl-12 pr-4 py-2.5 md:py-3 bg-[#F9F9F7] rounded-xl md:rounded-2xl border border-[#3E4A3D]/10 text-sm md:text-base text-[#3E4A3D] placeholder-[#3E4A3D]/40 focus:ring-2 focus:ring-[#C8AB8A]/20 focus:border-[#C8AB8A]/30 outline-none transition-all"
+            className="w-full pl-11 md:pl-12 pr-4 py-2.5 md:py-3 bg-[#F9F9F7] rounded-xl md:rounded-2xl border border-[#0F261E]/10 text-sm md:text-base text-[#0F261E] placeholder-[#0F261E]/40 focus:ring-2 focus:ring-[#C8AB8A]/20 focus:border-[#C8AB8A]/30 outline-none transition-all"
           />
         </div>
       </div>
       </div>
 
       {/* FILTERS with direct links to dedicated recipe pages */}
-      <div className="sticky top-0 z-30 bg-[#F9F9F7]/95 backdrop-blur-md py-3 md:py-4 px-4 sm:px-6 lg:px-8 mb-8 border-b border-[#3E4A3D]/5 overflow-x-auto whitespace-nowrap scrollbar-hide">
+      <div className="sticky top-0 z-30 bg-[#F9F9F7]/95 backdrop-blur-md py-3 md:py-4 px-4 sm:px-6 lg:px-8 mb-8 border-b border-[#0F261E]/5 overflow-x-auto whitespace-nowrap scrollbar-hide">
         <div className="w-full max-w-7xl mx-auto flex flex-wrap gap-2 items-center justify-between">
           <div className="flex flex-wrap gap-2 items-center">
             {[
@@ -958,13 +961,13 @@ export default function HerbariumContent({
                 onClick={f.onClick}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-[10px] md:text-xs font-bold transition-all duration-200 cursor-pointer ${
                   activeFilter === f.id
-                    ? 'bg-[#3E4A3D] text-white shadow-md' 
-                    : 'bg-white text-[#3E4A3D]/80 border border-[#3E4A3D]/15 hover:border-[#C8AB8A] hover:text-[#C8AB8A] hover:bg-[#FAF7F2]'
+                    ? 'bg-[#0F261E] text-white shadow-md' 
+                    : 'bg-white text-[#0F261E]/80 border border-[#0F261E]/15 hover:border-[#C8AB8A] hover:text-[#C8AB8A] hover:bg-[#FAF7F2]'
                 }`}
               >
                 <f.icon className={`w-3.5 h-3.5 md:w-4 md:h-4 ${activeFilter === f.id ? 'text-white' : 'text-[#C8AB8A]'}`} />
                 <span>{f.label}</span>
-                <span className={`text-[8px] md:text-[10px] px-1.5 py-0.5 rounded-md font-bold ${activeFilter === f.id ? 'bg-white/20 text-white' : 'bg-[#3E4A3D]/5 text-[#3E4A3D]/60'}`}>
+                <span className={`text-[8px] md:text-[10px] px-1.5 py-0.5 rounded-md font-bold ${activeFilter === f.id ? 'bg-white/20 text-white' : 'bg-[#0F261E]/5 text-[#0F261E]/60'}`}>
                   {f.count}
                 </span>
               </button>
@@ -972,7 +975,7 @@ export default function HerbariumContent({
           </div>
 
           {/* Quick shortcuts to dedicated recipe portals */}
-          <div className="hidden lg:flex items-center gap-3 text-xs text-[#3E4A3D]/70">
+          <div className="hidden lg:flex items-center gap-3 text-xs text-[#0F261E]/70">
             <button
               onClick={() => onNavigate('phytotherapie-reset')}
               className="hover:text-[#C8AB8A] transition-colors flex items-center gap-1.5 cursor-pointer font-medium"
@@ -980,15 +983,15 @@ export default function HerbariumContent({
               <Activity className="w-3.5 h-3.5 text-[#C8AB8A]" />
               <span>{counts.therapeutic} Recettes Phytothérapie</span>
             </button>
-            <span className="text-[#3E4A3D]/20">•</span>
+            <span className="text-[#0F261E]/20">•</span>
             <button
               onClick={() => onNavigate('cosmetiques')}
               className="hover:text-[#C8AB8A] transition-colors flex items-center gap-1.5 cursor-pointer font-medium"
             >
               <Sparkles className="w-3.5 h-3.5 text-[#C8AB8A]" />
-              <span>Soins Cosmétiques</span>
+              <span>Cosmétique Maison ({counts.cosmetic})</span>
             </button>
-            <span className="text-[#3E4A3D]/20">•</span>
+            <span className="text-[#0F261E]/20">•</span>
             <button
               onClick={() => onNavigate('culinaire')}
               className="hover:text-[#C8AB8A] transition-colors flex items-center gap-1.5 cursor-pointer font-medium"
@@ -1004,19 +1007,19 @@ export default function HerbariumContent({
       {/* Contextual Banners for dedicated recipe collections */}
       <div className="mb-6">
         {activeFilter === 'therapeutic' && (
-          <div className="p-4 sm:p-5 bg-[#3E4A3D]/5 border border-[#3E4A3D]/15 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="p-4 sm:p-5 bg-[#0F261E]/5 border border-[#0F261E]/15 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-[#3E4A3D] text-white flex items-center justify-center flex-shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-[#0F261E] text-white flex items-center justify-center flex-shrink-0">
                 <Activity className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="font-bold text-[#3E4A3D] text-sm">Protocoles & Recettes de Phytothérapie</h4>
-                <p className="text-xs text-[#3E4A3D]/70">Accédez aux fiches recettes détaillées avec sachet A/B, solvants et modes de prise.</p>
+                <h4 className="font-bold text-[#0F261E] text-sm">Protocoles & Recettes de Phytothérapie</h4>
+                <p className="text-xs text-[#0F261E]/70">Accédez aux fiches recettes détaillées avec sachet A/B, solvants et modes de prise.</p>
               </div>
             </div>
             <button
               onClick={() => onNavigate('phytotherapie-reset')}
-              className="w-full sm:w-auto px-4 py-2 bg-[#3E4A3D] hover:bg-[#2D372C] text-white rounded-xl text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap shadow-sm"
+              className="w-full sm:w-auto px-4 py-2 bg-[#0F261E] hover:bg-[#16382C] text-white rounded-xl text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap shadow-sm"
             >
               <span>Accéder aux {counts.therapeutic} Recettes Dédiées</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -1031,15 +1034,15 @@ export default function HerbariumContent({
                 <Sparkles className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="font-bold text-[#3E4A3D] text-sm">Atelier des Recettes Cosmétiques</h4>
-                <p className="text-xs text-[#3E4A3D]/70">Explorez nos sérums, baumes botaniques et rituels d'infusion cutanée.</p>
+                <h4 className="font-bold text-[#0F261E] text-sm">Atelier des Recettes Cosmétiques</h4>
+                <p className="text-xs text-[#0F261E]/70">Explorez nos sérums, baumes botaniques et rituels d'infusion cutanée.</p>
               </div>
             </div>
             <button
               onClick={() => onNavigate('cosmetiques')}
-              className="w-full sm:w-auto px-4 py-2 bg-[#3E4A3D] hover:bg-[#2D372C] text-white rounded-xl text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap shadow-sm"
+              className="w-full sm:w-auto px-4 py-2 bg-[#0F261E] hover:bg-[#16382C] !text-white rounded-xl text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap shadow-sm"
             >
-              <span>Accéder aux Recettes Dédiées</span>
+              <span>Accéder à Cosmétique Maison ({counts.cosmetic})</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -1052,13 +1055,13 @@ export default function HerbariumContent({
                 <ChefHat className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="font-bold text-[#3E4A3D] text-sm">Atelier Gastronomique & Recettes Culinaires</h4>
-                <p className="text-xs text-[#3E4A3D]/70">Huiles aromatisées, beurres d'herbes et infusions culinaires de précision.</p>
+                <h4 className="font-bold text-[#0F261E] text-sm">Atelier Gastronomique & Recettes Culinaires</h4>
+                <p className="text-xs text-[#0F261E]/70">Huiles aromatisées, beurres d'herbes et infusions culinaires de précision.</p>
               </div>
             </div>
             <button
               onClick={() => onNavigate('culinaire')}
-              className="w-full sm:w-auto px-4 py-2 bg-[#3E4A3D] hover:bg-[#2D372C] text-white rounded-xl text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap shadow-sm"
+              className="w-full sm:w-auto px-4 py-2 bg-[#0F261E] hover:bg-[#16382C] text-white rounded-xl text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap shadow-sm"
             >
               <span>Accéder aux Recettes Culinaires</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -1151,13 +1154,13 @@ export default function HerbariumContent({
                     onClick={() => onRequirePremium?.()}
                     className="absolute inset-0 bg-white/70 backdrop-blur-[2px] z-10 flex flex-col items-center justify-center p-6 text-center select-none cursor-pointer rounded-3xl"
                   >
-                    <div className="w-12 h-12 bg-white rounded-2xl border border-[#3E4A3D]/10 shadow-md flex items-center justify-center mb-3">
-                      <Lock className="w-5 h-5 text-[#3E4A3D]" />
+                    <div className="w-12 h-12 bg-white rounded-2xl border border-[#0F261E]/10 shadow-md flex items-center justify-center mb-3">
+                      <Lock className="w-5 h-5 text-[#0F261E]" />
                     </div>
-                    <p className="text-xs md:text-sm font-black uppercase tracking-widest text-[#3E4A3D] mb-1">
+                    <p className="text-xs md:text-sm font-black uppercase tracking-widest text-[#0F261E] mb-1">
                       ACCÈS PREMIUM
                     </p>
-                    <p className="text-[10px] md:text-xs text-[#3E4A3D]/60 font-medium">
+                    <p className="text-[10px] md:text-xs text-[#0F261E]/60 font-medium">
                       Abonnez-vous pour débloquer
                     </p>
                   </div>
@@ -1182,17 +1185,17 @@ export default function HerbariumContent({
             </button>
             <button
               onClick={() => onNavigate('phytotherapie-reset')}
-              className="px-5 py-2.5 bg-[#3E4A3D] text-white rounded-xl text-xs font-bold hover:bg-[#C8AB8A] transition-all cursor-pointer flex items-center gap-2"
+              className="px-5 py-2.5 bg-[#0F261E] text-white rounded-xl text-xs font-bold hover:bg-[#C8AB8A] transition-all cursor-pointer flex items-center gap-2"
             >
               <Activity className="w-3.5 h-3.5 text-botanik-orange" />
               <span>{counts.therapeutic} Recettes Phytothérapie →</span>
             </button>
             <button
               onClick={() => onNavigate('cosmetiques')}
-              className="px-5 py-2.5 bg-[#3E4A3D] text-white rounded-xl text-xs font-bold hover:bg-[#2D372C] transition-all cursor-pointer flex items-center gap-2"
+              className="px-5 py-2.5 bg-[#0F261E] !text-white rounded-xl text-xs font-bold hover:bg-[#16382C] transition-all cursor-pointer flex items-center gap-2"
             >
               <Sparkles className="w-3.5 h-3.5 text-white" />
-              <span>Recettes Cosmétiques →</span>
+              <span>Cosmétique Maison →</span>
             </button>
           </div>
         </div>

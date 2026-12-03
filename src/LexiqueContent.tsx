@@ -92,7 +92,7 @@ export const LexiqueContent: React.FC<LexiqueContentProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] text-[#3E4A3D] pb-20">
+    <div className="min-h-screen bg-[#FAF7F2] text-[#0F261E] pb-20">
       {/* Inject Structured Data */}
       <script
         type="application/ld+json"
@@ -177,7 +177,7 @@ export const LexiqueContent: React.FC<LexiqueContentProps> = ({
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 aria-label={tr("Rechercher un terme dans le lexique", "Search a glossary term", "Einen Begriff im Lexikon suchen")}
-                className="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-[#E7DFD3] rounded-xl text-[#3E4A3D] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C8AB8A] focus:border-transparent transition-all shadow-xs"
+                className="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-[#E7DFD3] rounded-xl text-[#0F261E] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C8AB8A] focus:border-transparent transition-all shadow-xs"
               />
             </div>
 
@@ -189,7 +189,7 @@ export const LexiqueContent: React.FC<LexiqueContentProps> = ({
                 onClick={() => setSelectedLevel('all')}
                 className={`px-3 py-1.5 rounded-lg border transition-all cursor-pointer ${
                   selectedLevel === 'all'
-                    ? 'bg-[#3E4A3D] text-white border-[#3E4A3D]'
+                    ? 'bg-[#0F261E] text-white border-[#0F261E]'
                     : 'bg-white text-slate-700 border-[#E7DFD3] hover:bg-[#FAF7F2]'
                 }`}
               >
@@ -227,7 +227,7 @@ export const LexiqueContent: React.FC<LexiqueContentProps> = ({
               onClick={() => setSelectedCategory('all')}
               className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
                 selectedCategory === 'all'
-                  ? 'bg-[#3E4A3D] text-white border-[#3E4A3D]'
+                  ? 'bg-[#0F261E] text-white border-[#0F261E]'
                   : 'bg-white/80 text-slate-700 border-[#E7DFD3] hover:border-[#C8AB8A] hover:bg-white'
               }`}
             >
@@ -315,7 +315,7 @@ export const LexiqueContent: React.FC<LexiqueContentProps> = ({
                   </div>
 
                   {/* Title */}
-                  <h2 className="text-xl sm:text-2xl font-black text-[#3E4A3D] tracking-tight group-hover:text-[#C8AB8A] transition-colors">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#0F261E] tracking-tight group-hover:text-[#C8AB8A] transition-colors">
                     {item.terme}
                   </h2>
 
@@ -380,7 +380,7 @@ export const LexiqueContent: React.FC<LexiqueContentProps> = ({
                               onNavigate(page.view);
                             }
                           }}
-                          className="inline-flex items-center justify-between text-xs font-semibold text-[#3E4A3D] hover:text-[#C8AB8A] transition-colors py-1.5 px-3 rounded-xl bg-[#FAF7F2] hover:bg-white border border-[#E7DFD3] group/link"
+                          className="inline-flex items-center justify-between text-xs font-semibold text-[#0F261E] hover:text-[#C8AB8A] transition-colors py-1.5 px-3 rounded-xl bg-[#FAF7F2] hover:bg-white border border-[#E7DFD3] group/link"
                         >
                           <span className="truncate">{page.title}</span>
                           <ArrowRight className="w-3.5 h-3.5 text-[#C8AB8A] group-hover/link:translate-x-1 transition-transform shrink-0 ml-2" />

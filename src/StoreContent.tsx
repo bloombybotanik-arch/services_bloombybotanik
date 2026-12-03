@@ -31,11 +31,22 @@ const seveFondamentaleImg = "/img/produit/seve-fondamentale-1200x1200.jpg";
 const digestionImg = "/img/produit/digestion-1200x1200.jpg";
 const modernShelvesImg = "/assets/images/modern_herbalist_shelves_1786699793560.jpg";
 import { translations, Language } from './translations';
+import {
+  CHRISTMAS_OFFER,
+  formatChristmasTemplate,
+  getBloomLabSoloPrice,
+  isChristmasOfferActive,
+} from './config/christmasOffer';
+import {
+  COFFRET_DECOUVERTE_LINK,
+  getBloomLabSoloLink,
+  openStripePaymentLink,
+} from './config/paymentLinks';
 
 export const getProducts = (lang: Language) => {
   const t = translations[lang].store.products;
   
-  const bloomLabPrice = 229.00;
+  const bloomLabPrice = getBloomLabSoloPrice();
 
   const seoTags = (translations[lang].seo.keywords || "").split(', ').slice(3, 8); // Take 5 keywords from the list
 
@@ -65,7 +76,7 @@ export const getProducts = (lang: Language) => {
       id: 'pack-signature',
       name: t.pack_signature.name,
       subtitle: t.pack_signature.subtitle,
-      price: 289.00,
+      price: 269.00,
       image: packSignatureImg,
       description: t.pack_signature.description,
       tags: ['Le plus populaire', 'Complet', 'Best-Seller'],
@@ -124,6 +135,19 @@ export const getProducts = (lang: Language) => {
       image: duoArgilesImg,
       description: t.kit_reset.description,
       tags: ['Duo Argiles', 'Minéraux 6 µm']
+    },
+    {
+      id: 'algue-sea-moss',
+      name: lang === 'fr' ? 'Chondrus — Mousse de Bretagne' : lang === 'de' ? 'Chondrus — Irisch Moos' : 'Chondrus — Irish Moss',
+      subtitle: lang === 'fr' ? 'Algue rouge entière séchée · 50 g (50 portions)' : lang === 'de' ? 'Ganze getrocknete Rotalge · 50 g' : 'Whole dried red seaweed · 50 g',
+      price: 9.90,
+      image: '/images/Chondrus_rouge.webp',
+      description: lang === 'fr'
+        ? 'Une algue rouge entière, séchée, vendue avec les résultats d’analyse de son lot et une portion de 1 g calculée sur sa teneur réelle en iode (224 µg/g).'
+        : lang === 'de'
+        ? 'Ganze getrocknete Rotalge (Chondrus crispus) mit Laboranalyse der Charge und auf den gemessenen Jodgehalt abgestimmter Portion.'
+        : 'Whole dried red seaweed (Chondrus crispus) sold with batch lab analysis and a 1 g portion calibrated on its measured iodine content.',
+      tags: ['Chondrus crispus', 'Lot analysé']
     },
     {
       id: 'freemium-access',
@@ -237,13 +261,19 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
       </script>
 
       {/* Promotional Banner */}
-      <div className="bg-[#D97706]/10 text-[#B45309] border-y border-[#D97706]/30 text-center py-2.5 px-4 text-[10px] md:text-xs font-black uppercase tracking-[0.2em]">
-        {isFR 
-          ? "🇫🇷 Conception Bloom by BotaniK • Expédition 24/48h • Garantie légale de conformité 2 ans" 
-          : isDE
-          ? "🇫🇷 Entwicklung Bloom by BotaniK • Versand 24/48h • 2 Jahre gesetzliche Gewährleistung"
-          : "🇫🇷 Engineered by Bloom by BotaniK • 24/48h Shipping • 2-Year Legal Conformity Warranty"}
-      </div>
+      {isChristmasOfferActive() ? (
+        <div className="bg-[#0F261E] text-[#FAF7F2] border-y border-white/15 text-center py-2.5 px-4 text-xs font-semibold tracking-wide">
+          {formatChristmasTemplate(translations[lang].christmasOffer.banner, lang)}
+        </div>
+      ) : (
+        <div className="bg-[#D97706]/10 text-[#B45309] border-y border-[#D97706]/30 text-center py-2.5 px-4 text-[10px] md:text-xs font-black uppercase tracking-[0.2em]">
+          {isFR 
+            ? "🇫🇷 Conception Bloom by BotaniK • Expédition 24/48h • Garantie légale de conformité 2 ans" 
+            : isDE
+            ? "🇫🇷 Entwicklung Bloom by BotaniK • Versand 24/48h • 2 Jahre gesetzliche Gewährleistung"
+            : "🇫🇷 Engineered by Bloom by BotaniK • 24/48h Shipping • 2-Year Legal Conformity Warranty"}
+        </div>
+      )}
       
       {/* Search & Filter Header (App Style) */}
       <div className="bg-white pt-6 md:pt-8 pb-4 border-b border-botanik-green/5">
@@ -297,34 +327,72 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
             <div className="relative bg-white border border-botanik-green/5 rounded-3xl sm:rounded-[48px] overflow-hidden shadow-2xl">
               <div className="flex flex-col lg:flex-row items-stretch">
                 {/* Left Side: Content */}
-                <div className="lg:w-1/2 p-5 sm:p-8 md:p-16 flex flex-col justify-center order-2 lg:order-1">
-                  <div className="flex items-center gap-2 text-botanik-orange font-black uppercase tracking-[0.3em] text-[10px] mb-6 sm:mb-8">
+                <div className="lg:w-1/2 min-w-0 p-5 sm:p-8 md:p-14 xl:p-16 flex flex-col justify-center order-2 lg:order-1">
+                  <div className="flex items-center flex-wrap gap-2 text-botanik-orange font-black uppercase tracking-[0.3em] text-[10px] mb-6 sm:mb-8">
                     <div className="w-1.5 h-1.5 rounded-full bg-botanik-orange animate-pulse" />
-                    {t.hero.badge}
+                    <span>{t.hero.badge}</span>
+                    {isChristmasOfferActive() && (
+                      <span className="ml-2 px-2.5 py-0.5 rounded-full bg-[#B58428]/15 border border-[#B58428]/35 text-[#8A6118] tracking-wider">
+                        {translations[lang].christmasOffer.badge}
+                      </span>
+                    )}
                   </div>
-                  <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold text-botanik-green mb-4 sm:mb-8 leading-[1.1] tracking-tight">
-                    {t.hero.title.split(' ')[0]} <span className="text-botanik-orange md:whitespace-nowrap">{t.hero.title.split(' ').slice(1).join(' ')}</span>
+                  <h2 className="text-[clamp(1.5rem,2.4vw,2.65rem)] font-bold text-botanik-green mb-4 sm:mb-8 leading-[1.12] tracking-tight break-words">
+                    {t.hero.title.split(' ')[0]} <span className="text-botanik-orange">{t.hero.title.split(' ').slice(1).join(' ')}</span>
                   </h2>
-                  <p className="text-sm sm:text-base md:text-xl text-botanik-green/60 mb-6 sm:mb-10 md:mb-12 leading-relaxed max-w-md font-medium">
+                  <p className="text-sm sm:text-base md:text-xl text-botanik-green/60 mb-6 leading-relaxed max-w-md font-medium">
                     {t.hero.description}
                   </p>
-                  <div className="flex flex-wrap gap-4 mt-2 sm:mt-4">
-                    <a 
-                      href="/bloomlab/"
-                      onClick={(e) => {
-                        if (!e.ctrlKey && !e.metaKey && !e.shiftKey) {
-                          e.preventDefault();
-                          if (onNavigate) {
-                            onNavigate('machine');
-                          } else {
-                            handleNavigateDetail('bloomlab');
+                  {isChristmasOfferActive() && (
+                    <div className="mb-6 p-4 rounded-2xl bg-[#FAF7F2] border border-[#E5DDD0] space-y-1">
+                      <div className="flex items-baseline gap-2.5 flex-wrap">
+                        <span className="text-xs font-bold uppercase tracking-wider text-botanik-green/70">BloomLab® Solo</span>
+                        <span className="text-2xl font-black text-[#0F261E]">{getBloomLabSoloPrice()} €</span>
+                        <span className="text-sm line-through text-botanik-green/45 font-semibold">{CHRISTMAS_OFFER.regularPrice} €</span>
+                      </div>
+                      <p className="text-xs text-botanik-green/75">
+                        {formatChristmasTemplate(translations[lang].christmasOffer.lowestPrice30d, lang)} · {formatChristmasTemplate(translations[lang].christmasOffer.installment3x, lang)}
+                      </p>
+                      <p className="text-xs font-semibold text-[#0F261E]">
+                        {translations[lang].christmasOffer.validity}
+                      </p>
+                    </div>
+                  )}
+                  <div className="flex flex-col gap-2.5 mt-2 sm:mt-4">
+                    <div className="flex flex-wrap gap-3">
+                      <a 
+                        href="/bloomlab/"
+                        onClick={(e) => {
+                          if (!e.ctrlKey && !e.metaKey && !e.shiftKey) {
+                            e.preventDefault();
+                            if (onNavigate) {
+                              onNavigate('machine');
+                            } else {
+                              handleNavigateDetail('bloomlab');
+                            }
                           }
-                        }
-                      }}
-                      className="w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 bg-[#3E4A3D] hover:bg-[#2D372C] active:bg-[#2D372C] text-white rounded-2xl font-bold flex items-center justify-center gap-3 transition-all shadow-xl shadow-black/10 cursor-pointer min-h-[48px]"
-                    >
-                      {t.hero.cta} <ArrowRight className="w-5 h-5 text-white" />
-                    </a>
+                        }}
+                        className="w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 bg-[#0F261E] hover:bg-[#16382C] active:bg-[#16382C] text-white rounded-2xl font-bold flex items-center justify-center gap-3 transition-all shadow-xl shadow-black/10 cursor-pointer min-h-[48px]"
+                      >
+                        {t.hero.cta} <ArrowRight className="w-5 h-5 text-white" />
+                      </a>
+                      {isChristmasOfferActive() && (
+                        <button
+                          type="button"
+                          onClick={() => openStripePaymentLink(getBloomLabSoloLink())}
+                          aria-label={formatChristmasTemplate(translations[lang].christmasOffer.orderCta, lang)}
+                          className="w-full sm:w-auto px-6 py-4 bg-[#D97706] hover:bg-[#B45309] text-white rounded-2xl font-bold flex items-center justify-center gap-2 transition-all shadow-lg cursor-pointer min-h-[48px]"
+                        >
+                          <ShoppingBag className="w-4 h-4" />
+                          <span>{formatChristmasTemplate(translations[lang].christmasOffer.orderCta, lang)}</span>
+                        </button>
+                      )}
+                    </div>
+                    {isChristmasOfferActive() && (
+                      <p className="text-xs text-botanik-green/80 font-medium">
+                        {translations[lang].christmasOffer.deliveryBeforeChristmas}
+                      </p>
+                    )}
                   </div>
                 </div>
                 
@@ -465,7 +533,7 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
                           {lang === 'fr' ? 'Gratuit' : lang === 'en' ? 'Free' : 'Gratis'}
                         </span>
                         <div 
-                          className="w-10 h-10 bg-[#3E4A3D] text-white rounded-xl flex items-center justify-center group-hover:bg-botanik-orange transition-colors shrink-0"
+                          className="w-10 h-10 bg-[#0F261E] text-white rounded-xl flex items-center justify-center group-hover:bg-botanik-orange transition-colors shrink-0"
                           aria-label={`${isFR ? 'Découvrir' : isDE ? 'Entdecken' : 'Discover'} ${product.name}`}
                         >
                           <ArrowRight className="w-5 h-5" />
@@ -505,7 +573,7 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
                         {isFR ? "Inclus avec la machine" : isDE ? "Mit Gerät inklusive" : "Included with BloomLab®"}
                       </span>
                       <div
-                        className="w-10 h-10 bg-[#3E4A3D] text-white rounded-xl flex items-center justify-center group-hover:bg-botanik-orange transition-colors shrink-0"
+                        className="w-10 h-10 bg-[#0F261E] text-white rounded-xl flex items-center justify-center group-hover:bg-botanik-orange transition-colors shrink-0"
                         aria-label={isFR ? "Découvrir BloomLab®" : isDE ? "BloomLab® entdecken" : "Discover BloomLab®"}
                       >
                         <ArrowRight className="w-5 h-5" />
@@ -529,7 +597,7 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
       {/* Product Grid */}
       <div id="nos-kits" className="mb-12 scroll-mt-24">
         {(currentView === 'boutique-kits' || currentView === 'kits-botaniques') && (
-          <div className="mb-8 p-6 sm:p-8 bg-[#3E4A3D] rounded-3xl text-white border border-[#C8AB8A]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-xl">
+          <div className="mb-8 p-6 sm:p-8 bg-[#0F261E] rounded-3xl text-white border border-[#C8AB8A]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-xl">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C8AB8A]/20 text-[#C8AB8A] text-xs font-bold uppercase tracking-wider mb-3">
                 <Package className="w-4 h-4" />
@@ -639,6 +707,14 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
                     onClick={(e) => { 
                       e.preventDefault(); 
                       e.stopPropagation(); 
+                      if (product.id === 'bloomlab') {
+                        openStripePaymentLink(getBloomLabSoloLink());
+                        return;
+                      }
+                      if (product.id === 'coffret-decouverte-bloomlab') {
+                        openStripePaymentLink(COFFRET_DECOUVERTE_LINK);
+                        return;
+                      }
                       onAddToCart(product); 
                     }}
                     className="absolute bottom-3 right-3 w-10 h-10 sm:w-11 sm:h-11 bg-[#D97706] hover:bg-[#B45309] text-white rounded-xl flex items-center justify-center shadow-lg shadow-orange-900/20 transition-all cursor-pointer"
@@ -657,7 +733,17 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
                     </h4>
                   </div>
                   <div className="flex items-center justify-between mt-auto pt-2">
-                    <span className="text-base sm:text-lg font-bold text-botanik-green">{formatPrice(product.price)}</span>
+                    <div className="flex items-baseline gap-2 flex-wrap">
+                      <span className="text-base sm:text-lg font-bold text-botanik-green">{formatPrice(product.price)}</span>
+                      {product.id === 'bloomlab' && isChristmasOfferActive() && (
+                        <>
+                          <span className="text-xs line-through text-botanik-green/45">{formatPrice(CHRISTMAS_OFFER.regularPrice)}</span>
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#B58428]/15 text-[#8A6118]">
+                            {translations[lang].christmasOffer.badge}
+                          </span>
+                        </>
+                      )}
+                    </div>
                     <ArrowRight className="w-4 h-4 md:w-5 md:h-5 text-botanik-green/30 group-hover:text-botanik-green transition-colors" />
                   </div>
                 </div>
@@ -743,7 +829,7 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
         <div className="space-y-3 text-sm text-botanik-green/85">
           <details className="rounded-xl border border-[#E7DFD3] p-4 bg-[#FAF8F5]" open>
             <summary className="font-bold text-botanik-green cursor-pointer">
-              {isFR ? "Que contient l'offre BloomLab® Solo à 229 € ?" : isDE ? "Was enthält das Angebot BloomLab® Solo für 229 €?" : "What is included in the BloomLab® Solo offer at 229 €?"}
+              {isFR ? `Que contient l'offre BloomLab® Solo à ${getBloomLabSoloPrice()} € ?` : isDE ? `Was enthält das Angebot BloomLab® Solo für ${getBloomLabSoloPrice()} €?` : `What is included in the BloomLab® Solo offer at €${getBloomLabSoloPrice()}?`}
             </summary>
             <p className="mt-2 text-xs sm:text-sm leading-relaxed">
               {isFR
@@ -759,10 +845,10 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
             </summary>
             <p className="mt-2 text-xs sm:text-sm leading-relaxed">
               {isFR
-                ? "Le Pack Signature (289 €) associe la machine BloomLab® Inox 304 au Kit accessoires apothicaire, à L'Herbier Complet (4 mélanges de plantes), au Duo Argiles (Zéolithe-Bentonite) et à l'accès complet à la Bibliothèque numérique et aux 100 recettes inclus avec votre BloomLab®."
+                ? "Le Pack Signature (269 €) associe la machine BloomLab® Inox 304 au Kit accessoires apothicaire, à L'Herbier Complet (4 mélanges de plantes), au Duo Argiles (Zéolithe-Bentonite) et à l'accès complet à la Bibliothèque numérique et aux 100 recettes inclus avec votre BloomLab®."
                 : isDE
-                ? "Das Pack Signature (289 €) kombiniert die BloomLab® 304-Edelstahl-Maschine mit dem Apotheker-Zubehörset, dem Vollständigen Herbarium (4 Mischungen), dem Tonerde-Duo (Zeolith-Bentonit) sowie dem vollständigen Zugang zur digitalen Bibliothek und den 100 Rezepten im Lieferumfang Ihres BloomLab®."
-                : "Pack Signature (289 €) pairs the BloomLab® 304 stainless steel machine with the apothecary kit, Complete Herbarium (4 plant blends), Clay Duo (Zeolite-Bentonite), and full access to the Digital Library and 100 recipes included with your BloomLab®."}
+                ? "Das Pack Signature (269 €) kombiniert die BloomLab® 304-Edelstahl-Maschine mit dem Apotheker-Zubehörset, dem Vollständigen Herbarium (4 Mischungen), dem Tonerde-Duo (Zeolith-Bentonit) sowie dem vollständigen Zugang zur digitalen Bibliothek und den 100 Rezepten im Lieferumfang Ihres BloomLab®."
+                : "Pack Signature (269 €) pairs the BloomLab® 304 stainless steel machine with the apothecary kit, Complete Herbarium (4 plant blends), Clay Duo (Zeolite-Bentonite), and full access to the Digital Library and 100 recipes included with your BloomLab®."}
             </p>
           </details>
           <details className="rounded-xl border border-[#E7DFD3] p-4 bg-[#FAF8F5]">

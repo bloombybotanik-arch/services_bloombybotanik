@@ -97,7 +97,7 @@ export default function TremellaBeautySoupRecipe({
 
       {/* Top Editorial Breadcrumb Strip */}
       <div className="border-b border-[#E7DFD3] bg-[#FAF7F2]">
-        <div className="max-w-5xl mx-auto px-6 md:px-10 py-4 flex flex-wrap items-center justify-between gap-4 text-xs font-semibold text-[#3E4A3D]">
+        <div className="max-w-5xl mx-auto px-6 md:px-10 py-4 flex flex-wrap items-center justify-between gap-4 text-xs font-semibold text-[#0F261E]">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2">
             <a
               href="/"
@@ -121,7 +121,7 @@ export default function TremellaBeautySoupRecipe({
           <button
             type="button"
             onClick={() => onNavigate('culinaire')}
-            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#3E4A3D] hover:text-[#E8772E] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0F261E] hover:text-[#E8772E] transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             {copy.backButton}
@@ -131,7 +131,7 @@ export default function TremellaBeautySoupRecipe({
 
       {/* 1. HERO SECTION */}
       <header className="max-w-5xl mx-auto px-6 md:px-10 pt-10 md:pt-14 pb-10">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#3E4A3D]/80 mb-5">
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0F261E]/80 mb-5">
           {copy.heroEyebrow}
         </p>
 
@@ -139,14 +139,14 @@ export default function TremellaBeautySoupRecipe({
           {copy.h1}
         </h1>
 
-        <p className="text-base sm:text-lg md:text-xl text-[#3E4A3D] leading-relaxed max-w-3xl mb-8">
+        <p className="text-base sm:text-lg md:text-xl text-[#0F261E] leading-relaxed max-w-3xl mb-8">
           {copy.subtitle}
         </p>
 
         {/* Key Metrics Strip (unboxed, hairline bounded) */}
         <div className="grid grid-cols-2 sm:grid-cols-4 border-y border-[#E7DFD3] py-4 gap-4 mb-10 text-sm">
           <div>
-            <span className="block text-[11px] font-bold uppercase tracking-wider text-[#3E4A3D]/70">
+            <span className="block text-[11px] font-bold uppercase tracking-wider text-[#0F261E]/70">
               {copy.metrics.volumeLabel}
             </span>
             <span className="font-extrabold text-[#1E2E25] tabular-nums">
@@ -154,7 +154,7 @@ export default function TremellaBeautySoupRecipe({
             </span>
           </div>
           <div>
-            <span className="block text-[11px] font-bold uppercase tracking-wider text-[#3E4A3D]/70">
+            <span className="block text-[11px] font-bold uppercase tracking-wider text-[#0F261E]/70">
               {copy.metrics.rehydrationLabel}
             </span>
             <span className="font-extrabold text-[#1E2E25] tabular-nums">
@@ -162,7 +162,7 @@ export default function TremellaBeautySoupRecipe({
             </span>
           </div>
           <div>
-            <span className="block text-[11px] font-bold uppercase tracking-wider text-[#3E4A3D]/70">
+            <span className="block text-[11px] font-bold uppercase tracking-wider text-[#0F261E]/70">
               {copy.metrics.cycleLabel}
             </span>
             <span className="font-extrabold text-[#1E2E25] tabular-nums">
@@ -170,7 +170,7 @@ export default function TremellaBeautySoupRecipe({
             </span>
           </div>
           <div>
-            <span className="block text-[11px] font-bold uppercase tracking-wider text-[#3E4A3D]/70">
+            <span className="block text-[11px] font-bold uppercase tracking-wider text-[#0F261E]/70">
               {copy.metrics.signatureLabel}
             </span>
             <span className="font-extrabold text-[#1E2E25]">
@@ -195,17 +195,17 @@ export default function TremellaBeautySoupRecipe({
               />
             ) : (
               <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#F9F6F0] to-[#E7DFD3]">
-                <ChefHat className="w-12 h-12 text-[#3E4A3D] mb-3" />
+                <ChefHat className="w-12 h-12 text-[#0F261E] mb-3" />
                 <p className="text-base font-bold text-[#1E2E25]">
                   {copy.breadcrumbCurrent}
                 </p>
-                <p className="text-xs text-[#3E4A3D] mt-1">
+                <p className="text-xs text-[#0F261E] mt-1">
                   {copy.metrics.cycleValue}
                 </p>
               </div>
             )}
           </div>
-          <figcaption className="px-6 py-3.5 bg-[#FAF7F2] border-t border-[#E7DFD3] flex flex-wrap items-center justify-between gap-2 text-xs text-[#3E4A3D]">
+          <figcaption className="px-6 py-3.5 bg-[#FAF7F2] border-t border-[#E7DFD3] flex flex-wrap items-center justify-between gap-2 text-xs text-[#0F261E]">
             <span>
               <strong className="text-[#1E2E25]">{copy.captionLead}</strong>{' '}
               {copy.captionSub}
@@ -233,8 +233,8 @@ export default function TremellaBeautySoupRecipe({
           >
             {copy.intro.heading}
           </h2>
-          <p className="text-base text-[#3E4A3D] leading-relaxed">{copy.intro.p1}</p>
-          <p className="text-base text-[#3E4A3D] leading-relaxed">{copy.intro.p2}</p>
+          <p className="text-base text-[#0F261E] leading-relaxed">{copy.intro.p1}</p>
+          <p className="text-base text-[#0F261E] leading-relaxed">{copy.intro.p2}</p>
         </section>
 
         {/* 3. INGRÉDIENTS & 4. PRÉPARATION */}
@@ -245,7 +245,7 @@ export default function TremellaBeautySoupRecipe({
             className="lg:col-span-5 bg-white rounded-3xl border border-[#E7DFD3] p-7 sm:p-8 shadow-xs flex flex-col justify-between"
           >
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#3E4A3D]/80 mb-2">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0F261E]/80 mb-2">
                 <Utensils className="w-4 h-4 text-[#C8AB8A]" />
                 <span>{copy.ingredients.eyebrow}</span>
               </div>
@@ -262,12 +262,12 @@ export default function TremellaBeautySoupRecipe({
                     <span className="font-semibold text-[#1E2E25]">
                       {item.name}
                       {item.note && (
-                        <span className="block text-xs font-normal text-[#3E4A3D]">
+                        <span className="block text-xs font-normal text-[#0F261E]">
                           {item.note}
                         </span>
                       )}
                     </span>
-                    <span className="text-[#3E4A3D] font-bold tabular-nums text-right shrink-0">
+                    <span className="text-[#0F261E] font-bold tabular-nums text-right shrink-0">
                       {item.qty}
                     </span>
                   </li>
@@ -275,9 +275,9 @@ export default function TremellaBeautySoupRecipe({
               </ul>
             </div>
 
-            <div className="mt-6 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] p-4 text-xs sm:text-sm text-[#3E4A3D] leading-relaxed">
+            <div className="mt-6 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] p-4 text-xs sm:text-sm text-[#0F261E] leading-relaxed">
               <strong className="text-[#1E2E25] flex items-center gap-1.5 mb-1">
-                <Leaf className="w-4 h-4 text-[#3E4A3D]" />
+                <Leaf className="w-4 h-4 text-[#0F261E]" />
                 {copy.ingredients.qualityTitle}
               </strong>
               {copy.ingredients.qualityText}
@@ -289,7 +289,7 @@ export default function TremellaBeautySoupRecipe({
             aria-labelledby="preparation-heading"
             className="lg:col-span-7 bg-white rounded-3xl border border-[#E7DFD3] p-7 sm:p-8 shadow-xs"
           >
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#3E4A3D]/80 mb-2">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0F261E]/80 mb-2">
               <Clock className="w-4 h-4 text-[#C8AB8A]" />
               <span>{copy.preparation.eyebrow}</span>
             </div>
@@ -312,7 +312,7 @@ export default function TremellaBeautySoupRecipe({
                   <h3 className="text-lg font-bold text-[#1E2E25] mb-2">
                     {step.title}
                   </h3>
-                  <p className="text-sm sm:text-base text-[#3E4A3D] leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#0F261E] leading-relaxed">
                     {step.body}
                   </p>
                 </li>
@@ -337,7 +337,7 @@ export default function TremellaBeautySoupRecipe({
             >
               {copy.longanSection.heading}
             </h2>
-            <p className="text-sm font-semibold text-[#3E4A3D]">
+            <p className="text-sm font-semibold text-[#0F261E]">
               {copy.longanSection.subheading}
             </p>
           </div>
@@ -356,18 +356,18 @@ export default function TremellaBeautySoupRecipe({
                   {idx === 0 ? (
                     <Heart className="w-4 h-4 text-[#9E6B64] shrink-0" />
                   ) : (
-                    <Moon className="w-4 h-4 text-[#3E4A3D] shrink-0" />
+                    <Moon className="w-4 h-4 text-[#0F261E] shrink-0" />
                   )}
                   <span>{point.title}</span>
                 </h3>
-                <p className="text-sm sm:text-base text-[#3E4A3D] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#0F261E] leading-relaxed">
                   {point.body}
                 </p>
               </div>
             ))}
           </div>
 
-          <div className="rounded-2xl bg-white border border-[#C8AB8A]/70 p-5 flex items-start gap-3.5 text-sm text-[#3E4A3D] leading-relaxed">
+          <div className="rounded-2xl bg-white border border-[#C8AB8A]/70 p-5 flex items-start gap-3.5 text-sm text-[#0F261E] leading-relaxed">
             <Info className="w-5 h-5 text-[#9E6B64] shrink-0 mt-0.5" />
             <div>
               <strong className="text-[#1E2E25] block mb-0.5">
@@ -381,7 +381,7 @@ export default function TremellaBeautySoupRecipe({
         {/* NOUVELLE SECTION 2 : VARIANTES POIRE OU POMME ? */}
         <section aria-labelledby="fruit-variants-heading" className="space-y-6">
           <div className="space-y-2">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#3E4A3D]/80">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0F261E]/80">
               <Leaf className="w-4 h-4 text-[#C8AB8A]" />
               <span>{copy.fruitVariants.eyebrow}</span>
             </div>
@@ -391,7 +391,7 @@ export default function TremellaBeautySoupRecipe({
             >
               {copy.fruitVariants.heading}
             </h2>
-            <p className="text-sm sm:text-base text-[#3E4A3D] max-w-3xl leading-relaxed">
+            <p className="text-sm sm:text-base text-[#0F261E] max-w-3xl leading-relaxed">
               {copy.fruitVariants.lead}
             </p>
           </div>
@@ -407,19 +407,19 @@ export default function TremellaBeautySoupRecipe({
                 <h3 className="text-xl sm:text-2xl font-extrabold text-[#1E2E25] leading-snug">
                   {copy.fruitVariants.pear.title}
                 </h3>
-                <p className="text-sm sm:text-base text-[#3E4A3D] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#0F261E] leading-relaxed">
                   {copy.fruitVariants.pear.body}
                 </p>
-                <ul className="space-y-2 text-sm text-[#3E4A3D]">
+                <ul className="space-y-2 text-sm text-[#0F261E]">
                   {copy.fruitVariants.pear.highlights.map((h, idx) => (
                     <li key={idx} className="flex items-start gap-2">
-                      <Check className="w-4 h-4 text-[#3E4A3D] shrink-0 mt-0.5" />
+                      <Check className="w-4 h-4 text-[#0F261E] shrink-0 mt-0.5" />
                       <span>{h}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="rounded-2xl bg-[#F5F0E6] border border-[#E7DFD3] p-4 text-xs sm:text-sm text-[#3E4A3D]">
+              <div className="rounded-2xl bg-[#F5F0E6] border border-[#E7DFD3] p-4 text-xs sm:text-sm text-[#0F261E]">
                 <strong className="text-[#1E2E25]">
                   {copy.fruitVariants.pear.tipLabel}
                 </strong>{' '}
@@ -430,26 +430,26 @@ export default function TremellaBeautySoupRecipe({
             {/* Carte Pomme */}
             <div className="bg-white rounded-3xl border border-[#E7DFD3] p-7 sm:p-8 shadow-xs flex flex-col justify-between space-y-5">
               <div className="space-y-4">
-                <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#3E4A3D] flex items-center gap-1.5">
+                <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#0F261E] flex items-center gap-1.5">
                   <Flame className="w-4 h-4 text-[#E8772E]" />
                   <span>{copy.fruitVariants.apple.badge}</span>
                 </p>
                 <h3 className="text-xl sm:text-2xl font-extrabold text-[#1E2E25] leading-snug">
                   {copy.fruitVariants.apple.title}
                 </h3>
-                <p className="text-sm sm:text-base text-[#3E4A3D] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#0F261E] leading-relaxed">
                   {copy.fruitVariants.apple.body}
                 </p>
-                <ul className="space-y-2 text-sm text-[#3E4A3D]">
+                <ul className="space-y-2 text-sm text-[#0F261E]">
                   {copy.fruitVariants.apple.highlights.map((h, idx) => (
                     <li key={idx} className="flex items-start gap-2">
-                      <Check className="w-4 h-4 text-[#3E4A3D] shrink-0 mt-0.5" />
+                      <Check className="w-4 h-4 text-[#0F261E] shrink-0 mt-0.5" />
                       <span>{h}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] p-4 text-xs sm:text-sm text-[#3E4A3D]">
+              <div className="rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] p-4 text-xs sm:text-sm text-[#0F261E]">
                 <strong className="text-[#1E2E25]">
                   {copy.fruitVariants.apple.tipLabel}
                 </strong>{' '}
@@ -490,7 +490,7 @@ export default function TremellaBeautySoupRecipe({
                 <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#9E6B64]">
                   {detail.label}
                 </h3>
-                <p className="text-sm text-[#3E4A3D] leading-relaxed">
+                <p className="text-sm text-[#0F261E] leading-relaxed">
                   {detail.value}
                 </p>
               </div>
@@ -514,7 +514,7 @@ export default function TremellaBeautySoupRecipe({
             >
               {copy.protocol.heading}
             </h2>
-            <p className="text-sm sm:text-base text-[#3E4A3D] mt-2">
+            <p className="text-sm sm:text-base text-[#0F261E] mt-2">
               {copy.protocol.lead}
             </p>
           </div>
@@ -522,7 +522,7 @@ export default function TremellaBeautySoupRecipe({
           <div className="w-full overflow-x-auto pb-4">
             <table className="w-full min-w-[860px] table-auto text-left border-collapse">
               <thead>
-                <tr className="border-b-2 border-[#3E4A3D]/20 bg-[#FAF7F2] text-xs font-extrabold uppercase tracking-wider text-[#1E2E25]">
+                <tr className="border-b-2 border-[#0F261E]/20 bg-[#FAF7F2] text-xs font-extrabold uppercase tracking-wider text-[#1E2E25]">
                   <th className="py-3.5 px-4 min-w-[180px] whitespace-nowrap">
                     {copy.protocol.headers.step}
                   </th>
@@ -540,7 +540,7 @@ export default function TremellaBeautySoupRecipe({
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E7DFD3] text-sm text-[#3E4A3D]">
+              <tbody className="divide-y divide-[#E7DFD3] text-sm text-[#0F261E]">
                 {copy.protocol.rows.map((row, idx) => (
                   <tr
                     key={idx}
@@ -552,7 +552,7 @@ export default function TremellaBeautySoupRecipe({
                     <td className="py-4 px-4 align-top">{row.ingredients}</td>
                     <td
                       className={`py-4 px-4 font-extrabold tabular-nums align-top whitespace-nowrap ${
-                        row.tempHighlight ? 'text-[#E8772E]' : 'text-[#3E4A3D]'
+                        row.tempHighlight ? 'text-[#E8772E]' : 'text-[#0F261E]'
                       }`}
                     >
                       {row.temp}
@@ -570,7 +570,7 @@ export default function TremellaBeautySoupRecipe({
           </div>
 
           {/* Note de bas de tableau (Longan & Graines de Lotus en Phase 1) */}
-          <div className="rounded-2xl bg-[#F5F0E6] border border-[#C8AB8A] p-5 flex items-start gap-3 text-xs sm:text-sm text-[#3E4A3D] leading-relaxed">
+          <div className="rounded-2xl bg-[#F5F0E6] border border-[#C8AB8A] p-5 flex items-start gap-3 text-xs sm:text-sm text-[#0F261E] leading-relaxed">
             <Info className="w-5 h-5 text-[#9E6B64] shrink-0 mt-0.5" />
             <div>
               <strong className="text-[#1E2E25] mr-1">
@@ -586,7 +586,7 @@ export default function TremellaBeautySoupRecipe({
               <Info className="w-5 h-5 text-[#E8772E]" />
               {copy.protocol.whyHeading}
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-[#3E4A3D] leading-relaxed">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-[#0F261E] leading-relaxed">
               {copy.protocol.whyPoints.map((pt, idx) => (
                 <div key={idx}>
                   <p className="font-bold text-[#1E2E25] mb-1">{pt.title}</p>
@@ -600,7 +600,7 @@ export default function TremellaBeautySoupRecipe({
         {/* 6. BIENFAITS (SECTION ÉDUCATIVE) */}
         <section aria-labelledby="bienfaits-heading" className="space-y-6">
           <div>
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#3E4A3D]/80 mb-2">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0F261E]/80 mb-2">
               <BookOpen className="w-4 h-4 text-[#C8AB8A]" />
               <span>{copy.benefits.eyebrow}</span>
             </div>
@@ -626,12 +626,12 @@ export default function TremellaBeautySoupRecipe({
                   <h3 className="text-xl font-bold text-[#1E2E25] mb-3">
                     {card.title}
                   </h3>
-                  <p className="text-sm text-[#3E4A3D] leading-relaxed">
+                  <p className="text-sm text-[#0F261E] leading-relaxed">
                     {card.body}
                   </p>
                 </div>
                 {card.footer && (
-                  <p className="text-xs text-[#3E4A3D]/90 pt-3 border-t border-[#E7DFD3] leading-relaxed">
+                  <p className="text-xs text-[#0F261E]/90 pt-3 border-t border-[#E7DFD3] leading-relaxed">
                     {card.footer}
                   </p>
                 )}
@@ -658,19 +658,19 @@ export default function TremellaBeautySoupRecipe({
                 key={idx}
                 className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3]"
               >
-                <span className="block text-xs font-bold uppercase tracking-wider text-[#3E4A3D]/70 mb-1">
+                <span className="block text-xs font-bold uppercase tracking-wider text-[#0F261E]/70 mb-1">
                   {card.label}
                 </span>
                 <p className="text-lg font-extrabold text-[#1E2E25] tabular-nums">
                   {card.value}
                 </p>
-                <p className="text-xs text-[#3E4A3D] mt-1">{card.desc}</p>
+                <p className="text-xs text-[#0F261E] mt-1">{card.desc}</p>
               </div>
             ))}
           </div>
 
-          <div className="rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] p-5 flex items-start gap-3.5 text-xs sm:text-sm text-[#3E4A3D] leading-relaxed">
-            <ShieldCheck className="w-5 h-5 text-[#3E4A3D] shrink-0 mt-0.5" />
+          <div className="rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] p-5 flex items-start gap-3.5 text-xs sm:text-sm text-[#0F261E] leading-relaxed">
+            <ShieldCheck className="w-5 h-5 text-[#0F261E] shrink-0 mt-0.5" />
             <div>
               <strong className="text-[#1E2E25]">
                 {copy.dosage.precautionLabel}

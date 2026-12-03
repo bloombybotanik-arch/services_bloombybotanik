@@ -135,7 +135,7 @@ export default function ArticlesContent({ lang, onNavigate, initialSlug }: Artic
               href="https://blog.bloombybotanik.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#3E4A3D] hover:bg-[#2D372C] text-white rounded-xl text-xs font-bold transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#0F261E] hover:bg-[#16382C] text-white rounded-xl text-xs font-bold transition-colors shrink-0"
             >
               <span>{isFR ? 'Visiter le blog officiel' : isDE ? 'Offiziellen Blog besuchen' : 'Visit official blog'}</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -151,7 +151,7 @@ export default function ArticlesContent({ lang, onNavigate, initialSlug }: Artic
               <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {selectedPost.readTime}</span>
             </div>
             
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#3E4A3D] mb-6 leading-tight tracking-tight">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#0F261E] mb-6 leading-tight tracking-tight">
               {selectedPost.title[lang]}
             </h1>
             
@@ -178,13 +178,14 @@ export default function ArticlesContent({ lang, onNavigate, initialSlug }: Artic
                 loading="eager"
                 decoding="async"
                 fetchPriority="high"
+                referrerPolicy="no-referrer"
                 className="w-full aspect-[16/9] object-cover" 
               />
             </div>
           )}
 
-          <article className="prose prose-lg max-w-none text-[#3E4A3D]/85 leading-relaxed space-y-6
-            prose-headings:text-[#3E4A3D] prose-headings:font-black
+          <article className="prose prose-lg max-w-none text-[#0F261E]/85 leading-relaxed space-y-6
+            prose-headings:text-[#0F261E] prose-headings:font-black
             prose-h2:text-2xl prose-h2:mt-8 prose-h2:mb-4
             prose-h3:text-xl prose-h3:mt-6 prose-h3:mb-3
             prose-strong:text-[#A8B8A0] prose-strong:font-bold
@@ -196,7 +197,7 @@ export default function ArticlesContent({ lang, onNavigate, initialSlug }: Artic
           {/* Related Articles */}
           {relatedPosts.length > 0 && (
             <div className="mt-20 pt-12 border-t border-[#E7DFD3]">
-              <h3 className="text-2xl font-black text-[#3E4A3D] mb-8">
+              <h3 className="text-2xl font-black text-[#0F261E] mb-8">
                 {isFR ? "Articles similaires" : isDE ? "Ähnliche Artikel" : "Related Articles"}
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -216,8 +217,8 @@ export default function ArticlesContent({ lang, onNavigate, initialSlug }: Artic
                   >
                     <div>
                       <div className="text-[10px] font-black uppercase text-[#C8AB8A] mb-2">{post.category}</div>
-                      <h4 className="font-bold text-[#3E4A3D] text-base mb-2 line-clamp-2">{post.title[lang]}</h4>
-                      <p className="text-xs text-[#3E4A3D]/70 line-clamp-2 mb-4">{post.excerpt[lang]}</p>
+                      <h4 className="font-bold text-[#0F261E] text-base mb-2 line-clamp-2">{post.title[lang]}</h4>
+                      <p className="text-xs text-[#0F261E]/70 line-clamp-2 mb-4">{post.excerpt[lang]}</p>
                     </div>
                     <div className="flex items-center gap-1 text-xs font-bold text-[#A8B8A0]">
                       <span>{isFR ? "Lire l'article" : isDE ? "Artikel lesen" : "Read article"}</span>
@@ -244,11 +245,11 @@ export default function ArticlesContent({ lang, onNavigate, initialSlug }: Artic
             <span>{isFR ? "Le Journal Botanique" : isDE ? "Das Botanische Journal" : "Botanical Journal"}</span>
           </div>
           
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#3E4A3D] tracking-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#0F261E] tracking-tight">
             {isFR ? "Articles, Guides & Protocoles d'Extraction" : isDE ? "Artikel, Guides & Extraktionsprotokolle" : "Articles, Guides & Botanical Protocols"}
           </h1>
           
-          <p className="text-base sm:text-lg text-[#3E4A3D]/70 leading-relaxed">
+          <p className="text-base sm:text-lg text-[#0F261E]/70 leading-relaxed">
             {isFR 
               ? "Approfondissez vos connaissances en phytothérapie moderne, extraction du Totum et recettes de terrain." 
               : isDE
@@ -258,7 +259,7 @@ export default function ArticlesContent({ lang, onNavigate, initialSlug }: Artic
         </div>
 
         {/* Bloc Card Mis en Avant : Blog Officiel */}
-        <div className="bg-gradient-to-br from-[#A8B8A0] to-[#3E4A3D] text-white rounded-3xl p-8 md:p-12 shadow-xl border border-[#A8B8A0] relative overflow-hidden">
+        <div className="bg-gradient-to-br from-[#A8B8A0] to-[#0F261E] text-white rounded-3xl p-8 md:p-12 shadow-xl border border-[#A8B8A0] relative overflow-hidden">
           <div className="relative z-10 max-w-2xl space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#C8AB8A] text-[#0F261E] text-[10px] font-black uppercase tracking-widest rounded-full">
               <Sparkles className="w-3 h-3" />
@@ -286,7 +287,7 @@ export default function ArticlesContent({ lang, onNavigate, initialSlug }: Artic
                 href="https://blog.bloombybotanik.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-white text-[#A8B8A0] hover:bg-[#3E4A3D] hover:text-white rounded-2xl font-black text-sm transition-all shadow-lg cursor-pointer"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-white text-[#A8B8A0] hover:bg-[#0F261E] hover:text-white rounded-2xl font-black text-sm transition-all shadow-lg cursor-pointer"
               >
                 <span>{isFR ? "Accéder au blog officiel (blog.bloombybotanik.com)" : isDE ? "Zum offiziellen Blog (blog.bloombybotanik.com)" : "Visit official blog"}</span>
                 <ExternalLink className="w-4 h-4" />
@@ -306,7 +307,7 @@ export default function ArticlesContent({ lang, onNavigate, initialSlug }: Artic
                 className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
                   selectedCategory === cat 
                     ? 'bg-[#A8B8A0] text-[#0F261E] shadow-md' 
-                    : 'bg-white text-[#3E4A3D]/70 border border-[#E7DFD3] hover:border-[#A8B8A0]'
+                    : 'bg-white text-[#0F261E]/70 border border-[#E7DFD3] hover:border-[#A8B8A0]'
                 }`}
               >
                 {cat === 'all' ? (isFR ? 'Tous les articles' : isDE ? 'Alle Artikel' : 'All articles') : cat}
@@ -349,6 +350,7 @@ export default function ArticlesContent({ lang, onNavigate, initialSlug }: Artic
                     alt={post.title[lang]} 
                     loading="lazy"
                     decoding="async"
+                    referrerPolicy="no-referrer"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
                   />
                 </div>
@@ -359,7 +361,7 @@ export default function ArticlesContent({ lang, onNavigate, initialSlug }: Artic
                     <span className="bg-[#C8AB8A]/10 px-2.5 py-1 rounded-full">{post.category}</span>
                     <span className="text-slate-400 font-medium">{post.readTime}</span>
                   </div>
-                  <h2 className="text-lg sm:text-xl font-black text-[#3E4A3D] group-hover:text-[#A8B8A0] transition-colors line-clamp-2">
+                  <h2 className="text-lg sm:text-xl font-black text-[#0F261E] group-hover:text-[#A8B8A0] transition-colors line-clamp-2">
                     {post.title[lang]}
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
@@ -380,17 +382,18 @@ export default function ArticlesContent({ lang, onNavigate, initialSlug }: Artic
             href="https://blog.bloombybotanik.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-gradient-to-br from-[#3E4A3D] via-[#A8B8A0] to-[#3E4A3D] text-white rounded-3xl overflow-hidden border border-[#C8AB8A]/40 shadow-sm hover:shadow-2xl hover:border-[#C8AB8A] transition-all duration-300 cursor-pointer flex flex-col justify-between group"
+            className="bg-gradient-to-br from-[#0F261E] via-[#A8B8A0] to-[#0F261E] text-white rounded-3xl overflow-hidden border border-[#C8AB8A]/40 shadow-sm hover:shadow-2xl hover:border-[#C8AB8A] transition-all duration-300 cursor-pointer flex flex-col justify-between group"
           >
-            <div className="aspect-[16/10] overflow-hidden relative bg-[#3E4A3D]">
+            <div className="aspect-[16/10] overflow-hidden relative bg-[#0F261E]">
               <img 
-                src="/assets/images/modern_herbalist_shelves_1786699793560.jpg" 
+                src="/images/articles/article-herboristerie-macerats.jpg" 
                 alt="Blog Officiel Bloom by BotaniK - Tous les sujets traités" 
                 loading="lazy"
                 decoding="async"
+                referrerPolicy="no-referrer"
                 className="w-full h-full object-cover opacity-50 group-hover:scale-105 group-hover:opacity-60 transition-all duration-500" 
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#3E4A3D] via-transparent to-black/30" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0F261E] via-transparent to-black/30" />
               <div className="absolute top-4 left-4">
                 <span className="inline-flex items-center gap-1.5 bg-[#C8AB8A] text-[#0F261E] px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest shadow-md">
                   <Sparkles className="w-3 h-3" />

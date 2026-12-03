@@ -69,11 +69,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, lang = 'fr' }) => {
   };
 
   return (
-    <footer className="bg-[#0F261E] text-[#F9F6F0] pt-12 md:pt-16 pb-28 md:pb-24 px-4 sm:px-6 lg:px-8 border-t border-white/10">
+    <footer className="bg-[#0F261E] text-[#F9F6F0] pt-12 md:pt-16 pb-28 md:pb-24 px-4 sm:px-6 lg:px-8 border-t border-white/15">
       <div className="w-full max-w-7xl mx-auto">
         
         {/* Brand & Mission + Newsletter Inscription */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14 pb-12 border-b border-white/10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14 pb-12 border-b border-white/15">
           <div className="lg:col-span-6">
             <a
               href="/"
@@ -92,12 +92,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, lang = 'fr' }) => {
                 <span className="text-xl font-black tracking-widest text-white">BotaniK</span>
               </div>
             </a>
-            <p className="text-white/70 text-xs sm:text-sm leading-relaxed max-w-md mb-6 font-medium">
+            <p className="!text-white/85 text-xs sm:text-sm leading-relaxed max-w-md mb-6 font-medium">
               {isFR
-                ? "L'alliance des sagesses ancestrales et de la phytothérapie de haute précision. Votre corps n'est pas cassé, il est verrouillé."
+                ? "L'atelier de précision botanique à domicile. Extraction thermique contrôlée (0 à 121 °C) pour préserver le spectre végétal complet (Totum)."
                 : isDE
-                ? "Die Verbindung aus überliefertem Pflanzenwissen und hochpräziser Pflanzenextraktion. Ihr Körper ist nicht kaputt, er ist nur blockiert."
-                : "The alliance of ancestral botanical wisdom and high-precision plant extraction. Your body isn't broken, it's locked."}
+                ? "Das botanische Präzisionsatelier für zu Hause. Kontrollierte Wärmeextraktion (0 bis 121 °C) zur Bewahrung des gesamten Pflanzenspektrums (Totum)."
+                : "Your home botanical precision studio. Controlled thermal extraction (0 to 121 °C) to preserve the complete plant spectrum (Totum)."}
             </p>
 
             <div className="flex gap-4">
@@ -107,7 +107,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, lang = 'fr' }) => {
                   href={social.href}
                   target="_blank"
                   rel="me noopener noreferrer"
-                  className="text-white/60 hover:text-white transition-colors"
+                  className="text-white/75 hover:text-white transition-colors"
                   aria-label={social.label}
                 >
                   <social.icon className="w-5 h-5" />
@@ -117,7 +117,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, lang = 'fr' }) => {
           </div>
 
           {/* Formulaire Newsletter Pôle dédié */}
-          <div className="lg:col-span-6 flex flex-col justify-center bg-white/5 rounded-3xl p-6 border border-white/10 shadow-xs">
+          <div className="lg:col-span-6 flex flex-col justify-center bg-white/5 rounded-3xl p-6 border border-white/15 shadow-xs">
             <div className="flex items-center gap-2 mb-2 text-[#E8772E] text-xs font-black uppercase tracking-wider">
               <Sparkles className="w-4 h-4 text-[#E8772E]" />
               <span>
@@ -128,7 +128,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, lang = 'fr' }) => {
                   : "THE SUNDAY PROTOCOL & ACADEMY LETTER"}
               </span>
             </div>
-            <p className="text-xs text-white/70 mb-4 font-medium">
+            <p className="text-xs !text-white/85 mb-4 font-medium">
               {isFR
                 ? "Recevez nos synthèses exclusives de phytochimie botanique, protocoles saisonniers et monographies du Totum végétal."
                 : isDE
@@ -142,7 +142,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, lang = 'fr' }) => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={isFR ? "Votre adresse email..." : isDE ? "Ihre E-Mail-Adresse..." : "Your email address..."}
-                className="flex-1 px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-xs sm:text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#E8772E]"
+                className="flex-1 px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-xs sm:text-sm text-white placeholder:text-white/55 focus:outline-none focus:border-[#E8772E]"
               />
               <button 
                 type="submit" 
@@ -173,25 +173,25 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, lang = 'fr' }) => {
         </div>
 
         {/* VERSION MOBILE (< 768px) : BLOC COMPACT 6 LIENS */}
-        <div className="md:hidden pb-6 mb-6 border-b border-white/10 text-xs text-white/70">
+        <div className="md:hidden pb-6 mb-6 border-b border-white/15 text-xs text-white/80">
           <div className="grid grid-cols-2 gap-x-4 gap-y-2.5">
             <div><NavLink view="machine">BloomLab®</NavLink></div>
             <div><NavLink view="boutique-kits">{isFR ? "Soins Botaniques" : isDE ? "Botanische Pflege" : "Botanical Care"}</NavLink></div>
-            <div><NavLink view="contact">{isFR ? "Contact" : isDE ? "Kontakt" : "Contact"}</NavLink></div>
+            <div><NavLink view="contact">{isFR ? "Contact SAV" : isDE ? "Kundenservice" : "Support Contact"}</NavLink></div>
             <div><NavLink view="faq">FAQ</NavLink></div>
-            <div className="col-span-2"><NavLink view="returns">{isFR ? "Livraison & Retours" : isDE ? "Versand & Rückgabe" : "Shipping & Returns"}</NavLink></div>
+            <div className="col-span-2"><NavLink view="returns">{isFR ? "Livraison & Retours (Essai 30 jours)" : isDE ? "Versand & Rückgabe (30 Tage Test)" : "Shipping & Returns (30-Day Trial)"}</NavLink></div>
           </div>
-          <div className="mt-3 pt-3 border-t border-white/10 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px]">
+          <div className="mt-3 pt-3 border-t border-white/15 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px]">
             <NavLink view="mentions">{isFR ? "Mentions Légales" : isDE ? "Impressum" : "Legal Notice"}</NavLink>
-            <span className="text-white/40" aria-hidden="true">&amp;</span>
+            <span className="text-white/50" aria-hidden="true">&amp;</span>
             <NavLink view="cgv">{isFR ? "CGV" : isDE ? "AGB" : "Terms of Sale"}</NavLink>
-            <span className="text-white/40" aria-hidden="true">•</span>
+            <span className="text-white/50" aria-hidden="true">•</span>
             <NavLink view="privacy">{isFR ? "Politique de Confidentialité" : isDE ? "Datenschutz" : "Privacy Policy"}</NavLink>
           </div>
         </div>
 
         {/* VERSION DESKTOP (>= 768px) : STRUCTURE FOOTER EN 4 COLONNES */}
-        <div className="hidden md:grid md:grid-cols-4 gap-8 pb-10 mb-10 border-b border-white/10 text-xs text-white/70">
+        <div className="hidden md:grid md:grid-cols-4 gap-8 pb-10 mb-10 border-b border-white/15 text-xs text-white/80">
           
           {/* COLONNE 1: BLOOM BY BOTANIK */}
           <div>
@@ -238,7 +238,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, lang = 'fr' }) => {
             </h4>
             <ul className="space-y-2.5">
               <li><NavLink view="faq">FAQ</NavLink></li>
-              <li><NavLink view="returns">{isFR ? "Livraison & Retours" : isDE ? "Versand & Rückgabe" : "Shipping & Returns"}</NavLink></li>
+              <li><NavLink view="returns">{isFR ? "Livraison & Retours (Essai 30 jours)" : isDE ? "Versand & Rückgabe (30 Tage Test)" : "Shipping & Returns (30-Day Trial)"}</NavLink></li>
+              <li><NavLink view="contact">{isFR ? "Contact SAV" : isDE ? "Kundenservice" : "Support Contact"}</NavLink></li>
               <li className="flex flex-wrap items-center gap-x-1.5">
                 <NavLink view="mentions">{isFR ? "Mentions Légales" : isDE ? "Impressum" : "Legal Notice"}</NavLink>
                 <span className="text-white/40" aria-hidden="true">·</span>
@@ -250,17 +251,27 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, lang = 'fr' }) => {
 
         </div>
 
-        {/* Mentions légales de bas de page */}
-        <div className="pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-[10px] uppercase tracking-widest text-white/50 text-center md:text-left font-medium">
-            © {new Date().getFullYear()} Bloom by BotaniK — {isFR ? "Tous droits réservés" : isDE ? "Alle Rechte vorbehalten" : "All rights reserved"}
+        {/* Encadré d'avertissement réglementaire obligatoire */}
+        <div className="mb-8 p-4 sm:p-5 rounded-2xl bg-white/5 border border-white/15 text-xs text-white leading-relaxed">
+          <p className="font-bold uppercase tracking-wider text-[11px] text-white !text-white mb-1.5">
+            {isFR ? "Avertissement réglementaire et sécurité d'usage" : isDE ? "Rechtlicher Hinweis & Sicherheit" : "Regulatory & Safety Notice"}
           </p>
-          <p className="text-[10px] uppercase tracking-widest text-white/50 text-center md:text-right max-w-xl font-medium">
+          <p className="text-white !text-white">
             {isFR
-              ? "Dispositif d'extraction botanique à usage personnel. Ceci n'est pas un dispositif médical. Contenus éducatifs et d'accompagnement de terrain — ne remplace pas une consultation médicale."
+              ? "La BloomLab® est un appareil domestique destiné à l'extraction botanique, culinaire et cosmétique. Ce n'est pas un dispositif médical. Les informations, recettes et contenus présentés sur ce site ont une vocation strictement éducative et culinaire ; ils ne constituent ni un avis médical, ni une prescription, et ne se substituent en aucun cas à une consultation ou un traitement médical. Par sécurité, ne laissez jamais l'appareil sans surveillance en fonctionnement ni lorsqu'il est branché. Pour toute préparation cosmétique maison, réalisez systématiquement un test cutané au pli du coude 24 à 48 h avant utilisation."
               : isDE
-              ? "Botanisches Extraktionsgerät für den persönlichen Gebrauch. Dies ist kein Medizinprodukt. Bildungsinhalte zur Pflanzenkunde — ersetzt keine ärztliche Beratung."
-              : "Botanical extraction device for personal use. This is not a medical device. Educational content for botanical practice — does not replace medical consultation."}
+              ? "Die BloomLab® ist ein Haushaltsgerät für botanische, kulinarische und kosmetische Extraktionen. Es ist kein Medizinprodukt. Die Inhalte dieser Website dienen ausschließlich Bildungs- und kulinarischen Zwecken und ersetzen keine ärztliche Beratung oder Behandlung. Lassen Sie das Gerät im Betrieb oder am Stromnetz niemals unbeaufsichtigt. Führen Sie bei selbst hergestellter Kosmetik stets 24–48 Std. vorab einen Verträglichkeitstest in der Ellenbeuge durch."
+              : "BloomLab® is a household appliance designed for botanical, culinary, and cosmetic extraction. It is not a medical device. Information and recipes on this site are strictly educational and culinary and never replace medical advice or treatment. For safety, never leave the appliance unattended during operation or while plugged in. For any homemade cosmetic preparation, always perform a 24–48 h elbow-crease patch test before use."}
+          </p>
+        </div>
+
+        {/* Coordonnées légales */}
+        <div className="pt-4 flex flex-col md:flex-row justify-between items-center gap-3 text-[11px] text-white">
+          <p className="text-center md:text-left font-medium text-white !text-white">
+            © {new Date().getFullYear()} Bloom by BotaniK — 58 rue Monceau, 75008 Paris · Marque enregistrée
+          </p>
+          <p className="text-center md:text-right font-medium text-white !text-white">
+            {isFR ? "Tous droits réservés · SAV France" : isDE ? "Alle Rechte vorbehalten · Kundenservice Frankreich" : "All rights reserved · Support France"}
           </p>
         </div>
 

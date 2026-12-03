@@ -46,7 +46,7 @@ export function NutrientCard({ nutrient, defaultOpen = false }: NutrientCardProp
       >
         <div className="space-y-1.5 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-xl sm:text-2xl font-black text-[#3E4A3D] tracking-tight">
+            <h3 className="text-xl sm:text-2xl font-black text-[#0F261E] tracking-tight">
               {nutrient.nom}
             </h3>
             <EvidenceBadge level={nutrient.evidenceLevel} />
@@ -62,7 +62,7 @@ export function NutrientCard({ nutrient, defaultOpen = false }: NutrientCardProp
           </span>
           <button 
             type="button"
-            className="w-8 h-8 rounded-full bg-[#FAF7F2] border border-[#E7DFD3] flex items-center justify-center text-[#3E4A3D] hover:text-[#C8AB8A] transition-colors"
+            className="w-8 h-8 rounded-full bg-[#FAF7F2] border border-[#E7DFD3] flex items-center justify-center text-[#0F261E] hover:text-[#C8AB8A] transition-colors"
             aria-label={isOpen ? "Fermer les détails" : "Ouvrir les détails"}
           >
             {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}

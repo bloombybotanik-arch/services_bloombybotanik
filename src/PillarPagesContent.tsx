@@ -1,4 +1,5 @@
 import React from 'react';
+import { getBloomLabSoloPrice } from './config/christmasOffer';
 import { 
   FlaskConical, 
   Thermometer, 
@@ -118,7 +119,7 @@ function PillarGuideExtraction({ onNavigate, lang }: { onNavigate: (v: View, p?:
       <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
 
       {/* Hero Header */}
-      <header className="relative bg-[#3E4A3D] text-white py-20 px-6 overflow-hidden">
+      <header className="relative bg-[#0F261E] text-white py-20 px-6 overflow-hidden">
         <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#C8AB8A_1px,transparent_1px)] [background-size:24px_24px]" />
         <div className="max-w-4xl mx-auto relative z-10">
           <nav aria-label={tr("Fil d'Ariane", "Breadcrumb", "Brotkrumennavigation")} className="flex items-center gap-2 text-xs text-[#E5D7B7] mb-6">
@@ -160,7 +161,7 @@ function PillarGuideExtraction({ onNavigate, lang }: { onNavigate: (v: View, p?:
       {/* Table des Matières Interactive */}
       <div className="max-w-4xl mx-auto px-6 -mt-8 relative z-20 mb-16">
         <div className="bg-white p-6 sm:p-8 rounded-3xl shadow-xl border border-[#D8CBB7]/60">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-[#3E4A3D] mb-4 flex items-center gap-2">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-[#0F261E] mb-4 flex items-center gap-2">
             <BookOpen className="w-4 h-4 text-[#C8AB8A]" /> {tr("Sommaire du Guide d'Extraction", "Extraction Guide Contents", "Inhalt des Extraktions-Guides")}
           </h2>
           <div className="grid sm:grid-cols-2 gap-3 text-xs">
@@ -183,20 +184,20 @@ function PillarGuideExtraction({ onNavigate, lang }: { onNavigate: (v: View, p?:
           <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-[#C8AB8A]">
             <span>{tr("Section 01", "Section 01", "Abschnitt 01")}</span><span>•</span><span>{tr("Autonomie Botanique", "Botanical Autonomy", "Botanische Autonomie")}</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">{tr("1. Introduction : Pourquoi extraire chez soi ?", "1. Introduction: Why extract at home?", "1. Einführung: Warum zu Hause extrahieren?")}</h2>
+          <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">{tr("1. Introduction : Pourquoi extraire chez soi ?", "1. Introduction: Why extract at home?", "1. Einführung: Warum zu Hause extrahieren?")}</h2>
           <p className="text-base text-[#1B3022]/85 leading-relaxed">{tr("Pendant des siècles, l'herboristerie familiale constituait le premier réflexe de santé préventive. Aujourd'hui, l'immense majorité des compléments alimentaires du commerce repose sur des poudres atomisées, des extraits standardisés à une seule molécule de synthèse ou des gélules stockées depuis des mois dans des entrepôts chauds.", "For centuries, home herbalism offered an everyday preventive approach. Today, most commercial supplements rely on spray-dried powders or isolated standardized extracts stored for months before use.", "Über Jahrhunderte war die familiäre Pflanzenkunde Teil der täglichen Routine. Heute basieren die meisten industriellen Produkte auf sprühgetrockneten Pulvern oder isolierten Einzelextrakten.")}</p>
           <p className="text-base text-[#1B3022]/85 leading-relaxed">{tr("Réaliser vos propres extractions botaniques à domicile permet de reprendre le contrôle absolu sur trois leviers fondamentaux :", "Preparing your own botanical extracts at home restores direct control over three essential pillars:", "Eigene botanische Extraktionen zu Hause geben Ihnen volle Kontrolle über drei zentrale Säulen:")}</p>
           <div className="grid sm:grid-cols-3 gap-4 pt-2">
             <div className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#D8CBB7]/40">
-              <h3 className="font-bold text-sm text-[#3E4A3D] mb-2">{tr("Fraîcheur & Intégrité", "Freshness & Integrity", "Frische & Integrität")}</h3>
+              <h3 className="font-bold text-sm text-[#0F261E] mb-2">{tr("Fraîcheur & Intégrité", "Freshness & Integrity", "Frische & Integrität")}</h3>
               <p className="text-xs text-[#1B3022]/70">{tr("Zéro oxydation. Les principes volatils et les enzymes vivantes sont capturés à la minute même où la plante est extraite.", "Minimal oxidation. Volatile fractions are captured fresh at the moment of preparation.", "Minimale Oxidation. Flüchtige Bestandteile werden frisch bei der Zubereitung erfasst.")}</p>
             </div>
             <div className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#D8CBB7]/40">
-              <h3 className="font-bold text-sm text-[#3E4A3D] mb-2">{tr("Traçabilité Totale", "Full Traceability", "Volle Rückverfolgbarkeit")}</h3>
+              <h3 className="font-bold text-sm text-[#0F261E] mb-2">{tr("Traçabilité Totale", "Full Traceability", "Volle Rückverfolgbarkeit")}</h3>
               <p className="text-xs text-[#1B3022]/70">{tr("Vous choisissez des plantes sauvages ou certifiées biologiques, exemptes d'excipients, de stéarate de magnésium ou de solvants pétrochimiques.", "You choose organic or wildcrafted plants free from synthetic binders or petrochemical solvents.", "Sie wählen Bio- oder Wildpflanzen ohne synthetische Hilfsstoffe.")}</p>
             </div>
             <div className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#D8CBB7]/40">
-              <h3 className="font-bold text-sm text-[#3E4A3D] mb-2">{tr("Précision d'Usage", "Preparation Precision", "Präzise Dosierung")}</h3>
+              <h3 className="font-bold text-sm text-[#0F261E] mb-2">{tr("Précision d'Usage", "Preparation Precision", "Präzise Dosierung")}</h3>
               <p className="text-xs text-[#1B3022]/70">{tr("Possibilité d'adapter le ratio plante/solvant et de calibrer les prises selon votre routine botanique.", "Adapt plant-to-solvent ratios cleanly to match your everyday botanical routine.", "Passen Sie das Pflanzen-Lösungsmittel-Verhältnis gezielt an Ihre Routine an.")}</p>
             </div>
           </div>
@@ -204,9 +205,9 @@ function PillarGuideExtraction({ onNavigate, lang }: { onNavigate: (v: View, p?:
 
         <section id="totum" className="bg-white p-8 sm:p-12 rounded-3xl border border-[#D8CBB7]/60 shadow-sm space-y-6">
           <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-[#C8AB8A]"><span>{tr("Section 02", "Section 02", "Abschnitt 02")}</span><span>•</span><span>{tr("Concept Fondamental", "Core Concept", "Grundkonzept")}</span></div>
-          <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">{tr("2. Le Totum Végétal : Définition et Puissance de la Synergie", "2. The Plant Totum: Definition and Synergy", "2. Das Pflanzliche Totum: Definition und Synergie")}</h2>
+          <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">{tr("2. Le Totum Végétal : Définition et Puissance de la Synergie", "2. The Plant Totum: Definition and Synergy", "2. Das Pflanzliche Totum: Definition und Synergie")}</h2>
           <p className="text-base text-[#1B3022]/85 leading-relaxed">{tr("En pharmacognosie, le Totum végétal désigne l'intégralité du complexe moléculaire vivant d'une plante : non seulement son principe actif réputé majeur, mais également tous ses cofacteurs naturels (polyphénols, flavonoïdes, tanins, mucilages, minéraux, terpènes).", "In pharmacognosy, the plant Totum designates the full molecular ensemble of a plant: not only its headline compound, but all natural cofactors (polyphenols, flavonoids, tannins, mucilages, minerals, terpenes).", "In der Pharmakognosie bezeichnet das pflanzliche Totum das gesamte molekulare Spektrum einer Pflanze einschließlich aller natürlichen Kofaktoren.")}</p>
-          <div className="p-6 rounded-2xl bg-[#3E4A3D] text-white space-y-3">
+          <div className="p-6 rounded-2xl bg-[#0F261E] text-white space-y-3">
             <h3 className="font-bold text-lg text-[#C8AB8A]">{tr("La Règle d'Or du Vivant : 1 + 1 = 5", "The Living Rule of Synergy: 1 + 1 = 5", "Die goldene Regel der Synergie: 1 + 1 = 5")}</h3>
             <p className="text-sm text-[#FAF7F2]/90 leading-relaxed">{tr("Une molécule isolée agit souvent de manière brutale. À l'inverse, le Totum agit par synergie de réseau (network pharmacology) : plusieurs molécules interagissent ensemble de façon équilibrée et biodisponible.", "Isolated compounds act on a single target, whereas the whole Totum works via network synergy across cofactors for balanced bioavailability.", "Isolierte Moleküle wirken eindimensional, während das Totum über Netzwerksynergie ausgewogen zusammenwirkt.")}</p>
             <div className="pt-2">
@@ -219,11 +220,11 @@ function PillarGuideExtraction({ onNavigate, lang }: { onNavigate: (v: View, p?:
 
         <section id="methodes" className="bg-white p-8 sm:p-12 rounded-3xl border border-[#D8CBB7]/60 shadow-sm space-y-6">
           <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-[#C8AB8A]"><span>{tr("Section 03", "Section 03", "Abschnitt 03")}</span><span>•</span><span>{tr("Comparatif Technique", "Technical Comparison", "Technischer Vergleich")}</span></div>
-          <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">{tr("3. Les 4 Méthodes d'Extraction Comparées", "3. The 4 Extraction Methods Compared", "3. Die 4 Extraktionsmethoden im Vergleich")}</h2>
+          <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">{tr("3. Les 4 Méthodes d'Extraction Comparées", "3. The 4 Extraction Methods Compared", "3. Die 4 Extraktionsmethoden im Vergleich")}</h2>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b-2 border-[#3E4A3D] text-[#3E4A3D]">
+                <tr className="border-b-2 border-[#0F261E] text-[#0F261E]">
                   <th className="py-3 px-4 font-bold">{tr("Méthode", "Method", "Methode")}</th>
                   <th className="py-3 px-4 font-bold">{tr("Solvant usuel", "Typical solvent", "Lösungsmittel")}</th>
                   <th className="py-3 px-4 font-bold">{tr("Rendement moléculaire", "Molecular yield", "Molekulare Ausbeute")}</th>
@@ -232,25 +233,25 @@ function PillarGuideExtraction({ onNavigate, lang }: { onNavigate: (v: View, p?:
               </thead>
               <tbody className="divide-y divide-[#D8CBB7]/40 text-[#1B3022]/80">
                 <tr>
-                  <td className="py-3.5 px-4 font-bold text-[#3E4A3D]">{tr("Infusion classique (Théière)", "Classic infusion (Teapot)", "Klassische Infusion (Kanne)")}</td>
+                  <td className="py-3.5 px-4 font-bold text-[#0F261E]">{tr("Infusion classique (Théière)", "Classic infusion (Teapot)", "Klassische Infusion (Kanne)")}</td>
                   <td className="py-3.5 px-4">{tr("Eau à 100°C", "100°C Water", "Wasser bei 100 °C")}</td>
                   <td className="py-3.5 px-4 text-rose-600 font-semibold">{tr("Partiel (non régulé)", "Partial (unregulated)", "Teilweise (ungeregelt)")}</td>
                   <td className="py-3.5 px-4">{tr("Destruction des composés thermolabiles et perte des arômes volatils.", "Degrades heat-sensitive compounds and loses volatile aromatics.", "Zerstört hitzeempfindliche Stoffe und flüchtige Aromen.")}</td>
                 </tr>
                 <tr>
-                  <td className="py-3.5 px-4 font-bold text-[#3E4A3D]">{tr("Macération à froid (Bocal)", "Cold maceration (Jar)", "Kaltmazeration (Glas)")}</td>
+                  <td className="py-3.5 px-4 font-bold text-[#0F261E]">{tr("Macération à froid (Bocal)", "Cold maceration (Jar)", "Kaltmazeration (Glas)")}</td>
                   <td className="py-3.5 px-4">{tr("Huile (ou alcool à froid)", "Oil (or cold alcohol)", "Öl (oder kalter Alkohol)")}</td>
                   <td className="py-3.5 px-4 text-amber-600 font-semibold">{tr("Lent et hétérogène", "Slow & uneven", "Langsam & ungleichmäßig")}</td>
                   <td className="py-3.5 px-4">{tr("Durée excessive (3 à 6 semaines), risque d'oxydation et de rancissement.", "Excessive duration (3–6 weeks), higher risk of oxidation.", "Lange Dauer (3–6 Wochen), Risiko von Oxidation.")}</td>
                 </tr>
                 <tr>
-                  <td className="py-3.5 px-4 font-bold text-[#3E4A3D]">{tr("Décoction traditionnelle", "Traditional decoction", "Traditionelle Dekoktion")}</td>
+                  <td className="py-3.5 px-4 font-bold text-[#0F261E]">{tr("Décoction traditionnelle", "Traditional decoction", "Traditionelle Dekoktion")}</td>
                   <td className="py-3.5 px-4">{tr("Eau bouillante", "Boiling water", "Kochendes Wasser")}</td>
                   <td className="py-3.5 px-4 text-amber-600 font-semibold">{tr("Ciblé fibres dures", "Targets tough fibers", "Für harte Fasern")}</td>
                   <td className="py-3.5 px-4">{tr("Réservée aux racines coriaces ; détruit irrémédiablement les vitamines et terpènes.", "Limited to tough roots; damages delicate vitamins and terpenes.", "Nur für harte Wurzeln; schädigt empfindliche Vitamine und Terpene.")}</td>
                 </tr>
                 <tr className="bg-emerald-50/60 font-medium">
-                  <td className="py-3.5 px-4 font-black text-[#3E4A3D]">{tr("Extraction Thermo-Cinétique A/B (BloomLab)", "Thermo-Kinetic A/B Extraction (BloomLab)", "Thermokinetische A/B-Extraktion (BloomLab)")}</td>
+                  <td className="py-3.5 px-4 font-black text-[#0F261E]">{tr("Extraction Thermo-Cinétique A/B (BloomLab)", "Thermo-Kinetic A/B Extraction (BloomLab)", "Thermokinetische A/B-Extraktion (BloomLab)")}</td>
                   <td className="py-3.5 px-4">{tr("Eau, Huile végétale, Glycérine ou Alcool (selon programme)", "Water, Carrier Oil, Glycerin, or Alcohol (by program)", "Wasser, Pflanzenöl, Glycerin oder Alkohol (je Programm)")}</td>
                   <td className="py-3.5 px-4 text-emerald-700 font-black text-sm">{tr("Optimisé par conception (sans dosage labo certifié)", "Optimized by design (no lab assay claimed)", "Konzeptoptimiert (ohne Labormesswert)")}</td>
                   <td className="py-3.5 px-4 text-emerald-800">{tr("Cuve fermée inox 304 avec 6 programmes (Tincture réglable pour alcool fort sans eau ; Sans chauffe sans consigne de température pour mélange à froid) et réglage manuel TEMP/TIME ; respect impératif des consignes sécurité (ventilation, zéro flamme, couvercle verrouillé, appareil sous surveillance).", "Sealed 304 stainless steel chamber with 6 modes (adjustable Tincture for waterless high-proof alcohol; No heating non-adjustable for cold mixing) and manual TEMP/TIME control; follow strict alcohol safety & continuous attendance rules.", "Geschlossene 304-Edelstahlkammer mit 6 Modi (Tincture für wasserfreien Alkohol; Ohne Erwärmung nicht regelbar für kalte Mischungen) und manueller TEMP/TIME-Wahl; strenge Sicherheitsregeln und Aufsicht beachten.")}</td>
@@ -262,22 +263,22 @@ function PillarGuideExtraction({ onNavigate, lang }: { onNavigate: (v: View, p?:
 
         <section id="solvants" className="bg-white p-8 sm:p-12 rounded-3xl border border-[#D8CBB7]/60 shadow-sm space-y-6">
           <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-[#C8AB8A]"><span>{tr("Section 04", "Section 04", "Abschnitt 04")}</span><span>•</span><span>{tr("Chimie des Solvants", "Solvent Chemistry", "Chemie der Lösungsmittel")}</span></div>
-          <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">{tr("4. Solvants : Eau, Huile, Alcool et Glycérine", "4. Solvents: Water, Oil, Alcohol, and Glycerin", "4. Lösungsmittel: Wasser, Öl, Alkohol und Glycerin")}</h2>
+          <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">{tr("4. Solvants : Eau, Huile, Alcool et Glycérine", "4. Solvents: Water, Oil, Alcohol, and Glycerin", "4. Lösungsmittel: Wasser, Öl, Alkohol und Glycerin")}</h2>
           <div className="grid sm:grid-cols-2 gap-6">
             <div className="p-6 rounded-2xl bg-[#FAF7F2] border border-[#D8CBB7]/60 space-y-2">
-              <h3 className="font-bold text-[#3E4A3D] flex items-center gap-2"><Droplets className="w-4 h-4 text-sky-600" /> {tr("L'Eau Osmosée ou Filtrée", "Filtered or Soft Water", "Gefiltertes Wasser")}</h3>
+              <h3 className="font-bold text-[#0F261E] flex items-center gap-2"><Droplets className="w-4 h-4 text-sky-600" /> {tr("L'Eau Osmosée ou Filtrée", "Filtered or Soft Water", "Gefiltertes Wasser")}</h3>
               <p className="text-xs text-[#1B3022]/80 leading-relaxed">{tr("Le solvant universel polaire. Idéal pour extraire les polyphénols, tanins, acides aminés, mucilages et minéraux.", "The universal polar solvent for polyphenols, tannins, amino acids, mucilages, and minerals.", "Das universelle polare Lösungsmittel für Polyphenole, Tannine, Aminosäuren, Schleimstoffe und Mineralien.")}</p>
             </div>
             <div className="p-6 rounded-2xl bg-[#FAF7F2] border border-[#D8CBB7]/60 space-y-2">
-              <h3 className="font-bold text-[#3E4A3D] flex items-center gap-2"><Sparkles className="w-4 h-4 text-amber-600" /> {tr("Les Huiles Végétales Vierges", "Virgin Vegetable Oils", "Native Pflanzenöle")}</h3>
+              <h3 className="font-bold text-[#0F261E] flex items-center gap-2"><Sparkles className="w-4 h-4 text-amber-600" /> {tr("Les Huiles Végétales Vierges", "Virgin Vegetable Oils", "Native Pflanzenöle")}</h3>
               <p className="text-xs text-[#1B3022]/80 leading-relaxed">{tr("Solvant apolaire pour capturer les composés lipophiles : caroténoïdes, tocophérols, huiles essentielles et résines.", "Non-polar solvent capturing lipophilic carotenoids, tocopherols, aromatic oils, and resins.", "Unpolares Lösungsmittel für fettlösliche Carotinoide, Tocopherole, ätherische Öle und Harze.")}</p>
             </div>
             <div className="p-6 rounded-2xl bg-[#FAF7F2] border border-[#D8CBB7]/60 space-y-2">
-              <h3 className="font-bold text-[#3E4A3D] flex items-center gap-2"><FlaskConical className="w-4 h-4 text-purple-600" /> {tr("La Glycérine Végétale (Glycéré)", "Vegetable Glycerin (Glycerite)", "Pflanzliches Glycerin (Glyzerit)")}</h3>
+              <h3 className="font-bold text-[#0F261E] flex items-center gap-2"><FlaskConical className="w-4 h-4 text-purple-600" /> {tr("La Glycérine Végétale (Glycéré)", "Vegetable Glycerin (Glycerite)", "Pflanzliches Glycerin (Glyzerit)")}</h3>
               <p className="text-xs text-[#1B3022]/80 leading-relaxed">{tr("Solvant amphiphile doux, sans alcool, qui capte les flavonoïdes tout en assurant une excellente conservation.", "Gentle alcohol-free solvent capturing water-soluble polyphenols while extending shelf stability.", "Sanftes, alkoholfreies Lösungsmittel für empfindliche Routinen mit langer Haltbarkeit.")}</p>
             </div>
             <div className="p-6 rounded-2xl bg-[#FAF7F2] border border-[#D8CBB7]/60 space-y-2">
-              <h3 className="font-bold text-[#3E4A3D] flex items-center gap-2"><Activity className="w-4 h-4 text-rose-600" /> {tr("L'Alcool Éthylique (Teintures mères)", "Food-Grade Alcohol (Tinctures)", "Speisealkohol (Urtinkturen)")}</h3>
+              <h3 className="font-bold text-[#0F261E] flex items-center gap-2"><Activity className="w-4 h-4 text-rose-600" /> {tr("L'Alcool Éthylique (Teintures mères)", "Food-Grade Alcohol (Tinctures)", "Speisealkohol (Urtinkturen)")}</h3>
               <p className="text-xs text-[#1B3022]/80 leading-relaxed">{tr("Solvant de référence (45° à 96° selon plante) pour résines, alcaloïdes et teintures mères. Sur BloomLab®, utiliser uniquement le programme Tincture avec un alcool ≥ 75 % vol. sans eau ajoutée (pièce ventilée, zéro flamme, appareil sous surveillance) ; réaliser les dilutions hydro-alcooliques à l'eau en bocal hermétique hors appareil.", "Benchmark solvent (45–96% ABV by plant) for resins, alkaloids, and mother tinctures. On BloomLab®, use Tincture mode only with waterless alcohol ≥ 75% ABV (ventilated room, zero flames, never unattended); carry out water-diluted macerations in a sealed glass jar outside the appliance.", "Referenz-Lösungsmittel (45–96 % Vol. je Pflanze) für Harze, Alkaloide und Urtinkturen. Auf der BloomLab® nur Tincture mit wasserfreiem Alkohol ≥ 75 % Vol. verwenden (belüfteter Raum, keine offene Flamme, unter Aufsicht); wässrige Verdünnungen im verschlossenen Glas außerhalb des Geräts mazerieren.")}</p>
             </div>
           </div>
@@ -285,33 +286,33 @@ function PillarGuideExtraction({ onNavigate, lang }: { onNavigate: (v: View, p?:
 
         <section id="temperatures" className="bg-white p-8 sm:p-12 rounded-3xl border border-[#D8CBB7]/60 shadow-sm space-y-6">
           <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-[#C8AB8A]"><span>{tr("Section 05", "Section 05", "Abschnitt 05")}</span><span>•</span><span>{tr("Thermorégulation", "Thermoregulation", "Thermoregulation")}</span></div>
-          <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">{tr("5. Températures Optimales par Famille de Plantes", "5. Optimal Temperatures by Plant Family", "5. Optimale Temperaturen nach Pflanzenfamilie")}</h2>
+          <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">{tr("5. Températures Optimales par Famille de Plantes", "5. Optimal Temperatures by Plant Family", "5. Optimale Temperaturen nach Pflanzenfamilie")}</h2>
           <div className="space-y-4">
             <div className="p-4 rounded-xl border border-emerald-200 bg-emerald-50/50 flex items-start gap-4">
               <div className="w-10 h-10 rounded-lg bg-emerald-700 text-white flex items-center justify-center font-bold text-xs shrink-0">45°C</div>
               <div>
-                <h3 className="font-bold text-xs text-[#3E4A3D]">{tr("Fleurs tendres & Aromatiques volatiles", "Delicate flowers & volatile aromatics", "Zarte Blüten & flüchtige Aromen")}</h3>
+                <h3 className="font-bold text-xs text-[#0F261E]">{tr("Fleurs tendres & Aromatiques volatiles", "Delicate flowers & volatile aromatics", "Zarte Blüten & flüchtige Aromen")}</h3>
                 <p className="text-xs text-[#1B3022]/75">{tr("Camomille matricaire, fleur d'oranger, mélisse, rose de Damas.", "Chamomile, orange blossom, lemon balm, Damask rose.", "Kamille, Orangenblüte, Melisse, Damaszener-Rose.")}</p>
               </div>
             </div>
             <div className="p-4 rounded-xl border border-amber-200 bg-amber-50/50 flex items-start gap-4">
               <div className="w-10 h-10 rounded-lg bg-amber-700 text-white flex items-center justify-center font-bold text-xs shrink-0">55°C</div>
               <div>
-                <h3 className="font-bold text-xs text-[#3E4A3D]">{tr("Feuilles structurées & Plantes adaptogènes", "Structured leaves & adaptogenic herbs", "Strukturierte Blätter & Adaptogene")}</h3>
+                <h3 className="font-bold text-xs text-[#0F261E]">{tr("Feuilles structurées & Plantes adaptogènes", "Structured leaves & adaptogenic herbs", "Strukturierte Blätter & Adaptogene")}</h3>
                 <p className="text-xs text-[#1B3022]/75">{tr("Romarin, thym, menthe poivrée, sauge, ashwagandha, rhodiola.", "Rosemary, thyme, peppermint, sage, ashwagandha, rhodiola.", "Rosmarin, Thymian, Pfefferminze, Salbei, Ashwagandha, Rhodiola.")}</p>
               </div>
             </div>
             <div className="p-4 rounded-xl border border-rose-200 bg-rose-50/50 flex items-start gap-4">
               <div className="w-10 h-10 rounded-lg bg-rose-700 text-white flex items-center justify-center font-bold text-xs shrink-0">65°C</div>
               <div>
-                <h3 className="font-bold text-xs text-[#3E4A3D]">{tr("Racines épaisses, Écorces & Champignons", "Dense roots, barks & botanical mushrooms", "Feste Wurzeln, Rinden & Vitalpilze")}</h3>
+                <h3 className="font-bold text-xs text-[#0F261E]">{tr("Racines épaisses, Écorces & Champignons", "Dense roots, barks & botanical mushrooms", "Feste Wurzeln, Rinden & Vitalpilze")}</h3>
                 <p className="text-xs text-[#1B3022]/75">{tr("Gingembre, curcuma, cannelle, reishi, chaga.", "Ginger, turmeric, cinnamon, reishi, chaga.", "Ingwer, Kurkuma, Zimt, Reishi, Chaga.")}</p>
               </div>
             </div>
           </div>
         </section>
 
-        <section id="materiel" className="bg-[#3E4A3D] text-white p-8 sm:p-12 rounded-3xl shadow-xl space-y-6">
+        <section id="materiel" className="bg-[#0F261E] text-white p-8 sm:p-12 rounded-3xl shadow-xl space-y-6">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C8AB8A]/20 text-[#C8AB8A] text-xs font-bold uppercase tracking-wider">
             <Award className="w-3.5 h-3.5" /> {tr("Ingénierie Domestique Bloom", "Bloom Home Engineering", "Bloom Haushaltstechnik")}
           </div>
@@ -319,7 +320,7 @@ function PillarGuideExtraction({ onNavigate, lang }: { onNavigate: (v: View, p?:
           <p className="text-sm sm:text-base text-[#FAF7F2]/85 leading-relaxed">{tr("Pour faciliter ces préparations aqueuses et huileuses dans une cuisine, BloomLab® associe une cuve en acier inoxydable 304 alimentaire, une régulation thermique suivie (spécification nominale fabricant), un brassage cinétique et un couvercle hermétique.", "To simplify aqueous and oil preparations at home, BloomLab® combines a food-grade 304 stainless steel chamber, regulated heating (manufacturer nominal specification), kinetic agitation, and a sealed lid.", "Für wässrige und ölige Hauszubereitungen kombiniert BloomLab® eine lebensmittelechte 304-Edelstahlkammer, geregelte Erwärmung (Herstellerangabe), Vortex-Rührung und einen dichten Deckel.")}</p>
           <div className="pt-2 flex flex-wrap gap-4">
             <button onClick={() => onNavigate('bloomlab')} className="px-6 py-3.5 rounded-xl bg-[#E8772E] hover:bg-[#D4651F] text-white font-bold text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center gap-2">
-              {tr("Découvrir la machine BloomLab® (229€) →", "Discover BloomLab® Machine (229€) →", "BloomLab® entdecken (229 €) →")}
+              {tr(`Découvrir la machine BloomLab® (${getBloomLabSoloPrice()}€) →`, `Discover BloomLab® Machine (€${getBloomLabSoloPrice()}) →`, `BloomLab® entdecken (${getBloomLabSoloPrice()} €) →`)}
             </button>
             <button onClick={() => onNavigate('boutique-kits')} className="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs uppercase tracking-wider transition-all border border-white/20 cursor-pointer">
               {tr("Voir les kits de plantes associés", "View curated botanical kits", "Passende Pflanzen-Kits ansehen")}
@@ -328,7 +329,7 @@ function PillarGuideExtraction({ onNavigate, lang }: { onNavigate: (v: View, p?:
         </section>
 
         <section id="erreurs" className="bg-white p-8 sm:p-12 rounded-3xl border border-[#D8CBB7]/60 shadow-sm space-y-6">
-          <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">{tr("7. Les Erreurs Courantes en Extraction Maison", "7. Common Mistakes in Home Extraction", "7. Häufige Fehler bei der Extraktion zu Hause")}</h2>
+          <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">{tr("7. Les Erreurs Courantes en Extraction Maison", "7. Common Mistakes in Home Extraction", "7. Häufige Fehler bei der Extraktion zu Hause")}</h2>
           <ul className="space-y-3 text-sm text-[#1B3022]/85">
             <li className="flex items-start gap-3"><AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" /><span>{tr("Broyer les plantes en poussière : libère des tanins amers indésirables et complique la filtration.", "Grinding herbs into dust: releases harsh bitter tannins and clogs filtration.", "Kräuter zu Staub mahlen: setzt bittere Tannine frei und erschwert die Filtration.")}</span></li>
             <li className="flex items-start gap-3"><AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" /><span>{tr("Extraire à découvert : laisse s'échapper les molécules aromatiques volatiles.", "Extracting uncovered: delicate volatile aromatics evaporate instead of condensing inside the extract.", "Offen extrahieren: flüchtige Aromastoffe entweichen ungenutzt.")}</span></li>
@@ -338,16 +339,16 @@ function PillarGuideExtraction({ onNavigate, lang }: { onNavigate: (v: View, p?:
         </section>
 
         <section id="conservation" className="bg-white p-8 sm:p-12 rounded-3xl border border-[#D8CBB7]/60 shadow-sm space-y-6">
-          <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">{tr("8. Conservation et Durée de Vie des Extraits", "8. Storage and Shelf Life of Extracts", "8. Aufbewahrung und Haltbarkeit der Extrakte")}</h2>
+          <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">{tr("8. Conservation et Durée de Vie des Extraits", "8. Storage and Shelf Life of Extracts", "8. Aufbewahrung und Haltbarkeit der Extrakte")}</h2>
           <div className="grid sm:grid-cols-3 gap-4 text-xs">
-            <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#D8CBB7]/40"><h3 className="font-bold text-[#3E4A3D] mb-1">{tr("Extraits Aqueux Frais", "Fresh Aqueous Extracts", "Frische wässrige Extrakte")}</h3><p className="text-[#1B3022]/70">{tr("Préparer à la demande et consommer rapidement au réfrigérateur (vérifier odeur et aspect).", "Prepare fresh and consume promptly refrigerated (check odor and clarity).", "Frisch zubereiten und rasch gekühlt verbrauchen (Geruch und Aussehen prüfen).")}</p></div>
-            <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#D8CBB7]/40"><h3 className="font-bold text-[#3E4A3D] mb-1">{tr("Huiles Infusées", "Infused Oils", "Infundierte Öle")}</h3><p className="text-[#1B3022]/70">{tr("En flacon verre ambré hermétique, à l'abri de la lumière et de la chaleur (selon l'huile support).", "In an airtight amber glass bottle away from light and heat (depends on carrier oil).", "In luftdichter Braunglasflasche licht- und wärmegeschützt (abhängig vom Basisöl).")}</p></div>
-            <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#D8CBB7]/40"><h3 className="font-bold text-[#3E4A3D] mb-1">{tr("Macérats Glycérinés", "Glycerin Macerates", "Glyzerin-Mazerate")}</h3><p className="text-[#1B3022]/70">{tr("Flacon ambré à l'abri de la lumière directe et des sources de chaleur.", "Amber glass away from direct light and heat sources.", "Braunglas geschützt vor direktem Licht und Wärmequellen.")}</p></div>
+            <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#D8CBB7]/40"><h3 className="font-bold text-[#0F261E] mb-1">{tr("Extraits Aqueux Frais", "Fresh Aqueous Extracts", "Frische wässrige Extrakte")}</h3><p className="text-[#1B3022]/70">{tr("Préparer à la demande et consommer rapidement au réfrigérateur (vérifier odeur et aspect).", "Prepare fresh and consume promptly refrigerated (check odor and clarity).", "Frisch zubereiten und rasch gekühlt verbrauchen (Geruch und Aussehen prüfen).")}</p></div>
+            <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#D8CBB7]/40"><h3 className="font-bold text-[#0F261E] mb-1">{tr("Huiles Infusées", "Infused Oils", "Infundierte Öle")}</h3><p className="text-[#1B3022]/70">{tr("En flacon verre ambré hermétique, à l'abri de la lumière et de la chaleur (selon l'huile support).", "In an airtight amber glass bottle away from light and heat (depends on carrier oil).", "In luftdichter Braunglasflasche licht- und wärmegeschützt (abhängig vom Basisöl).")}</p></div>
+            <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#D8CBB7]/40"><h3 className="font-bold text-[#0F261E] mb-1">{tr("Macérats Glycérinés", "Glycerin Macerates", "Glyzerin-Mazerate")}</h3><p className="text-[#1B3022]/70">{tr("Flacon ambré à l'abri de la lumière directe et des sources de chaleur.", "Amber glass away from direct light and heat sources.", "Braunglas geschützt vor direktem Licht und Wärmequellen.")}</p></div>
           </div>
         </section>
 
         <section className="p-8 rounded-3xl bg-[#FAF7F2] border border-[#D8CBB7] space-y-4">
-          <h2 className="text-lg font-bold text-[#3E4A3D] flex items-center gap-2"><Compass className="w-5 h-5 text-[#C8AB8A]" /> {tr("Continuer votre exploration du Silo Extraction", "Continue exploring the Extraction Cluster", "Weitere Inhalte zur Extraktion entdecken")}</h2>
+          <h2 className="text-lg font-bold text-[#0F261E] flex items-center gap-2"><Compass className="w-5 h-5 text-[#C8AB8A]" /> {tr("Continuer votre exploration du Silo Extraction", "Continue exploring the Extraction Cluster", "Weitere Inhalte zur Extraktion entdecken")}</h2>
           <div className="grid sm:grid-cols-2 gap-4 text-xs font-semibold">
             <button onClick={() => onNavigate('totum-vegetal-comprendre')} className="p-3 bg-white rounded-xl border border-[#D8CBB7]/60 text-left hover:text-[#C8AB8A] transition-colors flex items-center justify-between"><span>{tr("Le Totum Végétal expliqué en détail", "The Plant Totum explained in detail", "Das pflanzliche Totum im Detail erklärt")}</span><ArrowRight className="w-4 h-4 text-[#C8AB8A]" /></button>
             <button onClick={() => onNavigate('blog', 'extraction-a-froid-vs-extraction-a-chaud-guide-totum-vegetal')} className="p-3 bg-white rounded-xl border border-[#D8CBB7]/60 text-left hover:text-[#C8AB8A] transition-colors flex items-center justify-between"><span>{tr("Extraction à froid vs extraction à chaud", "Cold extraction vs hot extraction", "Kaltextraktion vs. Heißextraktion")}</span><ArrowRight className="w-4 h-4 text-[#C8AB8A]" /></button>
@@ -522,7 +523,7 @@ function PillarRemedesNaturels({ onNavigate, lang }: { onNavigate: (v: View, p?:
     <article className="min-h-screen bg-[#FAF7F2] text-[#1B3022] font-sans pb-24">
       <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
 
-      <header className="relative bg-[#3E4A3D] text-white py-20 px-6 overflow-hidden">
+      <header className="relative bg-[#0F261E] text-white py-20 px-6 overflow-hidden">
         <div className="max-w-4xl mx-auto relative z-10">
           <nav aria-label={tr("Fil d'Ariane", "Breadcrumb", "Brotkrümel")} className="flex items-center gap-2 text-xs text-[#E5D7B7] mb-6">
             <button onClick={() => onNavigate('home')} className="hover:underline">{tr("Accueil", "Home", "Startseite")}</button>
@@ -537,7 +538,7 @@ function PillarRemedesNaturels({ onNavigate, lang }: { onNavigate: (v: View, p?:
             <span>{tr("Guide Pratique Débutants • Herboristerie Domestique", "Beginner's Practical Guide • Home Herbalism", "Praxisleitfaden für Einsteiger • Hauskräuterkunde")}</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-tight mb-6">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-tight mb-6 !text-[#FAF7F2]/90">
             {tr(
               "Préparations & Infusions Botaniques Maison : Guide Pratique — Bloom by BotaniK",
               "Home Botanical Infusions & Preparations: Practical Guide — Bloom by BotaniK",
@@ -561,13 +562,13 @@ function PillarRemedesNaturels({ onNavigate, lang }: { onNavigate: (v: View, p?:
 
       <main className="max-w-4xl mx-auto px-6 mt-12 space-y-12">
         <section className="bg-white p-8 sm:p-12 rounded-3xl border border-[#D8CBB7]/60 shadow-sm space-y-6">
-          <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+          <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
             {tr("Les 10 Plantes Indispensables à la Maison", "The 10 Essential Plants for Home Preparation", "Die 10 unverzichtbaren Pflanzen für Zuhause")}
           </h2>
           <div className="grid sm:grid-cols-2 gap-4 text-xs">
             {tenPlants.map((plant, idx) => (
               <div key={idx} className="p-4 rounded-xl bg-[#FAF7F2] border border-[#D8CBB7]/40">
-                <h3 className="font-bold text-sm text-[#3E4A3D]">{plant.name}</h3>
+                <h3 className="font-bold text-sm text-[#0F261E]">{plant.name}</h3>
                 <p className="text-[#1B3022]/75 mt-1">{plant.desc}</p>
               </div>
             ))}
@@ -575,13 +576,13 @@ function PillarRemedesNaturels({ onNavigate, lang }: { onNavigate: (v: View, p?:
         </section>
 
         <section className="bg-white p-8 sm:p-12 rounded-3xl border border-[#D8CBB7]/60 shadow-sm space-y-6">
-          <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+          <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
             {tr("Repères Éducatifs de Préparation", "Educational Preparation Benchmarks", "Pädagogische Zubereitungs-Richtwerte")}
           </h2>
           <div className="space-y-4 text-xs">
             {protocols.map((proto, idx) => (
               <div key={idx} className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#D8CBB7]/40 space-y-2">
-                <h3 className="font-bold text-sm text-[#3E4A3D] flex items-center justify-between gap-2">
+                <h3 className="font-bold text-sm text-[#0F261E] flex items-center justify-between gap-2">
                   <span>{proto.title}</span>
                   <span className="text-[#C8AB8A]">{proto.badge}</span>
                 </h3>
@@ -605,7 +606,7 @@ function PillarRemedesNaturels({ onNavigate, lang }: { onNavigate: (v: View, p?:
         </section>
 
         <section className="p-8 rounded-3xl bg-[#FAF7F2] border border-[#D8CBB7] space-y-4">
-          <h2 className="text-sm font-bold text-[#3E4A3D] uppercase tracking-wider">{tr("Articles & Recettes associés", "Related Articles & Recipes", "Zugehörige Artikel & Rezepte")}</h2>
+          <h2 className="text-sm font-bold text-[#0F261E] uppercase tracking-wider">{tr("Articles & Recettes associés", "Related Articles & Recipes", "Zugehörige Artikel & Rezepte")}</h2>
           <div className="grid sm:grid-cols-2 gap-3 text-xs font-semibold">
             <button onClick={() => onNavigate('blog', 'plantes-adaptogenes-stress')} className="p-3 bg-white rounded-xl border border-[#D8CBB7]/60 text-left hover:text-[#C8AB8A] transition-colors flex items-center justify-between">
               <span>{tr("Plantes adaptogènes : monographies & usages", "Adaptogenic plants: monographs & uses", "Adaptogene Pflanzen: Monografien & Anwendungen")}</span>
@@ -644,7 +645,7 @@ function PillarTotumVegetal({ onNavigate, lang }: { onNavigate: (v: View, p?: st
     <article className="min-h-screen bg-[#FAF7F2] text-[#1B3022] font-sans pb-24">
       <script type="application/ld+json">{JSON.stringify(definedTermSchema)}</script>
 
-      <header className="relative bg-[#3E4A3D] text-white py-16 px-6 overflow-hidden border-b border-white/10">
+      <header className="relative bg-[#0F261E] text-white py-16 px-6 overflow-hidden border-b border-white/10">
         <div className="max-w-5xl mx-auto relative z-10">
           <div className="grid lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7">
@@ -705,7 +706,7 @@ function PillarTotumVegetal({ onNavigate, lang }: { onNavigate: (v: View, p?: st
 
       <main className="max-w-4xl mx-auto px-6 mt-12 space-y-12">
         <section className="bg-white p-8 sm:p-12 rounded-3xl border border-[#D8CBB7]/60 shadow-sm space-y-6">
-          <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+          <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
             {tr("1. De Paracelse aux Réseaux Biologiques Modernes", "1. From Paracelsus to Modern Biological Networks", "1. Von Paracelsus zu modernen biologischen Netzwerken")}
           </h2>
           <p className="text-base text-[#1B3022]/85 leading-relaxed">
@@ -725,7 +726,7 @@ function PillarTotumVegetal({ onNavigate, lang }: { onNavigate: (v: View, p?: st
         </section>
 
         <section className="bg-white p-8 sm:p-12 rounded-3xl border border-[#D8CBB7]/60 shadow-sm space-y-6">
-          <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+          <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
             {tr("2. Totum vs Molécule Isolée : Le Cas d'École du Saule Blanc", "2. Totum vs. Isolated Molecule: The White Willow Case", "2. Totum vs. isoliertes Molekül: Der Fall der Silberweide")}
           </h2>
           <div className="grid sm:grid-cols-2 gap-6 text-xs">
@@ -753,7 +754,7 @@ function PillarTotumVegetal({ onNavigate, lang }: { onNavigate: (v: View, p?: st
         </section>
 
         <section className="bg-white p-8 sm:p-12 rounded-3xl border border-[#D8CBB7]/60 shadow-sm space-y-6">
-          <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+          <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
             {tr("3. Comment BloomLab Préserve le Totum avec le Séquençage A/B", "3. How BloomLab Preserves the Totum with A/B Sequencing", "3. Wie BloomLab das Totum mit A/B-Sequenzierung bewahrt")}
           </h2>
           <p className="text-base text-[#1B3022]/85 leading-relaxed">
@@ -763,7 +764,7 @@ function PillarTotumVegetal({ onNavigate, lang }: { onNavigate: (v: View, p?: st
               "Die meisten Pflanzen enthalten sowohl hydrophile (wasser- oder glycerinlöslich) als auch lipophile (öllöslich) Stoffe. Für das vollständige Totum ohne erhitzte brennbare Lösungsmittel nutzt BloomLab die sequentielle A/B-Extraktion:"
             )}
           </p>
-          <div className="p-6 rounded-2xl bg-[#3E4A3D] text-white space-y-3">
+          <div className="p-6 rounded-2xl bg-[#0F261E] text-white space-y-3">
             <div className="text-xs uppercase font-bold text-[#C8AB8A]">{tr("Méthodologie de Précision", "Precision Methodology", "Präzisionsmethodik")}</div>
             <div className="text-sm text-[#FAF7F2]/90 space-y-2">
               <p>• <strong>{tr("Phase A :", "Phase A:", "Phase A:")}</strong> {tr("Extraction douce à basse température (45°C) des fractions aromatiques volatiles et flavonoïdes hydrosolubles.", "Gentle low-temperature extraction (45°C) of volatile aromatic fractions and water-soluble flavonoids.", "Sanfte Niedertemperatur-Extraktion (45°C) flüchtiger Aromastoffe und wasserlöslicher Flavonoide.")}</p>
@@ -773,7 +774,7 @@ function PillarTotumVegetal({ onNavigate, lang }: { onNavigate: (v: View, p?: st
         </section>
 
         <section className="p-8 rounded-3xl bg-[#FAF7F2] border border-[#D8CBB7] space-y-4">
-          <h2 className="text-sm font-bold text-[#3E4A3D] uppercase tracking-wider">{tr("Approfondir le sujet", "Explore Further", "Weiterführende Inhalte")}</h2>
+          <h2 className="text-sm font-bold text-[#0F261E] uppercase tracking-wider">{tr("Approfondir le sujet", "Explore Further", "Weiterführende Inhalte")}</h2>
           <div className="grid sm:grid-cols-2 gap-3 text-xs font-semibold">
             <button onClick={() => onNavigate('guide-complet-extraction-botanique-maison')} className="p-3 bg-white rounded-xl border border-[#D8CBB7]/60 text-left hover:text-[#C8AB8A] transition-colors flex items-center justify-between">
               <span>{tr("Guide complet de l'extraction botanique", "Complete botanical extraction guide", "Vollständiger Leitfaden zur Pflanzenextraktion")}</span>
@@ -851,7 +852,7 @@ function PillarCosmetiquesDIY({ onNavigate, lang }: { onNavigate: (v: View, p?: 
     <article className="min-h-screen bg-[#FAF7F2] text-[#1B3022] font-sans pb-24">
       <script type="application/ld+json">{JSON.stringify(howToRecipeSchema)}</script>
 
-      <header className="relative bg-[#3E4A3D] text-white py-20 px-6 overflow-hidden">
+      <header className="relative bg-[#0F261E] text-white py-20 px-6 overflow-hidden">
         <div className="max-w-4xl mx-auto relative z-10">
           <nav aria-label={tr("Fil d'Ariane", "Breadcrumb", "Brotkrümel")} className="flex items-center gap-2 text-xs text-[#E5D7B7] mb-6">
             <button onClick={() => onNavigate('home')} className="hover:underline">{tr("Accueil", "Home", "Startseite")}</button>
@@ -890,7 +891,7 @@ function PillarCosmetiquesDIY({ onNavigate, lang }: { onNavigate: (v: View, p?: 
 
       <main className="max-w-4xl mx-auto px-6 mt-12 space-y-12">
         <section className="bg-white p-8 sm:p-12 rounded-3xl border border-[#D8CBB7]/60 shadow-sm space-y-6">
-          <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+          <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
             {tr("Pourquoi Formuler ses Cosmétiques avec un Infuseur Botanique ?", "Why Formulate Skincare with a Precision Botanical Extractor?", "Warum Naturkosmetik mit einem botanischen Extraktor herstellen?")}
           </h2>
           <p className="text-base text-[#1B3022]/85 leading-relaxed">
@@ -904,37 +905,37 @@ function PillarCosmetiquesDIY({ onNavigate, lang }: { onNavigate: (v: View, p?: 
 
         <section className="bg-white p-8 sm:p-12 rounded-3xl border border-[#D8CBB7]/60 shadow-sm space-y-6">
           <div className="text-xs uppercase font-bold text-[#C8AB8A]">{tr("Recette N°1 • Visage", "Recipe #1 • Face", "Rezept Nr. 1 • Gesicht")}</div>
-          <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+          <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
             {tr("Sérum Éclat à l'Huile de Rose & Jojoba", "Radiance Serum with Rose & Jojoba Oil", "Glanz-Serum mit Rosen- & Jojobaöl")}
           </h2>
           <div className="p-6 rounded-2xl bg-[#FAF7F2] border border-[#D8CBB7]/40 space-y-3 text-xs">
-            <h3 className="font-bold text-[#3E4A3D] text-sm">{tr("Ingrédients pour 50 ml :", "Ingredients for 50 ml:", "Zutaten für 50 ml:")}</h3>
+            <h3 className="font-bold text-[#0F261E] text-sm">{tr("Ingrédients pour 50 ml :", "Ingredients for 50 ml:", "Zutaten für 50 ml:")}</h3>
             <p>• {tr("45 ml d'huile de jojoba bio (proche du sébum cutané naturel)", "45 ml organic jojoba oil (closely matches skin sebum)", "45 ml Bio-Jojobaöl (hautidentisches Profil)")}</p>
             <p>• {tr("8 g de boutons de rose séchés (vitamine C naturelle et anthocyanes)", "8 g dried rosebuds (natural vitamin C and anthocyanins)", "8 g getrocknete Rosenknospen (natürliches Vitamin C & Anthocyane)")}</p>
             <p>• {tr("3 gouttes d'extrait de tocophérol (vitamine E)", "3 drops tocopherol extract (vitamin E)", "3 Tropfen Tocopherol-Extrakt (Vitamin E)")}</p>
             <div className="pt-2 border-t border-[#D8CBB7]/40">
-              <span className="font-bold text-[#3E4A3D]">{tr("Paramètres BloomLab :", "BloomLab Settings:", "BloomLab-Parameter:")}</span> {tr("50°C • 35 min • Vitesse 1.", "50°C • 35 min • Speed 1.", "50°C • 35 Min. • Stufe 1.")}
+              <span className="font-bold text-[#0F261E]">{tr("Paramètres BloomLab :", "BloomLab Settings:", "BloomLab-Parameter:")}</span> {tr("50°C • 35 min • Vitesse 1.", "50°C • 35 min • Speed 1.", "50°C • 35 Min. • Stufe 1.")}
             </div>
           </div>
         </section>
 
         <section className="bg-white p-8 sm:p-12 rounded-3xl border border-[#D8CBB7]/60 shadow-sm space-y-6">
           <div className="text-xs uppercase font-bold text-[#C8AB8A]">{tr("Recette N°2 • Corps & Lèvres", "Recipe #2 • Body & Lips", "Rezept Nr. 2 • Körper & Lippen")}</div>
-          <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+          <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
             {tr("Baume Réparateur Cutané au Calendula & Karité", "Nourishing Skin Balm with Calendula & Shea", "Pflegebalsam mit Calendula & Sheabutter")}
           </h2>
           <div className="p-6 rounded-2xl bg-[#FAF7F2] border border-[#D8CBB7]/40 space-y-3 text-xs">
-            <h3 className="font-bold text-[#3E4A3D] text-sm">{tr("Ingrédients pour 100 ml :", "Ingredients for 100 ml:", "Zutaten für 100 ml:")}</h3>
+            <h3 className="font-bold text-[#0F261E] text-sm">{tr("Ingrédients pour 100 ml :", "Ingredients for 100 ml:", "Zutaten für 100 ml:")}</h3>
             <p>• {tr("60 ml de macérat de calendula réalisé au BloomLab", "60 ml calendula oil macerate crafted in BloomLab", "60 ml im BloomLab hergestelltes Calendula-Mazerat")}</p>
             <p>• {tr("30 g de beurre de karité brut non raffiné", "30 g raw unrefined shea butter", "30 g unraffinierte Bio-Sheabutter")}</p>
             <p>• {tr("10 g de cire d'abeille bio operculée", "10 g organic beeswax", "10 g reines Bio-Bienenwachs")}</p>
             <div className="pt-2 border-t border-[#D8CBB7]/40">
-              <span className="font-bold text-[#3E4A3D]">{tr("Paramètres BloomLab :", "BloomLab Settings:", "BloomLab-Parameter:")}</span> {tr("58°C • 15 min jusqu'à fonte homogène.", "58°C • 15 min until smoothly melted.", "58°C • 15 Min. bis zum gleichmäßigen Schmelzen.")}
+              <span className="font-bold text-[#0F261E]">{tr("Paramètres BloomLab :", "BloomLab Settings:", "BloomLab-Parameter:")}</span> {tr("58°C • 15 min jusqu'à fonte homogène.", "58°C • 15 min until smoothly melted.", "58°C • 15 Min. bis zum gleichmäßigen Schmelzen.")}
             </div>
           </div>
         </section>
 
-        <section className="p-8 rounded-3xl bg-[#3E4A3D] text-white space-y-4">
+        <section className="p-8 rounded-3xl bg-[#0F261E] text-white space-y-4">
           <h2 className="text-xl font-bold text-white flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-[#C8AB8A]" /> {tr("Synergie Minérale : Le Duo Argiles en Masque Purifiant", "Mineral Synergy: Clay Duo Purifying Mask", "Mineralische Synergie: Das Tonerde-Duo als klärende Maske")}
           </h2>
@@ -983,7 +984,7 @@ function PillarPhytotherapieScientifique({ onNavigate, lang }: { onNavigate: (v:
     <article className="min-h-screen bg-[#FAF7F2] text-[#1B3022] font-sans pb-24">
       <script type="application/ld+json">{JSON.stringify(scholarlySchema)}</script>
 
-      <header className="relative bg-[#3E4A3D] text-white py-20 px-6 overflow-hidden">
+      <header className="relative bg-[#0F261E] text-white py-20 px-6 overflow-hidden">
         <div className="max-w-4xl mx-auto relative z-10">
           <nav aria-label={tr("Fil d'Ariane", "Breadcrumb", "Brotkrümel")} className="flex items-center gap-2 text-xs text-[#E5D7B7] mb-6">
             <button onClick={() => onNavigate('home')} className="hover:underline">{tr("Accueil", "Home", "Startseite")}</button>
@@ -1022,7 +1023,7 @@ function PillarPhytotherapieScientifique({ onNavigate, lang }: { onNavigate: (v:
 
       <main className="max-w-4xl mx-auto px-6 mt-12 space-y-12">
         <section className="bg-white p-8 sm:p-12 rounded-3xl border border-[#D8CBB7]/60 shadow-sm space-y-6">
-          <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+          <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
             {tr("1. La Révolution de la Network Pharmacology (2020-2026)", "1. The Network Pharmacology Revolution (2020–2026)", "1. Die Revolution der Netzwerkpharmakologie (2020–2026)")}
           </h2>
           <p className="text-base text-[#1B3022]/85 leading-relaxed">
@@ -1035,7 +1036,7 @@ function PillarPhytotherapieScientifique({ onNavigate, lang }: { onNavigate: (v:
         </section>
 
         <section className="bg-white p-8 sm:p-12 rounded-3xl border border-[#D8CBB7]/60 shadow-sm space-y-6">
-          <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+          <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
             {tr("2. Les Plantes Adaptogènes : Équilibre de l'Axe HPA", "2. Adaptogenic Plants: Supporting the HPA Axis", "2. Adaptogene Pflanzen: Balance der HPA-Achse")}
           </h2>
           <p className="text-base text-[#1B3022]/85 leading-relaxed">
@@ -1048,7 +1049,7 @@ function PillarPhytotherapieScientifique({ onNavigate, lang }: { onNavigate: (v:
         </section>
 
         <section className="p-8 rounded-3xl bg-[#FAF7F2] border border-[#D8CBB7] space-y-4">
-          <h2 className="text-sm font-bold text-[#3E4A3D] uppercase tracking-wider">{tr("Articles de Recherche Associés", "Related Research Articles", "Verwandte Forschungsartikel")}</h2>
+          <h2 className="text-sm font-bold text-[#0F261E] uppercase tracking-wider">{tr("Articles de Recherche Associés", "Related Research Articles", "Verwandte Forschungsartikel")}</h2>
           <div className="grid sm:grid-cols-2 gap-3 text-xs font-semibold">
             <button onClick={() => onNavigate('blog', 'rhodiola-fatigue-chronique')} className="p-3 bg-white rounded-xl border border-[#D8CBB7]/60 text-left hover:text-[#C8AB8A] transition-colors flex items-center justify-between">
               <span>{tr("Rhodiola : L'Adaptogène Vitalité", "Rhodiola: The Vitality Adaptogen", "Rhodiola: Das Vitalitäts-Adaptogen")}</span>

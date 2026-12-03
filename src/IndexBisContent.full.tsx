@@ -172,7 +172,7 @@ export default function IndexBisContent({
             <span className="text-xs font-black uppercase tracking-[0.25em] text-[#C8AB8A] block">
               {isFR ? "Constat Biochimique & Cinétique" : "Biochemical & Kinetic Reality"}
             </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-[#3E4A3D] leading-tight">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-[#0F261E] leading-tight">
               {isFR 
                 ? "Pourquoi le bain-marie détruit l'intelligence moléculaire de vos plantes" 
                 : isDE 
@@ -187,12 +187,12 @@ export default function IndexBisContent({
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-white p-8 rounded-3xl border border-[#3E4A3D]/10 shadow-xs flex flex-col justify-between hover:shadow-md transition-all">
+            <div className="bg-white p-8 rounded-3xl border border-[#0F261E]/10 shadow-xs flex flex-col justify-between hover:shadow-md transition-all">
               <div className="space-y-4">
                 <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center">
                   <Flame className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-black text-[#3E4A3D]">
+                <h3 className="text-xl font-black text-[#0F261E]">
                   {isFR ? "1. Dénaturation Thermique" : "1. Thermal Denaturation"}
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
@@ -206,12 +206,12 @@ export default function IndexBisContent({
               </div>
             </div>
 
-            <div className="bg-white p-8 rounded-3xl border border-[#3E4A3D]/10 shadow-xs flex flex-col justify-between hover:shadow-md transition-all">
+            <div className="bg-white p-8 rounded-3xl border border-[#0F261E]/10 shadow-xs flex flex-col justify-between hover:shadow-md transition-all">
               <div className="space-y-4">
                 <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
                   <Layers className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-black text-[#3E4A3D]">
+                <h3 className="text-xl font-black text-[#0F261E]">
                   {isFR ? "2. Loi de Fick & Couche Limite" : "2. Fick's Law & Boundary Layer"}
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
@@ -225,12 +225,12 @@ export default function IndexBisContent({
               </div>
             </div>
 
-            <div className="bg-white p-8 rounded-3xl border border-[#3E4A3D]/10 shadow-xs flex flex-col justify-between hover:shadow-md transition-all">
+            <div className="bg-white p-8 rounded-3xl border border-[#0F261E]/10 shadow-xs flex flex-col justify-between hover:shadow-md transition-all">
               <div className="space-y-4">
                 <div className="w-12 h-12 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center">
                   <FlaskConical className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-black text-[#3E4A3D]">
+                <h3 className="text-xl font-black text-[#0F261E]">
                   {isFR ? "3. Ignorance de la Polarité" : "3. Solvent Polarity Blindspot"}
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
@@ -257,7 +257,7 @@ export default function IndexBisContent({
             <div className="inline-block px-4 py-1.5 bg-[#E8F1EE] text-[#A8B8A0] text-[10px] font-black uppercase tracking-widest rounded-md border border-[#D8CBB7]">
               {isFR ? 'La Solution Technologique' : isDE ? 'Die technologische Lösung' : 'The Technological Solution'}
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#3E4A3D] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0F261E] tracking-tight">
               {isFR 
                 ? "La BloomLab® & le Séquençage Actif A/B" 
                 : isDE 
@@ -277,7 +277,7 @@ export default function IndexBisContent({
               <div className="text-xs font-black uppercase tracking-widest text-[#C8AB8A]">
                 {isFR ? "Phase A · Hydrosoluble" : "Phase A · Water-Soluble"}
               </div>
-              <div className="text-3xl font-black text-[#3E4A3D]">70 - 75°C</div>
+              <div className="text-3xl font-black text-[#0F261E]">70 - 75°C</div>
               <p className="text-slate-600 text-sm leading-relaxed">
                 {isFR 
                   ? "Extraction douce des tanins protecteurs, mucilages et polyphénols solubles dans l'eau sans dépasser le seuil critique de cuisson." 
@@ -289,7 +289,7 @@ export default function IndexBisContent({
               <div className="text-xs font-black uppercase tracking-widest text-[#C8AB8A]">
                 {isFR ? "Phase B · Liposoluble" : "Phase B · Fat-Soluble"}
               </div>
-              <div className="text-3xl font-black text-[#3E4A3D]">45 - 55°C</div>
+              <div className="text-3xl font-black text-[#0F261E]">45 - 55°C</div>
               <p className="text-slate-600 text-sm leading-relaxed">
                 {isFR 
                   ? "Préservation intégrale des acides gras nobles, huiles essentielles et terpènes volatils dans les solvants huileux et alcooliques." 
@@ -301,7 +301,7 @@ export default function IndexBisContent({
               <div className="text-xs font-black uppercase tracking-widest text-[#C8AB8A]">
                 {isFR ? "Activation Thermique" : "Thermal Activation"}
               </div>
-              <div className="text-3xl font-black text-[#3E4A3D]">121°C</div>
+              <div className="text-3xl font-black text-[#0F261E]">121°C</div>
               <p className="text-slate-600 text-sm leading-relaxed">
                 {isFR 
                   ? "Palier de décarboxylation et d'ouverture des résines denses selon protocole spécifique, programmé avec précision de sécurité." 
@@ -314,7 +314,7 @@ export default function IndexBisContent({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="bg-white p-6 rounded-2xl border border-[#F3EEE6] shadow-sm space-y-2">
               <Microscope className="w-6 h-6 text-[#A8B8A0]" />
-              <div className="text-sm font-black text-[#3E4A3D]">Inox 304 Alimentaire</div>
+              <div className="text-sm font-black text-[#0F261E]">Inox 304 Alimentaire</div>
               <div className="text-xs text-slate-500 leading-relaxed">
                 {isFR ? "Cuve en inox 304 (grade alimentaire), inerte et neutre." : "Food-grade 304 stainless steel inert chamber."}
               </div>
@@ -322,7 +322,7 @@ export default function IndexBisContent({
 
             <div className="bg-white p-6 rounded-2xl border border-[#F3EEE6] shadow-sm space-y-2">
               <Thermometer className="w-6 h-6 text-[#A8B8A0]" />
-              <div className="text-sm font-black text-[#3E4A3D]">Précision ±0,5°C</div>
+              <div className="text-sm font-black text-[#0F261E]">Précision ±0,5°C</div>
               <div className="text-xs text-slate-500 leading-relaxed">
                 {isFR ? "Sonde numérique continue prévenant toute dégradation thermique des molécules." : "Digital continuous sensor preventing overheating."}
               </div>
@@ -330,7 +330,7 @@ export default function IndexBisContent({
 
             <div className="bg-white p-6 rounded-2xl border border-[#F3EEE6] shadow-sm space-y-2">
               <Activity className="w-6 h-6 text-[#A8B8A0]" />
-              <div className="text-sm font-black text-[#3E4A3D]">Agitation Cyclique</div>
+              <div className="text-sm font-black text-[#0F261E]">Agitation Cyclique</div>
               <div className="text-xs text-slate-500 leading-relaxed">
                 {isFR ? "Brassage régulier automatisé maximisant l'échange solvant-plante." : "Automated cyclic stirring optimizing solvent-plant contact."}
               </div>
@@ -338,7 +338,7 @@ export default function IndexBisContent({
 
             <div className="bg-white p-6 rounded-2xl border border-[#F3EEE6] shadow-sm space-y-2">
               <Lock className="w-6 h-6 text-[#A8B8A0]" />
-              <div className="text-sm font-black text-[#3E4A3D]">Milieu Clos Hermétique</div>
+              <div className="text-sm font-black text-[#0F261E]">Milieu Clos Hermétique</div>
               <div className="text-xs text-slate-500 leading-relaxed">
                 {isFR ? "Chambre étanche piégeant 100% des arômes et terpènes volatils." : "Airtight chamber trapping all volatile terpenes and aromas."}
               </div>
@@ -353,7 +353,7 @@ export default function IndexBisContent({
           {/* 5 Étapes Simples */}
           <div className="pt-8">
             <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
-              <h3 className="text-2xl font-black text-[#3E4A3D]">
+              <h3 className="text-2xl font-black text-[#0F261E]">
                 {isFR ? "5 étapes simples, zéro improvisation" : "5 simple steps, zero guesswork"}
               </h3>
               <p className="text-xs sm:text-sm text-slate-500">
@@ -371,7 +371,7 @@ export default function IndexBisContent({
               ].map((step, idx) => (
                 <div key={idx} className="bg-[#FAF7F2] p-5 rounded-2xl border border-[#E7DFD3] space-y-2">
                   <div className="text-2xl font-black text-[#C8AB8A]">{step.num}</div>
-                  <div className="text-sm font-bold text-[#3E4A3D]">{step.title}</div>
+                  <div className="text-sm font-bold text-[#0F261E]">{step.title}</div>
                   <div className="text-xs text-slate-600 leading-snug">{step.desc}</div>
                 </div>
               ))}
@@ -409,7 +409,7 @@ export default function IndexBisContent({
             <div className="inline-block px-4 py-1.5 bg-[#E8F1EE] text-[#A8B8A0] text-[10px] font-black uppercase tracking-widest rounded-md border border-[#D8CBB7]">
               {isFR ? 'Polyvalence Totale' : 'Total Versatility'}
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#3E4A3D] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0F261E] tracking-tight">
               {isFR 
                 ? "De votre cuisine à l'apothicairerie : 3 univers de pratique" 
                 : "From your kitchen to home apothecary: 3 practice realms"}
@@ -458,7 +458,7 @@ export default function IndexBisContent({
                   <div className="inline-block px-3 py-1 bg-[#C8AB8A]/15 text-[#C8AB8A] text-xs font-black uppercase tracking-wider rounded-full">
                     {isFR ? "Niveau 1 · Gastronomie & Arômes" : "Level 1 · Gastronomy & Aromas"}
                   </div>
-                  <h3 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+                  <h3 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
                     {isFR ? "L'Art Culinaire sans amertume ni surchauffe" : "Culinary Art without bitterness"}
                   </h3>
                   <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
@@ -471,7 +471,7 @@ export default function IndexBisContent({
                     <div className="text-xs font-black text-[#C8AB8A] uppercase tracking-wider">
                       {isFR ? "Exemple de protocole culinaire :" : "Sample protocol:"}
                     </div>
-                    <div className="font-black text-lg text-[#3E4A3D]">
+                    <div className="font-black text-lg text-[#0F261E]">
                       {isFR ? "Huile d'olive infusée au Romarin, Piment doux & Ail" : "Rosemary, Mild Chili & Garlic Infused Olive Oil"}
                     </div>
                     <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#F3EEE6] text-center">
@@ -505,7 +505,7 @@ export default function IndexBisContent({
                   <div className="inline-block px-3 py-1 bg-[#C8AB8A]/15 text-[#C8AB8A] text-xs font-black uppercase tracking-wider rounded-full">
                     {isFR ? "Niveau 2 · Cosmétique Vivante" : "Level 2 · Living Cosmetics"}
                   </div>
-                  <h3 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+                  <h3 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
                     {isFR ? "Formulations Botaniques Cutanées Pures" : "Pure Botanical Skin Formulations"}
                   </h3>
                   <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
@@ -518,7 +518,7 @@ export default function IndexBisContent({
                     <div className="text-xs font-black text-[#C8AB8A] uppercase tracking-wider">
                       {isFR ? "Exemple de protocole cosmétique :" : "Sample protocol:"}
                     </div>
-                    <div className="font-black text-lg text-[#3E4A3D]">
+                    <div className="font-black text-lg text-[#0F261E]">
                       {isFR ? "Sérum précieux Passiflore, Rose de Damas & Jojoba" : "Passionflower, Damask Rose & Jojoba Serum"}
                     </div>
                     <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#F3EEE6] text-center">
@@ -552,7 +552,7 @@ export default function IndexBisContent({
                   <div className="inline-block px-3 py-1 bg-[#C8AB8A]/15 text-[#C8AB8A] text-xs font-black uppercase tracking-wider rounded-full">
                     {isFR ? "Niveau 3 · Phytothérapie Systémique" : "Level 3 · Systemic Phytotherapy"}
                   </div>
-                  <h3 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+                  <h3 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
                     {isFR ? "Herboristerie Clinique & Reset Homéostatique" : "Clinical Herbalism & Reset"}
                   </h3>
                   <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
@@ -565,7 +565,7 @@ export default function IndexBisContent({
                     <div className="text-xs font-black text-[#C8AB8A] uppercase tracking-wider">
                       {isFR ? "Exemple de protocole de terrain :" : "Sample protocol:"}
                     </div>
-                    <div className="font-black text-lg text-[#3E4A3D]">
+                    <div className="font-black text-lg text-[#0F261E]">
                       {isFR ? "Élixir Adaptogène Sommeil & Clarté (Mélisse & Ashwagandha)" : "Sleep & Mind Adaptogen Elixir"}
                     </div>
                     <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#F3EEE6] text-center">
@@ -621,7 +621,7 @@ export default function IndexBisContent({
             <div className="inline-block px-4 py-1.5 bg-[#E8F1EE] text-[#A8B8A0] text-[10px] font-black uppercase tracking-widest rounded-md border border-[#D8CBB7]">
               {isFR ? 'Comparatif Rigoureux' : 'Rigorous Comparison'}
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#3E4A3D] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0F261E] tracking-tight">
               {isFR 
                 ? "BloomLab® vs Bain-Marie : le comparatif objectif" 
                 : "BloomLab® vs Bain-Marie: An Objective Comparison"}
@@ -632,7 +632,7 @@ export default function IndexBisContent({
           </div>
 
           <div className="bg-white rounded-[32px] border border-[#E7DFD3] overflow-hidden shadow-md">
-            <div className="grid grid-cols-1 md:grid-cols-3 bg-[#FAF7F2] border-b border-[#E7DFD3] p-6 text-xs font-black uppercase tracking-widest text-[#3E4A3D]">
+            <div className="grid grid-cols-1 md:grid-cols-3 bg-[#FAF7F2] border-b border-[#E7DFD3] p-6 text-xs font-black uppercase tracking-widest text-[#0F261E]">
               <div className="hidden md:block">{isFR ? "Paramètre d'extraction" : "Parameter"}</div>
               <div className="text-red-800">{isFR ? "Bain-marie traditionnel / Casserole" : "Traditional Bain-Marie"}</div>
               <div className="text-[#A8B8A0] mt-2 md:mt-0 font-extrabold">{isFR ? "Extracteur BloomLab®" : "BloomLab® Extractor"}</div>
@@ -640,25 +640,25 @@ export default function IndexBisContent({
 
             <div className="divide-y divide-[#F3EEE6] text-sm">
               <div className="grid grid-cols-1 md:grid-cols-3 p-6 gap-2 md:gap-4 items-center">
-                <div className="font-bold text-[#3E4A3D]">{isFR ? "Contrôle thermique" : "Thermal control"}</div>
+                <div className="font-bold text-[#0F261E]">{isFR ? "Contrôle thermique" : "Thermal control"}</div>
                 <div className="text-slate-600 text-xs sm:text-sm">{isFR ? "Température aléatoire (+60°C à 100°C), surchauffe et dégradation." : "Uncontrolled heat with thermal degradation."}</div>
                 <div className="font-bold text-[#A8B8A0] text-xs sm:text-sm">{isFR ? "Régulation au degré près (±0,5°C) adaptée au profil de chaque végétal." : "Degree-precise control (±0.5°C) preserving fragile terpenes."}</div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 p-6 gap-2 md:gap-4 items-center bg-[#FAF7F2]/40">
-                <div className="font-bold text-[#3E4A3D]">{isFR ? "Contact avec l'air & oxydation" : "Air exposure"}</div>
+                <div className="font-bold text-[#0F261E]">{isFR ? "Contact avec l'air & oxydation" : "Air exposure"}</div>
                 <div className="text-slate-600 text-xs sm:text-sm">{isFR ? "Oxydation à l'air libre et évaporation des terpènes aromatiques volatils." : "Open-air oxidation and rapid aroma evaporation."}</div>
                 <div className="font-bold text-[#A8B8A0] text-xs sm:text-sm">{isFR ? "Environnement clos hermétique piégeant 100% des vapeurs aromatiques." : "Airtight closed vessel trapping 100% of volatile fractions."}</div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 p-6 gap-2 md:gap-4 items-center">
-                <div className="font-bold text-[#3E4A3D]">{isFR ? "Agitation & percolation" : "Stirring"}</div>
+                <div className="font-bold text-[#0F261E]">{isFR ? "Agitation & percolation" : "Stirring"}</div>
                 <div className="text-slate-600 text-xs sm:text-sm">{isFR ? "Agitation manuelle irrégulière ou macération statique à faible rendement." : "Irregular manual stirring or static weak diffusion."}</div>
                 <div className="font-bold text-[#A8B8A0] text-xs sm:text-sm">{isFR ? "Agitation cyclique automatisée assurant un échange continu plante-solvant." : "Automated cyclic stirring ensuring continuous exchange."}</div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 p-6 gap-2 md:gap-4 items-center bg-[#FAF7F2]/40">
-                <div className="font-bold text-[#3E4A3D]">{isFR ? "Reproductibilité" : "Reproducibility"}</div>
+                <div className="font-bold text-[#0F261E]">{isFR ? "Reproductibilité" : "Reproducibility"}</div>
                 <div className="text-slate-600 text-xs sm:text-sm">{isFR ? "Aléatoire d'un lot à l'autre, dosage impossible à reproduire." : "Unpredictable results, impossible to repeat."}</div>
                 <div className="font-bold text-[#A8B8A0] text-xs sm:text-sm">{isFR ? "Protocole documenté, précis et parfaitement reproductible." : "Documented, reproducible protocol every single time."}</div>
               </div>
@@ -668,7 +668,7 @@ export default function IndexBisContent({
           <div className="text-center pt-2">
             <button
               onClick={scrollToOffers}
-              className="inline-flex items-center gap-3 px-8 py-4 bg-[#3E4A3D] hover:bg-[#2D372C] text-white rounded-full font-black text-sm sm:text-base shadow-xl cursor-pointer"
+              className="inline-flex items-center gap-3 px-8 py-4 bg-[#0F261E] hover:bg-[#16382C] text-white rounded-full font-black text-sm sm:text-base shadow-xl cursor-pointer"
             >
               <ShoppingBag className="w-5 h-5" />
               <span>{isFR ? "Je commande ma BloomLab®" : "Order my BloomLab®"}</span>
@@ -688,7 +688,7 @@ export default function IndexBisContent({
             <div className="inline-block px-4 py-1.5 bg-[#E8F1EE] text-[#A8B8A0] text-[10px] font-black uppercase tracking-widest rounded-md border border-[#D8CBB7]">
               {isFR ? 'Foire Aux Questions' : 'FAQ'}
             </div>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#3E4A3D] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-black text-[#0F261E] tracking-tight">
               {isFR 
                 ? "Tout ce que vous devez savoir avant de commander" 
                 : "Everything you need to know before ordering"}
@@ -721,7 +721,7 @@ export default function IndexBisContent({
               <div key={idx} className="border border-[#F3EEE6] rounded-2xl overflow-hidden transition-all bg-[#FAF7F2]">
                 <button
                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                  className="w-full p-6 text-left font-bold text-[#3E4A3D] flex items-center justify-between gap-4 cursor-pointer"
+                  className="w-full p-6 text-left font-bold text-[#0F261E] flex items-center justify-between gap-4 cursor-pointer"
                 >
                   <span className="text-base sm:text-lg">{item.q}</span>
                   {openFaq === idx ? <ChevronUp className="w-5 h-5 text-[#C8AB8A] shrink-0" /> : <ChevronDown className="w-5 h-5 text-slate-400 shrink-0" />}
@@ -748,7 +748,7 @@ export default function IndexBisContent({
             <div className="inline-block px-4 py-1.5 bg-[#E8F1EE] text-[#A8B8A0] text-[10px] font-black uppercase tracking-widest rounded-md border border-[#D8CBB7]">
               {isFR ? 'Savoirs Botaniques & Pédagogie' : 'Botanical Knowledge'}
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#3E4A3D] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0F261E] tracking-tight">
               {isFR 
                 ? "L'Herbier Scientifique Bloom : Connaître vos plantes" 
                 : "The Bloom Scientific Herbarium: Know Your Plants"}
@@ -765,7 +765,7 @@ export default function IndexBisContent({
               <div className="w-12 h-12 rounded-2xl bg-[#A8B8A0] text-[#C8AB8A] flex items-center justify-center font-black">
                 <Compass className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-black text-[#3E4A3D]">
+              <h3 className="text-xl font-black text-[#0F261E]">
                 {isFR ? "Quelle partie utiliser ?" : "Which part to use?"}
               </h3>
               <p className="text-slate-600 text-sm leading-relaxed">
@@ -779,7 +779,7 @@ export default function IndexBisContent({
               <div className="w-12 h-12 rounded-2xl bg-[#A8B8A0] text-[#C8AB8A] flex items-center justify-center font-black">
                 <ShieldCheck className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-black text-[#3E4A3D]">
+              <h3 className="text-xl font-black text-[#0F261E]">
                 {isFR ? "Quelles précautions ?" : "Which precautions?"}
               </h3>
               <p className="text-slate-600 text-sm leading-relaxed">
@@ -793,7 +793,7 @@ export default function IndexBisContent({
               <div className="w-12 h-12 rounded-2xl bg-[#A8B8A0] text-[#C8AB8A] flex items-center justify-center font-black">
                 <FlaskConical className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-black text-[#3E4A3D]">
+              <h3 className="text-xl font-black text-[#0F261E]">
                 {isFR ? "Comment l'extraire ?" : "How to extract?"}
               </h3>
               <p className="text-slate-600 text-sm leading-relaxed">
@@ -807,14 +807,14 @@ export default function IndexBisContent({
           <div className="text-center pt-4 flex flex-wrap justify-center gap-4">
             <button
               onClick={() => onNavigate('herbier')}
-              className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#3E4A3D] hover:bg-[#2D372C] text-white font-bold text-sm sm:text-base shadow-md transition-all cursor-pointer"
+              className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#0F261E] hover:bg-[#16382C] text-white font-bold text-sm sm:text-base shadow-md transition-all cursor-pointer"
             >
               <span>{isFR ? "Consulter l'Herbier Complet" : "Browse Herbarium"}</span>
               <ArrowRight className="w-4 h-4 text-[#C8AB8A]" />
             </button>
             <button
               onClick={() => onNavigate('blog')}
-              className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-white hover:bg-slate-50 border border-[#D8CBB7] text-[#3E4A3D] font-bold text-sm sm:text-base shadow-xs transition-all cursor-pointer"
+              className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-white hover:bg-slate-50 border border-[#D8CBB7] text-[#0F261E] font-bold text-sm sm:text-base shadow-xs transition-all cursor-pointer"
             >
               <span>{isFR ? "Lire le Journal Botanique" : "Read Journal"}</span>
               <BookOpen className="w-4 h-4 text-[#C8AB8A]" />
@@ -826,7 +826,7 @@ export default function IndexBisContent({
             <div className="w-12 h-12 rounded-full bg-[#C8AB8A]/15 text-[#C8AB8A] flex items-center justify-center mx-auto">
               <Sparkles className="w-6 h-6" />
             </div>
-            <h3 className="text-2xl font-black text-[#3E4A3D]">
+            <h3 className="text-2xl font-black text-[#0F261E]">
               {isFR ? "Recevez nos protocoles d'extraction chaque mois" : "Receive our monthly extraction protocols"}
             </h3>
             <p className="text-xs sm:text-sm text-slate-500">
@@ -841,12 +841,12 @@ export default function IndexBisContent({
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
                   placeholder={isFR ? "Votre email..." : "Your email..."}
-                  className="flex-1 px-4 py-3 rounded-full bg-[#FAF7F2] border border-[#D8CBB7] text-sm text-[#3E4A3D]"
+                  className="flex-1 px-4 py-3 rounded-full bg-[#FAF7F2] border border-[#D8CBB7] text-sm text-[#0F261E]"
                   required
                 />
                 <button
                   type="submit"
-                  className="px-6 py-3 rounded-full bg-[#3E4A3D] hover:bg-[#2D372C] text-white font-bold text-xs uppercase tracking-wider cursor-pointer transition-all"
+                  className="px-6 py-3 rounded-full bg-[#0F261E] hover:bg-[#16382C] text-white font-bold text-xs uppercase tracking-wider cursor-pointer transition-all"
                 >
                   {isFR ? "S'inscrire" : "Subscribe"}
                 </button>

@@ -254,7 +254,7 @@
   border-radius: 9999px;
   border: 1px solid #D8CBB7;
   background: #FFFFFF;
-  color: #3E4A3D;
+  color: #0F261E;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -263,9 +263,9 @@
 }
 
 .navButton:hover {
-  background: #3E4A3D;
+  background: #0F261E;
   color: #FFFFFF;
-  border-color: #3E4A3D;
+  border-color: #0F261E;
 }
 
 /* Avant / Après Section */
@@ -292,7 +292,7 @@
 .beforeAfterTitle {
   font-size: 1.75rem;
   font-weight: 900;
-  color: #3E4A3D;
+  color: #0F261E;
   margin-bottom: 0.5rem;
 }
 
@@ -390,7 +390,7 @@
 .panelTitle {
   font-weight: 900;
   font-size: 1.15rem;
-  color: #3E4A3D;
+  color: #0F261E;
   margin-bottom: 0.5rem;
 }
 
@@ -425,7 +425,7 @@
 }
 
 .videoModalBox {
-  background: #3E4A3D;
+  background: #0F261E;
   border-radius: 1.5rem;
   overflow: hidden;
   max-width: 680px;

@@ -26,7 +26,7 @@ export function AuthModal({ isOpen, onClose, onSuccess, onAdminLogin }: AuthModa
 
     try {
       const cleanEmail = email.trim().toLowerCase();
-      if ((cleanEmail === 'bloombybotanik@gmail.com' || cleanEmail === 'bloombybotanique@gmail.com') && (password === '12345' || password === '123456')) {
+      if ((cleanEmail === 'contact@bloombybotanik.com' || cleanEmail === 'bloombybotanique@gmail.com') && (password === '12345' || password === '123456')) {
         // Hardcoded admin bypass
         if (typeof window !== 'undefined') {
           sessionStorage.setItem('bloom_admin_session', cleanEmail);
@@ -126,7 +126,7 @@ export function AuthModal({ isOpen, onClose, onSuccess, onAdminLogin }: AuthModa
             <button 
               type="submit"
               disabled={loading}
-              className="w-full py-4 bg-[#3E4A3D] hover:bg-[#C8AB8A] active:bg-[#C8AB8A] text-[#0F261E] rounded-xl font-bold flex items-center justify-center gap-2 transition-colors disabled:opacity-70 disabled:cursor-not-allowed mt-6 cursor-pointer"
+              className="w-full py-4 bg-[#0F261E] hover:bg-[#C8AB8A] active:bg-[#C8AB8A] text-[#0F261E] rounded-xl font-bold flex items-center justify-center gap-2 transition-colors disabled:opacity-70 disabled:cursor-not-allowed mt-6 cursor-pointer"
             >
               {loading ? (
                 <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />

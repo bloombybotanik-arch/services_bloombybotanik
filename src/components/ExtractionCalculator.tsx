@@ -56,7 +56,7 @@ export default function ExtractionCalculator({ onClose }: ExtractionCalculatorPr
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-full bg-[#3E4A3D]/5 hover:bg-[#3E4A3D]/10 text-[#3E4A3D] transition-colors cursor-pointer"
+          className="absolute top-5 right-5 p-2 rounded-full bg-[#0F261E]/5 hover:bg-[#0F261E]/10 text-[#0F261E] transition-colors cursor-pointer"
           aria-label="Fermer la calculatrice"
         >
           <X className="w-5 h-5" />
@@ -66,12 +66,12 @@ export default function ExtractionCalculator({ onClose }: ExtractionCalculatorPr
       <div className="flex items-center gap-3 mb-6 sm:mb-8 pr-8">
         <div
           className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-xs"
-          style={{ backgroundColor: '#3E4A3D', color: '#C8AB8A' }}
+          style={{ backgroundColor: '#0F261E', color: '#C8AB8A' }}
         >
           <Calculator className="w-6 h-6 text-[#C8AB8A]" />
         </div>
         <div>
-          <h3 className="text-xl md:text-2xl font-bold" style={{ color: '#3E4A3D' }}>
+          <h3 className="text-xl md:text-2xl font-bold" style={{ color: '#0F261E' }}>
             Calculateur de Dilution Hydroalcoolique
           </h3>
           <p className="text-xs font-semibold" style={{ color: '#4A5D4A' }}>
@@ -87,7 +87,7 @@ export default function ExtractionCalculator({ onClose }: ExtractionCalculatorPr
             <label
               htmlFor="calc-volume-input"
               className="block text-xs font-bold uppercase tracking-widest mb-2.5"
-              style={{ color: '#3E4A3D' }}
+              style={{ color: '#0F261E' }}
             >
               Volume Final Souhaité (ml)
             </label>
@@ -104,21 +104,21 @@ export default function ExtractionCalculator({ onClose }: ExtractionCalculatorPr
                   setVolume(Number.isFinite(val) ? val : 0);
                 }}
                 onBlur={() => setVolume(safeVolume)}
-                className="w-full rounded-2xl px-5 py-3.5 pr-12 font-bold text-lg border focus:outline-none focus:ring-2 focus:ring-[#3E4A3D] transition-all"
+                className="w-full rounded-2xl px-5 py-3.5 pr-12 font-bold text-lg border focus:outline-none focus:ring-2 focus:ring-[#0F261E] transition-all"
                 style={{
                   backgroundColor: '#FFFFFF',
-                  color: '#3E4A3D',
+                  color: '#0F261E',
                   borderColor: '#D8CFBF',
                 }}
               />
               <span
                 className="absolute right-5 top-1/2 -translate-y-1/2 font-bold text-sm"
-                style={{ color: '#3E4A3D', opacity: 0.55 }}
+                style={{ color: '#0F261E', opacity: 0.55 }}
               >
                 ml
               </span>
             </div>
-            <p className="text-[11px] text-[#3E4A3D]/65 mt-1.5">
+            <p className="text-[11px] text-[#0F261E]/65 mt-1.5">
               Plage recommandée : 10 ml à 5 000 ml (dans BloomLab®, rester entre MIN et MAX, ~300–1 200 ml).
             </p>
           </div>
@@ -127,7 +127,7 @@ export default function ExtractionCalculator({ onClose }: ExtractionCalculatorPr
             <label
               htmlFor="calc-start-abv"
               className="block text-xs font-bold uppercase tracking-widest mb-2.5"
-              style={{ color: '#3E4A3D' }}
+              style={{ color: '#0F261E' }}
             >
               Degré d’alcool de départ (% vol.)
             </label>
@@ -139,9 +139,9 @@ export default function ExtractionCalculator({ onClose }: ExtractionCalculatorPr
                   onClick={() => setStartDegree(deg)}
                   className="px-2.5 py-1 rounded-lg text-xs font-bold border transition-all cursor-pointer"
                   style={{
-                    backgroundColor: startDegree === deg ? '#3E4A3D' : '#FFFFFF',
-                    color: startDegree === deg ? '#FFFFFF' : '#3E4A3D',
-                    borderColor: startDegree === deg ? '#3E4A3D' : '#D8CFBF',
+                    backgroundColor: startDegree === deg ? '#0F261E' : '#FFFFFF',
+                    color: startDegree === deg ? '#FFFFFF' : '#0F261E',
+                    borderColor: startDegree === deg ? '#0F261E' : '#D8CFBF',
                   }}
                 >
                   {deg}°
@@ -161,16 +161,16 @@ export default function ExtractionCalculator({ onClose }: ExtractionCalculatorPr
                   setStartDegree(Number.isFinite(val) ? val : 0);
                 }}
                 onBlur={() => setStartDegree(safeStart)}
-                className="w-full rounded-2xl px-5 py-2.5 pr-24 font-bold text-base border focus:outline-none focus:ring-2 focus:ring-[#3E4A3D] transition-all"
+                className="w-full rounded-2xl px-5 py-2.5 pr-24 font-bold text-base border focus:outline-none focus:ring-2 focus:ring-[#0F261E] transition-all"
                 style={{
                   backgroundColor: '#FFFFFF',
-                  color: '#3E4A3D',
+                  color: '#0F261E',
                   borderColor: '#D8CFBF',
                 }}
               />
               <span
                 className="absolute right-4 top-1/2 -translate-y-1/2 font-semibold text-xs"
-                style={{ color: '#3E4A3D', opacity: 0.6 }}
+                style={{ color: '#0F261E', opacity: 0.6 }}
               >
                 % ({results.startProof} proof)
               </span>
@@ -183,7 +183,7 @@ export default function ExtractionCalculator({ onClose }: ExtractionCalculatorPr
           <label
             htmlFor="calc-target-abv"
             className="block text-xs font-bold uppercase tracking-widest mb-2.5"
-            style={{ color: '#3E4A3D' }}
+            style={{ color: '#0F261E' }}
           >
             Degré Cible (selon la matrice végétale)
           </label>
@@ -200,13 +200,13 @@ export default function ExtractionCalculator({ onClose }: ExtractionCalculatorPr
                   title={preset.hint}
                   className="py-2.5 px-2 rounded-xl font-bold text-sm transition-all cursor-pointer border shadow-xs disabled:opacity-40 disabled:cursor-not-allowed flex flex-col items-center justify-center text-center"
                   style={{
-                    backgroundColor: isSelected ? '#3E4A3D' : '#FFFFFF',
-                    color: isSelected ? '#FFFFFF' : '#3E4A3D',
-                    borderColor: isSelected ? '#3E4A3D' : '#D8CFBF',
+                    backgroundColor: isSelected ? '#0F261E' : '#FFFFFF',
+                    color: isSelected ? '#FFFFFF' : '#0F261E',
+                    borderColor: isSelected ? '#0F261E' : '#D8CFBF',
                   }}
                 >
                   <span>{preset.label}</span>
-                  <span className={`text-[10px] font-normal leading-tight mt-0.5 ${isSelected ? 'text-white/80' : 'text-[#3E4A3D]/65'}`}>
+                  <span className={`text-[10px] font-normal leading-tight mt-0.5 ${isSelected ? 'text-white/80' : 'text-[#0F261E]/65'}`}>
                     {preset.degree * 2} proof
                   </span>
                 </button>
@@ -215,7 +215,7 @@ export default function ExtractionCalculator({ onClose }: ExtractionCalculatorPr
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="text-xs font-semibold text-[#3E4A3D]/75 shrink-0">Personnalisé :</span>
+            <span className="text-xs font-semibold text-[#0F261E]/75 shrink-0">Personnalisé :</span>
             <input
               id="calc-target-abv"
               type="number"
@@ -228,9 +228,9 @@ export default function ExtractionCalculator({ onClose }: ExtractionCalculatorPr
                 setTargetDegree(Number.isFinite(val) ? val : 0);
               }}
               onBlur={() => setTargetDegree(safeTarget)}
-              className="w-28 rounded-xl px-3.5 py-2 font-bold text-sm border bg-white text-[#3E4A3D] border-[#D8CFBF] focus:outline-none focus:ring-2 focus:ring-[#3E4A3D]"
+              className="w-28 rounded-xl px-3.5 py-2 font-bold text-sm border bg-white text-[#0F261E] border-[#D8CFBF] focus:outline-none focus:ring-2 focus:ring-[#0F261E]"
             />
-            <span className="text-xs text-[#3E4A3D]/75">
+            <span className="text-xs text-[#0F261E]/75">
               % vol. ({results.targetProof} US proof) — {TARGET_PRESETS.find((p) => p.degree === targetDegree)?.hint || 'Titre personnalisé'}
             </span>
           </div>
@@ -248,7 +248,7 @@ export default function ExtractionCalculator({ onClose }: ExtractionCalculatorPr
         {/* Results */}
         <div
           className="rounded-2xl p-6 md:p-7 shadow-lg space-y-5"
-          style={{ backgroundColor: '#3E4A3D', color: '#ffffff' }}
+          style={{ backgroundColor: '#0F261E', color: '#ffffff' }}
         >
           <div className="flex flex-wrap items-center justify-between gap-2 text-white/90">
             <div className="flex items-center gap-2">
@@ -291,7 +291,7 @@ export default function ExtractionCalculator({ onClose }: ExtractionCalculatorPr
           style={{ backgroundColor: '#FFFFFF', borderColor: '#E7DFD3' }}
         >
           <CheckCircle2 className="w-5 h-5 text-[#C8AB8A] shrink-0 mt-0.5" />
-          <div className="text-xs leading-relaxed space-y-1.5" style={{ color: '#3E4A3D', opacity: 0.9 }}>
+          <div className="text-xs leading-relaxed space-y-1.5" style={{ color: '#0F261E', opacity: 0.9 }}>
             <p>
               <strong>Repère mathématique indicatif :</strong> ce calcul suit la proportion linéaire <code>C₁·V₁ = C₂·V₂</code> (sans correction de la légère contraction volumique éthanol-eau d’environ 2–3 %). Il ne constitue ni un dosage de consommation ni une recette universelle.
             </p>

@@ -405,7 +405,7 @@ export default function SolventsGuide({ lang = 'fr', onNavigate }: SolventsGuide
 
   return (
     <GlossaryProvider pageKey="guide-solvants">
-      <div className="flex-1 bg-[#FAF7F2] text-[#3E4A3D] min-h-screen w-full">
+      <div className="flex-1 bg-[#FAF7F2] text-[#0F261E] min-h-screen w-full">
         {/* SECTION 0 — HERO SECTION VERT FORÊT AVEC FIL D'ARIANE */}
         <header className="w-full bg-[#1E2E25] text-white border-b border-white/10 relative overflow-hidden">
           <div className="w-full bg-[#0F261E] border-b border-white/10 px-3 sm:px-4 md:px-8 py-2.5 sm:py-3 relative z-20">
@@ -515,7 +515,7 @@ export default function SolventsGuide({ lang = 'fr', onNavigate }: SolventsGuide
                   'Warum ein einziges Lösungsmittel niemals die gesamte Pflanze erfasst'
                 )}
               </h2>
-              <p className="text-sm sm:text-base text-[#3E4A3D]/85 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#0F261E]/85 leading-relaxed">
                 {tr(
                   "En phytochimie, « qui se ressemble s'assemble » : les molécules polaires migrent vers les solvants polaires, tandis que les composés lipophiles exigent des corps gras ou amphiphiles. Comprendre cette affinité évite de gaspiller jusqu'à la moitié des principes actifs d'une plante dans votre tasse.",
                   'In phytochemistry, "like dissolves like": polar molecules migrate into polar solvents, while lipophilic compounds require oils or amphiphilic media. Understanding this affinity prevents leaving up to half of a plant’s active compounds behind.',
@@ -525,30 +525,30 @@ export default function SolventsGuide({ lang = 'fr', onNavigate }: SolventsGuide
             </div>
 
             <div className="bg-white rounded-3xl border border-[#E7DFD3] shadow-sm overflow-hidden">
-              <div className="w-full overflow-x-auto pb-4">
-                <table className="w-full min-w-[900px] table-auto text-left border-collapse text-xs sm:text-sm">
+              <div className="w-full overflow-x-auto">
+                <table className="w-full min-w-[860px] table-fixed text-left border-collapse text-xs sm:text-sm">
                   <thead>
-                    <tr className="bg-[#1E2E25] text-white uppercase tracking-wider text-[11px]">
-                      <th className="p-4 font-bold whitespace-nowrap break-normal w-[15%] min-w-[130px]">{tr('Solvant', 'Solvent', 'Lösungsmittel')}</th>
-                      <th className="p-4 font-bold whitespace-nowrap break-normal w-[15%] min-w-[120px]">{tr('Affinité', 'Affinity', 'Affinität')}</th>
-                      <th className="p-4 font-bold whitespace-nowrap break-normal w-[25%] min-w-[200px]">{tr('Molécules Extraites', 'Extracted Molecules', 'Extrahierte Moleküle')}</th>
-                      <th className="p-4 font-bold whitespace-nowrap break-normal w-[15%] min-w-[150px]">{tr('Plage Thermique', 'Temperature Range', 'Temperaturbereich')}</th>
-                      <th className="p-4 font-bold whitespace-nowrap break-normal w-[15%] min-w-[120px]">{tr('Conservation', 'Shelf Life', 'Haltbarkeit')}</th>
-                      <th className="p-4 font-bold whitespace-nowrap break-normal w-[15%] min-w-[150px]">{tr('Limite Principale', 'Main Limitation', 'Hauptgrenze')}</th>
+                    <tr className="bg-[#1E2E25] !text-white uppercase tracking-wider text-[11px]">
+                      <th className="p-4 font-bold !text-white w-[15%]">{tr('Solvant', 'Solvent', 'Lösungsmittel')}</th>
+                      <th className="p-4 font-bold !text-white w-[14%]">{tr('Affinité', 'Affinity', 'Affinität')}</th>
+                      <th className="p-4 font-bold !text-white w-[20%]">{tr('Molécules Extraites', 'Extracted Molecules', 'Extrahierte Moleküle')}</th>
+                      <th className="p-4 font-bold !text-white w-[19%]">{tr('Plage Thermique', 'Temperature Range', 'Temperaturbereich')}</th>
+                      <th className="p-4 font-bold !text-white w-[13%]">{tr('Conservation', 'Shelf Life', 'Haltbarkeit')}</th>
+                      <th className="p-4 font-bold !text-white w-[19%]">{tr('Limite Principale', 'Main Limitation', 'Hauptgrenze')}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#E7DFD3]">
                     {comparisonRows.map((row) => (
                       <tr key={row.name} className="hover:bg-[#FAF7F2]/70 transition-colors">
-                        <td className="p-4 align-top break-normal font-black text-[#1E2E25]">
+                        <td className="p-4 align-top break-words font-black text-[#1E2E25]">
                           <div>{row.name}</div>
                           <div className="text-[11px] font-medium text-[#C8AB8A] mt-0.5">{row.polarity}</div>
                         </td>
-                        <td className="p-4 align-top break-normal font-bold text-[#E8772E] whitespace-nowrap">{row.affinity}</td>
-                        <td className="p-4 align-top break-normal text-[#3E4A3D]/85 leading-relaxed">{row.targets}</td>
-                        <td className="p-4 align-top break-normal font-mono tabular-nums text-[#1E2E25] whitespace-nowrap">{row.temperature}</td>
-                        <td className="p-4 align-top break-normal text-[#3E4A3D]/85">{row.conservation}</td>
-                        <td className="p-4 align-top break-normal text-[#3E4A3D]/75 leading-relaxed">{row.limit}</td>
+                        <td className="p-4 align-top break-words font-bold text-[#E8772E] leading-relaxed">{row.affinity}</td>
+                        <td className="p-4 align-top break-words text-[#0F261E]/85 leading-relaxed">{row.targets}</td>
+                        <td className="p-4 align-top break-words font-mono tabular-nums text-xs text-[#1E2E25] leading-relaxed">{row.temperature}</td>
+                        <td className="p-4 align-top break-words text-[#0F261E]/85 leading-relaxed">{row.conservation}</td>
+                        <td className="p-4 align-top break-words text-[#0F261E]/75 leading-relaxed">{row.limit}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -581,7 +581,7 @@ export default function SolventsGuide({ lang = 'fr', onNavigate }: SolventsGuide
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              <div className="lg:col-span-8 space-y-4 text-sm sm:text-base text-[#3E4A3D]/90 leading-relaxed">
+              <div className="lg:col-span-8 space-y-4 text-sm sm:text-base text-[#0F261E]/90 leading-relaxed">
                 <p>
                   {tr(
                     "À la fin des années 1960, la chercheuse Tu Youyou et son équipe testent plus de 2 000 préparations issues de la pharmacopée traditionnelle chinoise. L'armoise annuelle (",
@@ -689,7 +689,7 @@ export default function SolventsGuide({ lang = 'fr', onNavigate }: SolventsGuide
                   <div className="bg-white p-5 rounded-2xl border border-[#E7DFD3] space-y-2">
                     <div className="text-xs font-black uppercase tracking-wider text-[#E8772E]">{tr('Aperçu Fiches', 'Sheet Preview', 'Blatt-Vorschau')}</div>
                     <div className="font-bold text-[#1E2E25]">{tr('Paramètres Pédagogiques Régulés', 'Regulated Educational Parameters', 'Geregelte pädagogische Parameter')}</div>
-                    <p className="text-xs text-[#3E4A3D]/75 leading-relaxed">
+                    <p className="text-xs text-[#0F261E]/75 leading-relaxed">
                       {tr(
                         'Ratios exacts plante sèche / solvant et paliers thermiques pour éviter la dénaturation.',
                         'Exact dry plant / solvent ratios and thermal ramps to prevent thermal degradation.',
@@ -700,7 +700,7 @@ export default function SolventsGuide({ lang = 'fr', onNavigate }: SolventsGuide
                   <div className="bg-white p-5 rounded-2xl border border-[#E7DFD3] space-y-2">
                     <div className="text-xs font-black uppercase tracking-wider text-[#E8772E]">{tr('Aperçu Recettes', 'Recipe Preview', 'Rezept-Vorschau')}</div>
                     <div className="font-bold text-[#1E2E25]">{tr('Sérum Polyphénols & Propolis', 'Polyphenol Serum & Propolis', 'Polyphenol-Serum & Propolis')}</div>
-                    <p className="text-xs text-[#3E4A3D]/75 leading-relaxed">
+                    <p className="text-xs text-[#0F261E]/75 leading-relaxed">
                       {tr(
                         "Protocoles pas à pas avec dosages, précautions d'emploi et contre-indications claires.",
                         'Step-by-step protocols with clear dosages, usage precautions and contraindications.',
@@ -711,7 +711,7 @@ export default function SolventsGuide({ lang = 'fr', onNavigate }: SolventsGuide
                   <div className="bg-white p-5 rounded-2xl border border-[#E7DFD3] space-y-2">
                     <div className="text-xs font-black uppercase tracking-wider text-[#E8772E]">{tr('Aperçu Associations', 'Pairing Preview', 'Matrix-Vorschau')}</div>
                     <div className="font-bold text-[#1E2E25]">{tr('Matrice Plantes & Polarités', 'Plants & Polarity Matrix', 'Pflanzen- & Polaritätsmatrix')}</div>
-                    <p className="text-xs text-[#3E4A3D]/75 leading-relaxed">
+                    <p className="text-xs text-[#0F261E]/75 leading-relaxed">
                       {tr(
                         'Associez instantanément fleurs, racines, résines et baies au solvant optimal.',
                         'Instantly match flowers, roots, resins and berries with the optimal solvent.',
@@ -733,7 +733,7 @@ export default function SolventsGuide({ lang = 'fr', onNavigate }: SolventsGuide
                       {tr('Pourquoi le Solvant est la Clé de Tout', 'Why the Solvent Is the Key to Everything', 'Warum das Lösungsmittel der Schlüssel zu allem ist')}
                     </h3>
                   </div>
-                  <p className="text-sm sm:text-base text-[#3E4A3D]/90 leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#0F261E]/90 leading-relaxed">
                     {tr(
                       "Le solvant est le véhicule qui permet d'extraire les principes actifs d'une plante. Chaque solvant possède une « polarité » différente :",
                       'The solvent is the carrier that extracts active compounds from a plant. Every solvent has a different "polarity":',
@@ -743,7 +743,7 @@ export default function SolventsGuide({ lang = 'fr', onNavigate }: SolventsGuide
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="bg-[#F9F6F0] p-4 rounded-xl border border-[#E7DFD3] space-y-1">
                       <div className="font-black text-sm text-[#1E2E25]">{tr("L'eau est polaire", 'Water is polar', 'Wasser ist polar')}</div>
-                      <p className="text-xs sm:text-sm text-[#3E4A3D]/85 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#0F261E]/85 leading-relaxed">
                         {tr(
                           'Elle attire les molécules polaires (sucres, tanins, mucilages).',
                           'It attracts polar molecules (sugars, tannins, mucilage).',
@@ -753,7 +753,7 @@ export default function SolventsGuide({ lang = 'fr', onNavigate }: SolventsGuide
                     </div>
                     <div className="bg-[#F9F6F0] p-4 rounded-xl border border-[#E7DFD3] space-y-1">
                       <div className="font-black text-sm text-[#1E2E25]">{tr("L'huile est apolaire", 'Oil is non-polar', 'Öl ist unpolar')}</div>
-                      <p className="text-xs sm:text-sm text-[#3E4A3D]/85 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#0F261E]/85 leading-relaxed">
                         {tr(
                           'Elle attire les molécules grasses (terpènes, résines, vitamines liposolubles).',
                           'It draws fat-soluble molecules (terpenes, resins, fat-soluble vitamins).',
@@ -763,7 +763,7 @@ export default function SolventsGuide({ lang = 'fr', onNavigate }: SolventsGuide
                     </div>
                     <div className="bg-[#F9F6F0] p-4 rounded-xl border border-[#E7DFD3] space-y-1">
                       <div className="font-black text-sm text-[#1E2E25]">{tr("L'alcool est amphiphile", 'Alcohol is amphiphilic', 'Alkohol ist amphiphil')}</div>
-                      <p className="text-xs sm:text-sm text-[#3E4A3D]/85 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#0F261E]/85 leading-relaxed">
                         {tr(
                           'Il peut attirer à la fois des fractions polaires et lipophiles.',
                           'It can bridge both polar and lipophilic fractions.',
@@ -817,7 +817,7 @@ export default function SolventsGuide({ lang = 'fr', onNavigate }: SolventsGuide
 
                         <div className="grid grid-cols-3 gap-3 text-center">
                           <div className="p-3 rounded-xl bg-[#F9F6F0] border border-[#E7DFD3]">
-                            <div className="flex items-center justify-center gap-1 text-[10px] font-bold uppercase text-[#3E4A3D]/70 mb-1">
+                            <div className="flex items-center justify-center gap-1 text-[10px] font-bold uppercase text-[#0F261E]/70 mb-1">
                               <Thermometer className="w-3.5 h-3.5 text-[#E8772E]" />
                               <span>{tr('Température', 'Temperature', 'Temperatur')}</span>
                             </div>
@@ -826,7 +826,7 @@ export default function SolventsGuide({ lang = 'fr', onNavigate }: SolventsGuide
                             </div>
                           </div>
                           <div className="p-3 rounded-xl bg-[#F9F6F0] border border-[#E7DFD3]">
-                            <div className="flex items-center justify-center gap-1 text-[10px] font-bold uppercase text-[#3E4A3D]/70 mb-1">
+                            <div className="flex items-center justify-center gap-1 text-[10px] font-bold uppercase text-[#0F261E]/70 mb-1">
                               <Clock className="w-3.5 h-3.5 text-[#E8772E]" />
                               <span>{tr('Durée', 'Duration', 'Dauer')}</span>
                             </div>
@@ -835,7 +835,7 @@ export default function SolventsGuide({ lang = 'fr', onNavigate }: SolventsGuide
                             </div>
                           </div>
                           <div className="p-3 rounded-xl bg-[#F9F6F0] border border-[#E7DFD3]">
-                            <div className="flex items-center justify-center gap-1 text-[10px] font-bold uppercase text-[#3E4A3D]/70 mb-1">
+                            <div className="flex items-center justify-center gap-1 text-[10px] font-bold uppercase text-[#0F261E]/70 mb-1">
                               <ShieldCheck className="w-3.5 h-3.5 text-[#E8772E]" />
                               <span>{tr('Conservation', 'Shelf Life', 'Haltbarkeit')}</span>
                             </div>
@@ -845,7 +845,7 @@ export default function SolventsGuide({ lang = 'fr', onNavigate }: SolventsGuide
                           </div>
                         </div>
 
-                        <div className="space-y-2 text-xs sm:text-sm text-[#3E4A3D]/90">
+                        <div className="space-y-2 text-xs sm:text-sm text-[#0F261E]/90">
                           <p>
                             <strong className="text-[#1E2E25]">{tr('Molécules extraites :', 'Extracted molecules:', 'Extrahierte Moleküle:')}</strong> {sheet.idealFor}
                           </p>
@@ -855,7 +855,7 @@ export default function SolventsGuide({ lang = 'fr', onNavigate }: SolventsGuide
                           <p>
                             <strong className="text-[#1E2E25]">{tr('Agitation :', 'Stirring:', 'Rühren:')}</strong> {sheet.agitation}
                           </p>
-                          <p className="text-xs text-[#3E4A3D]/80 bg-[#F9F6F0] p-3 rounded-xl border border-[#E7DFD3]">
+                          <p className="text-xs text-[#0F261E]/80 bg-[#F9F6F0] p-3 rounded-xl border border-[#E7DFD3]">
                             <strong className="text-[#1E2E25]">{tr('Limite & Précaution :', 'Limits & Precautions:', 'Grenzen & Vorsicht:')}</strong> {sheet.notes}
                           </p>
                         </div>
@@ -873,7 +873,7 @@ export default function SolventsGuide({ lang = 'fr', onNavigate }: SolventsGuide
                     <h3 className="text-2xl font-black text-[#1E2E25]">
                       {tr('Les Huiles de Support et leurs Températures', 'Carrier Oils and Their Ideal Temperatures', 'Trägeröle und ihre optimalen Temperaturen')}
                     </h3>
-                    <p className="text-sm sm:text-base text-[#3E4A3D]/90 leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#0F261E]/90 leading-relaxed">
                       {tr(
                         "Les huiles végétales ne sont pas seulement des « vecteurs » : ce sont des actifs à part entière. Pour extraire les principes actifs des plantes (macération huileuse) sans détruire les précieux acides gras (Oméga 3, 6, 9) de l'huile de support, la température de la BloomLab® ne doit jamais dépasser ",
                         'Vegetable oils are not merely neutral carriers: they bring their own active compounds. To macerate botanicals in oil without degrading essential fatty acids (Omega 3, 6, 9), BloomLab® keeps oil maceration below ',
@@ -901,7 +901,7 @@ export default function SolventsGuide({ lang = 'fr', onNavigate }: SolventsGuide
                           <div className="text-[11px] font-semibold text-[#C8AB8A] uppercase tracking-wide">
                             {oil.profile}
                           </div>
-                          <p className="text-[#3E4A3D]/85 leading-relaxed">{oil.usage}</p>
+                          <p className="text-[#0F261E]/85 leading-relaxed">{oil.usage}</p>
                         </div>
                       </li>
                     ))}
@@ -937,7 +937,7 @@ export default function SolventsGuide({ lang = 'fr', onNavigate }: SolventsGuide
                           </span>
                         </div>
 
-                        <div className="space-y-2 text-sm text-[#3E4A3D]/90">
+                        <div className="space-y-2 text-sm text-[#0F261E]/90">
                           <p>
                             <strong className="text-[#1E2E25]">{tr('Objectif :', 'Objective:', 'Ziel:')}</strong> {recipe.objective}
                           </p>
@@ -1012,9 +1012,9 @@ export default function SolventsGuide({ lang = 'fr', onNavigate }: SolventsGuide
                           {organSolventMatrix.map((row) => (
                             <tr key={row.organ} className="hover:bg-[#F9F6F0]/70 transition-colors">
                               <td className="p-4 align-top break-normal font-black text-[#1E2E25]">{row.organ}</td>
-                              <td className="p-4 align-top break-normal font-semibold text-[#3E4A3D]">{row.polarity}</td>
+                              <td className="p-4 align-top break-normal font-semibold text-[#0F261E]">{row.polarity}</td>
                               <td className="p-4 align-top break-normal font-bold text-[#E8772E]">{row.idealSolvent}</td>
-                              <td className="p-4 align-top break-normal text-[#3E4A3D]/90">{row.plants}</td>
+                              <td className="p-4 align-top break-normal text-[#0F261E]/90">{row.plants}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -1039,10 +1039,10 @@ export default function SolventsGuide({ lang = 'fr', onNavigate }: SolventsGuide
                           {plantMappings.map((item) => (
                             <tr key={item.plantCategory} className="hover:bg-[#FAF7F2]/60 transition-colors">
                               <td className="p-4 align-top break-normal font-bold text-[#1E2E25]">{item.plantCategory}</td>
-                              <td className="p-4 align-top break-normal text-[#3E4A3D]/85">{item.examples}</td>
-                              <td className="p-4 align-top break-normal text-[#3E4A3D]/85">{item.dominantPolarity}</td>
+                              <td className="p-4 align-top break-normal text-[#0F261E]/85">{item.examples}</td>
+                              <td className="p-4 align-top break-normal text-[#0F261E]/85">{item.dominantPolarity}</td>
                               <td className="p-4 align-top break-normal font-semibold text-[#E8772E]">{item.recommendedSolvent}</td>
-                              <td className="p-4 align-top break-normal text-[#3E4A3D]/80">{item.sequenceTip}</td>
+                              <td className="p-4 align-top break-normal text-[#0F261E]/80">{item.sequenceTip}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -1083,7 +1083,7 @@ export default function SolventsGuide({ lang = 'fr', onNavigate }: SolventsGuide
                       <span className="text-xs font-mono text-[#E8772E] shrink-0">{isOpen ? '−' : '+'}</span>
                     </button>
                     {isOpen && (
-                      <div className="px-5 pb-5 text-xs sm:text-sm text-[#3E4A3D] leading-relaxed border-t border-[#E7DFD3]/60 pt-3">
+                      <div className="px-5 pb-5 text-xs sm:text-sm text-[#0F261E] leading-relaxed border-t border-[#E7DFD3]/60 pt-3">
                         {item.a}
                       </div>
                     )}

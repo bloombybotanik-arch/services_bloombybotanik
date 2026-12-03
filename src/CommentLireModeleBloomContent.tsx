@@ -312,7 +312,7 @@ export default function CommentLireModeleBloomContent({ onNavigate, lang = 'fr' 
             Relier l'intelligence des plantes à la biochimie du corps humain
           </h2>
 
-          <div className="space-y-4 text-sm sm:text-base text-[#3E4A3D] leading-relaxed font-light">
+          <div className="space-y-4 text-sm sm:text-base text-[#0F261E] leading-relaxed font-light">
             <p>
               La phytothérapie moderne souffre d'une rupture artificielle : d'un côté, une tradition empirique souvent imprécise (« une tisane pour chaque mal » sans dosage ni contrôle thermique) ; de l'autre, une industrie pharmaceutique réductionniste qui isole une seule molécule active en ignorant les synergies naturelles du <strong>Totum végétal</strong>.
             </p>
@@ -366,7 +366,7 @@ export default function CommentLireModeleBloomContent({ onNavigate, lang = 'fr' 
             </h2>
           </div>
 
-          <p className="text-sm sm:text-base text-[#3E4A3D] leading-relaxed mb-8">
+          <p className="text-sm sm:text-base text-[#0F261E] leading-relaxed mb-8">
             {cur.sec1Intro}
           </p>
 
@@ -435,7 +435,7 @@ export default function CommentLireModeleBloomContent({ onNavigate, lang = 'fr' 
           {/* Note de repère */}
           <div className="mt-4 p-4 rounded-xl bg-white border border-[#E7DFD3] flex items-start gap-3 shadow-xs">
             <Compass className="w-5 h-5 text-[#E8772E] shrink-0 mt-0.5" />
-            <p className="text-xs text-[#3E4A3D] leading-relaxed">
+            <p className="text-xs text-[#0F261E] leading-relaxed">
               {cur.themeNote}
             </p>
           </div>
@@ -452,7 +452,7 @@ export default function CommentLireModeleBloomContent({ onNavigate, lang = 'fr' 
             </h2>
           </div>
 
-          <p className="text-sm sm:text-base text-[#3E4A3D] leading-relaxed mb-6">
+          <p className="text-sm sm:text-base text-[#0F261E] leading-relaxed mb-6">
             {cur.sec2Intro}
           </p>
 
@@ -475,19 +475,19 @@ export default function CommentLireModeleBloomContent({ onNavigate, lang = 'fr' 
           <div className="grid sm:grid-cols-2 gap-3">
             <div className="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-[#E7DFD3] shadow-xs">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-              <span className="text-xs text-[#3E4A3D]">{cur.rule1}</span>
+              <span className="text-xs text-[#0F261E]">{cur.rule1}</span>
             </div>
             <div className="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-[#E7DFD3] shadow-xs">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-              <span className="text-xs text-[#3E4A3D]">{cur.rule2}</span>
+              <span className="text-xs text-[#0F261E]">{cur.rule2}</span>
             </div>
             <div className="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-[#E7DFD3] shadow-xs">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-              <span className="text-xs text-[#3E4A3D]">{cur.rule3}</span>
+              <span className="text-xs text-[#0F261E]">{cur.rule3}</span>
             </div>
             <div className="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-[#E7DFD3] shadow-xs">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-              <span className="text-xs text-[#3E4A3D]">{cur.rule4}</span>
+              <span className="text-xs text-[#0F261E]">{cur.rule4}</span>
             </div>
           </div>
         </section>
@@ -503,7 +503,7 @@ export default function CommentLireModeleBloomContent({ onNavigate, lang = 'fr' 
             </h2>
           </div>
 
-          <p className="text-sm sm:text-base text-[#3E4A3D] leading-relaxed mb-8">
+          <p className="text-sm sm:text-base text-[#0F261E] leading-relaxed mb-8">
             {cur.sec3Intro}
           </p>
 
@@ -569,7 +569,7 @@ export default function CommentLireModeleBloomContent({ onNavigate, lang = 'fr' 
             </h2>
           </div>
 
-          <p className="text-sm sm:text-base text-[#3E4A3D] leading-relaxed mb-6">
+          <p className="text-sm sm:text-base text-[#0F261E] leading-relaxed mb-6">
             {cur.sec4Intro}
           </p>
 
@@ -608,7 +608,7 @@ export default function CommentLireModeleBloomContent({ onNavigate, lang = 'fr' 
             </h2>
           </div>
 
-          <p className="text-sm sm:text-base text-[#3E4A3D] leading-relaxed mb-6">
+          <p className="text-sm sm:text-base text-[#0F261E] leading-relaxed mb-6">
             {cur.sec5Intro}
           </p>
 
@@ -773,7 +773,7 @@ export default function CommentLireModeleBloomContent({ onNavigate, lang = 'fr' 
       {/* FOOTER ACADÉMIE */}
       <footer className="border-t border-[#0F261E]/10 py-12 text-center text-xs mt-20 max-w-2xl mx-auto space-y-3 px-4">
         <div className="text-base text-[#0F261E] font-bold tracking-wide">Bloom by BotaniK</div>
-        <p className="text-xs text-[#2D372C] leading-relaxed font-medium">
+        <p className="text-xs text-[#16382C] leading-relaxed font-medium">
           {lang === 'fr' 
             ? 'Transmission pédagogique du vivant • Phytothérapie de haute précision'
             : lang === 'de'

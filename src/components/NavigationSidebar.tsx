@@ -37,7 +37,7 @@ export const NavigationSidebar: React.FC<NavigationSidebarProps> = ({
 
   return (
     <aside
-      className="hidden md:flex flex-col w-[280px] lg:w-[320px] flex-shrink-0 h-full overflow-hidden z-40 bg-[#0F261E] text-[#F9F6F0] border-r border-white/10 select-none shadow-2xl"
+      className="hidden md:flex flex-col w-[280px] lg:w-[320px] flex-shrink-0 h-full overflow-hidden z-40 bg-[#0F261E] text-[#F9F6F0] border-r border-white/15 select-none shadow-2xl"
       aria-label={
         lang === 'fr'
           ? 'Navigation principale'
@@ -47,7 +47,7 @@ export const NavigationSidebar: React.FC<NavigationSidebarProps> = ({
       }
     >
       {/* 1. Header Lockup: Papillon + Bloom by BotaniK */}
-      <div className="p-4 border-b border-white/10 shrink-0">
+      <div className="p-4 border-b border-white/15 shrink-0">
         <a
           href="/"
           onClick={(e) => {
@@ -64,7 +64,7 @@ export const NavigationSidebar: React.FC<NavigationSidebarProps> = ({
             className="w-9 h-9 shrink-0 group-hover:scale-105 transition-transform"
           />
           <div className="flex flex-col leading-tight uppercase">
-            <span className="text-[10px] font-bold tracking-[0.24em] text-white/60 group-hover:opacity-80 transition-opacity">
+            <span className="text-[10px] font-bold tracking-[0.24em] text-white/75 group-hover:opacity-80 transition-opacity">
               Bloom by
             </span>
             <span className="text-lg font-black tracking-widest text-white group-hover:opacity-80 transition-opacity">
@@ -94,12 +94,12 @@ export const NavigationSidebar: React.FC<NavigationSidebarProps> = ({
       </nav>
 
       {/* 3. Persistent Utility Footer: Panier | Compte | Langue | Calculatrice */}
-      <div className="p-3.5 border-t border-white/10 bg-[#0C1E18] space-y-2 shrink-0">
+      <div className="p-3.5 border-t border-white/15 bg-[#0F261E] space-y-2 shrink-0">
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => onNavigate('cart')}
-            className="flex items-center justify-between flex-1 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 text-xs font-semibold text-white/90 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8772E]"
+            className="flex items-center justify-between flex-1 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white/95 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8772E]"
             id="sidebar-cart-btn"
           >
             <span className="flex items-center gap-2">
@@ -111,7 +111,7 @@ export const NavigationSidebar: React.FC<NavigationSidebarProps> = ({
                 {cartCount}
               </span>
             ) : (
-              <span className="text-white/40 text-[11px]">0</span>
+              <span className="text-white/60 text-[11px]">0</span>
             )}
           </button>
 
@@ -119,7 +119,7 @@ export const NavigationSidebar: React.FC<NavigationSidebarProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('account')}
-              className="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 text-white/90 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8772E]"
+              className="p-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white/95 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8772E]"
               title={lang === 'fr' ? 'Mon Compte' : lang === 'de' ? 'Mein Konto' : 'My Account'}
               aria-label={lang === 'fr' ? 'Mon Compte' : lang === 'de' ? 'Mein Konto' : 'My Account'}
               id="sidebar-account-btn"
@@ -130,7 +130,7 @@ export const NavigationSidebar: React.FC<NavigationSidebarProps> = ({
             <button
               type="button"
               onClick={onOpenAuth}
-              className="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 text-white/90 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8772E]"
+              className="p-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white/95 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8772E]"
               title={lang === 'fr' ? 'Connexion' : lang === 'de' ? 'Anmelden' : 'Login'}
               aria-label={lang === 'fr' ? 'Connexion' : lang === 'de' ? 'Anmelden' : 'Login'}
               id="sidebar-login-btn"

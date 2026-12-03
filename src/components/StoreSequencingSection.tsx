@@ -199,7 +199,7 @@ export const StoreSequencingSection: React.FC<StoreSequencingSectionProps> = ({ 
   return (
     <section
       id="pourquoi-remedes-sequences"
-      className="my-16 md:my-24 rounded-3xl md:rounded-[44px] bg-[#FAF7F2] border border-[#E8DFD1] p-6 sm:p-10 md:p-14 text-[#3E4A3D] relative overflow-hidden shadow-xl"
+      className="my-16 md:my-24 rounded-3xl md:rounded-[44px] bg-[#FAF7F2] border border-[#E8DFD1] p-6 sm:p-10 md:p-14 text-[#0F261E] relative overflow-hidden shadow-xl"
     >
       {/* Subtle decorative background glow */}
       <div className="absolute -top-32 -right-32 w-96 h-96 bg-[#2D5A27]/5 rounded-full blur-3xl pointer-events-none" />
@@ -212,11 +212,11 @@ export const StoreSequencingSection: React.FC<StoreSequencingSectionProps> = ({ 
           <span>{t.badge}</span>
         </div>
 
-        <h2 className="text-2xl sm:text-3xl md:text-5xl font-black tracking-tight text-[#3E4A3D] leading-[1.15]">
+        <h2 className="text-2xl sm:text-3xl md:text-5xl font-black tracking-tight text-[#0F261E] leading-[1.15]">
           {t.title}
         </h2>
 
-        <p className="text-sm sm:text-base md:text-lg text-[#3E4A3D]/80 leading-relaxed font-light max-w-3xl mx-auto">
+        <p className="text-sm sm:text-base md:text-lg text-[#0F261E]/80 leading-relaxed font-light max-w-3xl mx-auto">
           {t.intro}
         </p>
       </div>
@@ -228,8 +228,8 @@ export const StoreSequencingSection: React.FC<StoreSequencingSectionProps> = ({ 
             <Network className="w-5 h-5" />
           </div>
           <div className="space-y-3">
-            <h3 className="text-lg sm:text-xl font-bold text-[#3E4A3D]">{t.networkTitle}</h3>
-            <p className="text-sm sm:text-base text-[#3E4A3D]/80 leading-relaxed italic">
+            <h3 className="text-lg sm:text-xl font-bold text-[#0F261E]">{t.networkTitle}</h3>
+            <p className="text-sm sm:text-base text-[#0F261E]/80 leading-relaxed italic">
               {t.networkQuote}
             </p>
           </div>
@@ -240,11 +240,11 @@ export const StoreSequencingSection: React.FC<StoreSequencingSectionProps> = ({ 
       <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto mb-12 relative z-10">
         <div className="bg-white rounded-2xl md:rounded-3xl p-6 sm:p-8 border border-[#2D5A27]/10 shadow-xs flex flex-col justify-between">
           <div className="space-y-4">
-            <div className="w-10 h-10 rounded-xl bg-[#C49A6C]/20 text-[#3E4A3D] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-[#C49A6C]/20 text-[#0F261E] flex items-center justify-center">
               <Compass className="w-5 h-5 text-[#C49A6C]" />
             </div>
-            <h3 className="text-lg sm:text-xl font-bold text-[#3E4A3D]">{t.ancientTitle}</h3>
-            <p className="text-sm text-[#3E4A3D]/75 leading-relaxed">{t.ancientBody}</p>
+            <h3 className="text-lg sm:text-xl font-bold text-[#0F261E]">{t.ancientTitle}</h3>
+            <p className="text-sm text-[#0F261E]/75 leading-relaxed">{t.ancientBody}</p>
           </div>
           <div className="mt-6 pt-4 border-t border-[#FAF7F2] text-xs font-semibold text-[#2D5A27] flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-[#C49A6C]" /> {t.ancientFooter}
@@ -256,8 +256,8 @@ export const StoreSequencingSection: React.FC<StoreSequencingSectionProps> = ({ 
             <div className="w-10 h-10 rounded-xl bg-[#2D5A27]/10 text-[#2D5A27] flex items-center justify-center">
               <Activity className="w-5 h-5" />
             </div>
-            <h3 className="text-lg sm:text-xl font-bold text-[#3E4A3D]">{t.scienceTitle}</h3>
-            <p className="text-sm text-[#3E4A3D]/75 leading-relaxed">{t.scienceBody}</p>
+            <h3 className="text-lg sm:text-xl font-bold text-[#0F261E]">{t.scienceTitle}</h3>
+            <p className="text-sm text-[#0F261E]/75 leading-relaxed">{t.scienceBody}</p>
           </div>
           <div className="mt-6 pt-4 border-t border-[#FAF7F2] text-xs font-semibold text-[#2D5A27] flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-[#C49A6C]" /> {t.scienceFooter}
@@ -266,7 +266,7 @@ export const StoreSequencingSection: React.FC<StoreSequencingSectionProps> = ({ 
       </div>
 
       {/* 4. A/B Sequencing */}
-      <div className="max-w-5xl mx-auto mb-12 bg-gradient-to-br from-[#3E4A3D] to-[#A8B8A0] text-white rounded-3xl p-6 sm:p-10 border border-white/10 shadow-2xl relative z-10">
+      <div className="max-w-5xl mx-auto mb-12 bg-gradient-to-br from-[#0F261E] to-[#A8B8A0] text-white rounded-3xl p-6 sm:p-10 border border-white/10 shadow-2xl relative z-10">
         <div className="max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#C49A6C] text-[10px] font-bold uppercase tracking-widest border border-white/15">
             <Layers className="w-3.5 h-3.5" />
@@ -301,25 +301,25 @@ export const StoreSequencingSection: React.FC<StoreSequencingSectionProps> = ({ 
 
       {/* 5. Scientific Evidence */}
       <div className="max-w-5xl mx-auto mb-12 space-y-4 relative z-10">
-        <h3 className="text-xl sm:text-2xl font-bold text-[#3E4A3D] text-center mb-6">{t.evidenceTitle}</h3>
+        <h3 className="text-xl sm:text-2xl font-bold text-[#0F261E] text-center mb-6">{t.evidenceTitle}</h3>
 
         <div className="grid sm:grid-cols-3 gap-4">
           <div className="bg-white p-5 rounded-2xl border border-[#2D5A27]/10 shadow-xs space-y-2">
             <div className="text-xs font-bold uppercase tracking-wider text-[#2D5A27]">{t.ev1Tag}</div>
-            <div className="font-bold text-sm text-[#3E4A3D]">{t.ev1Title}</div>
-            <p className="text-xs text-[#3E4A3D]/75 leading-relaxed">{t.ev1Body}</p>
+            <div className="font-bold text-sm text-[#0F261E]">{t.ev1Title}</div>
+            <p className="text-xs text-[#0F261E]/75 leading-relaxed">{t.ev1Body}</p>
           </div>
 
           <div className="bg-white p-5 rounded-2xl border border-[#2D5A27]/10 shadow-xs space-y-2">
             <div className="text-xs font-bold uppercase tracking-wider text-[#2D5A27]">{t.ev2Tag}</div>
-            <div className="font-bold text-sm text-[#3E4A3D]">{t.ev2Title}</div>
-            <p className="text-xs text-[#3E4A3D]/75 leading-relaxed">{t.ev2Body}</p>
+            <div className="font-bold text-sm text-[#0F261E]">{t.ev2Title}</div>
+            <p className="text-xs text-[#0F261E]/75 leading-relaxed">{t.ev2Body}</p>
           </div>
 
           <div className="bg-white p-5 rounded-2xl border border-[#2D5A27]/10 shadow-xs space-y-2">
             <div className="text-xs font-bold uppercase tracking-wider text-[#2D5A27]">{t.ev3Tag}</div>
-            <div className="font-bold text-sm text-[#3E4A3D]">{t.ev3Title}</div>
-            <p className="text-xs text-[#3E4A3D]/75 leading-relaxed">{t.ev3Body}</p>
+            <div className="font-bold text-sm text-[#0F261E]">{t.ev3Title}</div>
+            <p className="text-xs text-[#0F261E]/75 leading-relaxed">{t.ev3Body}</p>
           </div>
         </div>
       </div>
@@ -328,8 +328,8 @@ export const StoreSequencingSection: React.FC<StoreSequencingSectionProps> = ({ 
       <div className="max-w-5xl mx-auto mb-12 relative z-10">
         <div className="text-center mb-6">
           <div className="text-xs font-bold uppercase tracking-widest text-[#C49A6C] mb-1">{t.matrixTag}</div>
-          <h3 className="text-xl sm:text-2xl font-bold text-[#3E4A3D]">{t.matrixTitle}</h3>
-          <p className="text-xs sm:text-sm text-[#3E4A3D]/70">{t.matrixSub}</p>
+          <h3 className="text-xl sm:text-2xl font-bold text-[#0F261E]">{t.matrixTitle}</h3>
+          <p className="text-xs sm:text-sm text-[#0F261E]/70">{t.matrixSub}</p>
         </div>
 
         <div className="md:overflow-x-auto md:rounded-3xl md:border md:border-[#2D5A27]/15 md:bg-white md:shadow-sm">
@@ -356,19 +356,19 @@ export const StoreSequencingSection: React.FC<StoreSequencingSectionProps> = ({ 
                   </td>
                   <td
                     data-label={t.th2}
-                    className="flex md:table-cell justify-between items-start gap-3 py-2 md:p-5 border-b border-[#EEEEEE] md:border-b-0 text-sm text-[#3E4A3D]/80 text-left before:content-[attr(data-label)] before:font-semibold before:text-[#666666] before:mr-3 before:shrink-0 md:before:content-none"
+                    className="flex md:table-cell justify-between items-start gap-3 py-2 md:p-5 border-b border-[#EEEEEE] md:border-b-0 text-sm text-[#0F261E]/80 text-left before:content-[attr(data-label)] before:font-semibold before:text-[#666666] before:mr-3 before:shrink-0 md:before:content-none"
                   >
                     <span className="text-right md:text-left break-normal">{row.role}</span>
                   </td>
                   <td
                     data-label={t.th3}
-                    className="flex md:table-cell justify-between items-start gap-3 py-2 md:p-5 border-b border-[#EEEEEE] md:border-b-0 text-sm font-medium text-[#3E4A3D] text-left before:content-[attr(data-label)] before:font-semibold before:text-[#666666] before:mr-3 before:shrink-0 md:before:content-none"
+                    className="flex md:table-cell justify-between items-start gap-3 py-2 md:p-5 border-b border-[#EEEEEE] md:border-b-0 text-sm font-medium text-[#0F261E] text-left before:content-[attr(data-label)] before:font-semibold before:text-[#666666] before:mr-3 before:shrink-0 md:before:content-none"
                   >
                     <span className="text-right md:text-left break-normal">{row.plants}</span>
                   </td>
                   <td
                     data-label={t.th4}
-                    className="flex md:table-cell justify-between items-start gap-3 pt-2 pb-0 md:p-5 text-sm text-[#3E4A3D]/80 font-medium text-left before:content-[attr(data-label)] before:font-semibold before:text-[#666666] before:mr-3 before:shrink-0 md:before:content-none"
+                    className="flex md:table-cell justify-between items-start gap-3 pt-2 pb-0 md:p-5 text-sm text-[#0F261E]/80 font-medium text-left before:content-[attr(data-label)] before:font-semibold before:text-[#666666] before:mr-3 before:shrink-0 md:before:content-none"
                   >
                     <span className="text-right md:text-left break-normal">{row.benefit}</span>
                   </td>
@@ -381,7 +381,7 @@ export const StoreSequencingSection: React.FC<StoreSequencingSectionProps> = ({ 
 
       {/* 7. Final Call to Action */}
       <div className="max-w-3xl mx-auto text-center space-y-6 pt-4 relative z-10">
-        <p className="text-base sm:text-lg text-[#3E4A3D] font-medium leading-relaxed">{t.closingQuote}</p>
+        <p className="text-base sm:text-lg text-[#0F261E] font-medium leading-relaxed">{t.closingQuote}</p>
 
         <div className="flex flex-wrap items-center justify-center gap-4">
           <a
@@ -391,7 +391,7 @@ export const StoreSequencingSection: React.FC<StoreSequencingSectionProps> = ({ 
               const el = document.getElementById('nos-kits');
               if (el) el.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="px-8 py-4 rounded-2xl bg-[#3E4A3D] hover:bg-[#2D5A27] text-white font-bold text-sm sm:text-base flex items-center gap-3 transition-all shadow-lg shadow-black/10 cursor-pointer"
+            className="px-8 py-4 rounded-2xl bg-[#0F261E] hover:bg-[#2D5A27] text-white font-bold text-sm sm:text-base flex items-center gap-3 transition-all shadow-lg shadow-black/10 cursor-pointer"
           >
             <span>{t.ctaKits}</span>
             <ArrowRight className="w-4 h-4 text-[#C49A6C]" />
@@ -402,7 +402,7 @@ export const StoreSequencingSection: React.FC<StoreSequencingSectionProps> = ({ 
             onClick={() => {
               if (onNavigate) onNavigate('machine');
             }}
-            className="px-6 py-4 rounded-2xl bg-white hover:bg-[#FAF7F2] text-[#3E4A3D] font-bold text-sm sm:text-base border border-[#2D5A27]/20 flex items-center gap-2 transition-all cursor-pointer"
+            className="px-6 py-4 rounded-2xl bg-white hover:bg-[#FAF7F2] text-[#0F261E] font-bold text-sm sm:text-base border border-[#2D5A27]/20 flex items-center gap-2 transition-all cursor-pointer"
           >
             <span>{t.ctaMachine}</span>
             <FlaskConical className="w-4 h-4 text-[#2D5A27]" />

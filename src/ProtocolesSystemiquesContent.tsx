@@ -95,7 +95,7 @@ export default function ProtocolesSystemiquesContent({
 
   return (
     <div 
-      className="min-h-screen bg-[#3E4A3D] text-[#FAF7F2] font-sans selection:bg-[#c9a84c]/30 selection:text-white pb-24"
+      className="min-h-screen bg-[#0F261E] text-[#FAF7F2] font-sans selection:bg-[#c9a84c]/30 selection:text-white pb-24"
       data-bloom-academie="true"
     >
       {/* 1. Header & Secondary Navigation */}
@@ -147,7 +147,7 @@ export default function ProtocolesSystemiquesContent({
 
         {/* Access Banner (VIP / Code) */}
         {!hasAccess ? (
-          <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#A8B8A0] via-[#16352B] to-[#3E4A3D] border-2 border-[#C8AB8A]/50 shadow-2xl relative overflow-hidden">
+          <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#A8B8A0] via-[#16352B] to-[#0F261E] border-2 border-[#C8AB8A]/50 shadow-2xl relative overflow-hidden">
             <div className="absolute top-0 right-0 w-80 h-80 bg-[#C8AB8A]/10 rounded-full blur-3xl pointer-events-none" />
             <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="space-y-2 max-w-2xl">
@@ -174,7 +174,7 @@ export default function ProtocolesSystemiquesContent({
               <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto shrink-0">
                 <button
                   onClick={() => onNavigate('abonnement')}
-                  className="px-6 py-3.5 rounded-xl bg-[#3E4A3D] hover:bg-[#2D372C] text-white font-black text-xs uppercase tracking-wider transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2 cursor-pointer"
+                  className="px-6 py-3.5 rounded-xl bg-[#0F261E] hover:bg-[#16382C] text-white font-black text-xs uppercase tracking-wider transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Star className="w-4 h-4 fill-current" />
                   <span>{lang === 'fr' ? 'Découvrir les Abonnements (dès 9 €)' : lang === 'de' ? 'Abonnements ansehen (ab 9 €)' : 'View Subscriptions (from €9)'}</span>
@@ -196,7 +196,7 @@ export default function ProtocolesSystemiquesContent({
                   value={unlockCode}
                   onChange={(e) => setUnlockCode(e.target.value)}
                   placeholder={lang === 'fr' ? 'Entrez votre code d’accès (ex: BLOOMVIP)' : lang === 'de' ? 'Zugangscode eingeben' : 'Enter access code'}
-                  className="px-4 py-2 rounded-lg bg-[#3E4A3D] border border-[#C8AB8A]/40 text-[#FAF7F2] text-xs uppercase tracking-wider focus:outline-none focus:border-[#C8AB8A] min-w-[240px]"
+                  className="px-4 py-2 rounded-lg bg-[#0F261E] border border-[#C8AB8A]/40 text-[#FAF7F2] text-xs uppercase tracking-wider focus:outline-none focus:border-[#C8AB8A] min-w-[240px]"
                 />
                 <button
                   type="submit"
@@ -246,7 +246,7 @@ export default function ProtocolesSystemiquesContent({
             </div>
             <button
               onClick={() => onNavigate('phytotherapie-reset')}
-              className="px-5 py-3 rounded-xl bg-[#3E4A3D] hover:bg-[#A8B8A0] border border-white/10 hover:border-[#C8AB8A] text-[#FAF7F2] text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer"
+              className="px-5 py-3 rounded-xl bg-[#0F261E] hover:bg-[#A8B8A0] border border-white/10 hover:border-[#C8AB8A] text-[#FAF7F2] text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer"
             >
               <span>{lang === 'fr' ? 'Comprendre la démarche Reset' : lang === 'de' ? 'Den Reset-Ansatz verstehen' : 'Explore Reset Methodology'}</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#C8AB8A]" />
@@ -286,9 +286,9 @@ export default function ProtocolesSystemiquesContent({
               <div className="shrink-0 flex items-center gap-3">
                 <button
                   onClick={() => handleOpenProtocol('protocole-myeline')}
-                  className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#93c5fd] hover:bg-[#60a5fa] text-[#3E4A3D] font-black text-xs uppercase tracking-wider transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#93c5fd] hover:bg-[#60a5fa] text-[#0F261E] font-black text-xs uppercase tracking-wider transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  {!hasAccess && <Lock className="w-3.5 h-3.5 text-[#3E4A3D]" />}
+                  {!hasAccess && <Lock className="w-3.5 h-3.5 text-[#0F261E]" />}
                   <span>{lang === 'fr' ? 'Accéder au protocole détaillé' : lang === 'de' ? 'Zum detaillierten Protokoll' : 'Access detailed protocol'}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
@@ -301,7 +301,7 @@ export default function ProtocolesSystemiquesContent({
 
             {/* Flacons Grid */}
             <div className="grid sm:grid-cols-3 gap-4 mb-8">
-              <div className="p-4 rounded-2xl bg-[#3E4A3D] border border-white/10 space-y-2">
+              <div className="p-4 rounded-2xl bg-[#0F261E] border border-white/10 space-y-2">
                 <div className="text-[10px] font-mono text-[#93c5fd] uppercase font-bold">Flacon 1 • Matin</div>
                 <div className="text-xs font-bold text-[#FAF7F2]">Vivacité Synaptique &amp; Bacosides</div>
                 <p className="text-[11px] text-[#FAF7F2]/70 leading-relaxed">
@@ -309,7 +309,7 @@ export default function ProtocolesSystemiquesContent({
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#3E4A3D] border border-white/10 space-y-2">
+              <div className="p-4 rounded-2xl bg-[#0F261E] border border-white/10 space-y-2">
                 <div className="text-[10px] font-mono text-[#93c5fd] uppercase font-bold">Flacon 2 • Midi</div>
                 <div className="text-xs font-bold text-[#FAF7F2]">Antioxydation &amp; Mitochondrie</div>
                 <p className="text-[11px] text-[#FAF7F2]/70 leading-relaxed">
@@ -317,7 +317,7 @@ export default function ProtocolesSystemiquesContent({
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#3E4A3D] border border-white/10 space-y-2">
+              <div className="p-4 rounded-2xl bg-[#0F261E] border border-white/10 space-y-2">
                 <div className="text-[10px] font-mono text-[#93c5fd] uppercase font-bold">Flacon 3 • Soir</div>
                 <div className="text-xs font-bold text-[#FAF7F2]">Reconstruction Lipidique &amp; FGF17</div>
                 <p className="text-[11px] text-[#FAF7F2]/70 leading-relaxed">
@@ -327,7 +327,7 @@ export default function ProtocolesSystemiquesContent({
             </div>
 
             {/* Extraction & Botanicals Highlights */}
-            <div className="p-5 rounded-2xl bg-[#3E4A3D]/80 border border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs font-mono">
+            <div className="p-5 rounded-2xl bg-[#0F261E]/80 border border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs font-mono">
               <div className="space-y-1">
                 <span className="text-[#93c5fd] font-bold">Synergie Botanique Clé :</span>
                 <p className="text-[#FAF7F2]/70">
@@ -379,7 +379,7 @@ export default function ProtocolesSystemiquesContent({
                   <td className="py-4 px-4 text-right">
                     <button
                       onClick={() => handleOpenProtocol('protocole-myeline')}
-                      className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-[#93c5fd] hover:text-[#3E4A3D] text-[#FAF7F2] font-bold transition-all"
+                      className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-[#93c5fd] hover:text-[#0F261E] text-[#FAF7F2] font-bold transition-all"
                     >
                       Consulter &rarr;
                     </button>

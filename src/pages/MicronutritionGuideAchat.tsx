@@ -88,12 +88,12 @@ export default function MicronutritionGuideAchat({ onNavigate, lang = 'fr' }: Mi
   };
 
   return (
-    <article className="min-h-screen bg-[#FAF7F2] text-[#3E4A3D] pb-24">
+    <article className="min-h-screen bg-[#FAF7F2] text-[#0F261E] pb-24">
       <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
       <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
 
       {/* HEADER HERO */}
-      <header className="relative bg-[#3E4A3D] text-white pt-16 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-white/10">
+      <header className="relative bg-[#0F261E] text-white pt-16 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-white/10">
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#C8AB8A_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none" />
         
         <div className="max-w-5xl mx-auto relative z-10 space-y-6">
@@ -142,7 +142,7 @@ export default function MicronutritionGuideAchat({ onNavigate, lang = 'fr' }: Mi
         <section className="bg-white rounded-3xl p-6 sm:p-10 border border-[#E7DFD3] space-y-6 shadow-xs">
           <div className="space-y-2">
             <span className="text-xs font-black uppercase tracking-widest text-[#C8AB8A]">Étape 1</span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
               1. Chercher la quantité réellement apportée
             </h2>
           </div>
@@ -153,21 +153,21 @@ export default function MicronutritionGuideAchat({ onNavigate, lang = 'fr' }: Mi
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
             <div className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] space-y-2">
-              <h4 className="font-bold text-sm text-[#3E4A3D]">Minéraux (Magnésium, Zinc, Fer)</h4>
+              <h4 className="font-bold text-sm text-[#0F261E]">Minéraux (Magnésium, Zinc, Fer)</h4>
               <p className="text-xs text-slate-600 leading-relaxed">
                 Vérifiez toujours la part de <strong>nutriment élémentaire</strong>. Par exemple, 500 mg de bisglycinate de magnésium ne contiennent qu'environ 60 à 75 mg de magnésium élémentaire. C'est ce chiffre qui compte.
               </p>
             </div>
 
             <div className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] space-y-2">
-              <h4 className="font-bold text-sm text-[#3E4A3D]">Oméga-3 Marins</h4>
+              <h4 className="font-bold text-sm text-[#0F261E]">Oméga-3 Marins</h4>
               <p className="text-xs text-slate-600 leading-relaxed">
                 Ne comparez pas la quantité brute d'huile de poisson (ex: 1 000 mg d'huile), mais le dosage combiné en <strong>EPA et DHA</strong> (ex: 400 mg EPA + 200 mg DHA = 600 mg d'acides gras actifs).
               </p>
             </div>
 
             <div className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] space-y-2">
-              <h4 className="font-bold text-sm text-[#3E4A3D]">Vitamines & Unités</h4>
+              <h4 className="font-bold text-sm text-[#0F261E]">Vitamines & Unités</h4>
               <p className="text-xs text-slate-600 leading-relaxed">
                 Vérifiez les unités : microgrammes (µg) pour B9, B12, D3, sélénium ; milligrammes (mg) pour vitamine C, B6. Attention aux conversions : 1 µg de vitamine D = 40 UI.
               </p>
@@ -179,7 +179,7 @@ export default function MicronutritionGuideAchat({ onNavigate, lang = 'fr' }: Mi
         <section className="bg-white rounded-3xl p-6 sm:p-10 border border-[#E7DFD3] space-y-6 shadow-xs">
           <div className="space-y-2">
             <span className="text-xs font-black uppercase tracking-widest text-[#C8AB8A]">Étape 2</span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
               2. Vérifier les doublons et les cumuls d'apports
             </h2>
           </div>
@@ -200,7 +200,7 @@ export default function MicronutritionGuideAchat({ onNavigate, lang = 'fr' }: Mi
         <section className="bg-white rounded-3xl p-6 sm:p-10 border border-[#E7DFD3] space-y-6 shadow-xs">
           <div className="space-y-2">
             <span className="text-xs font-black uppercase tracking-widest text-[#C8AB8A]">Étape 3</span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
               3. Regarder la qualité sans céder aux promesses marketing
             </h2>
           </div>
@@ -219,7 +219,7 @@ export default function MicronutritionGuideAchat({ onNavigate, lang = 'fr' }: Mi
         <section className="bg-white rounded-3xl p-6 sm:p-10 border border-[#E7DFD3] space-y-6 shadow-xs">
           <div className="space-y-2">
             <span className="text-xs font-black uppercase tracking-widest text-[#C8AB8A]">Étape 4</span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
               4. Identifier les contre-indications personnelles
             </h2>
           </div>
@@ -248,7 +248,7 @@ export default function MicronutritionGuideAchat({ onNavigate, lang = 'fr' }: Mi
         <section className="space-y-4">
           <div className="space-y-1">
             <span className="text-xs font-black uppercase tracking-widest text-[#C8AB8A]">Étape 5</span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
               5. Comparer les oméga-3 de façon juste
             </h2>
           </div>
@@ -259,7 +259,7 @@ export default function MicronutritionGuideAchat({ onNavigate, lang = 'fr' }: Mi
         <section className="bg-white rounded-3xl p-6 sm:p-10 border border-[#E7DFD3] space-y-6 shadow-xs">
           <div className="space-y-2">
             <span className="text-xs font-black uppercase tracking-widest text-[#C8AB8A]">FAQ Étiquette</span>
-            <h2 className="text-2xl font-black text-[#3E4A3D]">
+            <h2 className="text-2xl font-black text-[#0F261E]">
               Questions fréquentes sur les étiquettes de compléments
             </h2>
           </div>
@@ -267,7 +267,7 @@ export default function MicronutritionGuideAchat({ onNavigate, lang = 'fr' }: Mi
           <div className="space-y-4 divide-y divide-slate-100">
             {guideFaqData.map((item, idx) => (
               <div key={idx} className="pt-4 first:pt-0 space-y-2">
-                <h4 className="font-bold text-sm sm:text-base text-[#3E4A3D]">
+                <h4 className="font-bold text-sm sm:text-base text-[#0F261E]">
                   {item.question}
                 </h4>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-light">
@@ -285,7 +285,7 @@ export default function MicronutritionGuideAchat({ onNavigate, lang = 'fr' }: Mi
         <div className="text-center pt-4">
           <button
             onClick={() => onNavigate('nutrition-et-micronutrition')}
-            className="px-6 py-3 rounded-full bg-[#3E4A3D] hover:bg-[#2D372C] text-white font-bold text-xs transition-colors shadow-sm cursor-pointer"
+            className="px-6 py-3 rounded-full bg-[#0F261E] hover:bg-[#16382C] text-white font-bold text-xs transition-colors shadow-sm cursor-pointer"
           >
             ← Revenir au dossier complet Nutrition &amp; Micronutrition
           </button>

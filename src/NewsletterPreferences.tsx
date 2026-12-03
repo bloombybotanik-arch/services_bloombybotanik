@@ -98,7 +98,7 @@ export const NewsletterPreferences: React.FC<NewsletterPreferencesProps> = ({ su
           <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto">
             <X className="w-10 h-10 text-slate-400" />
           </div>
-          <h1 className="text-2xl font-black text-[#3E4A3D]">
+          <h1 className="text-2xl font-black text-[#0F261E]">
             {lang === 'fr' ? 'Désinscription confirmée' : 'Unsubscription confirmed'}
           </h1>
           <p className="text-slate-600">
@@ -125,7 +125,7 @@ export const NewsletterPreferences: React.FC<NewsletterPreferencesProps> = ({ su
             <Shield className="w-3 h-3" />
             Vos Préférences
           </div>
-          <h1 className="text-4xl font-black text-[#3E4A3D]">
+          <h1 className="text-4xl font-black text-[#0F261E]">
             {lang === 'fr' ? 'Personnalisez votre expérience Bloom' : 'Personalize your Bloom experience'}
           </h1>
           <p className="text-slate-600 max-w-lg mx-auto">
@@ -141,7 +141,7 @@ export const NewsletterPreferences: React.FC<NewsletterPreferencesProps> = ({ su
             <div className="space-y-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-lg font-black text-[#3E4A3D]">
+                  <h3 className="text-lg font-black text-[#0F261E]">
                     {lang === 'fr' ? 'Rythmes Familiaux' : 'Family Rhythms'}
                   </h3>
                   <p className="text-sm text-slate-500">
@@ -162,7 +162,7 @@ export const NewsletterPreferences: React.FC<NewsletterPreferencesProps> = ({ su
                   animate={{ opacity: 1, height: 'auto' }}
                   className="pt-4 border-t border-slate-100"
                 >
-                  <label className="text-xs font-black text-[#3E4A3D] uppercase tracking-widest mb-3 block">
+                  <label className="text-xs font-black text-[#0F261E] uppercase tracking-widest mb-3 block">
                     {lang === 'fr' ? 'Zone de vacances scolaires' : 'School holiday zone'}
                   </label>
                   <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
@@ -187,7 +187,7 @@ export const NewsletterPreferences: React.FC<NewsletterPreferencesProps> = ({ su
             {/* Section Centres d'intérêt */}
             <div className="space-y-6 pt-10 border-t border-slate-100">
               <div>
-                <h3 className="text-lg font-black text-[#3E4A3D]">
+                <h3 className="text-lg font-black text-[#0F261E]">
                   {lang === 'fr' ? 'Centres d\'intérêt' : 'Interests'}
                 </h3>
                 <p className="text-sm text-slate-500">

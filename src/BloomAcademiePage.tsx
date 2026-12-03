@@ -131,7 +131,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
 
   return (
     <div 
-      className="min-h-screen bg-[#FAF7F2] text-[#3E4A3D] selection:bg-[#E8772E]/20 selection:text-black pb-24 font-sans"
+      className="min-h-screen bg-[#FAF7F2] text-[#0F261E] selection:bg-[#E8772E]/20 selection:text-black pb-24 font-sans"
       data-bloom-academie="true"
     >
       
@@ -270,7 +270,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
               <Compass className="w-3.5 h-3.5 text-[#C8AB8A]" />
               <span>Physiologie &amp; Neurosciences Appliquées</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E] tracking-tight">
               Comprendre le Corps
             </h2>
             <p className="text-sm text-slate-600 max-w-2xl mt-1 leading-relaxed">
@@ -287,7 +287,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
                     <Lock className="w-3.5 h-3.5 text-[#C8AB8A]" />
                     <span>{lang === 'fr' ? 'Contenu Réservé aux Membres' : lang === 'de' ? 'Exklusiver Mitglieder-Inhalt' : 'Members Exclusive Content'}</span>
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-black text-[#3E4A3D]">
+                  <h3 className="text-xl sm:text-2xl font-black text-[#0F261E]">
                     {lang === 'fr'
                       ? 'Accédez à l’intégralité de l’Académie Bloom & des Protocoles Systémiques'
                       : lang === 'de'
@@ -314,7 +314,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
                   <button
                     type="button"
                     onClick={() => setShowCodeInput(!showCodeInput)}
-                    className="px-4 py-3.5 rounded-xl bg-[#FAF7F2] hover:bg-[#FAF7F2]/80 text-[#3E4A3D] font-bold text-xs uppercase tracking-wider transition-all border border-[#E7DFD3] text-center cursor-pointer"
+                    className="px-4 py-3.5 rounded-xl bg-[#FAF7F2] hover:bg-[#FAF7F2]/80 text-[#0F261E] font-bold text-xs uppercase tracking-wider transition-all border border-[#E7DFD3] text-center cursor-pointer"
                   >
                     {lang === 'fr' ? 'J’ai un code' : lang === 'de' ? 'Ich habe einen Code' : 'I have a code'}
                   </button>
@@ -328,11 +328,11 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
                     value={unlockCode}
                     onChange={(e) => setUnlockCode(e.target.value)}
                     placeholder={lang === 'fr' ? 'Entrez votre code d’accès (ex: BLOOMVIP)' : lang === 'de' ? 'Geben Sie Ihren Zugangscode ein' : 'Enter your access code'}
-                    className="px-4 py-2 rounded-lg bg-[#FAF7F2] border border-[#E7DFD3] text-[#3E4A3D] text-xs uppercase tracking-wider focus:outline-none focus:border-[#C8AB8A] min-w-[240px]"
+                    className="px-4 py-2 rounded-lg bg-[#FAF7F2] border border-[#E7DFD3] text-[#0F261E] text-xs uppercase tracking-wider focus:outline-none focus:border-[#C8AB8A] min-w-[240px]"
                   />
                   <button
                     type="submit"
-                    className="px-4 py-2 rounded-lg bg-[#3E4A3D] text-white font-bold text-xs uppercase tracking-wider hover:bg-[#0F261E] transition-all cursor-pointer"
+                    className="px-4 py-2 rounded-lg bg-[#0F261E] text-white font-bold text-xs uppercase tracking-wider hover:bg-[#0F261E] transition-all cursor-pointer"
                   >
                     {lang === 'fr' ? 'Débloquer' : lang === 'de' ? 'Freischalten' : 'Unlock'}
                   </button>
@@ -341,7 +341,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
               )}
             </div>
           ) : (
-            <div className="mb-8 p-4 rounded-2xl bg-white border border-[#E7DFD3] text-[#3E4A3D] text-xs font-semibold flex items-center justify-between gap-4 shadow-xs">
+            <div className="mb-8 p-4 rounded-2xl bg-white border border-[#E7DFD3] text-[#0F261E] text-xs font-semibold flex items-center justify-between gap-4 shadow-xs">
               <div className="flex items-center gap-2.5">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
                 <span>
@@ -387,25 +387,25 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
             <div className="space-y-1.5 pl-2 border-l border-[#E7DFD3]">
               <div className="flex items-center gap-2 hover:text-[#C8AB8A] transition-colors cursor-pointer" onClick={() => onNavigate('comment-lire-modele-bloom')}>
                 <span className="text-slate-400">├──</span>
-                <span className="font-bold text-[#3E4A3D]">
+                <span className="font-bold text-[#0F261E]">
                   {lang === 'fr' ? 'Comment lire le modèle Bloom' : lang === 'de' ? 'Wie man das Bloom-Modell liest' : 'How to read the Bloom model'}
                 </span>
-                <span className="text-[10px] text-[#3E4A3D] bg-[#FAF7F2] border border-[#E7DFD3] px-2 py-0.5 rounded-full font-bold">
+                <span className="text-[10px] text-[#0F261E] bg-[#FAF7F2] border border-[#E7DFD3] px-2 py-0.5 rounded-full font-bold">
                   {lang === 'fr' ? "Accès Libre & Gratuit" : lang === 'de' ? 'Kostenlos & Frei' : 'Free & Open Access'}
                 </span>
               </div>
               <div className="flex items-center gap-2 hover:text-[#C8AB8A] transition-colors cursor-pointer" onClick={() => onNavigate('women-academy')}>
                 <span className="text-[#C8AB8A] font-black">├──</span>
-                <span className="font-bold text-[#3E4A3D]">
+                <span className="font-bold text-[#0F261E]">
                   {lang === 'fr' ? 'Le Pouvoir Cyclique et Sacré de la Femme' : lang === 'de' ? 'Die Zyklische Kraft der Frau' : 'The Cyclical Power of Women'}
                 </span>
-                <span className="text-[10px] text-[#3E4A3D] bg-[#FAF7F2] border border-[#C8AB8A] px-2 py-0.5 rounded-full font-bold">
+                <span className="text-[10px] text-[#0F261E] bg-[#FAF7F2] border border-[#C8AB8A] px-2 py-0.5 rounded-full font-bold">
                   {lang === 'fr' ? 'Accès Libre & Nouveau' : lang === 'de' ? 'Kostenlos & Neu' : 'Open Access & New'}
                 </span>
               </div>
               <div className="flex items-center gap-2 hover:text-[#C8AB8A] transition-colors cursor-pointer" onClick={() => handleRestrictedClick('4-architectures')}>
                 <span className="text-slate-400">├──</span>
-                <span className="font-bold text-[#3E4A3D]">
+                <span className="font-bold text-[#0F261E]">
                   {lang === 'fr' ? 'Les 4 Architectures' : lang === 'de' ? 'Die 4 Architekturen' : 'The 4 Architectures'}
                 </span>
                 <span className="text-[10px] text-slate-500 bg-[#FAF7F2] border border-[#E7DFD3] px-2 py-0.5 rounded-full">SRA, HPA, Fascia, SEC</span>
@@ -413,7 +413,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
               </div>
               <div className="flex items-center gap-2 hover:text-[#C8AB8A] transition-colors cursor-pointer" onClick={() => handleRestrictedClick('terrain')}>
                 <span className="text-slate-400">├──</span>
-                <span className="font-bold text-[#3E4A3D]">
+                <span className="font-bold text-[#0F261E]">
                   {lang === 'fr' ? 'Les 7 Terrains' : lang === 'de' ? 'Die 7 Terrains' : 'The 7 Terrains'}
                 </span>
                 <span className="text-[10px] text-slate-500 bg-[#FAF7F2] border border-[#E7DFD3] px-2 py-0.5 rounded-full">
@@ -429,7 +429,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
                 >
                   <div className="flex items-center gap-2">
                     <span className="text-slate-400">├──</span>
-                    <span className="font-bold text-[#3E4A3D]">
+                    <span className="font-bold text-[#0F261E]">
                       {lang === 'fr' ? 'Les 9 Axes historiques' : lang === 'de' ? 'Die 9 Historischen Achsen' : 'The 9 Historical Axes'}
                     </span>
                     <span className="text-[10px] text-[#C8AB8A] bg-[#FAF7F2] border border-[#E7DFD3] px-2 py-0.5 rounded-full">
@@ -458,7 +458,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
                     </div>
                     <div className="flex items-center gap-2 hover:text-[#C8AB8A] transition-colors cursor-pointer" onClick={() => handleRestrictedClick('module-0')}>
                       <span className="text-[#C8AB8A] font-mono text-xs">├─</span>
-                      <span className="font-medium text-[#3E4A3D] text-xs">
+                      <span className="font-medium text-[#0F261E] text-xs">
                         {lang === 'fr' ? 'Module 0 : Le Choc de Paradigme' : lang === 'de' ? 'Modul 0 : Paradigmenwechsel' : 'Module 0 : Paradigm Shift'}
                       </span>
                       <span className="text-[9px] text-[#C8AB8A] bg-[#FAF7F2] border border-[#E7DFD3] px-1.5 py-0.2 rounded font-mono">Porte d'entrée</span>
@@ -466,10 +466,10 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
                     </div>
                     <div className="flex items-center gap-2 hover:text-[#C8AB8A] transition-colors cursor-pointer" onClick={() => handleRestrictedClick('axe-a1')}>
                       <span className="text-[#C8AB8A] font-mono text-xs">└─</span>
-                      <span className="font-medium text-[#3E4A3D] text-xs">
+                      <span className="font-medium text-[#0F261E] text-xs">
                         {lang === 'fr' ? 'Axe A1 : Émonctoires & Élimination' : lang === 'de' ? 'Achse A1 : Ausscheidungsorgane' : 'Axis A1 : Emunctories'}
                       </span>
-                      <span className="text-[9px] text-[#3E4A3D] bg-[#FAF7F2] border border-[#E7DFD3] px-1.5 py-0.2 rounded font-mono">Phase 1</span>
+                      <span className="text-[9px] text-[#0F261E] bg-[#FAF7F2] border border-[#E7DFD3] px-1.5 py-0.2 rounded font-mono">Phase 1</span>
                       {!hasAccess && <Lock className="w-2.5 h-2.5 text-[#C8AB8A]" />}
                     </div>
                   </div>
@@ -477,7 +477,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
               </div>
               <div className="flex items-center gap-2 hover:text-[#C8AB8A] transition-colors cursor-pointer" onClick={() => handleRestrictedClick('charge-allostatique')}>
                 <span className="text-slate-400">├──</span>
-                <span className="font-bold text-[#3E4A3D]">
+                <span className="font-bold text-[#0F261E]">
                   {lang === 'fr' ? 'La Charge Allostatique' : lang === 'de' ? 'Die Allostatische Last' : 'The Allostatic Load'}
                 </span>
                 <span className="text-[10px] text-slate-500 bg-[#FAF7F2] border border-[#E7DFD3] px-2 py-0.5 rounded-full">
@@ -487,7 +487,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
               </div>
               <div className="flex items-center gap-2 hover:text-[#C8AB8A] transition-colors cursor-pointer" onClick={() => handleRestrictedClick('phytotherapie-reset')}>
                 <span className="text-slate-400">├──</span>
-                <span className="font-bold text-[#3E4A3D]">
+                <span className="font-bold text-[#0F261E]">
                   {lang === 'fr' ? 'Le Reset Homéostasique' : lang === 'de' ? 'Der Homöostatische Reset' : 'The Homeostatic Reset'}
                 </span>
                 <span className="text-[10px] text-[#C8AB8A] bg-[#FAF7F2] border border-[#E7DFD3] px-2 py-0.5 rounded-full">
@@ -497,7 +497,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
               </div>
               <div className="flex items-center gap-2 hover:text-[#C8AB8A] transition-colors cursor-pointer" onClick={() => handleRestrictedClick('protocoles')}>
                 <span className="text-slate-400">├──</span>
-                <span className="font-bold text-[#3E4A3D]">
+                <span className="font-bold text-[#0F261E]">
                   {lang === 'fr' ? 'Protocoles Systémiques' : lang === 'de' ? 'Systemische Protokolle' : 'Systemic Protocols'}
                 </span>
                 <span className="text-[10px] text-slate-500 bg-[#FAF7F2] border border-[#E7DFD3] px-2 py-0.5 rounded-full">
@@ -507,7 +507,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
               </div>
               <div className="flex items-center gap-2 hover:text-[#C8AB8A] transition-colors cursor-pointer" onClick={() => handleRestrictedClick('metabolisme-insuline')}>
                 <span className="text-[#C8AB8A] font-black">├──</span>
-                <span className="font-bold text-[#3E4A3D]">
+                <span className="font-bold text-[#0F261E]">
                   {lang === 'fr' ? 'Métabolisme glucidique & insuline' : lang === 'de' ? 'Stoffwechsel & Insulin' : 'Metabolism & Insulin'}
                 </span>
                 <span className="text-[10px] font-bold uppercase text-[#0F261E] bg-[#C8AB8A] px-2 py-0.5 rounded-full">
@@ -532,25 +532,25 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
             {/* 1. Comment lire le modèle Bloom */}
             <div 
               onClick={() => onNavigate('comment-lire-modele-bloom')}
-              className="bg-white rounded-3xl border-2 border-[#C8AB8A] hover:border-[#3E4A3D] p-6 sm:p-7 cursor-pointer transition-all duration-300 hover:-translate-y-1 shadow-xs hover:shadow-md group relative overflow-hidden flex flex-col justify-between"
+              className="bg-white rounded-3xl border-2 border-[#C8AB8A] hover:border-[#0F261E] p-6 sm:p-7 cursor-pointer transition-all duration-300 hover:-translate-y-1 shadow-xs hover:shadow-md group relative overflow-hidden flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] text-[#3E4A3D] group-hover:text-[#C8AB8A] flex items-center justify-center group-hover:scale-105 transition-all">
+                  <div className="w-10 h-10 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] text-[#0F261E] group-hover:text-[#C8AB8A] flex items-center justify-center group-hover:scale-105 transition-all">
                     <Compass className="w-5 h-5" />
                   </div>
                   <span className="text-[10px] uppercase font-bold text-[#C8AB8A] tracking-wider bg-[#FAF7F2] px-2.5 py-1 rounded-full border border-[#E7DFD3] font-mono">
                     Guide d'orientation
                   </span>
                 </div>
-                <h3 className="font-black text-lg text-[#3E4A3D] group-hover:text-[#C8AB8A] transition-colors mb-2">
+                <h3 className="font-black text-lg text-[#0F261E] group-hover:text-[#C8AB8A] transition-colors mb-2">
                   Comment lire le modèle Bloom
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
                   Architectures, terrains, axes et fiches botaniques : le guide pour vous repérer pas à pas dans l'Académie et comprendre les niveaux de preuve sans sur-interpréter.
                 </p>
               </div>
-              <span className="text-xs font-bold text-[#C8AB8A] group-hover:text-[#3E4A3D] flex items-center gap-1 pt-3 border-t border-[#E7DFD3] transition-colors">
+              <span className="text-xs font-bold text-[#C8AB8A] group-hover:text-[#0F261E] flex items-center gap-1 pt-3 border-t border-[#E7DFD3] transition-colors">
                 Consulter le guide &rarr;
               </span>
             </div>
@@ -558,18 +558,18 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
             {/* 1b. Le Pouvoir Cyclique et Sacré de la Femme (Accès Libre) */}
             <div
               onClick={() => onNavigate('women-academy')}
-              className="bg-white rounded-3xl border-2 border-[#C8AB8A] hover:border-[#3E4A3D] p-6 sm:p-7 cursor-pointer transition-all duration-300 hover:-translate-y-1 shadow-xs hover:shadow-md group relative overflow-hidden flex flex-col justify-between"
+              className="bg-white rounded-3xl border-2 border-[#C8AB8A] hover:border-[#0F261E] p-6 sm:p-7 cursor-pointer transition-all duration-300 hover:-translate-y-1 shadow-xs hover:shadow-md group relative overflow-hidden flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] text-[#3E4A3D] group-hover:text-[#C8AB8A] flex items-center justify-center group-hover:scale-105 transition-all">
+                  <div className="w-10 h-10 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] text-[#0F261E] group-hover:text-[#C8AB8A] flex items-center justify-center group-hover:scale-105 transition-all">
                     <BookOpen className="w-5 h-5 text-[#9E6B64]" />
                   </div>
                   <span className="text-[10px] uppercase font-bold text-[#0F261E] bg-[#C8AB8A]/35 px-2.5 py-1 rounded-full border border-[#C8AB8A] tracking-wider font-mono">
                     {lang === 'fr' ? 'Accès Libre' : lang === 'de' ? 'Freier Zugang' : 'Open Access'}
                   </span>
                 </div>
-                <h3 className="font-black text-lg text-[#3E4A3D] group-hover:text-[#C8AB8A] transition-colors mb-2">
+                <h3 className="font-black text-lg text-[#0F261E] group-hover:text-[#C8AB8A] transition-colors mb-2">
                   {lang === 'fr'
                     ? 'Le Pouvoir Cyclique et Sacré de la Femme'
                     : lang === 'de'
@@ -584,7 +584,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
                     : 'Voynich manuscript, Trotula, fertilization biology, postpartum hormonal cliff, menopause, and BloomLab herbal extracts.'}
                 </p>
               </div>
-              <span className="text-xs font-bold text-[#C8AB8A] group-hover:text-[#3E4A3D] flex items-center gap-1 pt-3 border-t border-[#E7DFD3] transition-colors">
+              <span className="text-xs font-bold text-[#C8AB8A] group-hover:text-[#0F261E] flex items-center gap-1 pt-3 border-t border-[#E7DFD3] transition-colors">
                 {lang === 'fr' ? 'Lire le dossier complet →' : lang === 'de' ? 'Dossier lesen →' : 'Read full dossier →'}
               </span>
             </div>
@@ -596,7 +596,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] text-[#3E4A3D] group-hover:text-[#C8AB8A] flex items-center justify-center group-hover:scale-105 transition-all">
+                  <div className="w-10 h-10 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] text-[#0F261E] group-hover:text-[#C8AB8A] flex items-center justify-center group-hover:scale-105 transition-all">
                     <Network className="w-5 h-5" />
                   </div>
                   <div className="flex items-center gap-1.5">
@@ -611,14 +611,14 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
                     </span>
                   </div>
                 </div>
-                <h3 className="font-black text-lg text-[#3E4A3D] group-hover:text-[#C8AB8A] transition-colors mb-2">
+                <h3 className="font-black text-lg text-[#0F261E] group-hover:text-[#C8AB8A] transition-colors mb-2">
                   Les 4 Architectures du Corps
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
                   SRA, Axe HPA, Fascia et SEC. Les quatre systèmes fondamentaux qui s'effondrent ensemble dans la maladie chronique et comment les restaurer.
                 </p>
               </div>
-              <span className="text-xs font-bold text-[#C8AB8A] group-hover:text-[#3E4A3D] flex items-center gap-1 pt-3 border-t border-[#E7DFD3] transition-colors">
+              <span className="text-xs font-bold text-[#C8AB8A] group-hover:text-[#0F261E] flex items-center gap-1 pt-3 border-t border-[#E7DFD3] transition-colors">
                 {hasAccess ? 'Découvrir les 4 Architectures →' : (lang === 'fr' ? 'Débloquer avec l’Abonnement →' : lang === 'de' ? 'Mit Abo freischalten →' : 'Unlock with Subscription →')}
               </span>
             </div>
@@ -630,7 +630,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] text-[#3E4A3D] group-hover:text-[#C8AB8A] flex items-center justify-center group-hover:scale-105 transition-all">
+                  <div className="w-10 h-10 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] text-[#0F261E] group-hover:text-[#C8AB8A] flex items-center justify-center group-hover:scale-105 transition-all">
                     <Activity className="w-5 h-5" />
                   </div>
                   <div className="flex items-center gap-1.5">
@@ -645,14 +645,14 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
                     </span>
                   </div>
                 </div>
-                <h3 className="font-black text-lg text-[#3E4A3D] group-hover:text-[#C8AB8A] transition-colors mb-2">
+                <h3 className="font-black text-lg text-[#0F261E] group-hover:text-[#C8AB8A] transition-colors mb-2">
                   Les 7 Terrains
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
                   Comprendre les interactions entre les grands systèmes du corps : digestion, détoxication, immunité, neuro-endocrinien et vitalité.
                 </p>
               </div>
-              <span className="text-xs font-bold text-[#C8AB8A] group-hover:text-[#3E4A3D] flex items-center gap-1 pt-3 border-t border-[#E7DFD3] transition-colors">
+              <span className="text-xs font-bold text-[#C8AB8A] group-hover:text-[#0F261E] flex items-center gap-1 pt-3 border-t border-[#E7DFD3] transition-colors">
                 {hasAccess ? 'Explorer les 7 Terrains →' : (lang === 'fr' ? 'Débloquer avec l’Abonnement →' : lang === 'de' ? 'Mit Abo freischalten →' : 'Unlock with Subscription →')}
               </span>
             </div>
@@ -664,7 +664,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] text-[#3E4A3D] group-hover:text-[#C8AB8A] flex items-center justify-center group-hover:scale-105 transition-all">
+                  <div className="w-10 h-10 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] text-[#0F261E] group-hover:text-[#C8AB8A] flex items-center justify-center group-hover:scale-105 transition-all">
                     <Layers className="w-5 h-5" />
                   </div>
                   <div className="flex items-center gap-1.5">
@@ -679,14 +679,14 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
                     </span>
                   </div>
                 </div>
-                <h3 className="font-black text-lg text-[#3E4A3D] group-hover:text-[#C8AB8A] transition-colors mb-2">
+                <h3 className="font-black text-lg text-[#0F261E] group-hover:text-[#C8AB8A] transition-colors mb-2">
                   Les 9 Axes historiques
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
                   Les processus transversaux originaux reliant les terrains : émonctoires, barrière intestinale, axe HPA, inflammation et régulation neuro-endocrine.
                 </p>
               </div>
-              <span className="text-xs font-bold text-[#C8AB8A] group-hover:text-[#3E4A3D] flex items-center gap-1 pt-3 border-t border-[#E7DFD3] transition-colors">
+              <span className="text-xs font-bold text-[#C8AB8A] group-hover:text-[#0F261E] flex items-center gap-1 pt-3 border-t border-[#E7DFD3] transition-colors">
                 {hasAccess ? 'Consulter les 9 Axes →' : (lang === 'fr' ? 'Débloquer avec l’Abonnement →' : lang === 'de' ? 'Mit Abo freischalten →' : 'Unlock with Subscription →')}
               </span>
             </div>
@@ -698,7 +698,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] text-[#3E4A3D] group-hover:text-[#C8AB8A] flex items-center justify-center group-hover:scale-105 transition-all">
+                  <div className="w-10 h-10 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] text-[#0F261E] group-hover:text-[#C8AB8A] flex items-center justify-center group-hover:scale-105 transition-all">
                     <Zap className="w-5 h-5" />
                   </div>
                   <div className="flex items-center gap-1.5">
@@ -713,14 +713,14 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
                     </span>
                   </div>
                 </div>
-                <h3 className="font-black text-lg text-[#3E4A3D] group-hover:text-[#C8AB8A] transition-colors mb-2">
+                <h3 className="font-black text-lg text-[#0F261E] group-hover:text-[#C8AB8A] transition-colors mb-2">
                   La Charge Allostatique
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
                   Comprendre l'usure biologique liée à l'adaptation continue au stress chronique, les 4 modes de dysfonction et les mécanismes de délestage.
                 </p>
               </div>
-              <span className="text-xs font-bold text-[#C8AB8A] group-hover:text-[#3E4A3D] flex items-center gap-1 pt-3 border-t border-[#E7DFD3] transition-colors">
+              <span className="text-xs font-bold text-[#C8AB8A] group-hover:text-[#0F261E] flex items-center gap-1 pt-3 border-t border-[#E7DFD3] transition-colors">
                 {hasAccess ? 'Explorer la Charge Allostatique →' : (lang === 'fr' ? 'Débloquer avec l’Abonnement →' : lang === 'de' ? 'Mit Abo freischalten →' : 'Unlock with Subscription →')}
               </span>
             </div>
@@ -732,7 +732,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] text-[#3E4A3D] group-hover:text-[#C8AB8A] flex items-center justify-center group-hover:scale-105 transition-all">
+                  <div className="w-10 h-10 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] text-[#0F261E] group-hover:text-[#C8AB8A] flex items-center justify-center group-hover:scale-105 transition-all">
                     <Activity className="w-5 h-5" />
                   </div>
                   <div className="flex items-center gap-1.5">
@@ -747,7 +747,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
                     </span>
                   </div>
                 </div>
-                <h3 className="font-black text-lg text-[#3E4A3D] group-hover:text-[#C8AB8A] transition-colors mb-2">
+                <h3 className="font-black text-lg text-[#0F261E] group-hover:text-[#C8AB8A] transition-colors mb-2">
                   {lang === 'fr' ? 'Le Reset Homéostasique' : lang === 'de' ? 'Der Homöostatische Reset' : 'The Homeostatic Reset'}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
@@ -758,7 +758,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
                     : "The complete phytotherapeutic approach: emunctory drainage, neuro-endocrine regulation, chronobiology, and deep homeostatic reboot."}
                 </p>
               </div>
-              <span className="text-xs font-bold text-[#C8AB8A] group-hover:text-[#3E4A3D] flex items-center gap-1 pt-3 border-t border-[#E7DFD3] transition-colors">
+              <span className="text-xs font-bold text-[#C8AB8A] group-hover:text-[#0F261E] flex items-center gap-1 pt-3 border-t border-[#E7DFD3] transition-colors">
                 {hasAccess ? (lang === 'fr' ? 'Voir le Reset Homéostasique →' : lang === 'de' ? 'Den Reset ansehen →' : 'View Homeostatic Reset →') : (lang === 'fr' ? 'Débloquer avec l’Abonnement →' : lang === 'de' ? 'Mit Abo freischalten →' : 'Unlock with Subscription →')}
               </span>
             </div>
@@ -770,7 +770,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#FAF7F2] border border-[#E7DFD3] text-[#3E4A3D] group-hover:text-[#C8AB8A] flex items-center justify-center group-hover:scale-105 transition-all">
+                  <div className="w-10 h-10 rounded-xl bg-[#FAF7F2] border border-[#E7DFD3] text-[#0F261E] group-hover:text-[#C8AB8A] flex items-center justify-center group-hover:scale-105 transition-all">
                     <ShieldCheck className="w-5 h-5" />
                   </div>
                   <div className="flex items-center gap-1.5">
@@ -785,7 +785,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
                     </span>
                   </div>
                 </div>
-                <h3 className="font-black text-lg text-[#3E4A3D] group-hover:text-[#C8AB8A] transition-colors mb-2">
+                <h3 className="font-black text-lg text-[#0F261E] group-hover:text-[#C8AB8A] transition-colors mb-2">
                   {lang === 'fr' ? 'Protocoles Systémiques' : lang === 'de' ? 'Systemische Protokolle' : 'Systemic Protocols'}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
@@ -796,7 +796,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
                     : 'Discover our structured botanical dossiers: Mental Clarity & Myelin, 6-phase Homeostatic Reset, and chronobiology.'}
                 </p>
               </div>
-              <span className="text-xs font-bold text-[#C8AB8A] group-hover:text-[#3E4A3D] flex items-center gap-1 pt-3 border-t border-[#E7DFD3] transition-colors">
+              <span className="text-xs font-bold text-[#C8AB8A] group-hover:text-[#0F261E] flex items-center gap-1 pt-3 border-t border-[#E7DFD3] transition-colors">
                 {hasAccess ? (lang === 'fr' ? 'Accéder aux protocoles →' : lang === 'de' ? 'Zu den Protokollen →' : 'Access protocols →') : (lang === 'fr' ? 'Débloquer avec l’Abonnement →' : lang === 'de' ? 'Mit Abo freischalten →' : 'Unlock with Subscription →')}
               </span>
             </div>
@@ -804,11 +804,11 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
             {/* 8. Métabolisme glucidique & insuline */}
             <div 
               onClick={() => handleRestrictedClick('metabolisme-insuline')}
-              className="bg-white rounded-3xl border-2 border-[#C8AB8A] hover:border-[#3E4A3D] p-6 sm:p-7 cursor-pointer transition-all duration-300 hover:-translate-y-1 shadow-xs hover:shadow-md group flex flex-col justify-between relative overflow-hidden"
+              className="bg-white rounded-3xl border-2 border-[#C8AB8A] hover:border-[#0F261E] p-6 sm:p-7 cursor-pointer transition-all duration-300 hover:-translate-y-1 shadow-xs hover:shadow-md group flex flex-col justify-between relative overflow-hidden"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] text-[#3E4A3D] group-hover:text-[#C8AB8A] flex items-center justify-center group-hover:scale-105 transition-all">
+                  <div className="w-10 h-10 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] text-[#0F261E] group-hover:text-[#C8AB8A] flex items-center justify-center group-hover:scale-105 transition-all">
                     <Sparkles className="w-5 h-5 text-[#C8AB8A]" />
                   </div>
                   <div className="flex items-center gap-1.5">
@@ -823,7 +823,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
                     </span>
                   </div>
                 </div>
-                <h3 className="font-black text-lg text-[#3E4A3D] group-hover:text-[#C8AB8A] transition-colors mb-2">
+                <h3 className="font-black text-lg text-[#0F261E] group-hover:text-[#C8AB8A] transition-colors mb-2">
                   {lang === 'fr' ? 'Métabolisme glucidique & insuline' : lang === 'de' ? 'Stoffwechsel & Insulin' : 'Metabolism & Insulin'}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
@@ -834,7 +834,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
                     : "In-depth dossier on insulin sensitivity, silent hyperinsulinemia, mitochondrial flexibility (AMPK / mTOR), and botanical extraction synergies."}
                 </p>
               </div>
-              <div className="flex items-center justify-between pt-3 border-t border-[#E7DFD3] text-xs font-bold text-[#C8AB8A] group-hover:text-[#3E4A3D] transition-colors">
+              <div className="flex items-center justify-between pt-3 border-t border-[#E7DFD3] text-xs font-bold text-[#C8AB8A] group-hover:text-[#0F261E] transition-colors">
                 <span>{hasAccess ? (lang === 'fr' ? 'Explorer le dossier complet →' : lang === 'de' ? 'Vollständiges Dossier ansehen →' : 'Explore full dossier →') : (lang === 'fr' ? 'Débloquer avec l’Abonnement →' : lang === 'de' ? 'Mit Abo freischalten →' : 'Unlock with Subscription →')}</span>
                 <span className="text-[11px] font-mono text-slate-400">Bioénergétique &amp; Totum</span>
               </div>
@@ -844,14 +844,14 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
             <div className="bg-[#FAF7F2] rounded-3xl border border-[#E7DFD3] p-6 sm:p-7 flex flex-col justify-between shadow-xs">
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-2xl bg-white border border-[#E7DFD3] text-[#3E4A3D] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-2xl bg-white border border-[#E7DFD3] text-[#0F261E] flex items-center justify-center">
                     <Clock className="w-5 h-5 text-[#C8AB8A]" />
                   </div>
                   <span className="text-[10px] uppercase font-bold text-slate-500 tracking-wider bg-white px-2.5 py-1 rounded-full border border-[#E7DFD3] font-mono">
                     Roadmap
                   </span>
                 </div>
-                <h3 className="font-black text-lg text-[#3E4A3D] mb-2">
+                <h3 className="font-black text-lg text-[#0F261E] mb-2">
                   Autres modules prévus
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed mb-3">
@@ -863,7 +863,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
                     <span>Le Fascia &amp; l'Interstitium</span>
                   </li>
                   <li className="flex items-center gap-2 text-[11px]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3E4A3D]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#0F261E]" />
                     <span>Le Thymus &amp; Immunosénescence</span>
                   </li>
                   <li className="flex items-center gap-2 text-[11px]">
@@ -875,7 +875,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
                     <span>Le Microbiote &amp; Axe Intestin-Cerveau</span>
                   </li>
                   <li className="flex items-center gap-2 text-[11px]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3E4A3D]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#0F261E]" />
                     <span>L'Épigénétique &amp; Chronobiologie</span>
                   </li>
                 </ul>
@@ -968,7 +968,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
                   </span>
                 )}
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E] tracking-tight">
                 Protocoles Systémiques
               </h2>
               <p className="text-sm text-slate-600 max-w-xl mt-1">
@@ -996,7 +996,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
                 <div className="text-[10px] font-mono text-[#C8AB8A] uppercase tracking-wider mb-2 font-bold">
                   6 Phases • Approche Éducative
                 </div>
-                <h3 className="text-xl font-black text-[#3E4A3D] mb-3 group-hover:text-[#C8AB8A] transition-colors">
+                <h3 className="text-xl font-black text-[#0F261E] mb-3 group-hover:text-[#C8AB8A] transition-colors">
                   Reset Homéostasique
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
@@ -1007,7 +1007,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
               <div className="pt-4 border-t border-[#E7DFD3]/80">
                 <button
                   onClick={() => onNavigate('phytotherapie-reset')}
-                  className="w-full py-3 rounded-2xl bg-[#FAF7F2] hover:bg-[#3E4A3D] hover:text-white text-[#3E4A3D] text-xs font-bold border border-[#E7DFD3] hover:border-[#3E4A3D] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                  className="w-full py-3 rounded-2xl bg-[#FAF7F2] hover:bg-[#0F261E] hover:text-white text-[#0F261E] text-xs font-bold border border-[#E7DFD3] hover:border-[#0F261E] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
                 >
                   <span>Découvrir l'approche</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -1026,7 +1026,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
                 <div className="text-[10px] font-mono text-[#2D5016] uppercase tracking-wider mb-2 font-bold">
                   40°C • Pigments &amp; Vitalité
                 </div>
-                <h3 className="text-xl font-black text-[#3E4A3D] mb-3 group-hover:text-[#2D5016] transition-colors">
+                <h3 className="text-xl font-black text-[#0F261E] mb-3 group-hover:text-[#2D5016] transition-colors">
                   Phycocyanine &amp; Spiruline
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
@@ -1037,7 +1037,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
               <div className="pt-4 border-t border-[#E7DFD3]/80">
                 <button
                   onClick={() => onNavigate('recette-phycocyanine')}
-                  className="w-full py-3 rounded-2xl bg-[#FAF7F2] hover:bg-[#3E4A3D] hover:text-white text-[#3E4A3D] text-xs font-bold border border-[#E7DFD3] hover:border-[#3E4A3D] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                  className="w-full py-3 rounded-2xl bg-[#FAF7F2] hover:bg-[#0F261E] hover:text-white text-[#0F261E] text-xs font-bold border border-[#E7DFD3] hover:border-[#0F261E] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
                 >
                   <span>Découvrir le dossier</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -1049,7 +1049,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
             <div className="bg-white rounded-3xl border border-[#E7DFD3] hover:border-[#C8AB8A]/70 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-xs hover:shadow-md group relative overflow-hidden">
               <div>
                 <div className="flex items-center justify-between mb-5">
-                  <div className="w-12 h-12 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] text-[#3E4A3D] flex items-center justify-center group-hover:scale-105 transition-transform">
+                  <div className="w-12 h-12 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] text-[#0F261E] flex items-center justify-center group-hover:scale-105 transition-transform">
                     <Brain className="w-6 h-6" />
                   </div>
                   {!hasAccess && (
@@ -1059,10 +1059,10 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
                     </span>
                   )}
                 </div>
-                <div className="text-[10px] font-mono text-[#3E4A3D] uppercase tracking-wider mb-2 font-bold">
+                <div className="text-[10px] font-mono text-[#0F261E] uppercase tracking-wider mb-2 font-bold">
                   3 Flacons • Myéline &amp; FGF17
                 </div>
-                <h3 className="text-xl font-black text-[#3E4A3D] mb-3 group-hover:text-[#C8AB8A] transition-colors">
+                <h3 className="text-xl font-black text-[#0F261E] mb-3 group-hover:text-[#C8AB8A] transition-colors">
                   Protocole Clarté Mentale
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
@@ -1073,7 +1073,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
               <div className="pt-4 border-t border-[#E7DFD3]/80">
                 <button
                   onClick={() => handleRestrictedClick('protocole-myeline')}
-                  className="w-full py-3 rounded-2xl bg-[#FAF7F2] hover:bg-[#3E4A3D] hover:text-white text-[#3E4A3D] text-xs font-bold border border-[#E7DFD3] hover:border-[#3E4A3D] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                  className="w-full py-3 rounded-2xl bg-[#FAF7F2] hover:bg-[#0F261E] hover:text-white text-[#0F261E] text-xs font-bold border border-[#E7DFD3] hover:border-[#0F261E] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
                 >
                   {!hasAccess ? (
                     <>
@@ -1098,7 +1098,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
             <div className="text-[10px] font-black uppercase tracking-[0.25em] text-[#C8AB8A] mb-2 font-mono">
               Ingénierie &amp; Phytochimie
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
               Extraction &amp; Totum
             </h2>
             <p className="text-sm text-slate-600 max-w-xl mt-1">
@@ -1113,17 +1113,17 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
               className="bg-white rounded-3xl border border-[#E7DFD3] hover:border-[#C8AB8A]/70 p-6 cursor-pointer transition-all duration-300 hover:-translate-y-1 shadow-xs hover:shadow-md flex flex-col justify-between group"
             >
               <div>
-                <div className="w-10 h-10 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] text-[#3E4A3D] group-hover:text-[#C8AB8A] flex items-center justify-center mb-4 transition-colors">
+                <div className="w-10 h-10 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] text-[#0F261E] group-hover:text-[#C8AB8A] flex items-center justify-center mb-4 transition-colors">
                   <Droplets className="w-5 h-5" />
                 </div>
-                <h3 className="font-black text-sm text-[#3E4A3D] mb-2 group-hover:text-[#C8AB8A] transition-colors">
+                <h3 className="font-black text-sm text-[#0F261E] mb-2 group-hover:text-[#C8AB8A] transition-colors">
                   Les Solvants Naturels
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed mb-4">
                   Eau pure, huiles végétales de première pression à froid, glycérine végétale : affinités polaires et non-polaires.
                 </p>
               </div>
-              <span className="text-xs font-bold text-[#C8AB8A] group-hover:text-[#3E4A3D] flex items-center gap-1 transition-colors">
+              <span className="text-xs font-bold text-[#C8AB8A] group-hover:text-[#0F261E] flex items-center gap-1 transition-colors">
                 Guide des solvants &rarr;
               </span>
             </div>
@@ -1137,14 +1137,14 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
                 <div className="w-10 h-10 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] text-[#2D5016] flex items-center justify-center mb-4">
                   <Thermometer className="w-5 h-5" />
                 </div>
-                <h3 className="font-black text-sm text-[#3E4A3D] mb-2 group-hover:text-[#C8AB8A] transition-colors">
+                <h3 className="font-black text-sm text-[#0F261E] mb-2 group-hover:text-[#C8AB8A] transition-colors">
                   Les Températures Précises
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed mb-4">
                   Régulation au 0,5°C près : pourquoi l'eau bouillante détruit les polyphénols et comment extraire à 45°C, 58°C ou 72°C.
                 </p>
               </div>
-              <span className="text-xs font-bold text-[#C8AB8A] group-hover:text-[#3E4A3D] flex items-center gap-1 transition-colors">
+              <span className="text-xs font-bold text-[#C8AB8A] group-hover:text-[#0F261E] flex items-center gap-1 transition-colors">
                 Courbes thermiques &rarr;
               </span>
             </div>
@@ -1155,17 +1155,17 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
               className="bg-white rounded-3xl border border-[#E7DFD3] hover:border-[#C8AB8A]/70 p-6 cursor-pointer transition-all duration-300 hover:-translate-y-1 shadow-xs hover:shadow-md flex flex-col justify-between group"
             >
               <div>
-                <div className="w-10 h-10 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] text-[#3E4A3D] flex items-center justify-center mb-4">
+                <div className="w-10 h-10 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] text-[#0F261E] flex items-center justify-center mb-4">
                   <BookOpen className="w-5 h-5" />
                 </div>
-                <h3 className="font-black text-sm text-[#3E4A3D] mb-2 group-hover:text-[#C8AB8A] transition-colors">
+                <h3 className="font-black text-sm text-[#0F261E] mb-2 group-hover:text-[#C8AB8A] transition-colors">
                   Les Recettes BloomLab®
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed mb-4">
                   Fiches pas à pas avec ratio plante/solvant, cinétique de macération assistée et règles de conservation active.
                 </p>
               </div>
-              <span className="text-xs font-bold text-[#C8AB8A] group-hover:text-[#3E4A3D] flex items-center gap-1 transition-colors">
+              <span className="text-xs font-bold text-[#C8AB8A] group-hover:text-[#0F261E] flex items-center gap-1 transition-colors">
                 Explorer le carnet &rarr;
               </span>
             </div>
@@ -1179,14 +1179,14 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
                 <div className="w-10 h-10 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] text-[#834E75] flex items-center justify-center mb-4">
                   <Leaf className="w-5 h-5" />
                 </div>
-                <h3 className="font-black text-sm text-[#3E4A3D] mb-2 group-hover:text-[#C8AB8A] transition-colors">
+                <h3 className="font-black text-sm text-[#0F261E] mb-2 group-hover:text-[#C8AB8A] transition-colors">
                   Le Grand Guide d'Extraction
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed mb-4">
                   Manuel exhaustif sur le séquençage A/B, le vortex cinétique continu et l'inertie du verre borosilicate 3.3.
                 </p>
               </div>
-              <span className="text-xs font-bold text-[#C8AB8A] group-hover:text-[#3E4A3D] flex items-center gap-1 transition-colors">
+              <span className="text-xs font-bold text-[#C8AB8A] group-hover:text-[#0F261E] flex items-center gap-1 transition-colors">
                 Lire le guide &rarr;
               </span>
             </div>
@@ -1200,7 +1200,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
               <div className="text-[10px] font-black uppercase tracking-[0.25em] text-[#C8AB8A] mb-2 font-mono">
                 Documentation &amp; Sources Primaires
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#3E4A3D]">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E]">
                 Bibliothèque Scientifique
               </h2>
               <p className="text-sm text-slate-600 max-w-xl mt-1">
@@ -1228,14 +1228,14 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
                   <span>•</span>
                   <span>Neurobiologie</span>
                 </div>
-                <h3 className="font-black text-sm sm:text-base text-[#3E4A3D] group-hover:text-[#C8AB8A] transition-colors">
+                <h3 className="font-black text-sm sm:text-base text-[#0F261E] group-hover:text-[#C8AB8A] transition-colors">
                   Le Vieillissement N'est Pas une Fatalité : Ce que la Science Découvre sur la Myéline et le FGF17
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   Analyse des mécanismes de remyélinisation axonale et revue des flavones capables d'activer les progéniteurs neuronaux OPC.
                 </p>
               </div>
-              <span className="text-xs font-bold text-[#C8AB8A] group-hover:text-[#3E4A3D] shrink-0 flex items-center gap-1 group-hover:translate-x-1 transition-all">
+              <span className="text-xs font-bold text-[#C8AB8A] group-hover:text-[#0F261E] shrink-0 flex items-center gap-1 group-hover:translate-x-1 transition-all">
                 <span>Lire</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </span>
@@ -1252,14 +1252,14 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
                   <span>•</span>
                   <span>Phytochimie</span>
                 </div>
-                <h3 className="font-black text-sm sm:text-base text-[#3E4A3D] group-hover:text-[#C8AB8A] transition-colors">
+                <h3 className="font-black text-sm sm:text-base text-[#0F261E] group-hover:text-[#C8AB8A] transition-colors">
                   Le Totum Végétal : Pourquoi la Synergie Moléculaire Surpasse la Molécule Isolée
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   Étude comparative entre extraits standardisés monosubstance et infusion intégrale préservant les cofacteurs d'absorption.
                 </p>
               </div>
-              <span className="text-xs font-bold text-[#C8AB8A] group-hover:text-[#3E4A3D] shrink-0 flex items-center gap-1 group-hover:translate-x-1 transition-all">
+              <span className="text-xs font-bold text-[#C8AB8A] group-hover:text-[#0F261E] shrink-0 flex items-center gap-1 group-hover:translate-x-1 transition-all">
                 <span>Lire</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </span>
@@ -1271,19 +1271,19 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
               className="p-5 sm:p-6 rounded-3xl bg-white border border-[#E7DFD3] hover:border-[#C8AB8A]/70 transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4 group shadow-xs hover:shadow-md"
             >
               <div className="space-y-1.5 max-w-2xl">
-                <div className="flex items-center gap-2 text-[10px] font-mono text-[#3E4A3D] uppercase font-bold">
+                <div className="flex items-center gap-2 text-[10px] font-mono text-[#0F261E] uppercase font-bold">
                   <span>Botanique Appliquée</span>
                   <span>•</span>
                   <span>L'Herbier</span>
                 </div>
-                <h3 className="font-black text-sm sm:text-base text-[#3E4A3D] group-hover:text-[#C8AB8A] transition-colors">
+                <h3 className="font-black text-sm sm:text-base text-[#0F261E] group-hover:text-[#C8AB8A] transition-colors">
                   L'Herbier Vivant des 40 Plantes Majeures de la Pharmacopée Européenne
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   Profils phytochimiques détaillés, parties utilisées, principes actifs majeurs, contre-indications et réglages thermiques d'extraction.
                 </p>
               </div>
-              <span className="text-xs font-bold text-[#C8AB8A] group-hover:text-[#3E4A3D] shrink-0 flex items-center gap-1 group-hover:translate-x-1 transition-all">
+              <span className="text-xs font-bold text-[#C8AB8A] group-hover:text-[#0F261E] shrink-0 flex items-center gap-1 group-hover:translate-x-1 transition-all">
                 <span>Consulter</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </span>
@@ -1373,7 +1373,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FAF7F2] border border-[#E7DFD3] text-[#C8AB8A] text-[10px] font-black uppercase tracking-wider mb-3">
               Passer du Savoir à la Pratique
             </div>
-            <h3 className="text-xl sm:text-2xl font-black text-[#3E4A3D] mb-2">
+            <h3 className="text-xl sm:text-2xl font-black text-[#0F261E] mb-2">
               L'Extracteur Botanique BloomLab®
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -1390,7 +1390,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
             </button>
             <button
               onClick={() => onNavigate('boutique')}
-              className="px-6 py-3.5 rounded-2xl bg-[#FAF7F2] hover:bg-[#FAF7F2]/80 text-[#3E4A3D] font-bold text-xs uppercase tracking-wider border border-[#E7DFD3] transition-all text-center cursor-pointer"
+              className="px-6 py-3.5 rounded-2xl bg-[#FAF7F2] hover:bg-[#FAF7F2]/80 text-[#0F261E] font-bold text-xs uppercase tracking-wider border border-[#E7DFD3] transition-all text-center cursor-pointer"
             >
               Voir Toute la Boutique
             </button>

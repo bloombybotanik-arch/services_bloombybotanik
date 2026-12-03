@@ -158,7 +158,7 @@ export const Les4ArchitecturesContent: React.FC<Les4ArchitecturesContentProps> =
 
   return (
     <article 
-      className="min-h-screen bg-[#3E4A3D] text-[#FAF7F2] selection:bg-[#c9a84c]/20 selection:text-[#FAF7F2] pb-24 font-sans"
+      className="min-h-screen bg-[#0F261E] text-[#FAF7F2] selection:bg-[#c9a84c]/20 selection:text-[#FAF7F2] pb-24 font-sans"
       data-bloom-academie="true"
     >
       
@@ -172,7 +172,7 @@ export const Les4ArchitecturesContent: React.FC<Les4ArchitecturesContentProps> =
       />
 
       {/* 2. EN-TÊTE HERO */}
-      <header className="relative border-b border-white/10 bg-gradient-to-b from-[#3E4A3D] via-[#16352B] to-[#3E4A3D] pt-12 sm:pt-20 pb-12 sm:pb-16 px-4 sm:px-6">
+      <header className="relative border-b border-white/10 bg-gradient-to-b from-[#0F261E] via-[#16352B] to-[#0F261E] pt-12 sm:pt-20 pb-12 sm:pb-16 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto space-y-6">
           
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#c9a84c]/10 border border-[#c9a84c]/30 text-[#c9a84c] text-xs font-bold uppercase tracking-widest">
@@ -266,7 +266,7 @@ export const Les4ArchitecturesContent: React.FC<Les4ArchitecturesContentProps> =
                   <strong className="text-[#c9a84c]">Espace Membre Débloqué :</strong> Accès illimité aux 4 Piliers Biologiques Fondamentaux (SRA, HPA, Fascia, SEC).
                 </span>
               </div>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-[#c9a84c] bg-[#3E4A3D] px-3 py-1 rounded-full border border-[#c9a84c]/30">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-[#c9a84c] bg-[#0F261E] px-3 py-1 rounded-full border border-[#c9a84c]/30">
                 Abonnement Actif
               </span>
             </div>
@@ -289,7 +289,7 @@ export const Les4ArchitecturesContent: React.FC<Les4ArchitecturesContentProps> =
 
               <div className="grid sm:grid-cols-3 gap-6 pt-2">
                 {/* Ce qu'il contrôle */}
-                <div className="p-5 rounded-xl bg-[#3E4A3D] border border-white/10 space-y-3">
+                <div className="p-5 rounded-xl bg-[#0F261E] border border-white/10 space-y-3">
                   <h3 className="text-sm font-bold uppercase tracking-wider text-[#c9a84c] flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#c9a84c]" />
                     Ce qu'il contrôle
@@ -305,7 +305,7 @@ export const Les4ArchitecturesContent: React.FC<Les4ArchitecturesContentProps> =
                 </div>
 
                 {/* Ce qui le dérègle */}
-                <div className="p-5 rounded-xl bg-[#3E4A3D] border border-[#8b3a3a]/40 space-y-3">
+                <div className="p-5 rounded-xl bg-[#0F261E] border border-[#8b3a3a]/40 space-y-3">
                   <h3 className="text-sm font-bold uppercase tracking-wider text-[#f87171] flex items-center gap-2">
                     <AlertTriangle className="w-4 h-4 text-[#f87171]" />
                     Ce qui le dérègle
@@ -320,7 +320,7 @@ export const Les4ArchitecturesContent: React.FC<Les4ArchitecturesContentProps> =
                 </div>
 
                 {/* Ce qui le restaure */}
-                <div className="p-5 rounded-xl bg-[#3E4A3D] border border-[#2d5016] space-y-3">
+                <div className="p-5 rounded-xl bg-[#0F261E] border border-[#2d5016] space-y-3">
                   <h3 className="text-sm font-bold uppercase tracking-wider text-[#86efac] flex items-center gap-2">
                     <RefreshCw className="w-4 h-4 text-[#86efac]" />
                     Ce qui le restaure
@@ -353,7 +353,7 @@ export const Les4ArchitecturesContent: React.FC<Les4ArchitecturesContentProps> =
               </p>
 
               {/* Comment il fonctionne */}
-              <div className="p-5 rounded-xl bg-[#3E4A3D] border border-white/10 space-y-2">
+              <div className="p-5 rounded-xl bg-[#0F261E] border border-white/10 space-y-2">
                 <h3 className="text-sm font-bold uppercase tracking-wider text-[#c9a84c]">
                   Comment il fonctionne
                 </h3>
@@ -364,7 +364,7 @@ export const Les4ArchitecturesContent: React.FC<Les4ArchitecturesContentProps> =
 
               <div className="grid sm:grid-cols-2 gap-6 pt-2">
                 {/* Ce qui le dérègle */}
-                <div className="p-5 rounded-xl bg-[#3E4A3D] border border-[#8b3a3a]/40 space-y-3">
+                <div className="p-5 rounded-xl bg-[#0F261E] border border-[#8b3a3a]/40 space-y-3">
                   <h3 className="text-sm font-bold uppercase tracking-wider text-[#f87171] flex items-center gap-2">
                     <AlertTriangle className="w-4 h-4 text-[#f87171]" />
                     Ce qui le dérègle
@@ -379,7 +379,7 @@ export const Les4ArchitecturesContent: React.FC<Les4ArchitecturesContentProps> =
                 </div>
 
                 {/* Ce qui le restaure */}
-                <div className="p-5 rounded-xl bg-[#3E4A3D] border border-[#2d5016] space-y-3">
+                <div className="p-5 rounded-xl bg-[#0F261E] border border-[#2d5016] space-y-3">
                   <h3 className="text-sm font-bold uppercase tracking-wider text-[#86efac] flex items-center gap-2">
                     <RefreshCw className="w-4 h-4 text-[#86efac]" />
                     Ce qui le restaure
@@ -413,7 +413,7 @@ export const Les4ArchitecturesContent: React.FC<Les4ArchitecturesContentProps> =
               </p>
 
               {/* Ce qu'il fait */}
-              <div className="p-5 rounded-xl bg-[#3E4A3D] border border-white/10 space-y-3">
+              <div className="p-5 rounded-xl bg-[#0F261E] border border-white/10 space-y-3">
                 <h3 className="text-sm font-bold uppercase tracking-wider text-[#c9a84c]">
                   Ce qu'il fait
                 </h3>
@@ -427,7 +427,7 @@ export const Les4ArchitecturesContent: React.FC<Les4ArchitecturesContentProps> =
 
               <div className="grid sm:grid-cols-2 gap-6 pt-2">
                 {/* Ce qui le rigidifie */}
-                <div className="p-5 rounded-xl bg-[#3E4A3D] border border-[#8b3a3a]/40 space-y-3">
+                <div className="p-5 rounded-xl bg-[#0F261E] border border-[#8b3a3a]/40 space-y-3">
                   <h3 className="text-sm font-bold uppercase tracking-wider text-[#f87171] flex items-center gap-2">
                     <AlertTriangle className="w-4 h-4 text-[#f87171]" />
                     Ce qui le rigidifie
@@ -442,7 +442,7 @@ export const Les4ArchitecturesContent: React.FC<Les4ArchitecturesContentProps> =
                 </div>
 
                 {/* Ce qui le libère */}
-                <div className="p-5 rounded-xl bg-[#3E4A3D] border border-[#2d5016] space-y-3">
+                <div className="p-5 rounded-xl bg-[#0F261E] border border-[#2d5016] space-y-3">
                   <h3 className="text-sm font-bold uppercase tracking-wider text-[#86efac] flex items-center gap-2">
                     <RefreshCw className="w-4 h-4 text-[#86efac]" />
                     Ce qui le libère
@@ -459,7 +459,7 @@ export const Les4ArchitecturesContent: React.FC<Les4ArchitecturesContentProps> =
               </div>
 
               {/* L'Interstitium — Le 80e organe */}
-              <div className="p-6 rounded-xl bg-[#3E4A3D] border-l-4 border-[#e879f9] border-y border-r border-white/10 space-y-3">
+              <div className="p-6 rounded-xl bg-[#0F261E] border-l-4 border-[#e879f9] border-y border-r border-white/10 space-y-3">
                 <h3 className="text-base font-bold text-[#FAF7F2]">
                   L'Interstitium — Le 80e organe
                 </h3>
@@ -505,7 +505,7 @@ export const Les4ArchitecturesContent: React.FC<Les4ArchitecturesContentProps> =
 
               <div className="grid sm:grid-cols-3 gap-6 pt-2">
                 {/* Ce qu'il régule */}
-                <div className="p-5 rounded-xl bg-[#3E4A3D] border border-white/10 space-y-3">
+                <div className="p-5 rounded-xl bg-[#0F261E] border border-white/10 space-y-3">
                   <h3 className="text-sm font-bold uppercase tracking-wider text-[#c9a84c] flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#c9a84c]" />
                     Ce qu'il régule
@@ -522,7 +522,7 @@ export const Les4ArchitecturesContent: React.FC<Les4ArchitecturesContentProps> =
                 </div>
 
                 {/* Le déficit endocannabinoïde */}
-                <div className="p-5 rounded-xl bg-[#3E4A3D] border border-[#8b3a3a]/40 space-y-3">
+                <div className="p-5 rounded-xl bg-[#0F261E] border border-[#8b3a3a]/40 space-y-3">
                   <h3 className="text-sm font-bold uppercase tracking-wider text-[#f87171] flex items-center gap-2">
                     <AlertTriangle className="w-4 h-4 text-[#f87171]" />
                     Le déficit clinique (CED)
@@ -539,7 +539,7 @@ export const Les4ArchitecturesContent: React.FC<Les4ArchitecturesContentProps> =
                 </div>
 
                 {/* Ce qui le nourrit */}
-                <div className="p-5 rounded-xl bg-[#3E4A3D] border border-[#2d5016] space-y-3">
+                <div className="p-5 rounded-xl bg-[#0F261E] border border-[#2d5016] space-y-3">
                   <h3 className="text-sm font-bold uppercase tracking-wider text-[#86efac] flex items-center gap-2">
                     <RefreshCw className="w-4 h-4 text-[#86efac]" />
                     Ce qui le nourrit
@@ -571,7 +571,7 @@ export const Les4ArchitecturesContent: React.FC<Les4ArchitecturesContentProps> =
               </div>
 
               <div className="grid sm:grid-cols-2 gap-4 pt-2">
-                <div className="p-4 rounded-2xl bg-[#3E4A3D] border border-white/10 flex items-start gap-3">
+                <div className="p-4 rounded-2xl bg-[#0F261E] border border-white/10 flex items-start gap-3">
                   <span className="text-xl">⚙️</span>
                   <div>
                     <div className="text-xs font-bold text-[#FAF7F2] flex items-center gap-1.5">
@@ -584,7 +584,7 @@ export const Les4ArchitecturesContent: React.FC<Les4ArchitecturesContentProps> =
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#3E4A3D] border border-white/10 flex items-start gap-3">
+                <div className="p-4 rounded-2xl bg-[#0F261E] border border-white/10 flex items-start gap-3">
                   <span className="text-xl">🧠</span>
                   <div>
                     <div className="text-xs font-bold text-[#FAF7F2] flex items-center gap-1.5">
@@ -597,7 +597,7 @@ export const Les4ArchitecturesContent: React.FC<Les4ArchitecturesContentProps> =
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#3E4A3D] border border-white/10 flex items-start gap-3">
+                <div className="p-4 rounded-2xl bg-[#0F261E] border border-white/10 flex items-start gap-3">
                   <span className="text-xl">🕸️</span>
                   <div>
                     <div className="text-xs font-bold text-[#FAF7F2] flex items-center gap-1.5">
@@ -610,7 +610,7 @@ export const Les4ArchitecturesContent: React.FC<Les4ArchitecturesContentProps> =
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#3E4A3D] border border-white/10 flex items-start gap-3">
+                <div className="p-4 rounded-2xl bg-[#0F261E] border border-white/10 flex items-start gap-3">
                   <span className="text-xl">🌿</span>
                   <div>
                     <div className="text-xs font-bold text-[#FAF7F2] flex items-center gap-1.5">
@@ -626,7 +626,7 @@ export const Les4ArchitecturesContent: React.FC<Les4ArchitecturesContentProps> =
             </div>
 
             {/* Carte Paywall Gate */}
-            <div className="p-8 sm:p-12 rounded-[32px] bg-gradient-to-b from-[#A8B8A0] via-[#16352B] to-[#3E4A3D] text-white border-2 border-[#c9a84c] shadow-2xl relative z-10 text-center space-y-6">
+            <div className="p-8 sm:p-12 rounded-[32px] bg-gradient-to-b from-[#A8B8A0] via-[#16352B] to-[#0F261E] text-white border-2 border-[#c9a84c] shadow-2xl relative z-10 text-center space-y-6">
               <div className="w-16 h-16 rounded-2xl bg-[#c9a84c]/20 border border-[#c9a84c]/40 text-[#c9a84c] flex items-center justify-center mx-auto shadow-inner">
                 <Lock className="w-8 h-8 text-[#c9a84c]" />
               </div>
@@ -644,19 +644,19 @@ export const Les4ArchitecturesContent: React.FC<Les4ArchitecturesContentProps> =
               </div>
 
               <div className="grid sm:grid-cols-2 gap-3 max-w-xl mx-auto text-left text-xs sm:text-sm text-[#FAF7F2]/90">
-                <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#3E4A3D]/80 border border-white/10">
+                <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#0F261E]/80 border border-white/10">
                   <CheckCircle2 className="w-4 h-4 text-[#c9a84c] shrink-0" />
                   <span>SRA : Co-facteurs enzymatiques &amp; restauration membranaire</span>
                 </div>
-                <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#3E4A3D]/80 border border-white/10">
+                <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#0F261E]/80 border border-white/10">
                   <CheckCircle2 className="w-4 h-4 text-[#c9a84c] shrink-0" />
                   <span>Axe HPA : Protocoles adaptogènes Withanolides &amp; Salidrosides</span>
                 </div>
-                <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#3E4A3D]/80 border border-white/10">
+                <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#0F261E]/80 border border-white/10">
                   <CheckCircle2 className="w-4 h-4 text-[#c9a84c] shrink-0" />
                   <span>Fascia : Stimulation piézoélectrique &amp; drainage interstitiel</span>
                 </div>
-                <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#3E4A3D]/80 border border-white/10">
+                <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#0F261E]/80 border border-white/10">
                   <CheckCircle2 className="w-4 h-4 text-[#c9a84c] shrink-0" />
                   <span>SEC : Reconstitution de l'anandamide &amp; tonus endocannabinoïde</span>
                 </div>
@@ -699,7 +699,7 @@ export const Les4ArchitecturesContent: React.FC<Les4ArchitecturesContentProps> =
                       setCodeError(false);
                     }}
                     placeholder="Code d'accès membre ou email..."
-                    className="flex-1 px-4 py-2.5 rounded-xl bg-[#3E4A3D] border border-white/10 focus:border-[#c9a84c] text-xs text-[#FAF7F2] placeholder:text-[#FAF7F2]/50 outline-hidden"
+                    className="flex-1 px-4 py-2.5 rounded-xl bg-[#0F261E] border border-white/10 focus:border-[#c9a84c] text-xs text-[#FAF7F2] placeholder:text-[#FAF7F2]/50 outline-hidden"
                   />
                   <button
                     type="submit"
@@ -746,7 +746,7 @@ export const Les4ArchitecturesContent: React.FC<Les4ArchitecturesContentProps> =
           </div>
 
           {/* Encadré d'or */}
-          <div className="p-6 sm:p-8 rounded-xl bg-[#3E4A3D] border-l-4 border-[#c9a84c] border border-white/10 space-y-3">
+          <div className="p-6 sm:p-8 rounded-xl bg-[#0F261E] border-l-4 border-[#c9a84c] border border-white/10 space-y-3">
             <p className="text-base sm:text-lg font-bold text-white !text-white">
               Un axe HPA chroniquement activé épuise le SEC et rigidifie le fascia. Et un SEC déficient laisse l'axe HPA en hyperactivité permanente faute de régulateur.
             </p>
@@ -788,7 +788,7 @@ export const Les4ArchitecturesContent: React.FC<Les4ArchitecturesContentProps> =
         </section>
 
         {/* CTA FINAL */}
-        <section className="p-8 sm:p-12 rounded-2xl bg-gradient-to-br from-[#16352B] via-[#3E4A3D] to-[#16352B] border border-[#c9a84c]/40 text-center space-y-6 shadow-2xl">
+        <section className="p-8 sm:p-12 rounded-2xl bg-gradient-to-br from-[#16352B] via-[#0F261E] to-[#16352B] border border-[#c9a84c]/40 text-center space-y-6 shadow-2xl">
           <div className="max-w-2xl mx-auto space-y-3">
             <h2 className="text-2xl sm:text-4xl font-black text-[#FAF7F2] tracking-tight">
               Prêt à comprendre le corps en profondeur ?
@@ -801,10 +801,10 @@ export const Les4ArchitecturesContent: React.FC<Les4ArchitecturesContentProps> =
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <button
               onClick={() => onNavigate('terrain')}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-[#c9a84c] hover:bg-[#d8b85c] text-[#3E4A3D] font-bold text-sm tracking-wide shadow-lg hover:scale-105 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-[#c9a84c] hover:bg-[#d8b85c] text-[#0F261E] font-bold text-sm tracking-wide shadow-lg hover:scale-105 transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Découvrir les 7 Terrains</span>
-              <ArrowRight className="w-4 h-4 text-[#3E4A3D]" />
+              <ArrowRight className="w-4 h-4 text-[#0F261E]" />
             </button>
 
             <button

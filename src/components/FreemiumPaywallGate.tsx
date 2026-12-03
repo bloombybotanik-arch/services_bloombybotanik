@@ -200,11 +200,11 @@ export const FreemiumPaywallGate: React.FC<FreemiumPaywallGateProps> = ({
                 value={unlockCode}
                 onChange={(e) => setUnlockCode(e.target.value)}
                 placeholder={lang === 'fr' ? 'Entrez votre code (ex: BLOOMVIP)' : lang === 'de' ? 'Zugangscode eingeben' : 'Enter access code'}
-                className="px-4 py-2.5 rounded-lg bg-[#3E4A3D] border border-[#C8AB8A]/50 text-[#FAF7F2] text-xs uppercase tracking-wider focus:outline-none focus:border-[#C8AB8A] min-w-[260px]"
+                className="px-4 py-2.5 rounded-lg bg-[#0F261E] border border-[#C8AB8A]/50 text-[#FAF7F2] text-xs uppercase tracking-wider focus:outline-none focus:border-[#C8AB8A] min-w-[260px]"
               />
               <button
                 type="submit"
-                className="px-5 py-2.5 rounded-lg bg-[#3E4A3D] text-white font-bold text-xs uppercase tracking-wider hover:bg-[#2D372C] transition-all cursor-pointer"
+                className="px-5 py-2.5 rounded-lg bg-[#0F261E] text-white font-bold text-xs uppercase tracking-wider hover:bg-[#16382C] transition-all cursor-pointer"
               >
                 {lang === 'fr' ? 'Valider' : lang === 'de' ? 'Bestätigen' : 'Validate'}
               </button>

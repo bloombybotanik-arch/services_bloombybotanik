@@ -33,7 +33,7 @@ export function SourceList({
         {sources.map((src, i) => (
           <div key={i} className="py-3 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 text-xs">
             <div className="space-y-0.5">
-              <span className="font-bold text-[#3E4A3D] block sm:inline mr-2">
+              <span className="font-bold text-[#0F261E] block sm:inline mr-2">
                 [{src.organisme_ou_revue}]
               </span>
               <span className="text-slate-700 italic">

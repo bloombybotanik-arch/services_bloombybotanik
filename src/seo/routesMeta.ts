@@ -1,3 +1,5 @@
+import { getBloomLabSoloPrice } from '../config/christmasOffer';
+
 export interface RouteImageMeta {
   url: string;
   alt: string;
@@ -30,28 +32,34 @@ export const ROUTES_META: Record<string, RouteMeta> = {
   '/': {
     path: '/',
     canonical: '/',
-    title: 'BloomLab® — Extracteur Botanique de Précision | Bloom by BotaniK',
-    h1: 'BloomLab® — Extracteur Botanique de Précision & Totum Végétal',
-    description: 'Bloom by BotaniK conçoit la BloomLab®, extracteur de précision pour fabriquer vos préparations botaniques maison dans le respect du totum végétal.',
+    title: 'Coffret Découverte BloomLab® | Extraction Botanique Maison',
+    h1: "Coffret Découverte BloomLab® : l'atelier de précision botanique à domicile.",
+    description: 'Créez vos macérats huileux, soins cosmétiques frais et infusions concentrées en 2 h grâce au contrôle thermique au degré près (0-121 °C). Coffret complet.',
     image1200: '/images/og/bloom-extracteur-infuseur-botanique-1200x630.jpg',
     image1080: '/images/og/bloom-extracteur-infuseur-botanique-1080x1080.jpg',
-    alt: 'BloomLab® — extracteur et infuseur botanique de précision Bloom by BotaniK en situation',
+    alt: 'Coffret Découverte BloomLab® — extracteur botanique thermique à infusion contrôlée Bloom by BotaniK®',
     type: 'website',
+    price: '269.00',
+    sku: 'BLOOMLAB-COFFRET',
     ssrSummaryHtml:
-      'La BloomLab® réunit une cuve en inox 304 alimentaire, 6 programmes prédéfinis (Butter, Oil, Tincture, Sans chauffe pour mélanges froids type vinaigrette, activation thermique douce des résines et aromates, Nettoyage) et un réglage manuel TEMP/TIME (0 à 121 °C, 30 min à 12 h) pour conduire infusions, macérats huileux, macérats glycérinés et teintures selon les fiches documentées.',
+      'Le Coffret Découverte BloomLab® (cuve 100 % acier inoxydable 304 de qualité alimentaire sans revêtement PTFE/PFAS) réunit l’extracteur botanique thermique à infusion contrôlée (0 à 121 °C, minuterie programmable de 30 min à 12 h, agitation douce sans lames broyeuses), 2 kits botaniques de démarrage (2 × 50 g), 1 accessoire de filtration fine et le guide illustré « 1er Cycle en 2 h ». Proposé à 269,00 € TTC (224,17 € HT) ou 3 × 89,67 € TTC sans frais avec Klarna.',
     images: [
       {
-        url: '/images/bloomlab_main_1784887530345.png',
-        alt: 'Extracteur botanique de précision BloomLab® par Bloom by BotaniK',
-        caption: 'BloomLab® — Cuve inox 304 et panneau de contrôle de précision',
+        url: '/img/produit/bloomlab-face-1200x1200.jpg',
+        alt: 'Coffret Découverte BloomLab® — Extracteur botanique thermique Inox 304',
+        caption: 'Coffret Découverte BloomLab®',
       },
       {
-        url: '/images/og/bloom-extracteur-infuseur-botanique-1200x630.jpg',
-        alt: 'BloomLab® et préparations botaniques maison Bloom by BotaniK',
+        url: '/images/2.png',
+        alt: 'Cuve 100 % acier inoxydable 304 alimentaire sans revêtement PTFE ni PFAS',
       },
       {
-        url: '/images/product_bloomlab.jpg',
-        alt: 'Coffret extracteur BloomLab® Bloom by BotaniK',
+        url: '/images/3.png',
+        alt: 'Panneau digital de contrôle thermique au degré près (0 à 121 °C)',
+      },
+      {
+        url: '/images/4.png',
+        alt: 'Filtration fine et résultat de macérat huileux botanique maison',
       },
     ],
   },
@@ -733,8 +741,8 @@ export const ROUTES_META: Record<string, RouteMeta> = {
   '/huile-infusee/': {
     path: '/huile-infusee/',
     canonical: '/huile-infusee/',
-    title: 'Huiles Infusées Maison | Guide Macération Végétale',
-    description: 'Guide pratique des huiles infusées : sélection des huiles végétales bio, température de macération à 45 °C et préservation des fractions liposolubles.',
+    title: "L'huile infusée : choisir son solvant gras | Bloom by BotaniK",
+    description: "Comment choisir l'huile selon la plante, l'objectif et la conservation. Repères de stabilité, précautions et règles de sécurité pour vos macérâts huileux.",
     image1200: '/images/og/huiles-infusees-maceration-plantes-1200x630.jpg',
     image1080: '/images/og/huiles-infusees-maceration-plantes-1080x1080.jpg',
     alt: 'Huiles infusées et macération d’herboristerie maison de précision',
@@ -840,7 +848,7 @@ export const ROUTES_META: Record<string, RouteMeta> = {
     image1080: '/images/og/produit-bundle-apothicaire-1080x1080.jpg',
     alt: 'Trio de formules botaniques Apothicaire Bloom by BotaniK',
     type: 'website',
-    price: '79.00',
+    price: '49.00',
     sku: 'BUNDLE-APOTHICAIRE',
     images: [
       {
@@ -863,7 +871,7 @@ export const ROUTES_META: Record<string, RouteMeta> = {
     image1080: '/images/og/produit-pack-signature-1080x1080.jpg',
     alt: 'Pack Signature BloomLab Bloom by BotaniK et ses formules botaniques',
     type: 'website',
-    price: '289.00',
+    price: '269.00',
     sku: 'PACK-SIGNATURE',
     images: [
       {
@@ -886,7 +894,7 @@ export const ROUTES_META: Record<string, RouteMeta> = {
     image1080: '/images/og/produit-kit-starter-1080x1080.jpg',
     alt: 'Kit de plantes bio Sève Fondamentale Bloom by BotaniK',
     type: 'website',
-    price: '29.00',
+    price: '12.90',
     sku: 'KIT-SEVE',
     images: [
       {
@@ -1001,7 +1009,7 @@ export const ROUTES_META: Record<string, RouteMeta> = {
     image1080: '/images/og/produit-duo-argiles-1080x1080.jpg',
     alt: 'Duo Argiles Zéolithe & Bentonite 6 µm Bloom by BotaniK',
     type: 'website',
-    price: '24.00',
+    price: '34.00',
     sku: 'DUO-ARGILES',
     ssrSummaryHtml:
       'Association minérale de zéolithe clinoptilolite et de bentonite micronisées à 6 microns pour préparations minérales et soins externes d’herboristerie. Usage conforme aux fiches produits.',
@@ -1017,18 +1025,88 @@ export const ROUTES_META: Record<string, RouteMeta> = {
       },
     ],
   },
+  '/boutique/coffret-decouverte-bloomlab/': {
+    path: '/boutique/coffret-decouverte-bloomlab/',
+    canonical: '/boutique/coffret-decouverte-bloomlab/',
+    title: 'Coffret Découverte BloomLab® | Bloom by BotaniK',
+    h1: 'Coffret Découverte BloomLab® (+ 2 Kits Botaniques)',
+    description: 'Extracteur BloomLab® Inox 304 + 2 Kits Botaniques 50 g + Accessoire de filtration fine + Guide illustré 1er Cycle en 2 h.',
+    image1200: '/images/og/produit-pack-signature-1200x630.jpg',
+    image1080: '/images/og/produit-pack-signature-1080x1080.jpg',
+    alt: 'Coffret Découverte BloomLab® Bloom by BotaniK',
+    type: 'website',
+    price: '269.00',
+    sku: 'BLOOMLAB-COFFRET',
+    images: [{ url: '/img/produit/bloomlab-face-1200x1200.jpg', alt: 'Coffret Découverte BloomLab®' }],
+  },
+  '/boutique/kits-botaniques-reassort/': {
+    path: '/boutique/kits-botaniques-reassort/',
+    canonical: '/boutique/kits-botaniques-reassort/',
+    title: 'Kits Botaniques Réassort (50 g) | Bloom by BotaniK',
+    h1: 'Kits Botaniques Réassort (Format 50 g)',
+    description: 'Plantes brutes séchées à basse température, prêtes pour l’extraction domestique sur BloomLab®.',
+    image1200: '/images/og/produit-bundle-apothicaire-1200x630.jpg',
+    image1080: '/images/og/produit-bundle-apothicaire-1080x1080.jpg',
+    alt: 'Kits Botaniques Réassort Bloom by BotaniK',
+    type: 'website',
+    price: '49.00',
+    sku: 'KITS-BOTANIQUES-REASSORT',
+    images: [{ url: '/img/produit/trio-pouches-1200x1200.jpg', alt: 'Kits Botaniques Réassort 50 g' }],
+  },
+  '/boutique/complexe-mineral-trio-action/': {
+    path: '/boutique/complexe-mineral-trio-action/',
+    canonical: '/boutique/complexe-mineral-trio-action/',
+    title: 'Complexe Minéral Trio-Action | Bloom by BotaniK',
+    h1: 'Complexe Minéral Trio-Action',
+    description: 'Poudre minérale surfine micronisée pour préparations minérales et soins externes maison.',
+    image1200: '/images/og/produit-duo-argiles-1200x630.jpg',
+    image1080: '/images/og/produit-duo-argiles-1080x1080.jpg',
+    alt: 'Complexe Minéral Trio-Action Bloom by BotaniK',
+    type: 'website',
+    price: '34.00',
+    sku: 'COMPLEXE-MINERAL-TRIO',
+    images: [{ url: '/img/produit/duo-argiles-1200x1200.jpg', alt: 'Complexe Minéral Trio-Action' }],
+  },
+  '/boutique/algue-sea-moss/': {
+    path: '/boutique/algue-sea-moss/',
+    canonical: '/boutique/chondrus/',
+    title: 'Chondrus, mousse de Bretagne séchée | Bloom by BotaniK',
+    h1: 'Chondrus — Mousse de Bretagne, algue entière séchée',
+    description: 'Chondrus crispus entier, séché, 50 g, 50 portions. Lot analysé : métaux, iode, microbiologie. Portion de 1 g calculée sur l’iode mesuré.',
+    image1200: '/images/Chondrus_rouge.webp',
+    image1080: '/images/Chondrus_rouge.webp',
+    alt: 'Sachet kraft Chondrus, mousse de Bretagne, algue entière séchée, Bloom by BotaniK',
+    type: 'website',
+    price: '9.90',
+    sku: 'CHONDRUS-50G',
+    images: [{ url: '/images/Chondrus_rouge.webp', alt: 'Sachet kraft Chondrus, mousse de Bretagne, algue entière séchée, Bloom by BotaniK' }],
+  },
+  '/boutique/chondrus/': {
+    path: '/boutique/chondrus/',
+    canonical: '/boutique/chondrus/',
+    title: 'Chondrus, mousse de Bretagne séchée | Bloom by BotaniK',
+    h1: 'Chondrus — Mousse de Bretagne, algue entière séchée',
+    description: 'Chondrus crispus entier, séché, 50 g, 50 portions. Lot analysé : métaux, iode, microbiologie. Portion de 1 g calculée sur l’iode mesuré.',
+    image1200: '/images/Chondrus_rouge.webp',
+    image1080: '/images/Chondrus_rouge.webp',
+    alt: 'Sachet kraft Chondrus, mousse de Bretagne, algue entière séchée, Bloom by BotaniK',
+    type: 'product',
+    price: '9.90',
+    sku: 'CHONDRUS-50G',
+    images: [{ url: '/images/Chondrus_rouge.webp', alt: 'Sachet kraft Chondrus, mousse de Bretagne, algue entière séchée, Bloom by BotaniK' }],
+  },
   '/articles/infuseur-botanique-vs-theiere-classique-pourquoi-votre-tisane-ne-marche-pas/': {
     path: '/articles/infuseur-botanique-vs-theiere-classique-pourquoi-votre-tisane-ne-marche-pas/',
     canonical: '/articles/infuseur-botanique-vs-theiere-classique-pourquoi-votre-tisane-ne-marche-pas/',
     title: 'Infuseur vs Théière | Comparatif Extraction Botanique',
     description: 'Pourquoi l’infuseur botanique diffère de la théière classique : maîtrise thermique en milieu clos et préservation des composés aromatiques.',
-    image1200: '/images/og/article-infuseur-vs-theiere-tisane-1200x630.jpg',
-    image1080: '/images/og/article-infuseur-vs-theiere-tisane-1080x1080.jpg',
+    image1200: '/images/articles/article-infusion-extraction.jpg',
+    image1080: '/images/articles/article-infusion-extraction.jpg',
     alt: 'Infuseur botanique vs théière classique pour vos tisanes',
     type: 'article',
     images: [
       {
-        url: '/images/og/article-infuseur-vs-theiere-tisane-1200x630.jpg',
+        url: '/images/articles/article-infusion-extraction.jpg',
         alt: 'Comparatif infuseur botanique vs théière classique',
       },
     ],
@@ -1038,13 +1116,13 @@ export const ROUTES_META: Record<string, RouteMeta> = {
     canonical: '/articles/extraction-a-froid-vs-extraction-a-chaud-guide-totum-vegetal/',
     title: 'Extraction Froid vs Chaud | Guide Totum Végétal',
     description: 'Macération à froid, décoction ou température régulée ? Découvrez les caractéristiques de chaque méthode pour préserver le Totum végétal.',
-    image1200: '/images/og/article-extraction-froid-chaud-totum-1200x630.jpg',
-    image1080: '/images/og/article-extraction-froid-chaud-totum-1080x1080.jpg',
+    image1200: '/images/articles/article-infusion-extraction.jpg',
+    image1080: '/images/articles/article-infusion-extraction.jpg',
     alt: 'Extraction à froid vs extraction à chaud du Totum végétal',
     type: 'article',
     images: [
       {
-        url: '/images/og/article-extraction-froid-chaud-totum-1200x630.jpg',
+        url: '/images/articles/article-infusion-extraction.jpg',
         alt: 'Extraction à froid vs extraction à chaud',
       },
     ],
@@ -1054,13 +1132,13 @@ export const ROUTES_META: Record<string, RouteMeta> = {
     canonical: '/articles/remedes-de-grand-mere-revisites-par-la-science-5-plantes-a-redecouvrir/',
     title: 'Herboristerie Traditionnelle & Science | 5 Plantes à Redécouvrir',
     description: 'Reine des prés, thym, camomille, romarin, mauve : éclairage phytochimique sur 5 plantes d’herboristerie traditionnelle et leur extraction.',
-    image1200: '/images/og/article-remedes-grand-mere-science-1200x630.jpg',
-    image1080: '/images/og/article-remedes-grand-mere-science-1080x1080.jpg',
+    image1200: '/images/articles/article-herboristerie-macerats.jpg',
+    image1080: '/images/articles/article-herboristerie-macerats.jpg',
     alt: 'Herboristerie traditionnelle et phytochimie moderne',
     type: 'article',
     images: [
       {
-        url: '/images/og/article-remedes-grand-mere-science-1200x630.jpg',
+        url: '/images/articles/article-herboristerie-macerats.jpg',
         alt: '5 plantes d’herboristerie traditionnelle à redécouvrir',
       },
     ],
@@ -1070,13 +1148,13 @@ export const ROUTES_META: Record<string, RouteMeta> = {
     canonical: '/articles/comment-fabriquer-huiles-infusees-teintures-maison/',
     title: 'Huiles Infusées & Teintures | Guide Fabrication Maison',
     description: 'Huiles infusées et macérats glycérinés à basse température sur BloomLab®, et repères documentaires sur les teintures mères.',
-    image1200: '/images/og/article-fabriquer-huiles-infusees-teintures-1200x630.jpg',
-    image1080: '/images/og/article-fabriquer-huiles-infusees-teintures-1080x1080.jpg',
+    image1200: '/images/articles/article-herboristerie-macerats.jpg',
+    image1080: '/images/articles/article-herboristerie-macerats.jpg',
     alt: 'Fabrication domestique d’huiles infusées et de teintures',
     type: 'article',
     images: [
       {
-        url: '/images/og/article-fabriquer-huiles-infusees-teintures-1200x630.jpg',
+        url: '/images/articles/article-herboristerie-macerats.jpg',
         alt: 'Fabrication maison d’huiles infusées et de teintures',
       },
     ],
@@ -1086,13 +1164,13 @@ export const ROUTES_META: Record<string, RouteMeta> = {
     canonical: '/articles/plantes-adaptogenes-guide-complet-reequilibrer-systeme-nerveux/',
     title: 'Plantes Adaptogènes | Guide Botanique & Extraction',
     description: 'Guide complet des plantes adaptogènes : Ashwagandha, Rhodiola, Éleuthérocoque, Basilic sacré et paramètres d’extraction maîtrisés.',
-    image1200: '/images/og/article-plantes-adaptogenes-systeme-nerveux-1200x630.jpg',
-    image1080: '/images/og/article-plantes-adaptogenes-systeme-nerveux-1080x1080.jpg',
+    image1200: '/images/articles/article-adaptogenes-equilibre.jpg',
+    image1080: '/images/articles/article-adaptogenes-equilibre.jpg',
     alt: 'Plantes adaptogènes et extraction végétale',
     type: 'article',
     images: [
       {
-        url: '/images/og/article-plantes-adaptogenes-systeme-nerveux-1200x630.jpg',
+        url: '/images/articles/article-adaptogenes-equilibre.jpg',
         alt: 'Plantes adaptogènes en herboristerie',
       },
     ],
@@ -1747,6 +1825,18 @@ export const ROUTES_META: Record<string, RouteMeta> = {
     noindex: true,
     images: [],
   },
+  '/merci/': {
+    path: '/merci/',
+    canonical: '/merci/',
+    title: 'Merci pour votre commande | Bloom by BotaniK',
+    description: 'Confirmation de votre commande Bloom by BotaniK.',
+    image1200: '/images/og/bloom-extracteur-infuseur-botanique-1200x630.jpg',
+    image1080: '/images/og/bloom-extracteur-infuseur-botanique-1080x1080.jpg',
+    alt: 'Confirmation de commande Bloom by BotaniK',
+    type: 'website',
+    noindex: true,
+    images: [],
+  },
   '/compte/': {
     path: '/compte/',
     canonical: '/compte/',
@@ -1782,7 +1872,19 @@ export function normalizeRoutePath(rawPath: string): string {
 
 export function getRouteMeta(reqPath: string): RouteMeta | undefined {
   const normalized = normalizeRoutePath(reqPath);
-  return ROUTES_META[normalized] || ROUTES_META[reqPath];
+  const meta = ROUTES_META[normalized] || ROUTES_META[reqPath];
+  if (!meta) return undefined;
+  if (
+    meta.path === '/bloomlab/' ||
+    meta.path === '/produit/bloomlab/' ||
+    meta.path === '/boutique/bloomlab/'
+  ) {
+    return {
+      ...meta,
+      price: getBloomLabSoloPrice().toFixed(2),
+    };
+  }
+  return meta;
 }
 
 export function getCanonicalRouteMetaList(): RouteMeta[] {

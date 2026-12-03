@@ -103,7 +103,7 @@ export default function PillarAdaptogens({ lang, onNavigate }: { lang: Language,
           </h2>
           <button 
             onClick={() => onNavigate('machine')}
-            className="px-12 py-5 bg-[#3E4A3D] hover:bg-[#C8AB8A] active:bg-[#C8AB8A] text-white hover:text-[#0F261E] rounded-2xl font-black uppercase tracking-widest text-xs transition-all shadow-2xl shadow-black/10 inline-flex items-center gap-3 group cursor-pointer"
+            className="px-12 py-5 bg-[#0F261E] hover:bg-[#C8AB8A] active:bg-[#C8AB8A] text-white hover:text-[#0F261E] rounded-2xl font-black uppercase tracking-widest text-xs transition-all shadow-2xl shadow-black/10 inline-flex items-center gap-3 group cursor-pointer"
           >
             {isFR ? "Découvrir la BloomLab" : isDE ? "BloomLab entdecken" : "Discover BloomLab"}
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

@@ -10,14 +10,17 @@ interface LegalPagesProps {
 
 export default function LegalPages({ type, onBack, lang = 'fr' }: LegalPagesProps) {
   const t = translations[lang].legal;
-  const pageData = t[type];
+  const resolvedType: 'cgv' | 'cgu' | 'privacy' | 'mentions' | 'withdrawal' =
+    type === 'cgv' || type === 'cgu' || type === 'privacy' || type === 'mentions' || type === 'withdrawal'
+      ? type
+      : 'mentions';
+  const pageData = t[resolvedType] || t.mentions;
   
   const getIcon = () => {
-    switch (type) {
+    switch (resolvedType) {
       case 'cgv': return Scale;
       case 'privacy': return Shield;
       case 'withdrawal': return ArrowLeft;
-      case 'terms': return Shield;
       default: return FileText;
     }
   };
@@ -39,10 +42,10 @@ export default function LegalPages({ type, onBack, lang = 'fr' }: LegalPagesProp
 
       <div className="prose prose-botanik max-w-none prose-headings:text-[#1B3022] prose-p:text-[#1B3022]/70">
         <section className="mb-12">
-          {type !== 'mentions' ? (
+          {resolvedType !== 'mentions' ? (
             <>
               <p className="text-xl leading-relaxed mb-8">{(pageData as any).intro}</p>
-              {(pageData as any).sections.map((section: any, idx: number) => (
+              {((pageData as any).sections || []).map((section: any, idx: number) => (
                 <div key={idx} className="mb-8">
                   <h3 className="text-2xl font-bold mb-4">{section.title}</h3>
                   <p className="mb-6 whitespace-pre-line">{section.text}</p>

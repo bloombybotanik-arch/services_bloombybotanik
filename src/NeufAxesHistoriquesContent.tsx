@@ -416,7 +416,7 @@ export const NeufAxesHistoriquesContent: React.FC<NeufAxesHistoriquesContentProp
           <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E] tracking-tight">
             {curT.sec1Title}
           </h2>
-          <p className="text-sm sm:text-base text-[#3E4A3D] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#0F261E] leading-relaxed">
             {curT.sec1Desc}
           </p>
           <div className="p-4 rounded-2xl bg-white border border-[#E7DFD3] shadow-xs flex items-start gap-3">
@@ -448,7 +448,7 @@ export const NeufAxesHistoriquesContent: React.FC<NeufAxesHistoriquesContentProp
           <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E] tracking-tight">
             {curT.sec2Title}
           </h2>
-          <p className="text-sm sm:text-base text-[#3E4A3D] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#0F261E] leading-relaxed">
             {curT.sec2Desc}
           </p>
 
@@ -472,7 +472,7 @@ export const NeufAxesHistoriquesContent: React.FC<NeufAxesHistoriquesContentProp
                   </span>
                 </div>
 
-                <div className="text-xs text-[#3E4A3D]">
+                <div className="text-xs text-[#0F261E]">
                   <strong className="text-[#0F261E]">{curT.targetsLabel}</strong> {axe.target}
                 </div>
 
@@ -496,10 +496,10 @@ export const NeufAxesHistoriquesContent: React.FC<NeufAxesHistoriquesContentProp
           <h2 className="text-2xl sm:text-3xl font-black text-[#0F261E] tracking-tight">
             {curT.sec3Title}
           </h2>
-          <p className="text-sm sm:text-base text-[#3E4A3D] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#0F261E] leading-relaxed">
             {curT.sec3Desc}
           </p>
-          <div className="p-5 rounded-2xl bg-white border-l-4 border-emerald-600 border-y border-r border-[#E7DFD3] shadow-xs text-xs text-[#3E4A3D] leading-relaxed space-y-1">
+          <div className="p-5 rounded-2xl bg-white border-l-4 border-emerald-600 border-y border-r border-[#E7DFD3] shadow-xs text-xs text-[#0F261E] leading-relaxed space-y-1">
             <strong className="text-emerald-700 block uppercase tracking-wider text-[11px] font-bold">
               Principe de prudence Bloom
             </strong>
@@ -552,7 +552,7 @@ export const NeufAxesHistoriquesContent: React.FC<NeufAxesHistoriquesContentProp
       {/* Footer Académie */}
       <footer className="border-t border-[#0F261E]/10 py-12 text-center text-xs text-[#4A5D4A] mt-20 max-w-2xl mx-auto space-y-3 px-4">
         <div className="text-base text-[#0F261E] font-bold">Bloom by BotaniK</div>
-        <p className="text-xs text-[#2D372C] leading-relaxed font-medium">
+        <p className="text-xs text-[#16382C] leading-relaxed font-medium">
           {lang === 'fr'
             ? 'Transmission pédagogique du vivant • Phytothérapie de haute précision'
             : lang === 'de'

@@ -1,12 +1,9 @@
-import React, { useState } from 'react';
-import { motion } from 'motion/react';
-import { FlaskConical, Thermometer, Clock, Droplets, Leaf, ShieldCheck, ChevronRight, BookOpen, Activity, ArrowRight, Check, Compass, Sparkles, AlertCircle } from 'lucide-react';
+import React, { useState, useRef, useEffect } from 'react';
+import { FlaskConical, Thermometer, Clock, Droplets, Leaf, ShieldCheck, ChevronRight, BookOpen, Activity, ArrowRight, Check, Compass, Sparkles, AlertCircle, Play, Pause, Volume2, VolumeX } from 'lucide-react';
 import { Language, translations } from './translations';
-import { OptimizedImage } from './components/OptimizedImage';
 import ExtractionCalculator from './components/ExtractionCalculator';
 import { TooltipLexique } from './components/TooltipLexique';
-
-const bloomLabImg = "/img/produit/bloomlab-1200x1200.jpg";
+import heroStyles from './components/HeroVideo.module.css';
 
 export default function PillarExtraction({ lang, onNavigate }: { lang: Language, onNavigate: (v: any, productId?: string) => void }) {
   const _t = translations[lang];
@@ -14,6 +11,40 @@ export default function PillarExtraction({ lang, onNavigate }: { lang: Language,
   const isDE = lang === 'de';
   const tr = (fr: string, en: string, de: string) => (isFR ? fr : isDE ? de : en);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isMuted, setIsMuted] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [hasVideoError, setHasVideoError] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        setIsPlaying(false);
+      });
+    }
+  }, []);
+
+  const toggleSound = () => {
+    if (videoRef.current) {
+      videoRef.current.muted = !isMuted;
+      setIsMuted(!isMuted);
+    }
+  };
+
+  const togglePlay = () => {
+    if (videoRef.current) {
+      if (isPlaying) {
+        videoRef.current.pause();
+        setIsPlaying(false);
+      } else {
+        videoRef.current.play().catch(() => {});
+        setIsPlaying(true);
+      }
+    }
+  };
 
   const extractionFaqs = isFR
     ? [
@@ -74,16 +105,18 @@ export default function PillarExtraction({ lang, onNavigate }: { lang: Language,
 
   return (
     <div className="flex-1 bg-[#FAF7F2]">
-      {/* Hero Section Vert Forêt avec Fil d'Ariane */}
-      <section 
-        className="w-full bg-[#1E2E25] text-white border-b border-white/10 relative overflow-hidden"
+      {/* Hero Section Vidéo (présentation page d'accueil historique) avec Fil d'Ariane */}
+      <section
+        className={heroStyles.heroContainer}
+        aria-label={tr("Guide de l'Extraction Botanique", "Botanical Extraction Guide", "Leitfaden der botanischen Extraktion")}
       >
         {/* Barre de fil d'Ariane tout en haut : Vert Profond du Menu #0F261E */}
         <div className="w-full bg-[#0F261E] border-b border-white/10 px-3 sm:px-4 md:px-8 py-2.5 sm:py-3 relative z-20">
           <nav aria-label={tr("Fil d'Ariane", "Breadcrumb", "Brotkrumennavigation")} className="max-w-7xl mx-auto">
             <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] sm:text-xs text-white">
               <li>
-                <button 
+                <button
+                  type="button"
                   onClick={() => { onNavigate('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                   className="text-white/80 hover:text-[#F5F0E6] transition-colors cursor-pointer"
                 >
@@ -92,7 +125,8 @@ export default function PillarExtraction({ lang, onNavigate }: { lang: Language,
               </li>
               <li><span className="text-white/40">/</span></li>
               <li>
-                <button 
+                <button
+                  type="button"
                   onClick={() => { onNavigate('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                   className="text-white/80 hover:text-[#F5F0E6] transition-colors cursor-pointer"
                 >
@@ -107,77 +141,147 @@ export default function PillarExtraction({ lang, onNavigate }: { lang: Language,
           </nav>
         </div>
 
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="w-full h-full relative">
-            <OptimizedImage 
-              src={bloomLabImg} 
-              width={1200}
-              height={800}
-              className="w-full h-full object-cover opacity-15" 
-              alt={tr("Extraction botanique : guide complet des méthodes, solvants et paramètres", "Botanical extraction guide", "Leitfaden für botanische Extraktion")} 
+        <div className={heroStyles.videoWrapper}>
+          {!hasVideoError ? (
+            <video
+              ref={videoRef}
+              className={heroStyles.videoElement}
+              autoPlay
+              loop
+              muted
+              playsInline
+              poster="/img/produit/bloomlab-1200x1200.jpg"
+              onError={() => setHasVideoError(true)}
+              aria-label={tr("Démonstration vidéo de l'extraction botanique BloomLab", "BloomLab botanical extraction video demonstration", "Video-Demonstration der botanischen Extraktion mit BloomLab")}
+            >
+              <source src="/videos/BloomLab_Hair_Serum_.mp4" type="video/mp4" />
+              <img
+                src="/img/produit/bloomlab-1200x1200.jpg"
+                alt={tr("Extracteur Botanique BloomLab", "BloomLab Botanical Extractor", "BloomLab Botanischer Extraktor")}
+                className={heroStyles.videoElement}
+              />
+            </video>
+          ) : (
+            <img
+              src="/img/produit/bloomlab-1200x1200.jpg"
+              alt={tr("Extracteur Botanique BloomLab", "BloomLab Botanical Extractor", "BloomLab Botanischer Extraktor")}
+              className={heroStyles.videoElement}
             />
-          </div>
-        </div>
-        
-        <div className="max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-20 relative z-10 flex flex-col items-center text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/10 rounded-full text-xs font-bold uppercase tracking-widest mb-8 border border-white/20 text-white shadow-xs"
-          >
-            <Leaf className="w-3.5 h-3.5 text-[#E8772E]" />
-            {tr("Guide Pilier • Autonomie Botanique", "Pillar Guide • Botanical Autonomy", "Pfeiler-Leitfaden • Botanische Autonomie")}
-          </motion.div>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black mb-8 font-sans tracking-tight leading-tight text-white"
-          >
-            {isFR ? (
-              <>Guide de l&apos;Extraction Botanique : Température, Temps &amp; Solvants</>
-            ) : isDE ? (
-              <>Leitfaden der botanischen Extraktion: Temperatur, Zeit &amp; Lösungsmittel</>
-            ) : (
-              <>Botanical Extraction Guide: Temperature, Time &amp; Solvents</>
-            )}
-          </motion.h1>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="text-lg md:text-xl text-[#FAF7F2]/80 leading-relaxed mb-8 max-w-3xl mx-auto font-light"
-          >
-            {isFR 
-              ? <>Infusion, décoction, macération, <TooltipLexique terme="sequencage-ab">extraction séquentielle</TooltipLexique> avec BloomLab® de Bloom by BotaniK : comparez les méthodes, choisissez le bon solvant et maîtrisez température et agitation pour libérer le <TooltipLexique terme="totum">Totum</TooltipLexique> végétal.</>
-              : isDE
-              ? "Infusion, Dekoktion, Mazeration und sequenzielle Extraktion mit BloomLab® von Bloom by BotaniK: Vergleichen Sie die Methoden, wählen Sie das passende Lösungsmittel und steuern Sie Temperatur und Bewegung für das volle pflanzliche Totum."
-              : "Infusion, decoction, maceration, sequential extraction with BloomLab® by Bloom by BotaniK: compare methods, choose the right solvent and master temperature and agitation to unlock the botanical Totum."}
-          </motion.div>
+          )}
 
-          {/* Boutons d'action harmonisés */}
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-            <button
-              onClick={() => onNavigate('machine')}
-              className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#E8772E] hover:bg-[#D4651F] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all"
-            >
-              <span>{tr("Découvrir BloomLab®", "Discover BloomLab®", "BloomLab® entdecken")}</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-            <button
-              onClick={() => {
-                const el = document.getElementById('calculator');
-                if (el) {
-                  el.scrollIntoView({ behavior: 'smooth' });
-                } else {
-                  window.scrollTo({ top: 600, behavior: 'smooth' });
-                }
-              }}
-              className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-[#1E2E25] font-bold text-sm border border-white/20 transition-all shadow-xs"
-            >
-              <span>{tr("Calculateur & Paramètres", "Calculator & Settings", "Rechner & Parameter")}</span>
-              <FlaskConical className="w-4 h-4 text-[#E8772E]" />
-            </button>
+          {/* Gradient Scrim for optimal readability */}
+          <div className={heroStyles.scrimOverlay} />
+
+          {/* Hero Card overlay (présentation page d'accueil historique) */}
+          <div className={heroStyles.contentWrapper}>
+            <div className="max-w-7xl mx-auto w-full">
+              <div className={heroStyles.heroCard}>
+                <div className={heroStyles.badge}>
+                  <Leaf className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  <span>{tr("Guide Pilier • Autonomie Botanique", "Pillar Guide • Botanical Autonomy", "Pfeiler-Leitfaden • Botanische Autonomie")}</span>
+                </div>
+
+                <h1 className={heroStyles.title}>
+                  {isFR
+                    ? "Guide de l'Extraction Botanique : Température, Temps & Solvants"
+                    : isDE
+                    ? "Leitfaden der botanischen Extraktion: Temperatur, Zeit & Lösungsmittel"
+                    : "Botanical Extraction Guide: Temperature, Time & Solvents"}
+                </h1>
+
+                <div className={heroStyles.subtitle}>
+                  {isFR
+                    ? <>Infusion, décoction, macération, <TooltipLexique terme="sequencage-ab">extraction séquentielle</TooltipLexique> avec BloomLab® de Bloom by BotaniK : comparez les méthodes, choisissez le bon solvant et maîtrisez température et agitation pour libérer le <TooltipLexique terme="totum">Totum</TooltipLexique> végétal.</>
+                    : isDE
+                    ? "Infusion, Dekoktion, Mazeration und sequenzielle Extraktion mit BloomLab® von Bloom by BotaniK: Vergleichen Sie die Methoden, wählen Sie das passende Lösungsmittel und steuern Sie Temperatur und Bewegung für das volle pflanzliche Totum."
+                    : "Infusion, decoction, maceration, sequential extraction with BloomLab® by Bloom by BotaniK: compare methods, choose the right solvent and master temperature and agitation to unlock the botanical Totum."}
+                </div>
+
+                <div className={heroStyles.featureList}>
+                  <div className={heroStyles.featureItem}>
+                    <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span>{tr("Cuve Inox 304 Alimentaire Inerte", "Food-Grade 304 Inert Stainless Steel", "Inerte 304-Lebensmitteledelstahlwanne")}</span>
+                  </div>
+                  <div className={heroStyles.featureItem}>
+                    <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span>{tr("Thermorégulation au demi-degré", "Degree-precise thermoregulation", "Präzise Temperaturregelung")}</span>
+                  </div>
+                  <div className={heroStyles.featureItem}>
+                    <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span>{tr("Séquençage Actif A/B", "Active A/B Sequencing", "Aktive A/B-Sequenzierung")}</span>
+                  </div>
+                </div>
+
+                <div className={heroStyles.ctaGroup}>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('machine')}
+                    className={heroStyles.primaryCta}
+                  >
+                    <span>{tr("Découvrir BloomLab®", "Discover BloomLab®", "BloomLab® entdecken")}</span>
+                    <ArrowRight className="w-4 h-4 text-white" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const el = document.getElementById('calculator');
+                      if (el) {
+                        el.scrollIntoView({ behavior: 'smooth' });
+                      } else {
+                        window.scrollTo({ top: 600, behavior: 'smooth' });
+                      }
+                    }}
+                    className={heroStyles.secondaryCta}
+                  >
+                    <span>{tr("Calculateur & Paramètres", "Calculator & Settings", "Rechner & Parameter")}</span>
+                    <FlaskConical className="w-4 h-4 text-amber-300" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Video mute & play controls */}
+          {!hasVideoError && (
+            <div className={heroStyles.videoControls}>
+              <button
+                type="button"
+                onClick={togglePlay}
+                className={heroStyles.controlButton}
+                title={isPlaying ? tr("Mettre en pause", "Pause video", "Video pausieren") : tr("Lire la vidéo", "Play video", "Video abspielen")}
+                aria-label={isPlaying ? tr("Mettre en pause la vidéo", "Pause video", "Video pausieren") : tr("Lire la vidéo", "Play video", "Video abspielen")}
+              >
+                {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+              </button>
+              <button
+                type="button"
+                onClick={toggleSound}
+                className={heroStyles.controlButton}
+                title={isMuted ? tr("Activer le son", "Unmute", "Ton einschalten") : tr("Couper le son", "Mute", "Ton ausschalten")}
+                aria-label={isMuted ? tr("Activer le son", "Unmute", "Ton einschalten") : tr("Couper le son", "Mute", "Ton ausschalten")}
+              >
+                {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Trust bar immediately underneath hero video */}
+        <div className={heroStyles.trustBar} style={{ paddingBottom: '4.25rem' }}>
+          <div className={heroStyles.trustBarInner}>
+            <div className="flex items-center gap-2 font-semibold">
+              <FlaskConical className="w-4 h-4 text-emerald-400" />
+              <span>{tr("Séquençage Actif A/B · 0 à 121 °C", "Active A/B Sequencing · 0 to 121°C", "Aktive A/B-Sequenzierung · 0 bis 121 °C")}</span>
+            </div>
+            <div className="flex items-center gap-2 font-semibold">
+              <Thermometer className="w-4 h-4 text-amber-400" />
+              <span>{tr("Consigne nominale annoncée ±0,5 °C", "Manufacturer nominal ±0.5°C setting", "Hersteller-Nennwert ±0,5 °C")}</span>
+            </div>
+            <div className="flex items-center gap-2 font-semibold">
+              <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <span>{tr("Cuve fermée Inox 304 alimentaire", "Closed food-grade 304 stainless vessel", "Geschlossener 304-Edelstahlbehälter")}</span>
+            </div>
           </div>
         </div>
       </section>
@@ -189,8 +293,8 @@ export default function PillarExtraction({ lang, onNavigate }: { lang: Language,
           style={{ backgroundColor: '#FFFFFF', borderColor: '#E7DFD3' }}
         >
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#F0FDF4', color: '#166534' }}>
-              <FlaskConical className="w-6 h-6 text-[#166534]" />
+            <div className="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-xs" style={{ backgroundColor: '#5E806A', color: '#FFFFFF' }}>
+              <FlaskConical className="w-6 h-6 text-white" />
             </div>
             <div>
               <h3 className="font-bold text-sm mb-1" style={{ color: '#1E2E25' }}>{tr("Totum Végétal", "Botanical Totum", "Pflanzliches Totum")}</h3>
@@ -198,8 +302,8 @@ export default function PillarExtraction({ lang, onNavigate }: { lang: Language,
             </div>
           </div>
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#FEF3C7', color: '#E8772E' }}>
-              <Thermometer className="w-6 h-6 text-[#E8772E]" />
+            <div className="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-xs" style={{ backgroundColor: '#5E806A', color: '#FFFFFF' }}>
+              <Thermometer className="w-6 h-6 text-white" />
             </div>
             <div>
               <h3 className="font-bold text-sm mb-1" style={{ color: '#1E2E25' }}>{tr("Thermorégulation", "Thermoregulation", "Thermoregulation")}</h3>
@@ -207,8 +311,8 @@ export default function PillarExtraction({ lang, onNavigate }: { lang: Language,
             </div>
           </div>
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#FAF5FF', color: '#9333EA' }}>
-              <ShieldCheck className="w-6 h-6 text-[#9333EA]" />
+            <div className="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-xs" style={{ backgroundColor: '#5E806A', color: '#FFFFFF' }}>
+              <ShieldCheck className="w-6 h-6 text-white" />
             </div>
             <div>
               <h3 className="font-bold text-sm mb-1" style={{ color: '#1E2E25' }}>{tr("Inox 304 Inerte", "Inert 304 Stainless Steel", "Inerter 304-Edelstahl")}</h3>
@@ -717,7 +821,7 @@ export default function PillarExtraction({ lang, onNavigate }: { lang: Language,
                     <span className="text-xs font-mono text-[#E8772E] shrink-0">{isOpen ? '−' : '+'}</span>
                   </button>
                   {isOpen && (
-                    <div className="px-5 pb-5 text-xs sm:text-sm text-[#3E4A3D] leading-relaxed border-t border-[#E7DFD3]/60 pt-3">
+                    <div className="px-5 pb-5 text-xs sm:text-sm text-[#0F261E] leading-relaxed border-t border-[#E7DFD3]/60 pt-3">
                       {item.a}
                     </div>
                   )}

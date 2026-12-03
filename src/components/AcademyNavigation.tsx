@@ -54,7 +54,7 @@ export const AcademyNavigation: React.FC<AcademyNavigationProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full max-w-full bg-[#0F261E]/95 backdrop-blur-md border-b border-white/10 select-none text-white">
+    <header className="sticky top-0 z-40 w-full max-w-full bg-[#0F261E]/95 backdrop-blur-md border-b border-white/15 select-none text-white">
       {/* 1. Medical Boundary Notice (Mandatory by specification) */}
       <div className="bg-[#c9a84c]/10 border-b border-[#c9a84c]/20 py-1.5 px-4 text-center w-full">
         <p className="text-[11px] sm:text-xs text-[#c9a84c] font-medium flex items-center justify-center gap-1.5">
@@ -109,7 +109,7 @@ export const AcademyNavigation: React.FC<AcademyNavigationProps> = ({
                 onNavigate('machine');
               }
             }}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-[#2D372C] text-white text-xs font-bold transition-all shadow-xs hover:shadow-md cursor-pointer border border-white/10 hover:border-[#C8AB8A] whitespace-nowrap shrink-0"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-[#2F3A2E] text-white text-xs font-bold transition-all shadow-xs hover:shadow-md cursor-pointer border border-white/10 hover:border-[#C8AB8A] whitespace-nowrap shrink-0"
           >
             <Sparkles className="w-3.5 h-3.5 text-[#C8AB8A] shrink-0" />
             <span className="whitespace-nowrap">{texts.bloomlab}</span>
@@ -131,7 +131,7 @@ export const AcademyNavigation: React.FC<AcademyNavigationProps> = ({
       </div>
 
       {/* 3. Horizontally Scrollable Academy Navigation Bar */}
-      <div className="w-full max-w-full border-t border-white/5 bg-[#0C1E18]/60">
+      <div className="w-full max-w-full border-t border-white/10 bg-[#0F261E]">
         <nav
           aria-label="Navigation Bloom Academy"
           className="flex items-center gap-2 overflow-x-auto w-full max-w-7xl mx-auto py-2 px-4 sm:px-6 lg:px-8 hide-scrollbar text-xs"
@@ -249,7 +249,7 @@ export const AcademyNavigation: React.FC<AcademyNavigationProps> = ({
 
       {/* Mobile Drawer Dropdown */}
       {mobileMenuOpen && (
-        <div id="academy-mobile-menu" className="lg:hidden bg-[#0F261E] border-b border-white/10 px-4 py-4 space-y-3 animate-in slide-in-from-top-2 duration-200">
+        <div id="academy-mobile-menu" className="lg:hidden bg-[#0F261E] border-b border-white/15 px-4 py-4 space-y-3 animate-in slide-in-from-top-2 duration-200">
           <div className="text-[10px] font-mono uppercase tracking-wider text-[#c9a84c] font-bold px-2">
             Navigation Bloom Academy
           </div>
@@ -450,7 +450,7 @@ export const AcademyNavigation: React.FC<AcademyNavigationProps> = ({
                 onNavigate('machine');
                 setMobileMenuOpen(false);
               }}
-              className="w-full py-2.5 rounded-xl bg-[#3E4A3D] hover:bg-[#2D372C] text-white text-xs font-bold text-center flex items-center justify-center gap-2"
+              className="w-full py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-bold text-center flex items-center justify-center gap-2 transition-colors"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>{texts.bloomlab}</span>

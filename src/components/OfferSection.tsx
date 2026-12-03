@@ -1,6 +1,19 @@
 import React, { useState } from 'react';
 import { Check, ShoppingBag, ArrowRight, ShieldCheck, Truck, Sparkles, Flame, Heart } from 'lucide-react';
 import { PaymentBadges } from './PaymentBadges';
+import { translations } from '../translations';
+import {
+  CHRISTMAS_OFFER,
+  formatChristmasTemplate,
+  getBloomLabSoloInstallment,
+  getBloomLabSoloPrice,
+  isChristmasOfferActive,
+} from '../config/christmasOffer';
+import {
+  getBloomLabSoloLink,
+  getPaymentTrustBadgeText,
+  openStripePaymentLink,
+} from '../config/paymentLinks';
 import styles from './OfferSection.module.css';
 
 export interface SelectedOfferData {
@@ -21,6 +34,11 @@ export const OfferSection: React.FC<OfferSectionProps> = ({
 }) => {
   const isDE = lang === 'de';
   const isFR = lang === 'fr';
+  const resolvedLang: 'fr' | 'en' | 'de' = isDE ? 'de' : isFR ? 'fr' : 'en';
+  const christmasActive = isChristmasOfferActive();
+  const christmasT = translations[resolvedLang].christmasOffer;
+  const soloPrice = getBloomLabSoloPrice();
+  const soloInstallment = getBloomLabSoloInstallment().toFixed(2).replace('.', ',');
 
   const [selectedPlantOption, setSelectedPlantOption] = useState<string>(
     isFR ? "Infusion Douceur du Soir (Valériane & Passiflore)" : isDE ? "Sanfter Abendaufguss (Baldrian & Passionsblume)" : "Evening Calm Infusion (Valerian & Passionflower)"
@@ -79,12 +97,19 @@ export const OfferSection: React.FC<OfferSectionProps> = ({
         {/* 3 Configurations Grid */}
         <div className={styles.grid}>
           
-          {/* 1. BloomLab Solo (239€ au lieu de 289€) */}
+          {/* 1. BloomLab Solo */}
           <div className={styles.card}>
             <div>
-              <span className={styles.tag}>
-                {isFR ? "L'essentiel pour débuter" : isDE ? "Das Wesentliche" : "Essential Starter"}
-              </span>
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <span className={styles.tag}>
+                  {isFR ? "L'essentiel pour débuter" : isDE ? "Das Wesentliche" : "Essential Starter"}
+                </span>
+                {christmasActive && (
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#B58428]/15 border border-[#B58428]/35 text-[#8A6118] text-[10px] font-black uppercase tracking-wider">
+                    {christmasT.badge}
+                  </span>
+                )}
+              </div>
               <h3 className={styles.offerTitle}>BloomLab® Solo</h3>
               <p className={styles.offerDescription}>
                 {isFR 
@@ -95,14 +120,31 @@ export const OfferSection: React.FC<OfferSectionProps> = ({
               </p>
 
               <div className={styles.pricingBlock}>
-                <span className={styles.currentPrice}>229€</span>
+                <span className={styles.currentPrice}>{soloPrice}€</span>
+                {christmasActive && (
+                  <span className="text-lg line-through opacity-50 font-semibold ml-2">
+                    {CHRISTMAS_OFFER.regularPrice} €
+                  </span>
+                )}
                 <span className={styles.discountBadge}>
                   {isFR ? "5 accessoires & bibliothèque inclus" : isDE ? "Inkl. 5 Zubehör & Bibliothek" : "5 accessories & library incl."}
                 </span>
               </div>
               <div className={styles.installment}>
-                {isFR ? "ou 3x 76,33€ sans frais" : isDE ? "oder 3x 76,33€ zinsfrei" : "or 3x 76.33€ fee-free"}
+                {christmasActive
+                  ? formatChristmasTemplate(christmasT.installment3x, resolvedLang)
+                  : isFR
+                  ? `ou 3x ${soloInstallment}€ sans frais`
+                  : isDE
+                  ? `oder 3x ${soloInstallment}€ zinsfrei`
+                  : `or 3x €${getBloomLabSoloInstallment().toFixed(2)} fee-free`}
               </div>
+              {christmasActive && (
+                <div className="text-xs opacity-80 space-y-0.5 mt-1.5 mb-2">
+                  <p>{formatChristmasTemplate(christmasT.lowestPrice30d, resolvedLang)}</p>
+                  <p className="font-semibold">{christmasT.validity}</p>
+                </div>
+              )}
 
               <ul className={styles.featureList}>
                 <li className={styles.featureItem}>
@@ -131,17 +173,34 @@ export const OfferSection: React.FC<OfferSectionProps> = ({
             <div>
               <button
                 type="button"
-                onClick={() => onSelectOffer({
-                  id: 'bloomlab-solo',
-                  name: isFR ? "BloomLab® Solo — Édition 2026" : isDE ? "BloomLab® Solo — Edition 2026" : "BloomLab® Solo — 2026 Edition",
-                  price: 229
-                })}
+                onClick={() => openStripePaymentLink(getBloomLabSoloLink())}
                 className={`${styles.orderButton} ${styles.orderButtonDefault}`}
-                aria-label={isFR ? "Commander BloomLab Solo à 229€" : isDE ? "BloomLab Solo für 229€ bestellen" : "Order BloomLab Solo for 229€"}
+                aria-label={
+                  christmasActive
+                    ? formatChristmasTemplate(christmasT.orderCta, resolvedLang)
+                    : isFR
+                    ? `Commander BloomLab Solo à ${soloPrice}€`
+                    : isDE
+                    ? `BloomLab Solo für ${soloPrice}€ bestellen`
+                    : `Order BloomLab Solo for €${soloPrice}`
+                }
               >
                 <ShoppingBag className="w-5 h-5" />
-                <span>{isFR ? "Je commande ma BloomLab — 229€" : isDE ? "BloomLab Solo bestellen — 229€" : "Order BloomLab Solo — 229€"}</span>
+                <span>
+                  {christmasActive
+                    ? formatChristmasTemplate(christmasT.orderCta, resolvedLang)
+                    : isFR
+                    ? `Je commande ma BloomLab — ${soloPrice}€`
+                    : isDE
+                    ? `BloomLab Solo bestellen — ${soloPrice}€`
+                    : `Order BloomLab Solo — €${soloPrice}`}
+                </span>
               </button>
+              {christmasActive && (
+                <p className={`${styles.microCopy} font-semibold`}>
+                  {christmasT.deliveryBeforeChristmas}
+                </p>
+              )}
               <p className={styles.microCopy}>{microCopyText}</p>
             </div>
           </div>
@@ -168,13 +227,13 @@ export const OfferSection: React.FC<OfferSectionProps> = ({
               </p>
 
               <div className={styles.pricingBlock}>
-                <span className={`${styles.currentPrice} ${styles.currentPriceFeatured}`}>299€</span>
+                <span className={`${styles.currentPrice} ${styles.currentPriceFeatured}`}>269€</span>
                 <span className={`${styles.discountBadge} ${styles.discountBadgeFeatured}`}>
                   {isFR ? "Pack complet + Plantes Bio" : isDE ? "Komplettset + Bio-Kräuter" : "Full Kit + Organic Herbs"}
                 </span>
               </div>
               <div className={`${styles.installment} ${styles.installmentFeatured}`}>
-                {isFR ? "ou 3x 99,66€ sans frais" : isDE ? "oder 3x 99,66€ zinsfrei" : "or 3x 99.66€ fee-free"}
+                {isFR ? "ou 3x 89,67€ sans frais" : isDE ? "oder 3x 89,67€ zinsfrei" : "or 3x 89.67€ fee-free"}
               </div>
 
               {/* Plant selection interactive chips */}
@@ -236,21 +295,21 @@ export const OfferSection: React.FC<OfferSectionProps> = ({
                 onClick={() => onSelectOffer({
                   id: 'kit-souverainete',
                   name: isFR ? "Kit Démarrage Autonomie Botanique — BloomLab® + 1 Kit Plantes" : isDE ? "Starterset Botanische Autonomie — BloomLab® + 1 Pflanzen-Set" : "Botanical Autonomy Starter Kit — BloomLab® + 1 Herbal Blend",
-                  price: 299,
+                  price: 269,
                   selectedKitOption: selectedPlantOption
                 })}
                 className={`${styles.orderButton} ${styles.orderButtonFeatured}`}
-                aria-label={isFR ? "Commander le Kit Démarrage Autonomie Botanique à 299€" : isDE ? "Starterset Botanische Autonomie für 299€ bestellen" : "Order Botanical Autonomy Starter Kit for 299€"}
+                aria-label={isFR ? "Commander le Kit Démarrage Autonomie Botanique à 269€" : isDE ? "Starterset Botanische Autonomie für 269€ bestellen" : "Order Botanical Autonomy Starter Kit for 269€"}
               >
                 <ShoppingBag className="w-5 h-5 text-white" />
-                <span>{isFR ? "Choisir ce kit — 299€" : isDE ? "Dieses Set wählen — 299€" : "Choose this kit — 299€"}</span>
+                <span>{isFR ? "Choisir ce kit — 269€" : isDE ? "Dieses Set wählen — 269€" : "Choose this kit — 269€"}</span>
                 <ArrowRight className="w-5 h-5 text-white" />
               </button>
               <p className={`${styles.microCopy} ${styles.microCopyFeatured}`}>{microCopyText}</p>
             </div>
           </div>
 
-          {/* 3. Pack Signature (289€ au lieu de 349€) */}
+          {/* 3. Pack Signature (269€ au lieu de 349€) */}
           <div className={styles.card}>
             <div>
               <span className={styles.tag}>
@@ -266,13 +325,13 @@ export const OfferSection: React.FC<OfferSectionProps> = ({
               </p>
 
               <div className={styles.pricingBlock}>
-                <span className={styles.currentPrice}>289€</span>
+                <span className={styles.currentPrice}>269€</span>
                 <span className={styles.discountBadge}>
                   {isFR ? "Machine + Duo Argiles + Guide" : isDE ? "Gerät + Erden-Duo + Guide" : "Machine + Clay Duo + Guide"}
                 </span>
               </div>
               <div className={styles.installment}>
-                {isFR ? "ou 3x 96,33€ sans frais" : isDE ? "oder 3x 96,33€ zinsfrei" : "or 3x 96.33€ fee-free"}
+                {isFR ? "ou 3x 89,67€ sans frais" : isDE ? "oder 3x 89,67€ zinsfrei" : "or 3x 89.67€ fee-free"}
               </div>
 
               <ul className={styles.featureList}>
@@ -307,13 +366,13 @@ export const OfferSection: React.FC<OfferSectionProps> = ({
                 onClick={() => onSelectOffer({
                   id: 'pack-signature',
                   name: isFR ? "Pack Signature — BloomLab® + Duo Argiles Bloom" : isDE ? "Signature-Paket — BloomLab® + Erden-Duo" : "Signature Pack — BloomLab® + Clay Duo",
-                  price: 289
+                  price: 269
                 })}
                 className={`${styles.orderButton} ${styles.orderButtonSecondary}`}
-                aria-label={isFR ? "Commander le Pack Signature à 289€" : isDE ? "Signature-Paket für 289€ bestellen" : "Order Signature Pack for 289€"}
+                aria-label={isFR ? "Commander le Pack Signature à 269€" : isDE ? "Signature-Paket für 269€ bestellen" : "Order Signature Pack for 269€"}
               >
                 <ShoppingBag className="w-5 h-5" />
-                <span>{isFR ? "Commander le Pack Signature — 289€" : isDE ? "Signature-Paket bestellen — 289€" : "Order Signature Pack — 289€"}</span>
+                <span>{isFR ? "Commander le Pack Signature — 269€" : isDE ? "Signature-Paket bestellen — 269€" : "Order Signature Pack — 269€"}</span>
               </button>
               <p className={styles.microCopy}>{microCopyText}</p>
             </div>
@@ -340,7 +399,7 @@ export const OfferSection: React.FC<OfferSectionProps> = ({
 
           <div className="flex flex-col items-center gap-2 pt-2">
             <span className="text-xs uppercase tracking-widest font-bold text-slate-500">
-              {isFR ? "Paiement 100% Chiffré & Sécurisé SSL" : isDE ? "100% SSL-verschlüsselte & sichere Zahlung" : "100% SSL Encrypted & Secure Payment"}
+              {getPaymentTrustBadgeText(resolvedLang)}
             </span>
             <PaymentBadges />
           </div>

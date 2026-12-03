@@ -95,7 +95,7 @@ export const InfusionPrecision = ({ lang, t, onNavigate }: SEOArticleProps) => {
   }, [lang, isFR, isDE]);
 
   return (
-    <article className="min-h-screen bg-[#FAF7F2] text-[#3E4A3D] pb-24 selection:bg-[#C8AB8A]/20 selection:text-[#3E4A3D]">
+    <article className="min-h-screen bg-[#FAF7F2] text-[#0F261E] pb-24 selection:bg-[#C8AB8A]/20 selection:text-[#0F261E]">
       {/* HEADER HERO */}
       <header className="relative bg-gradient-to-b from-[#EFEAE2] to-[#FAF7F2] border-b border-[#E7DFD3] pt-12 sm:pt-20 pb-12 sm:pb-16 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto space-y-6">
@@ -123,7 +123,7 @@ export const InfusionPrecision = ({ lang, t, onNavigate }: SEOArticleProps) => {
             <span>{tr('Thermodynamique Botanique & Extraction de Précision', 'Botanical Thermodynamics & Precision Extraction', 'Botanische Thermodynamik & Präzisionsextraktion')}</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-[#3E4A3D] tracking-tight leading-[1.1]">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-[#0F261E] tracking-tight leading-[1.1]">
             {tr(
               "L'Infusion de Précision : Maîtriser le Temps et la Température",
               'Precision Botanical Infusion: Mastering Time and Temperature',
@@ -165,7 +165,7 @@ export const InfusionPrecision = ({ lang, t, onNavigate }: SEOArticleProps) => {
         <section className="space-y-6">
           <div className="flex items-center gap-3">
             <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#A8B8A0] text-[#0F261E] font-bold text-sm shrink-0">1</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F261E]">
               {tr('Pourquoi la précision change tout ?', 'Why does precision change everything?', 'Warum Präzision alles verändert')}
             </h2>
           </div>
@@ -178,7 +178,7 @@ export const InfusionPrecision = ({ lang, t, onNavigate }: SEOArticleProps) => {
                 'Wenn man heute einen Kräutertee zubereitet, gießt man kochendes Wasser über die Pflanzen, wartet „eine gewisse Zeit“ und trinkt. Man macht es so wie seit Jahrhunderten.'
               )}
             </p>
-            <p className="text-lg font-medium text-[#3E4A3D]">
+            <p className="text-lg font-medium text-[#0F261E]">
               <strong>{tr('Mais voici ce que personne ne vous dit :', 'Here is what few people explain:', 'Doch das erklärt kaum jemand:')}</strong>{' '}
               {tr('dans cette tasse, vous ne buvez que ', 'in that cup, you only get ', 'in dieser Tasse trinken Sie oft nur ')}
               <strong className="text-[#C8AB8A]">
@@ -192,7 +192,7 @@ export const InfusionPrecision = ({ lang, t, onNavigate }: SEOArticleProps) => {
                 'Phytochemical research is clear: many delicate compounds in botanicals are ',
                 'Untersuchungen zeigen klar: Viele empfindliche Pflanzenstoffe werden '
               )}
-              <strong className="text-[#3E4A3D]">
+              <strong className="text-[#0F261E]">
                 {tr("détruites par l'eau bouillante", 'degraded by boiling water', 'durch kochendes Wasser zerstört')}
               </strong>{' '}
               {tr(
@@ -209,7 +209,7 @@ export const InfusionPrecision = ({ lang, t, onNavigate }: SEOArticleProps) => {
 
           {/* Citation clé */}
           <div className="p-6 sm:p-8 rounded-3xl bg-[#FAF7F2] border-2 border-[#C8AB8A]/30 text-center sm:text-left space-y-2">
-            <p className="text-lg sm:text-xl font-extrabold text-[#3E4A3D] tracking-tight">
+            <p className="text-lg sm:text-xl font-extrabold text-[#0F261E] tracking-tight">
               {tr(
                 "« La différence entre une tisane et un remède, ce n'est pas la plante. C'est la méthode. »",
                 '“The difference between an ordinary infusion and a rich botanical extract is not the plant. It is the method.”',
@@ -230,7 +230,7 @@ export const InfusionPrecision = ({ lang, t, onNavigate }: SEOArticleProps) => {
         <section className="space-y-6">
           <div className="flex items-center gap-3">
             <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#A8B8A0] text-[#0F261E] font-bold text-sm shrink-0">2</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F261E]">
               {tr(
                 'Température Critique : le seuil que votre casserole ne peut pas respecter',
                 'Critical Temperature: the threshold an ordinary kettle cannot maintain',
@@ -253,7 +253,7 @@ export const InfusionPrecision = ({ lang, t, onNavigate }: SEOArticleProps) => {
                 <span className="font-mono text-xl font-black text-amber-700">{tr('Dès 45°C', 'From 45°C', 'Ab 45°C')}</span>
                 <Thermometer className="w-5 h-5 text-amber-600" />
               </div>
-              <h3 className="font-bold text-[#3E4A3D] text-sm">{tr('Dégradation des composés fragiles', 'Degradation of delicate compounds', 'Abbau empfindlicher Verbindungen')}</h3>
+              <h3 className="font-bold text-[#0F261E] text-sm">{tr('Dégradation des composés fragiles', 'Degradation of delicate compounds', 'Abbau empfindlicher Verbindungen')}</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
                 {tr(
                   'Les enzymes vivantes, vitamines thermosensibles et flavonoïdes délicats subissent une dénaturation progressive.',
@@ -268,7 +268,7 @@ export const InfusionPrecision = ({ lang, t, onNavigate }: SEOArticleProps) => {
                 <span className="font-mono text-xl font-black text-orange-700">{tr('Dès 50°C', 'From 50°C', 'Ab 50°C')}</span>
                 <Activity className="w-5 h-5 text-orange-600" />
               </div>
-              <h3 className="font-bold text-[#3E4A3D] text-sm">{tr('Altération phénolique', 'Phenolic structure shifts', 'Veränderung von Phenolstrukturen')}</h3>
+              <h3 className="font-bold text-[#0F261E] text-sm">{tr('Altération phénolique', 'Phenolic structure shifts', 'Veränderung von Phenolstrukturen')}</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
                 {tr(
                   'Les composés phénoliques majeurs (romarin, curcuma) perdent leur structure tridimensionnelle active.',
@@ -283,7 +283,7 @@ export const InfusionPrecision = ({ lang, t, onNavigate }: SEOArticleProps) => {
                 <span className="font-mono text-xl font-black text-red-700">{tr('À 100°C', 'At 100°C', 'Bei 100°C')}</span>
                 <Flame className="w-5 h-5 text-red-600" />
               </div>
-              <h3 className="font-bold text-[#3E4A3D] text-sm">{tr('Destruction massive (casserole)', 'Severe thermal loss (kettle/pot)', 'Starker thermischer Verlust (Kochtopf)')}</h3>
+              <h3 className="font-bold text-[#0F261E] text-sm">{tr('Destruction massive (casserole)', 'Severe thermal loss (kettle/pot)', 'Starker thermischer Verlust (Kochtopf)')}</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
                 {tr(
                   "L'ébullition détruit la majorité de la valeur thérapeutique et libère les tanins amers astringents.",
@@ -305,7 +305,7 @@ export const InfusionPrecision = ({ lang, t, onNavigate }: SEOArticleProps) => {
                 'You can extract at 42°C, 45°C, or 50°C — the exact temperature where plant compounds release ',
                 'Sie extrahieren bei 42°C, 45°C oder 50°C — genau dort, wo sich Pflanzenstoffe lösen, '
               )}
-              <strong className="text-[#3E4A3D] font-semibold">{tr('sans être détruits', 'without thermal destruction', 'ohne zerstört zu werden')}</strong>.{' '}
+              <strong className="text-[#0F261E] font-semibold">{tr('sans être détruits', 'without thermal destruction', 'ohne zerstört zu werden')}</strong>.{' '}
               {tr(
                 "C'est la différence fondamentale entre boire une simple eau colorée et boire un vrai remède de terrain.",
                 'That is the core difference between colored hot water and a calibrated botanical preparation.',
@@ -319,7 +319,7 @@ export const InfusionPrecision = ({ lang, t, onNavigate }: SEOArticleProps) => {
         <section className="space-y-6">
           <div className="flex items-center gap-3">
             <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#A8B8A0] text-[#0F261E] font-bold text-sm shrink-0">3</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F261E]">
               {tr(
                 'Le secret des 121°C : ce que votre casserole ne fera jamais',
                 'The 121°C secret: what an ordinary pot can never replicate',
@@ -331,13 +331,13 @@ export const InfusionPrecision = ({ lang, t, onNavigate }: SEOArticleProps) => {
           <div className="space-y-4 text-base sm:text-lg text-slate-700 leading-relaxed font-light">
             <p>
               {tr("La BloomLab ne se contente pas d'extraire à froid. Elle monte ", 'BloomLab does not stop at gentle extraction. It reaches ', 'Die BloomLab extrahiert nicht nur schonend warm, sondern erreicht auch ')}{' '}
-              <strong className="font-semibold text-[#3E4A3D]">{tr("jusqu'à 121°C", 'up to 121°C', 'bis zu 121°C')}</strong>
+              <strong className="font-semibold text-[#0F261E]">{tr("jusqu'à 121°C", 'up to 121°C', 'bis zu 121°C')}</strong>
               {tr(', avec une précision absolue de ±0,5°C.', ', with ±0.5°C regulated precision.', ' mit ±0,5°C Präzision.')}
             </p>
             <p>
-              <strong className="text-[#3E4A3D]">{tr('Pourquoi c’est une révolution ?', 'Why does that matter?', 'Warum ist das so entscheidend?')}</strong>{' '}
+              <strong className="text-[#0F261E]">{tr('Pourquoi c’est une révolution ?', 'Why does that matter?', 'Warum ist das so entscheidend?')}</strong>{' '}
               {tr('Parce que certaines plantes ont besoin de ', 'Some botanicals require ', 'Einige Pflanzen benötigen ')}{' '}
-              <strong className="font-semibold text-[#3E4A3D]">{tr('très fortes températures', 'calibrated high-heat cycles', 'präzise Hochtemperaturzyklen')}</strong>{' '}
+              <strong className="font-semibold text-[#0F261E]">{tr('très fortes températures', 'calibrated high-heat cycles', 'präzise Hochtemperaturzyklen')}</strong>{' '}
               {tr("pour libérer leurs actifs. C'est ce qu'on appelle la ", 'to unlock dense matrices. This step is known as ', 'um gebundene Moleküle zu aktivieren. Man nennt das ')}{' '}
               <strong className="text-[#C8AB8A] font-semibold">{tr('activation thermique douce des résines et aromates', 'gentle thermal activation of resins and aromatics', 'sanfte thermische Aktivierung von Harzen und Aromaten')}</strong>{' '}
               {tr(
@@ -347,7 +347,7 @@ export const InfusionPrecision = ({ lang, t, onNavigate }: SEOArticleProps) => {
               )}
             </p>
             <p>
-              <strong className="text-[#3E4A3D]">{tr("Le chanvre en est l'exemple parfait.", 'Legal hemp is a textbook example.', 'Faserhanf ist das beste Beispiel.')}</strong>{' '}
+              <strong className="text-[#0F261E]">{tr("Le chanvre en est l'exemple parfait.", 'Legal hemp is a textbook example.', 'Faserhanf ist das beste Beispiel.')}</strong>{' '}
               {tr(
                 'Les variétés légales de chanvre (sans effet psychoactif) contiennent des composés comme le CBD sous une forme ',
                 'Compliant legal hemp varieties (non-psychoactive) hold compounds in an ',
@@ -355,7 +355,7 @@ export const InfusionPrecision = ({ lang, t, onNavigate }: SEOArticleProps) => {
               )}
               <strong className="text-slate-900">{tr('inactive (CBDA)', 'acidic precursor form (CBDA)', 'inaktiver Säureform (CBDA)')}</strong>.{' '}
               {tr('Pour qu’ils deviennent actifs, il faut les chauffer à ', 'To convert them accurately, they must be heated at ', 'Für die Umwandlung braucht es ')}{' '}
-              <strong className="text-[#3E4A3D]">{tr('une température précise, pendant un temps précis', 'a precise temperature for an exact duration', 'eine exakte Temperatur über eine exakte Zeit')}</strong>.{' '}
+              <strong className="text-[#0F261E]">{tr('une température précise, pendant un temps précis', 'a precise temperature for an exact duration', 'eine exakte Temperatur über eine exakte Zeit')}</strong>.{' '}
               {tr(
                 "Trop bas : rien ne s'active. Trop haut : tout est détruit. Avec une casserole, c'est impossible. Avec BloomLab, c'est ",
                 'Too low: incomplete conversion. Too high: thermal degradation. Impossible on a stovetop. With BloomLab, it is ',
@@ -367,7 +367,7 @@ export const InfusionPrecision = ({ lang, t, onNavigate }: SEOArticleProps) => {
 
           {/* Exemples de matrices nécessitant la chauffe */}
           <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E7DFD3] shadow-xs space-y-4">
-            <h3 className="font-bold text-[#3E4A3D] text-base sm:text-lg">
+            <h3 className="font-bold text-[#0F261E] text-base sm:text-lg">
               {tr(
                 "Et le chanvre n'est pas seul : de nombreuses plantes nécessitent ces hautes températures",
                 'And hemp is not alone: many dense botanicals require calibrated heat',
@@ -378,28 +378,28 @@ export const InfusionPrecision = ({ lang, t, onNavigate }: SEOArticleProps) => {
               <div className="flex items-start gap-2.5 p-3 rounded-xl bg-[#FAF7F2] border border-[#E7DFD3]">
                 <span className="w-2 h-2 rounded-full bg-[#C8AB8A] mt-1.5 shrink-0" />
                 <div>
-                  <strong className="text-[#3E4A3D]">{tr("L'écorce de saule", 'White willow bark', 'Silberweidenrinde')}</strong>{' '}
+                  <strong className="text-[#0F261E]">{tr("L'écorce de saule", 'White willow bark', 'Silberweidenrinde')}</strong>{' '}
                   {tr('(salicine, anti-douleur naturel) : nécessite une activation thermique contrôlée pour libérer ses glycosides phénoliques.', '(salicin): requires controlled thermal conditioning to release phenolic glycosides from dense bark fibers.', '(Salicin): benötigt kontrollierte Wärme, um phenolische Glykoside aus der harten Rinde zu lösen.')}
                 </div>
               </div>
               <div className="flex items-start gap-2.5 p-3 rounded-xl bg-[#FAF7F2] border border-[#E7DFD3]">
                 <span className="w-2 h-2 rounded-full bg-[#C8AB8A] mt-1.5 shrink-0" />
                 <div>
-                  <strong className="text-[#3E4A3D]">{tr('La racine de valériane', 'Valerian root', 'Baldrianwurzel')}</strong>{' '}
+                  <strong className="text-[#0F261E]">{tr('La racine de valériane', 'Valerian root', 'Baldrianwurzel')}</strong>{' '}
                   {tr('(acides valéréniques) : se libère de manière optimale sous chauffe régulée sans volatilité des esters.', '(valerenic acids): releases smoothly under sealed temperature regulation without losing aromatic esters.', '(Valerensäuren): löst sich optimal unter geschlossener Temperaturführung ohne Ester-Verlust.')}
                 </div>
               </div>
               <div className="flex items-start gap-2.5 p-3 rounded-xl bg-[#FAF7F2] border border-[#E7DFD3]">
                 <span className="w-2 h-2 rounded-full bg-[#C8AB8A] mt-1.5 shrink-0" />
                 <div>
-                  <strong className="text-[#3E4A3D]">{tr('Les résines de boswellia', 'Boswellia resin', 'Weihrauchharz (Boswellia)')}</strong>{' '}
+                  <strong className="text-[#0F261E]">{tr('Les résines de boswellia', 'Boswellia resin', 'Weihrauchharz (Boswellia)')}</strong>{' '}
                   {tr('(acides boswelliques) : nécessitent une liquéfaction thermique douce pour disperser les fractions résineuses.', '(boswellic acids): require gentle thermal softening in lipid or hydroalcoholic media for proper release.', '(Boswelliasäuren): erfordern gezielte Erwärmung zur Verflüssigung der Harzfraktionen.')}
                 </div>
               </div>
               <div className="flex items-start gap-2.5 p-3 rounded-xl bg-[#FAF7F2] border border-[#E7DFD3]">
                 <span className="w-2 h-2 rounded-full bg-[#C8AB8A] mt-1.5 shrink-0" />
                 <div>
-                  <strong className="text-[#3E4A3D]">{tr('Écorces et baies dures', 'Hard barks and berries', 'Harte Rinden und Beeren')}</strong>{' '}
+                  <strong className="text-[#0F261E]">{tr('Écorces et baies dures', 'Hard barks and berries', 'Harte Rinden und Beeren')}</strong>{' '}
                   {tr("(comme l'harpagophytum / griffe du diable) : possèdent des actifs denses qui ne s'extraient qu'à chaud.", "(such as devil's claw): contain dense structural fractions requiring sustained thermal energy.", '(wie Teufelskralle): enthalten feste Bestandteile, die sich nur bei gezielter Wärme lösen.')}
                 </div>
               </div>
@@ -430,7 +430,7 @@ export const InfusionPrecision = ({ lang, t, onNavigate }: SEOArticleProps) => {
         <section className="space-y-6">
           <div className="flex items-center gap-3">
             <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#A8B8A0] text-[#0F261E] font-bold text-sm shrink-0">4</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F261E]">
               {tr(
                 "Agitation & Temps : les deux paramètres que vous ne contrôlez pas aujourd'hui",
                 'Stirring & Time: the two parameters missing from everyday brewing',
@@ -442,11 +442,11 @@ export const InfusionPrecision = ({ lang, t, onNavigate }: SEOArticleProps) => {
           <div className="space-y-4 text-base sm:text-lg text-slate-700 leading-relaxed font-light">
             <p>
               {tr("Pensez à votre dernière tisane. Vous avez versé l'eau, vous avez attendu. Mais ", 'Think of your last herbal tea. You poured water and waited. Yet ', 'Denken Sie an Ihren letzten Kräutertee. Sie gossen Wasser auf und warteten. Doch ')}{' '}
-              <strong className="text-[#3E4A3D]">{tr("saviez-vous qu'il fallait remuer ?", 'did you know continuous agitation matters?', 'wussten Sie, wie wichtig gezieltes Rühren ist?')}</strong>{' '}
+              <strong className="text-[#0F261E]">{tr("saviez-vous qu'il fallait remuer ?", 'did you know continuous agitation matters?', 'wussten Sie, wie wichtig gezieltes Rühren ist?')}</strong>{' '}
               {tr('Et à quelle vitesse ? Et pendant combien de temps ?', 'At what speed? And for how long?', 'Mit welcher Geschwindigkeit? Und wie lange?')}
             </p>
             <p>
-              <strong className="text-[#3E4A3D]">
+              <strong className="text-[#0F261E]">
                 {tr(
                   'Sans agitation, une « couche limite » de solvant saturé se forme autour de la plante.',
                   'Without agitation, a stagnant boundary layer of saturated solvent forms around the plant.',
@@ -464,7 +464,7 @@ export const InfusionPrecision = ({ lang, t, onNavigate }: SEOArticleProps) => {
               {tr('qui auraient pu être extraits.', 'inside the botanical fibers.', 'in der Pflanzenstruktur zurück.')}
             </p>
             <p>
-              <strong className="text-[#3E4A3D]">
+              <strong className="text-[#0F261E]">
                 {tr("Avec l'agitation cyclique de BloomLab", "With BloomLab's cyclic agitation", 'Mit der zyklischen Vortex-Bewegung der BloomLab')}
               </strong>
               {tr(
@@ -474,7 +474,7 @@ export const InfusionPrecision = ({ lang, t, onNavigate }: SEOArticleProps) => {
               )}
             </p>
             <p>
-              <strong className="text-[#3E4A3D]">{tr('Et le temps ?', 'And what about time?', 'Und die Zeit?')}</strong>{' '}
+              <strong className="text-[#0F261E]">{tr('Et le temps ?', 'And what about time?', 'Und die Zeit?')}</strong>{' '}
               {tr(
                 "Une infusion trop courte extrait peu. Une infusion trop longue extrait des tanins amers astringents qui irritent la muqueuse de l'estomac. ",
                 'Too short yields weak extraction. Too long over-extracts harsh bitter tannins. ',
@@ -492,7 +492,7 @@ export const InfusionPrecision = ({ lang, t, onNavigate }: SEOArticleProps) => {
         <section className="space-y-6">
           <div className="flex items-center gap-3">
             <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#A8B8A0] text-[#0F261E] font-bold text-sm shrink-0">5</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F261E]">
               {tr('Preuve cinétique : Pourquoi la température fait tout', 'Kinetic proof: Why temperature determines everything', 'Kinetischer Nachweis: Warum die Temperatur alles entscheidet')}
             </h2>
           </div>
@@ -538,7 +538,7 @@ export const InfusionPrecision = ({ lang, t, onNavigate }: SEOArticleProps) => {
         <section className="space-y-6">
           <div className="flex items-center gap-3">
             <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#A8B8A0] text-[#0F261E] font-bold text-sm shrink-0">6</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F261E]">
               {tr(
                 "Ce que vous perdez aujourd'hui (et ce que vous pourriez récupérer)",
                 'What you lose today (and what you can recover)',
@@ -558,27 +558,27 @@ export const InfusionPrecision = ({ lang, t, onNavigate }: SEOArticleProps) => {
               </thead>
               <tbody className="divide-y divide-[#E7DFD3] text-slate-700">
                 <tr className="hover:bg-[#FAF7F2]/60 transition-colors">
-                  <td className="p-4 sm:p-5 font-bold text-[#3E4A3D]">{tr('Eau bouillante (100°C)', 'Boiling water (100°C)', 'Kochendes Wasser (100°C)')}</td>
+                  <td className="p-4 sm:p-5 font-bold text-[#0F261E]">{tr('Eau bouillante (100°C)', 'Boiling water (100°C)', 'Kochendes Wasser (100°C)')}</td>
                   <td className="p-4 sm:p-5 text-red-700 font-medium">{tr("Jusqu'à 80% des actifs détruits", 'Up to 80% of compounds degraded', 'Bis zu 80 % der Stoffe zerstört')}</td>
                   <td className="p-4 sm:p-5 text-emerald-800 font-semibold">{tr('Extraction à la température exacte (au degré près)', 'Exact temperature extraction (to the degree)', 'Extraktion bei exakter Zieltemperatur (aufs Grad genau)')}</td>
                 </tr>
                 <tr className="hover:bg-[#FAF7F2]/60 transition-colors">
-                  <td className="p-4 sm:p-5 font-bold text-[#3E4A3D]">{tr('Aucune agitation', 'No stirring', 'Keine Bewegung')}</td>
+                  <td className="p-4 sm:p-5 font-bold text-[#0F261E]">{tr('Aucune agitation', 'No stirring', 'Keine Bewegung')}</td>
                   <td className="p-4 sm:p-5 text-red-700 font-medium">{tr('85% des actifs bloqués dans la plante (couche limite)', '85% trapped inside the herb (boundary layer)', '85 % bleiben in der Pflanze (Grenzschicht)')}</td>
                   <td className="p-4 sm:p-5 text-emerald-800 font-semibold">{tr('Agitation cyclique continue et vortex doux', 'Continuous cyclic stirring & gentle vortex', 'Kontinuierliches Rühren & sanfter Vortex')}</td>
                 </tr>
                 <tr className="hover:bg-[#FAF7F2]/60 transition-colors">
-                  <td className="p-4 sm:p-5 font-bold text-[#3E4A3D]">{tr('Temps approximatif', 'Guesswork timing', 'Ungefähre Ziehzeit')}</td>
+                  <td className="p-4 sm:p-5 font-bold text-[#0F261E]">{tr('Temps approximatif', 'Guesswork timing', 'Ungefähre Ziehzeit')}</td>
                   <td className="p-4 sm:p-5 text-red-700 font-medium">{tr('Tanins amers, actifs sous-extraits ou brûlés', 'Bitter tannins, under-extracted or scorched compounds', 'Bittere Gerbstoffe, unterextrahiert oder überhitzt')}</td>
                   <td className="p-4 sm:p-5 text-emerald-800 font-semibold">{tr('Temps calibré scientifiquement pour chaque plante', 'Scientifically calibrated duration per plant', 'Wissenschaftlich kalibrierte Dauer je Pflanze')}</td>
                 </tr>
                 <tr className="hover:bg-[#FAF7F2]/60 transition-colors">
-                  <td className="p-4 sm:p-5 font-bold text-[#3E4A3D]">{tr("Pas d'activation thermique", 'No thermal activation', 'Keine thermische Aktivierung')}</td>
+                  <td className="p-4 sm:p-5 font-bold text-[#0F261E]">{tr("Pas d'activation thermique", 'No thermal activation', 'Keine thermische Aktivierung')}</td>
                   <td className="p-4 sm:p-5 text-red-700 font-medium">{tr('Les molécules restent inactives (chanvre, écorces)', 'Compounds remain in precursor state (hemp, barks)', 'Moleküle bleiben inaktiv (Hanf, Rinden)')}</td>
                   <td className="p-4 sm:p-5 text-emerald-800 font-semibold">{tr("Montée jusqu'à 121°C régulée pour activer", 'Regulated ramp up to 121°C for activation', 'Geregelter Anstieg bis 121°C zur Aktivierung')}</td>
                 </tr>
                 <tr className="hover:bg-[#FAF7F2]/60 transition-colors">
-                  <td className="p-4 sm:p-5 font-bold text-[#3E4A3D]">{tr('Aucune reproductibilité', 'No repeatability', 'Keine Reproduzierbarkeit')}</td>
+                  <td className="p-4 sm:p-5 font-bold text-[#0F261E]">{tr('Aucune reproductibilité', 'No repeatability', 'Keine Reproduzierbarkeit')}</td>
                   <td className="p-4 sm:p-5 text-red-700 font-medium">{tr('Un jour bon, un jour mauvais, jamais dosé', 'Inconsistent results, never reliably dosed', 'Mal stark, mal schwach, nie exakt dosierbar')}</td>
                   <td className="p-4 sm:p-5 text-emerald-800 font-semibold">{tr('Même résultat puissant et constant à chaque fois', 'Consistent, repeatable concentration every cycle', 'Konstantes, reproduzierbares Ergebnis bei jedem Zyklus')}</td>
                 </tr>
@@ -599,7 +599,7 @@ export const InfusionPrecision = ({ lang, t, onNavigate }: SEOArticleProps) => {
         <section className="space-y-6">
           <div className="flex items-center gap-3">
             <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#A8B8A0] text-[#0F261E] font-bold text-sm shrink-0">7</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F261E]">
               {tr('Le rôle du BloomLab® dans votre pratique', 'The role of BloomLab® in your daily practice', 'Die Rolle der BloomLab® in Ihrer Praxis')}
             </h2>
           </div>
@@ -615,7 +615,7 @@ export const InfusionPrecision = ({ lang, t, onNavigate }: SEOArticleProps) => {
           </div>
 
           <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E7DFD3] shadow-xs space-y-4">
-            <h3 className="font-bold text-[#3E4A3D] text-base sm:text-lg">
+            <h3 className="font-bold text-[#0F261E] text-base sm:text-lg">
               {tr('Ce que vous obtenez concrètement :', 'What you gain in practice:', 'Was Sie konkret gewinnen:')}
             </h3>
 
@@ -623,35 +623,35 @@ export const InfusionPrecision = ({ lang, t, onNavigate }: SEOArticleProps) => {
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                 <div>
-                  <strong className="text-[#3E4A3D]">{tr('Une chauffe douce mieux maîtrisée :', 'More controlled gentle heating:', 'Besser gesteuerte sanfte Wärme:')}</strong>{' '}
+                  <strong className="text-[#0F261E]">{tr('Une chauffe douce mieux maîtrisée :', 'More controlled gentle heating:', 'Besser gesteuerte sanfte Wärme:')}</strong>{' '}
                   {tr("pour limiter la surchauffe et l'évaporation des arômes par rapport à une casserole bouillante ouverte.", 'helping limit overheating and aromatic evaporation compared with an open boiling pot.', 'um Überhitzung und das Verdampfen empfindlicher Aromen im offenen Kochtopf zu begrenzen.')}
                 </div>
               </div>
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                 <div>
-                  <strong className="text-[#3E4A3D]">{tr('Des préparations plus soignées :', 'Cleaner botanical preparations:', 'Sorgfältigere Pflanzenauszüge:')}</strong>{' '}
+                  <strong className="text-[#0F261E]">{tr('Des préparations plus soignées :', 'Cleaner botanical preparations:', 'Sorgfältigere Pflanzenauszüge:')}</strong>{' '}
                   {tr('parce que les molécules aromatiques et polyphénols sensibles ne sont pas soumis à une ébullition prolongée.', 'because sensitive aromatic and phenolic compounds avoid prolonged boiling.', 'weil empfindliche Aromastoffe und Polyphenole nicht dauerhaft aufgekocht werden.')}
                 </div>
               </div>
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                 <div>
-                  <strong className="text-[#3E4A3D]">{tr('Des cycles reproductibles :', 'Repeatable cycles:', 'Wiederholbare Abläufe:')}</strong>{' '}
+                  <strong className="text-[#0F261E]">{tr('Des cycles reproductibles :', 'Repeatable cycles:', 'Wiederholbare Abläufe:')}</strong>{' '}
                   {tr('les mêmes réglages nominaux de temps et de température à chaque préparation.', 'the same nominal time and temperature settings on each preparation cycle.', 'dieselben nominalen Zeit- und Temperaturvorgaben in jedem Zubereitungszyklus.')}
                 </div>
               </div>
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                 <div>
-                  <strong className="text-[#3E4A3D]">{tr('Activation thermique douce :', 'Calibrated thermal activation:', 'Gezielte Wärmeführung:')}</strong>{' '}
+                  <strong className="text-[#0F261E]">{tr('Activation thermique douce :', 'Calibrated thermal activation:', 'Gezielte Wärmeführung:')}</strong>{' '}
                   {tr('adapter le palier thermique selon la matière végétale (activation thermique douce des résines et aromates, ou macération douce).', 'adapt thermal steps to dense botanicals (gentle thermal activation of resins and aromatics, or gentle maceration).', 'Anpassung der Wärmestufe an anspruchsvolle Pflanzenteile oder sanfte thermische Aktivierung von Harzen und Aromaten.')}
                 </div>
               </div>
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                 <div>
-                  <strong className="text-[#3E4A3D]">{tr('Une meilleure valorisation des plantes :', 'Better use of botanical raw material:', 'Bessere Nutzung Ihrer Pflanzen:')}</strong>{' '}
+                  <strong className="text-[#0F261E]">{tr('Une meilleure valorisation des plantes :', 'Better use of botanical raw material:', 'Bessere Nutzung Ihrer Pflanzen:')}</strong>{' '}
                   {tr("vous adaptez le solvant (eau, huile, glycérine) et la température à la plante utilisée, sans surchauffe inutile.", 'match solvent (water, oil, glycerin) and temperature to the plant without unnecessary boiling.', 'Sie stimmen Lösungsmittel (Wasser, Öl, Glycerin) und Temperatur gezielt auf die Pflanze ab.')}
                 </div>
               </div>
@@ -699,7 +699,7 @@ export const InfusionPrecision = ({ lang, t, onNavigate }: SEOArticleProps) => {
                 <MessageSquare className="w-4 h-4 text-[#C8AB8A]" />
                 <span>{tr("Besoin d'un réglage sur mesure ?", 'Looking for tailored parameters?', 'Individuelle Parameter gesucht?')}</span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-black text-[#3E4A3D]">
+              <h3 className="text-xl sm:text-2xl font-black text-[#0F261E]">
                 {tr('Faites fleurir vos envies de bien-être végétal', 'Explore precision botanical craftsmanship', 'Entdecken Sie präzise Pflanzenkunde')}
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 max-w-lg">
@@ -714,7 +714,7 @@ export const InfusionPrecision = ({ lang, t, onNavigate }: SEOArticleProps) => {
             <button
               type="button"
               onClick={() => onNavigate ? onNavigate('chat') : window.location.assign('/chat')}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#3E4A3D] hover:bg-[#2D372C] text-white text-xs sm:text-sm font-bold tracking-wide shadow-md transition-all shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#0F261E] hover:bg-[#16382C] text-white text-xs sm:text-sm font-bold tracking-wide shadow-md transition-all shrink-0 cursor-pointer"
             >
               <span>{tr('Échanger avec ALMA', 'Chat with ALMA', 'Mit ALMA sprechen')}</span>
               <ArrowRight className="w-4 h-4 text-[#C8AB8A]" />
@@ -724,7 +724,7 @@ export const InfusionPrecision = ({ lang, t, onNavigate }: SEOArticleProps) => {
           {/* CTA Boutique */}
           <div 
             className="p-8 sm:p-12 rounded-3xl text-white text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-8 shadow-xl"
-            style={{ backgroundColor: '#3E4A3D', color: '#ffffff' }}
+            style={{ backgroundColor: '#0F261E', color: '#ffffff' }}
           >
             <div className="space-y-3 max-w-xl">
               <span className="inline-block px-3 py-1 rounded-full bg-white/10 text-[#C8AB8A] text-xs font-bold uppercase tracking-wider">
@@ -832,13 +832,13 @@ export const TotumDefinition = ({ lang, t, onNavigate }: SEOArticleProps) => {
         position: 'bottom' as const,
         labels: {
           font: { family: 'Manrope', size: 12, weight: 'bold' as const },
-          color: '#3E4A3D',
+          color: '#0F261E',
           usePointStyle: true,
           padding: 18
         }
       },
       tooltip: {
-        backgroundColor: '#3E4A3D',
+        backgroundColor: '#0F261E',
         titleFont: { family: 'Manrope', size: 13, weight: 'bold' as const },
         bodyFont: { family: 'Manrope', size: 12 },
         padding: 12,
@@ -867,7 +867,7 @@ export const TotumDefinition = ({ lang, t, onNavigate }: SEOArticleProps) => {
   };
 
   return (
-    <article className="bg-[#F9F9F7] text-[#3E4A3D] min-h-screen pb-28">
+    <article className="bg-[#F9F9F7] text-[#0F261E] min-h-screen pb-28">
       {/* 1. Barre de fil d'Ariane tout en haut : Vert Profond du Menu #0F261E */}
       <div className="w-full bg-[#0F261E] border-b border-white/10 px-3 sm:px-4 md:px-8 py-2.5 sm:py-3 text-left">
         <nav aria-label="Fil d'Ariane" className="max-w-7xl mx-auto">
@@ -972,7 +972,7 @@ export const TotumDefinition = ({ lang, t, onNavigate }: SEOArticleProps) => {
         <section className="space-y-6">
           <div className="flex items-center gap-3">
             <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#A8B8A0] text-[#0F261E] font-bold text-sm">1</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0F261E]">
               {isFR ? "Qu'est-ce que le Totum ?" : isDE ? "Was ist das Totum?" : "What is the Totum?"}
             </h2>
           </div>
@@ -999,7 +999,7 @@ export const TotumDefinition = ({ lang, t, onNavigate }: SEOArticleProps) => {
         <section className="space-y-6">
           <div className="flex items-center gap-3">
             <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#A8B8A0] text-[#0F261E] font-bold text-sm">2</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0F261E]">
               {isFR ? "Ce que les sagesses anciennes savaient déjà" : isDE ? "Was alte Weisheiten bereits wussten" : "What Ancient Wisdom Already Knew"}
             </h2>
           </div>
@@ -1019,7 +1019,7 @@ export const TotumDefinition = ({ lang, t, onNavigate }: SEOArticleProps) => {
                 <span className="text-xl">🏮</span>
                 <span>{isFR ? "Médecine Traditionnelle Chinoise" : isDE ? "Traditionelle Chinesische Medizin" : "Traditional Chinese Medicine"}</span>
               </div>
-              <h3 className="font-bold text-[#3E4A3D] text-base">
+              <h3 className="font-bold text-[#0F261E] text-base">
                 {isFR ? "La plante comme accord de saveurs" : isDE ? "Die Pflanze als Akkord von Aromen" : "The plant as a harmony of flavors"}
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed font-light">
@@ -1044,7 +1044,7 @@ export const TotumDefinition = ({ lang, t, onNavigate }: SEOArticleProps) => {
                 <span className="text-xl">🕉️</span>
                 <span>{isFR ? "Ayurveda" : "Ayurveda"}</span>
               </div>
-              <h3 className="font-bold text-[#3E4A3D] text-base">
+              <h3 className="font-bold text-[#0F261E] text-base">
                 {isFR ? "Les six saveurs et la signature énergétique" : isDE ? "Die sechs Geschmäcker und die Energiesignatur" : "The six tastes and energetic signature"}
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed font-light">
@@ -1069,7 +1069,7 @@ export const TotumDefinition = ({ lang, t, onNavigate }: SEOArticleProps) => {
                 <span className="text-xl">🏛️</span>
                 <span>{isFR ? "L'Occident Médiéval & Antique" : isDE ? "Antike & Mittelalterliches Europa" : "The Classical West"}</span>
               </div>
-              <h3 className="font-bold text-[#3E4A3D] text-base">
+              <h3 className="font-bold text-[#0F261E] text-base">
                 {isFR ? "D'Hippocrate aux médecines monastiques" : isDE ? "Von Hippokrates bis zur Klostermedizin" : "From Hippocrates to Monastic Medicine"}
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed font-light">
@@ -1094,7 +1094,7 @@ export const TotumDefinition = ({ lang, t, onNavigate }: SEOArticleProps) => {
                 <span className="text-xl">🌿</span>
                 <span>{isFR ? "Ethnobotaniques du Monde" : isDE ? "Ethnobotanik der Welt" : "World Ethnobotany"}</span>
               </div>
-              <h3 className="font-bold text-[#3E4A3D] text-base">
+              <h3 className="font-bold text-[#0F261E] text-base">
                 {isFR ? "La plante comme écosystème vivant" : isDE ? "Die Pflanze als lebendiges Ökosystem" : "The plant as a living ecosystem"}
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed font-light">
@@ -1109,7 +1109,7 @@ export const TotumDefinition = ({ lang, t, onNavigate }: SEOArticleProps) => {
 
           {/* Synthèse commune */}
           <div className="p-6 sm:p-8 rounded-3xl bg-[#FAF7F2] border-2 border-[#C8AB8A]/20 space-y-3 text-center sm:text-left">
-            <h4 className="font-extrabold text-[#3E4A3D] text-base sm:text-lg">
+            <h4 className="font-extrabold text-[#0F261E] text-base sm:text-lg">
               {isFR ? "Le point commun de toutes ces traditions :" : isDE ? "Der gemeinsame Nenner aller Traditionen:" : "The common denominator across all traditions:"}
             </h4>
             <p className="text-slate-600 text-sm sm:text-base font-light">
@@ -1140,7 +1140,7 @@ export const TotumDefinition = ({ lang, t, onNavigate }: SEOArticleProps) => {
         <section className="space-y-6">
           <div className="flex items-center gap-3">
             <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#A8B8A0] text-[#0F261E] font-bold text-sm">3</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0F261E]">
               {isFR 
                 ? "La synergie moléculaire : quand la science redécouvre le geste" 
                 : isDE 
@@ -1159,7 +1159,7 @@ export const TotumDefinition = ({ lang, t, onNavigate }: SEOArticleProps) => {
             </p>
 
             <div className="p-6 rounded-2xl bg-white border border-[#E7DFD3] space-y-2 text-sm text-slate-700">
-              <p className="font-bold text-[#3E4A3D]">
+              <p className="font-bold text-[#0F261E]">
                 {isFR ? "L'histoire est éloquente :" : isDE ? "Die Geschichte zeigt es deutlich:" : "History speaks for itself:"}
               </p>
               <ul className="list-disc pl-5 space-y-1 text-slate-600">
@@ -1179,7 +1179,7 @@ export const TotumDefinition = ({ lang, t, onNavigate }: SEOArticleProps) => {
           {/* CRITICAL: FOND DE COULEUR SOMBRE GARANTI POUR RENDRE LE TEXTE BLANC PARFAITEMENT LISIBLE */}
           <div 
             className="my-10 p-8 sm:p-10 rounded-3xl relative overflow-hidden shadow-xl border border-white/10"
-            style={{ backgroundColor: '#3E4A3D', color: '#ffffff' }}
+            style={{ backgroundColor: '#0F261E', color: '#ffffff' }}
           >
             <FlaskConical className="absolute top-[-20px] right-[-20px] w-64 h-64 text-white/5 rotate-12 pointer-events-none" />
             <div className="relative z-10 space-y-4">
@@ -1205,7 +1205,7 @@ export const TotumDefinition = ({ lang, t, onNavigate }: SEOArticleProps) => {
         <section className="space-y-6">
           <div className="flex items-center gap-3">
             <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#A8B8A0] text-[#0F261E] font-bold text-sm">4</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0F261E]">
               {isFR 
                 ? "Pourquoi BloomLab cherche à respecter le Totum" 
                 : isDE 
@@ -1215,7 +1215,7 @@ export const TotumDefinition = ({ lang, t, onNavigate }: SEOArticleProps) => {
           </div>
 
           <div className="space-y-4 text-base sm:text-lg text-slate-700 leading-relaxed font-light">
-            <p className="text-lg font-medium text-[#3E4A3D] italic">
+            <p className="text-lg font-medium text-[#0F261E] italic">
               {isFR ? "« Les sagesses anciennes avaient le geste. Nous leur apportons l'instrument. »" : isDE ? "„Alte Weisheit besaß die Geste. Wir liefern das Instrument.“" : "« Ancient wisdom held the gesture. We provide the instrument. »"}
             </p>
             <p>
@@ -1231,7 +1231,7 @@ export const TotumDefinition = ({ lang, t, onNavigate }: SEOArticleProps) => {
           <div className="md:overflow-x-auto md:rounded-3xl md:border md:border-[#E7DFD3] md:bg-white md:shadow-xs">
             <table className="totum-table block md:table w-full text-left border-collapse">
               <thead className="hidden md:table-header-group">
-                <tr className="bg-[#FAF7F2] border-b border-[#E7DFD3] text-xs font-bold uppercase tracking-wider text-[#3E4A3D]">
+                <tr className="bg-[#FAF7F2] border-b border-[#E7DFD3] text-xs font-bold uppercase tracking-wider text-[#0F261E]">
                   <th className="p-4 sm:p-5">{isFR ? 'Phase' : isDE ? 'Phase' : 'Phase'}</th>
                   <th className="p-4 sm:p-5">{isFR ? 'Température' : isDE ? 'Temperatur' : 'Temperature'}</th>
                   <th className="p-4 sm:p-5">{isFR ? 'Cible & Molécules' : isDE ? 'Ziel & Moleküle' : 'Target & Molecules'}</th>
@@ -1241,7 +1241,7 @@ export const TotumDefinition = ({ lang, t, onNavigate }: SEOArticleProps) => {
                 <tr className="block md:table-row mb-4 last:mb-0 md:mb-0 border border-[#E0E0E0] md:border-0 rounded-lg md:rounded-none p-3 md:p-0 bg-[#FAFAFA] md:bg-transparent hover:bg-[#FAF7F2]/60 transition-colors">
                   <td
                     data-label={isFR ? 'Phase' : isDE ? 'Phase' : 'Phase'}
-                    className="flex md:table-cell justify-between items-center gap-3 py-2 md:p-5 border-b border-[#EEEEEE] md:border-b-0 text-sm md:text-base font-semibold md:font-bold text-[#3E4A3D] text-left whitespace-nowrap break-keep before:content-[attr(data-label)] before:font-semibold before:text-[#666666] before:mr-3 before:shrink-0 md:before:content-none"
+                    className="flex md:table-cell justify-between items-center gap-3 py-2 md:p-5 border-b border-[#EEEEEE] md:border-b-0 text-sm md:text-base font-semibold md:font-bold text-[#0F261E] text-left whitespace-nowrap break-keep before:content-[attr(data-label)] before:font-semibold before:text-[#666666] before:mr-3 before:shrink-0 md:before:content-none"
                   >
                     <span className="inline-flex items-center gap-2 whitespace-nowrap break-keep">
                       <span className="w-2.5 h-2.5 rounded-full bg-blue-500 shrink-0" />
@@ -1270,7 +1270,7 @@ export const TotumDefinition = ({ lang, t, onNavigate }: SEOArticleProps) => {
                 <tr className="block md:table-row mb-4 last:mb-0 md:mb-0 border border-[#E0E0E0] md:border-0 rounded-lg md:rounded-none p-3 md:p-0 bg-[#FAFAFA] md:bg-transparent hover:bg-[#FAF7F2]/60 transition-colors">
                   <td
                     data-label={isFR ? 'Phase' : isDE ? 'Phase' : 'Phase'}
-                    className="flex md:table-cell justify-between items-center gap-3 py-2 md:p-5 border-b border-[#EEEEEE] md:border-b-0 text-sm md:text-base font-semibold md:font-bold text-[#3E4A3D] text-left whitespace-nowrap break-keep before:content-[attr(data-label)] before:font-semibold before:text-[#666666] before:mr-3 before:shrink-0 md:before:content-none"
+                    className="flex md:table-cell justify-between items-center gap-3 py-2 md:p-5 border-b border-[#EEEEEE] md:border-b-0 text-sm md:text-base font-semibold md:font-bold text-[#0F261E] text-left whitespace-nowrap break-keep before:content-[attr(data-label)] before:font-semibold before:text-[#666666] before:mr-3 before:shrink-0 md:before:content-none"
                   >
                     <span className="inline-flex items-center gap-2 whitespace-nowrap break-keep">
                       <span className="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0" />
@@ -1297,7 +1297,7 @@ export const TotumDefinition = ({ lang, t, onNavigate }: SEOArticleProps) => {
                 <tr className="block md:table-row mb-4 last:mb-0 md:mb-0 border border-[#E0E0E0] md:border-0 rounded-lg md:rounded-none p-3 md:p-0 bg-[#FAFAFA] md:bg-transparent hover:bg-[#FAF7F2]/60 transition-colors">
                   <td
                     data-label={isFR ? 'Phase' : isDE ? 'Phase' : 'Phase'}
-                    className="flex md:table-cell justify-between items-center gap-3 py-2 md:p-5 border-b border-[#EEEEEE] md:border-b-0 text-sm md:text-base font-semibold md:font-bold text-[#3E4A3D] text-left whitespace-nowrap break-keep before:content-[attr(data-label)] before:font-semibold before:text-[#666666] before:mr-3 before:shrink-0 md:before:content-none"
+                    className="flex md:table-cell justify-between items-center gap-3 py-2 md:p-5 border-b border-[#EEEEEE] md:border-b-0 text-sm md:text-base font-semibold md:font-bold text-[#0F261E] text-left whitespace-nowrap break-keep before:content-[attr(data-label)] before:font-semibold before:text-[#666666] before:mr-3 before:shrink-0 md:before:content-none"
                   >
                     <span className="inline-flex items-center gap-2 whitespace-nowrap break-keep">
                       <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0" />
@@ -1337,7 +1337,7 @@ export const TotumDefinition = ({ lang, t, onNavigate }: SEOArticleProps) => {
               {isFR ? 'Ingénierie R&D — Les Solvants' : isDE ? 'F&E-Technik — Die Lösungsmittel' : 'R&D Engineering — Solvents'}
             </div>
             
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#3E4A3D] leading-tight">
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0F261E] leading-tight">
               {isFR 
                 ? 'La Science du Totum : À chaque plante son solvant et sa température' 
                 : isDE 
@@ -1376,7 +1376,7 @@ export const TotumDefinition = ({ lang, t, onNavigate }: SEOArticleProps) => {
               ].map((item, i) => (
                 <div key={i} className="p-5 rounded-2xl bg-white border border-[#E7DFD3] shadow-xs space-y-2">
                   <span className="text-3xl block mb-2">{item.icon}</span>
-                  <div className="text-xs font-bold text-[#3E4A3D] leading-snug">
+                  <div className="text-xs font-bold text-[#0F261E] leading-snug">
                     {item.title} <br /><span className="text-slate-500 font-normal">{item.sub}</span>
                   </div>
                   <div className="text-xs text-[#C8AB8A] font-medium pt-1 border-t border-slate-100">{item.desc}</div>
@@ -1401,7 +1401,7 @@ export const TotumDefinition = ({ lang, t, onNavigate }: SEOArticleProps) => {
         <section className="space-y-6">
           <div className="flex items-center gap-3">
             <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#A8B8A0] text-[#0F261E] font-bold text-sm">5</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0F261E]">
               {isFR ? "Notre rigueur et nos limites" : isDE ? "Unsere Sorgfalt und Grenzen" : "Our Rigor and Limits"}
             </h2>
           </div>
@@ -1432,7 +1432,7 @@ export const TotumDefinition = ({ lang, t, onNavigate }: SEOArticleProps) => {
           <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E7DFD3] shadow-md space-y-4">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
               <div>
-                <h3 className="text-lg sm:text-xl font-bold text-[#3E4A3D]">
+                <h3 className="text-lg sm:text-xl font-bold text-[#0F261E]">
                   {isFR 
                     ? 'Simulation pédagogique — paramètres illustratifs (thermique vs ébullition)' 
                     : isDE 
@@ -1462,7 +1462,7 @@ export const TotumDefinition = ({ lang, t, onNavigate }: SEOArticleProps) => {
         <section className="pt-6">
           <div 
             className="p-8 sm:p-12 rounded-3xl text-white text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-8 shadow-xl"
-            style={{ backgroundColor: '#3E4A3D', color: '#ffffff' }}
+            style={{ backgroundColor: '#0F261E', color: '#ffffff' }}
           >
             <div className="space-y-3 max-w-xl">
               <span className="inline-block px-3 py-1 rounded-full bg-white/10 text-[#C8AB8A] text-xs font-bold uppercase tracking-wider">
@@ -1532,7 +1532,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
   }, [lang, isFR, isDE]);
 
   return (
-    <article className="min-h-screen bg-[#FAF7F2] text-[#3E4A3D] pb-24 selection:bg-[#C8AB8A]/20 selection:text-[#3E4A3D]">
+    <article className="min-h-screen bg-[#FAF7F2] text-[#0F261E] pb-24 selection:bg-[#C8AB8A]/20 selection:text-[#0F261E]">
       {/* HEADER HERO */}
       <header className="relative bg-gradient-to-b from-[#EFEAE2] to-[#FAF7F2] border-b border-[#E7DFD3] pt-12 sm:pt-20 pb-12 sm:pb-16 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto space-y-6">
@@ -1560,7 +1560,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
             <span>{tr('Ingénierie & Synergie Botanique', 'Botanical Engineering & Synergy', 'Botanische Technik & Synergie')}</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-[#3E4A3D] tracking-tight leading-[1.1]">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-[#0F261E] tracking-tight leading-[1.1]">
             {tr(
               "Eau, Huile ou Alcool : Choisir le Bon Vecteur d'Actifs",
               'Water, Oil or Alcohol: Choosing the Right Active Vector',
@@ -1602,7 +1602,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
         <section className="space-y-6">
           <div className="flex items-center gap-3">
             <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#A8B8A0] text-[#0F261E] font-bold text-sm shrink-0">1</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F261E]">
               {tr("Le solvant : bien plus qu'un simple liquide", 'The solvent: far more than a simple liquid', 'Das Lösungsmittel: Weit mehr als nur eine Flüssigkeit')}
             </h2>
           </div>
@@ -1610,9 +1610,9 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
           <div className="space-y-4 text-base sm:text-lg text-slate-700 leading-relaxed font-light">
             <p>
               {tr("Un solvant d'extraction n'est pas un simple vecteur inerte. C'est un ", 'An extraction solvent is not an inert medium. It is an ', 'Ein Extraktionslösungsmittel ist kein neutraler Träger. Es ist ein ')}{' '}
-              <strong className="font-semibold text-[#3E4A3D]">{tr('partenaire actif', 'active partner', 'aktiver Partner')}</strong>{' '}
+              <strong className="font-semibold text-[#0F261E]">{tr('partenaire actif', 'active partner', 'aktiver Partner')}</strong>{' '}
               {tr('qui détermine quelles molécules seront libérées, à quelle concentration, et surtout ', 'that determines which molecules dissolve, at what concentration, and ', 'der bestimmt, welche Moleküle in welcher Konzentration gelöst werden und ')}{' '}
-              <strong className="font-semibold text-[#3E4A3D]">{tr("comment elles atteindront leur site d'action", 'how they reach their target tissue', 'wie sie ihr Ziel erreichen')}</strong>.{' '}
+              <strong className="font-semibold text-[#0F261E]">{tr("comment elles atteindront leur site d'action", 'how they reach their target tissue', 'wie sie ihr Ziel erreichen')}</strong>.{' '}
               {tr("Le choix du solvant conditionne la puissance du remède autant que la plante elle-même.", 'Solvent selection shapes extract quality just as much as the herb itself.', 'Die Wahl des Lösungsmittels prägt die Qualität des Auszugs ebenso stark wie die Pflanze selbst.')}
             </p>
             <p>
@@ -1630,7 +1630,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
               <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center font-bold">
                 <Droplets className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-[#3E4A3D] text-base">{tr("Très Polaire : L'Eau", 'Highly Polar: Water', 'Stark polar: Wasser')}</h3>
+              <h3 className="font-bold text-[#0F261E] text-base">{tr("Très Polaire : L'Eau", 'Highly Polar: Water', 'Stark polar: Wasser')}</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 {tr(
                   'Affinité exclusive pour les composés hydrophiles : minéraux, mucilages, sucres complexes et certains flavonoïdes.',
@@ -1647,7 +1647,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
               <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center font-bold">
                 <Feather className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-[#3E4A3D] text-base">{tr("Apopolaire : L'Huile", 'Non-Polar: Oil', 'Unpolar: Öl')}</h3>
+              <h3 className="font-bold text-[#0F261E] text-base">{tr("Apopolaire : L'Huile", 'Non-Polar: Oil', 'Unpolar: Öl')}</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 {tr(
                   'Affinité pour les lipides végétaux, huiles essentielles, caroténoïdes, cires et phytostérols protecteurs.',
@@ -1664,7 +1664,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
               <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center font-bold">
                 <Beaker className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-[#3E4A3D] text-base">{tr("Amphiphile : L'Alcool", 'Amphiphilic: Alcohol', 'Amphiphil: Alkohol')}</h3>
+              <h3 className="font-bold text-[#0F261E] text-base">{tr("Amphiphile : L'Alcool", 'Amphiphilic: Alcohol', 'Amphiphil: Alkohol')}</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 {tr(
                   'Double affinité grâce à sa chaîne carbonée et son groupement hydroxyle. Dissout résines, alcaloïdes et polyphénols.',
@@ -1683,7 +1683,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
         <section className="space-y-6">
           <div className="flex items-center gap-3">
             <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#A8B8A0] text-[#0F261E] font-bold text-sm shrink-0">2</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F261E]">
               {tr("L'Eau : Le solvant universel de la vie", 'Water: The universal solvent of life', 'Wasser: Das universelle Lösungsmittel des Lebens')}
             </h2>
           </div>
@@ -1691,7 +1691,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
           <div className="space-y-4 text-base sm:text-lg text-slate-700 leading-relaxed font-light">
             <p>
               {tr("L'infusion à l'eau est la méthode la plus courante. Elle permet d'extraire les ", 'Water infusion is the most common method. It extracts ', 'Der wässrige Aufguss ist die bekannteste Methode und löst ')}{' '}
-              <strong className="font-semibold text-[#3E4A3D]">{tr('molécules hydrosolubles', 'water-soluble molecules', 'wasserlösliche Moleküle')}</strong>{' '}
+              <strong className="font-semibold text-[#0F261E]">{tr('molécules hydrosolubles', 'water-soluble molecules', 'wasserlösliche Moleküle')}</strong>{' '}
               {tr(': sels minéraux, tanins, mucilages, flavonoïdes polaires, polysaccharides.', ': mineral salts, tannins, mucilage, polar flavonoids and polysaccharides.', ': Mineralstoffe, Gerbstoffe, Schleimstoffe, polare Flavonoide und Polysaccharide.')}
             </p>
             <p>
@@ -1711,11 +1711,11 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
                 <span>{tr("Ce que l'eau extrait", 'What water extracts', 'Was Wasser löst')}</span>
               </div>
               <ul className="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc pl-5">
-                <li><strong className="text-[#3E4A3D]">{tr('Minéraux & oligo-éléments', 'Bioavailable minerals & trace elements', 'Bioverfügbare Mineralien & Spurenelemente')}</strong> {tr('biodisponibles (silice, potassium, fer)', '(silica, potassium, iron)', '(Kieselsäure, Kalium, Eisen)')}</li>
-                <li><strong className="text-[#3E4A3D]">{tr('Mucilages adoucissants', 'Soothing plant mucilage', 'Beruhigende Schleimstoffe')}</strong> {tr('(guimauve, mauve, graines de lin)', '(marshmallow root, mallow, flaxseed)', '(Eibisch, Malve, Leinsamen)')}</li>
-                <li><strong className="text-[#3E4A3D]">{tr('Tanins hydrosolubles', 'Water-soluble tannins', 'Wasserlösliche Gerbstoffe')}</strong> {tr('et acides phénoliques', 'and phenolic acids', 'und Phenolsäuren')}</li>
-                <li><strong className="text-[#3E4A3D]">{tr('Flavonoïdes hydrosolubles', 'Water-soluble flavonoids', 'Wasserlösliche Flavonoide')}</strong> {tr('et anthocyanes', 'and anthocyanins', 'und Anthocyane')}</li>
-                <li><strong className="text-[#3E4A3D]">{tr('Glycosides & polysaccharides', 'Glycosides & polysaccharides', 'Glykoside & Polysaccharide')}</strong> {tr("stimulants de l'immunité", 'supporting natural defenses', 'zur Unterstützung der natürlichen Abwehrkräfte')}</li>
+                <li><strong className="text-[#0F261E]">{tr('Minéraux & oligo-éléments', 'Bioavailable minerals & trace elements', 'Bioverfügbare Mineralien & Spurenelemente')}</strong> {tr('biodisponibles (silice, potassium, fer)', '(silica, potassium, iron)', '(Kieselsäure, Kalium, Eisen)')}</li>
+                <li><strong className="text-[#0F261E]">{tr('Mucilages adoucissants', 'Soothing plant mucilage', 'Beruhigende Schleimstoffe')}</strong> {tr('(guimauve, mauve, graines de lin)', '(marshmallow root, mallow, flaxseed)', '(Eibisch, Malve, Leinsamen)')}</li>
+                <li><strong className="text-[#0F261E]">{tr('Tanins hydrosolubles', 'Water-soluble tannins', 'Wasserlösliche Gerbstoffe')}</strong> {tr('et acides phénoliques', 'and phenolic acids', 'und Phenolsäuren')}</li>
+                <li><strong className="text-[#0F261E]">{tr('Flavonoïdes hydrosolubles', 'Water-soluble flavonoids', 'Wasserlösliche Flavonoide')}</strong> {tr('et anthocyanes', 'and anthocyanins', 'und Anthocyane')}</li>
+                <li><strong className="text-[#0F261E]">{tr('Glycosides & polysaccharides', 'Glycosides & polysaccharides', 'Glykoside & Polysaccharide')}</strong> {tr("stimulants de l'immunité", 'supporting natural defenses', 'zur Unterstützung der natürlichen Abwehrkräfte')}</li>
               </ul>
             </div>
 
@@ -1725,10 +1725,10 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
                 <span>{tr("Ce que l'eau n'extrait pas", 'What water cannot extract', 'Was Wasser nicht löst')}</span>
               </div>
               <ul className="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc pl-5">
-                <li><strong className="text-[#3E4A3D]">{tr('Huiles essentielles', 'Essential oils', 'Ätherische Öle')}</strong> {tr("(volatiles, évaporées par l'ébullition classique)", '(volatile, lost during open boiling)', '(flüchtig, verdampfen beim Kochen)')}</li>
-                <li><strong className="text-[#3E4A3D]">{tr('Résines', 'Resins', 'Harze')}</strong> {tr("insolubles dans l'eau (boswellia, myrrhe)", 'insoluble in water (boswellia, myrrh)', 'wasserunlöslich (Boswellia, Myrrhe)')}</li>
-                <li><strong className="text-[#3E4A3D]">{tr('Alcaloïdes lipophiles', 'Lipophilic alkaloids', 'Lipophile Alkaloide')}</strong> {tr('non ionisés', 'in neutral form', 'in ungeladener Form')}</li>
-                <li><strong className="text-[#3E4A3D]">{tr('Caroténoïdes & terpènes', 'Carotenoids & terpenes', 'Carotinoide & Terpene')}</strong> {tr('protecteurs cellulaires', 'fat-soluble antioxidants', 'fettlösliche Schutzstoffe')}</li>
+                <li><strong className="text-[#0F261E]">{tr('Huiles essentielles', 'Essential oils', 'Ätherische Öle')}</strong> {tr("(volatiles, évaporées par l'ébullition classique)", '(volatile, lost during open boiling)', '(flüchtig, verdampfen beim Kochen)')}</li>
+                <li><strong className="text-[#0F261E]">{tr('Résines', 'Resins', 'Harze')}</strong> {tr("insolubles dans l'eau (boswellia, myrrhe)", 'insoluble in water (boswellia, myrrh)', 'wasserunlöslich (Boswellia, Myrrhe)')}</li>
+                <li><strong className="text-[#0F261E]">{tr('Alcaloïdes lipophiles', 'Lipophilic alkaloids', 'Lipophile Alkaloide')}</strong> {tr('non ionisés', 'in neutral form', 'in ungeladener Form')}</li>
+                <li><strong className="text-[#0F261E]">{tr('Caroténoïdes & terpènes', 'Carotenoids & terpenes', 'Carotinoide & Terpene')}</strong> {tr('protecteurs cellulaires', 'fat-soluble antioxidants', 'fettlösliche Schutzstoffe')}</li>
               </ul>
             </div>
           </div>
@@ -1742,9 +1742,9 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
             
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-light">
               {tr("La qualité de l'eau est ", 'Water quality is ', 'Die Wasserqualität ist ')}{' '}
-              <strong className="font-semibold text-[#3E4A3D]">{tr('un paramètre déterminant', 'a decisive factor', 'ein entscheidender Faktor')}</strong>{' '}
+              <strong className="font-semibold text-[#0F261E]">{tr('un paramètre déterminant', 'a decisive factor', 'ein entscheidender Faktor')}</strong>{' '}
               {tr('pour la qualité du produit fini. Le distillateur doit employer de préférence une eau de source sans impureté, sans substance préjudiciable, peu ou pas calcaire, et ', 'for final extract stability. Prefer low-mineral spring or purified water free of limescale and ', 'für die Stabilität des fertigen Auszugs. Ideal ist weiches, reines Quellwasser ohne Kalk und ')}{' '}
-              <strong className="font-semibold text-[#3E4A3D]">{tr('sans adjonction de chlore', 'free of added chlorine', 'ohne Chlorzusatz')}</strong>{' '}
+              <strong className="font-semibold text-[#0F261E]">{tr('sans adjonction de chlore', 'free of added chlorine', 'ohne Chlorzusatz')}</strong>{' '}
               {tr("comme dans l'eau courante afin que l'extraction soit la plus pure possible.", 'found in municipal tap water so extraction remains clean.', 'wie im Leitungswasser, damit die Extraktion möglichst rein gelingt.')}
             </p>
 
@@ -1755,15 +1755,15 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
               <ul className="text-xs sm:text-sm text-slate-700 space-y-2">
                 <li className="flex items-start gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#A8B8A0] mt-2 shrink-0" />
-                  <span><strong className="text-[#3E4A3D]">{tr('Eau distillée extra pure', 'Ultra-pure distilled water', 'Reinstes destilliertes Wasser')}</strong> : {tr('conductivité < 1,25 μS/cm, pH 5,50–7,50, absence de chlorures, fluorures, sulfates, nitrates et métaux lourds.', 'conductivity < 1.25 μS/cm, pH 5.5–7.5, free of chlorides, sulfates, nitrates and heavy metals.', 'Leitfähigkeit < 1,25 μS/cm, pH 5,5–7,5, frei von Chloriden, Sulfaten, Nitraten und Schwermetallen.')}</span>
+                  <span><strong className="text-[#0F261E]">{tr('Eau distillée extra pure', 'Ultra-pure distilled water', 'Reinstes destilliertes Wasser')}</strong> : {tr('conductivité < 1,25 μS/cm, pH 5,50–7,50, absence de chlorures, fluorures, sulfates, nitrates et métaux lourds.', 'conductivity < 1.25 μS/cm, pH 5.5–7.5, free of chlorides, sulfates, nitrates and heavy metals.', 'Leitfähigkeit < 1,25 μS/cm, pH 5,5–7,5, frei von Chloriden, Sulfaten, Nitraten und Schwermetallen.')}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#A8B8A0] mt-2 shrink-0" />
-                  <span><strong className="text-[#3E4A3D]">{tr('Eau déminéralisée', 'Demineralized water', 'Demineralisiertes Wasser')}</strong> : {tr("obtenue par échange d'ions, plus pure en minéraux mais pouvant contenir des bactéries si non filtrée.", 'ion-exchange purified, low in dissolved solids; ensure microbiological freshness.', 'über Ionenaustausch gereinigt, mineralarm; auf hygienische Frische achten.')}</span>
+                  <span><strong className="text-[#0F261E]">{tr('Eau déminéralisée', 'Demineralized water', 'Demineralisiertes Wasser')}</strong> : {tr("obtenue par échange d'ions, plus pure en minéraux mais pouvant contenir des bactéries si non filtrée.", 'ion-exchange purified, low in dissolved solids; ensure microbiological freshness.', 'über Ionenaustausch gereinigt, mineralarm; auf hygienische Frische achten.')}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#A8B8A0] mt-2 shrink-0" />
-                  <span><strong className="text-[#3E4A3D]">{tr('Eau de source faiblement minéralisée', 'Low-mineral spring water', 'Mineralarmes Quellwasser')}</strong> {tr('(résidu sec < 50 mg/L) : certains travaux montrent que les eaux minérales naturelles peuvent offrir de meilleurs rendements d\'extraction que l\'eau distillée pour certains polyphénols.', '(dry residue < 50 mg/L): ideal mineral balance supporting clean polyphenol extraction.', '(Trockenrückstand < 50 mg/L): unterstützt eine ausgewogene Polyphenol-Extraktion.')}</span>
+                  <span><strong className="text-[#0F261E]">{tr('Eau de source faiblement minéralisée', 'Low-mineral spring water', 'Mineralarmes Quellwasser')}</strong> {tr('(résidu sec < 50 mg/L) : certains travaux montrent que les eaux minérales naturelles peuvent offrir de meilleurs rendements d\'extraction que l\'eau distillée pour certains polyphénols.', '(dry residue < 50 mg/L): ideal mineral balance supporting clean polyphenol extraction.', '(Trockenrückstand < 50 mg/L): unterstützt eine ausgewogene Polyphenol-Extraktion.')}</span>
                 </li>
               </ul>
             </div>
@@ -1771,7 +1771,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
             <div className="p-4 rounded-xl bg-white border border-[#E7DFD3] text-xs sm:text-sm text-slate-700 flex items-start gap-3">
               <Info className="w-5 h-5 text-[#C8AB8A] shrink-0 mt-0.5" />
               <div>
-                <strong className="text-[#3E4A3D]">{tr('La règle Bloom :', 'The Bloom rule:', 'Die Bloom-Regel:')}</strong>{' '}
+                <strong className="text-[#0F261E]">{tr('La règle Bloom :', 'The Bloom rule:', 'Die Bloom-Regel:')}</strong>{' '}
                 {tr(
                   "utilisez toujours une eau dont vous connaissez la composition. L'eau du robinet, même filtrée, contient du chlore et des traces de métaux qui peuvent interférer avec les principes actifs et oxyder prématurément le totum.",
                   'always use water with known mineral composition. Unfiltered tap water carries chlorine and trace metals that can oxidize delicate botanical compounds.',
@@ -1786,7 +1786,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
         <section className="space-y-6">
           <div className="flex items-center gap-3">
             <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#A8B8A0] text-[#0F261E] font-bold text-sm shrink-0">3</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F261E]">
               {tr("L'Huile : Pour les soins, la gastronomie — et le transport transdermique", 'Oil: For skin care, culinary use — and dermal delivery', 'Öl: Für Pflege, Kulinarik — und transdermale Aufnahme')}
             </h2>
           </div>
@@ -1794,53 +1794,53 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
           <div className="space-y-4 text-base sm:text-lg text-slate-700 leading-relaxed font-light">
             <p>
               {tr('Le macérat huileux est idéal pour extraire les ', 'Oil maceration excels at drawing ', 'Ölmazerate eignen sich ideal für ')}{' '}
-              <strong className="font-semibold text-[#3E4A3D]">{tr('molécules liposolubles', 'fat-soluble molecules', 'fettlösliche Moleküle')}</strong>{' '}
+              <strong className="font-semibold text-[#0F261E]">{tr('molécules liposolubles', 'fat-soluble molecules', 'fettlösliche Moleküle')}</strong>{' '}
               {tr(': huiles essentielles, caroténoïdes, terpènes, résines. C\'est la base de vos baumes cosmétiques et de vos huiles gastronomiques.', ': volatile oils, carotenoids, terpenes and resins — forming the base of balms and culinary oils.', ': ätherische Öle, Carotinoide, Terpene und Harze — die Grundlage für Balsame und Feinkostöle.')}
             </p>
             <p>
               {tr('Mais ', 'Yet ', 'Doch ')}{' '}
-              <strong className="font-semibold text-[#3E4A3D]">{tr("l'huile joue un rôle bien plus important que la simple extraction", 'oil plays a deeper role than extraction alone', 'Öl übernimmt weit mehr als nur die Extraktion')}</strong>.{' '}
+              <strong className="font-semibold text-[#0F261E]">{tr("l'huile joue un rôle bien plus important que la simple extraction", 'oil plays a deeper role than extraction alone', 'Öl übernimmt weit mehr als nur die Extraktion')}</strong>.{' '}
               {tr("En application cutanée, c'est elle qui ", 'In topical care, it gently ', 'Bei äußerer Anwendung ')}{' '}
-              <strong className="font-semibold text-[#3E4A3D]">{tr('transporte les principes actifs à travers les couches de la peau', 'carries botanical compounds through the outer skin barrier', 'transportiert es die Wirkstoffe gezielt in die oberen Hautschichten')}</strong>{' '}
+              <strong className="font-semibold text-[#0F261E]">{tr('transporte les principes actifs à travers les couches de la peau', 'carries botanical compounds through the outer skin barrier', 'transportiert es die Wirkstoffe gezielt in die oberen Hautschichten')}</strong>{' '}
               {tr("— de l'épiderme jusqu'au derme — où se trouve la réparation réelle. Cette fonction de ", 'toward deeper skin layers. This role as a ', 'bis in tiefere Hautregionen. Diese Rolle als ')}{' '}
-              <strong className="font-semibold text-[#3E4A3D]">{tr('vecteur transdermique', 'dermal carrier', 'transdermaler Träger')}</strong>{' '}
+              <strong className="font-semibold text-[#0F261E]">{tr('vecteur transdermique', 'dermal carrier', 'transdermaler Träger')}</strong>{' '}
               {tr('est un acteur majeur du remède, au même titre que les principes actifs eux-mêmes.', 'is as important as the botanical extract itself.', 'ist für das Pflegeergebnis ebenso wichtig wie die Pflanze selbst.')}
             </p>
           </div>
 
           {/* Sous-section: Le mécanisme de pénétration cutanée */}
           <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E7DFD3] shadow-xs space-y-4">
-            <h3 className="text-lg sm:text-xl font-bold text-[#3E4A3D] flex items-center gap-2">
+            <h3 className="text-lg sm:text-xl font-bold text-[#0F261E] flex items-center gap-2">
               <Layers className="w-5 h-5 text-[#C8AB8A]" />
               <span>{tr('Le mécanisme de pénétration cutanée', 'How dermal lipid transport works', 'Wie die Aufnahme über die Haut funktioniert')}</span>
             </h3>
 
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-light">
               {tr('La peau est une barrière lipidique. Les huiles végétales, par leur composition en acides gras, ', 'The skin is a lipid-rich barrier. Through their fatty acid profile, botanical carrier oils ', 'Die Haut ist eine Lipidbarriere. Pflanzenöle machen dank ihres Fettsäureprofils die Lipide des ')}{' '}
-              <strong className="font-semibold text-[#3E4A3D]">{tr('fluidisent les lipides du stratum corneum', 'soften stratum corneum lipids', 'Stratum corneum geschmeidig')}</strong>{' '}
+              <strong className="font-semibold text-[#0F261E]">{tr('fluidisent les lipides du stratum corneum', 'soften stratum corneum lipids', 'Stratum corneum geschmeidig')}</strong>{' '}
               {tr("— la couche la plus externe de l'épiderme — et créent des voies de passage pour les actifs.", '— the outermost epidermal layer — improving surface diffusion.', '— der äußersten Hautschicht — und erleichtern die Aufnahme.')}
             </p>
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-light">
               {tr('Certaines huiles vont plus loin : elles ', 'Specific oils even ', 'Einzelne Öle gehen noch weiter: Sie ')}{' '}
-              <strong className="font-semibold text-[#3E4A3D]">{tr('perturbent de manière réversible les lamelles lipidiques', 'reversibly fluidize outer lipid lamellae', 'lockern reversibel die äußeren Lipidlamellen')}</strong>{' '}
+              <strong className="font-semibold text-[#0F261E]">{tr('perturbent de manière réversible les lamelles lipidiques', 'reversibly fluidize outer lipid lamellae', 'lockern reversibel die äußeren Lipidlamellen')}</strong>{' '}
               {tr('de la barrière cutanée, augmentant le flux de pénétration des principes actifs.', 'to enhance topical absorption of lipophilic plant compounds.', 'und verbessern so den Transport fettlöslicher Pflanzenstoffe.')}
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
               <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E7DFD3] space-y-1.5">
-                <span className="text-xs font-bold text-[#3E4A3D]">{tr("Huile d'Argan", 'Argan Oil', 'Arganöl')}</span>
+                <span className="text-xs font-bold text-[#0F261E]">{tr("Huile d'Argan", 'Argan Oil', 'Arganöl')}</span>
                 <p className="text-xs text-slate-600">
                   {tr("43–49% d'acide oléique (oméga-9). Agit comme un enhancer de pénétration en assouplissant la barrière cutanée.", '43–49% oleic acid (Omega-9). Softens the outer barrier to aid lipid absorption.', '43–49 % Ölsäure (Omega-9). Macht die Hautbarriere geschmeidig für bessere Aufnahme.')}
                 </p>
               </div>
               <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E7DFD3] space-y-1.5">
-                <span className="text-xs font-bold text-[#3E4A3D]">{tr('Huile de Jojoba', 'Jojoba Oil', 'Jojobaöl')}</span>
+                <span className="text-xs font-bold text-[#0F261E]">{tr('Huile de Jojoba', 'Jojoba Oil', 'Jojobaöl')}</span>
                 <p className="text-xs text-slate-600">
                   {tr('Affinité exceptionnelle avec le sébum humain (25% de cérides identiques). Pénètre en profondeur sans boucher les pores.', 'Close structural affinity to skin sebum (liquid wax esters). Absorbs cleanly without clogging pores.', 'Hohe Verwandtschaft mit dem Hauttalg (flüssiges Wachs). Zieht tief ein, ohne zu verstopfen.')}
                 </p>
               </div>
               <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E7DFD3] space-y-1.5">
-                <span className="text-xs font-bold text-[#3E4A3D]">{tr('Coco Fractionnée (MCT)', 'Fractionated Coconut (MCT)', 'Fraktioniertes Kokosöl (MCT)')}</span>
+                <span className="text-xs font-bold text-[#0F261E]">{tr('Coco Fractionnée (MCT)', 'Fractionated Coconut (MCT)', 'Fraktioniertes Kokosöl (MCT)')}</span>
                 <p className="text-xs text-slate-600">
                   {tr('Triglycérides à chaîne moyenne. Pénétration instantanée et perméation facilitée pour les molécules lipophiles.', 'Medium-chain triglycerides. Ultra-light feel with fast absorption for lipophilic infusions.', 'Mittelkettige Triglyceride. Zieht sofort ein, ideal als leichter Träger für Ölauszüge.')}
                 </p>
@@ -1853,7 +1853,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
         <section className="space-y-6">
           <div className="flex items-center gap-3">
             <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#A8B8A0] text-[#0F261E] font-bold text-sm shrink-0">4</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#3E4A3D]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F261E]">
               {tr('Répertoire des huiles selon le résultat recherché', 'Carrier oil directory by desired feel & care goal', 'Öl-Verzeichnis nach Pflegeziel')}
             </h2>
           </div>
@@ -1869,7 +1869,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
           {/* TABLEAU 1: Huiles de pénétration rapide */}
           <div className="space-y-3">
             <div className="flex items-center justify-between flex-wrap gap-2">
-              <h3 className="text-base sm:text-lg font-bold text-[#3E4A3D] flex items-center gap-2">
+              <h3 className="text-base sm:text-lg font-bold text-[#0F261E] flex items-center gap-2">
                 <Zap className="w-4 h-4 text-[#C8AB8A]" />
                 <span>{tr("1. Huiles de pénétration rapide (vecteurs d'actifs)", '1. Fast-absorbing oils (dry-touch carriers)', '1. Schnell einziehende Öle (leichte Trägeröle)')}</span>
               </h3>
@@ -1889,35 +1889,35 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
                 </thead>
                 <tbody className="divide-y divide-[#E7DFD3] text-slate-700">
                   <tr className="hover:bg-[#FAF7F2]/60 transition-colors">
-                    <td className="p-3.5 sm:p-4 font-bold text-[#3E4A3D]">{tr('Jojoba', 'Jojoba', 'Jojoba')}</td>
+                    <td className="p-3.5 sm:p-4 font-bold text-[#0F261E]">{tr('Jojoba', 'Jojoba', 'Jojoba')}</td>
                     <td className="p-3.5 sm:p-4 text-slate-600">{tr('Cérides (similaires au sébum)', 'Wax esters (sebum-like)', 'Wachsester (talgähnlich)')}</td>
                     <td className="p-3.5 sm:p-4 font-medium text-emerald-800">{tr('Très profonde (33% dans le stratum corneum)', 'Deep & silky into outer epidermis', 'Tief einziehend, seidiges Finish')}</td>
                     <td className="p-3.5 sm:p-4">{tr('Régulation du sébum, acné, peaux mixtes', 'Balancing oily or combination skin', 'Ausgleichend für Misch- & ölige Haut')}</td>
                     <td className="p-3.5 sm:p-4"><span className="px-2 py-0.5 rounded bg-slate-100 font-mono text-[11px]">{tr('Tous terrains, surtout gras', 'All types, especially oily', 'Alle Hauttypen, v. a. ölig')}</span></td>
                   </tr>
                   <tr className="hover:bg-[#FAF7F2]/60 transition-colors">
-                    <td className="p-3.5 sm:p-4 font-bold text-[#3E4A3D]">{tr('Pépins de raisin', 'Grapeseed', 'Traubenkern')}</td>
+                    <td className="p-3.5 sm:p-4 font-bold text-[#0F261E]">{tr('Pépins de raisin', 'Grapeseed', 'Traubenkern')}</td>
                     <td className="p-3.5 sm:p-4 text-slate-600">{tr('90% acides gras insaturés', '90% unsaturated fatty acids', '90 % ungesättigte Fettsäuren')}</td>
                     <td className="p-3.5 sm:p-4 font-medium text-emerald-800">{tr('Rapide, non grasse', 'Fast, dry finish', 'Schnell, nicht fettend')}</td>
                     <td className="p-3.5 sm:p-4">{tr('Peaux mixtes à grasses, anti-âge', 'Combination skin, antioxidant care', 'Mischhaut, antioxidative Pflege')}</td>
                     <td className="p-3.5 sm:p-4"><span className="px-2 py-0.5 rounded bg-amber-50 text-amber-800 font-mono text-[11px]">{tr('Pitta, peaux réactives', 'Reactive skin', 'Empfindliche Haut')}</span></td>
                   </tr>
                   <tr className="hover:bg-[#FAF7F2]/60 transition-colors">
-                    <td className="p-3.5 sm:p-4 font-bold text-[#3E4A3D]">{tr("Noyau d'abricot", 'Apricot Kernel', 'Aprikosenkern')}</td>
+                    <td className="p-3.5 sm:p-4 font-bold text-[#0F261E]">{tr("Noyau d'abricot", 'Apricot Kernel', 'Aprikosenkern')}</td>
                     <td className="p-3.5 sm:p-4 text-slate-600">{tr('Oméga-9, vitamine A', 'Omega-9, Vitamin A', 'Omega-9, Vitamin A')}</td>
                     <td className="p-3.5 sm:p-4 font-medium text-emerald-800">{tr('Rapide, non grasse', 'Light, radiant finish', 'Schnell einziehend, leicht')}</td>
                     <td className="p-3.5 sm:p-4">{tr('Peaux matures, ternes, fatiguées', 'Dull or tired skin radiance', 'Frische für müde, reife Haut')}</td>
                     <td className="p-3.5 sm:p-4"><span className="px-2 py-0.5 rounded bg-blue-50 text-blue-800 font-mono text-[11px]">{tr('Vata, peaux sèches', 'Dry skin', 'Trockene Haut')}</span></td>
                   </tr>
                   <tr className="hover:bg-[#FAF7F2]/60 transition-colors">
-                    <td className="p-3.5 sm:p-4 font-bold text-[#3E4A3D]">{tr('Argan', 'Argan', 'Argan')}</td>
+                    <td className="p-3.5 sm:p-4 font-bold text-[#0F261E]">{tr('Argan', 'Argan', 'Argan')}</td>
                     <td className="p-3.5 sm:p-4 text-slate-600">{tr('43–49% acide oléique', '43–49% oleic acid', '43–49 % Ölsäure')}</td>
                     <td className="p-3.5 sm:p-4 font-medium text-emerald-800">{tr('Rapide, non grasse', 'Fast & supple', 'Schnell, geschmeidig')}</td>
                     <td className="p-3.5 sm:p-4">{tr('Soin des peaux sèches, souplesse et confort cutané', 'Elasticity & barrier comfort', 'Elastizität & Hautkomfort')}</td>
                     <td className="p-3.5 sm:p-4"><span className="px-2 py-0.5 rounded bg-slate-100 font-mono text-[11px]">{tr('Tous terrains', 'All skin types', 'Alle Hauttypen')}</span></td>
                   </tr>
                   <tr className="hover:bg-[#FAF7F2]/60 transition-colors">
-                    <td className="p-3.5 sm:p-4 font-bold text-[#3E4A3D]">{tr('Coco fractionnée', 'Fractionated Coconut', 'Fraktioniertes Kokosöl')}</td>
+                    <td className="p-3.5 sm:p-4 font-bold text-[#0F261E]">{tr('Coco fractionnée', 'Fractionated Coconut', 'Fraktioniertes Kokosöl')}</td>
                     <td className="p-3.5 sm:p-4 text-slate-600">{tr('MCT (acide laurique)', 'MCT lipids', 'MCT-Lipide')}</td>
                     <td className="p-3.5 sm:p-4 font-medium text-emerald-800">{tr('Très rapide, non grasse', 'Instant dry feel', 'Sehr schnell, nicht fettend')}</td>
                     <td className="p-3.5 sm:p-4">{tr('Hydratation, barrière cutanée', 'Moisture retention & softness', 'Feuchtigkeitsschutz & Geschmeidigkeit')}</td>
@@ -1937,7 +1937,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
               {/* TABLEAU 2: Huiles de nutrition profonde */}
               <div className="space-y-3 pt-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-base sm:text-lg font-bold text-[#3E4A3D] flex items-center gap-2">
+                  <h3 className="text-base sm:text-lg font-bold text-[#0F261E] flex items-center gap-2">
                     <HeartHandshake className="w-4 h-4 text-[#C8AB8A]" />
                     <span>{tr('2. Huiles de nutrition profonde (réparation)', '2. Deeply nourishing oils (barrier support)', '2. Tiefennährende Öle (Barrierepflege)')}</span>
                   </h3>
@@ -1957,35 +1957,35 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
                     </thead>
                     <tbody className="divide-y divide-[#E7DFD3] text-slate-700">
                       <tr className="hover:bg-[#FAF7F2]/60 transition-colors">
-                        <td className="p-3.5 sm:p-4 font-bold text-[#3E4A3D]">{tr('Rose musquée', 'Rosehip', 'Hagebuttenkern')}</td>
+                        <td className="p-3.5 sm:p-4 font-bold text-[#0F261E]">{tr('Rose musquée', 'Rosehip', 'Hagebuttenkern')}</td>
                         <td className="p-3.5 sm:p-4 text-slate-600">{tr('Oméga-3, 6, 9', 'Omega-3, 6, 9', 'Omega-3, 6, 9')}</td>
                         <td className="p-3.5 sm:p-4 font-medium text-amber-800">{tr('Profonde, régénérante', 'Deep, replenishing', 'Tief, regenerierend')}</td>
                         <td className="p-3.5 sm:p-4">{tr('Cicatrices, vergetures, rides, taches', 'Skin texture, tone & elasticity', 'Hautstruktur, Ebenmäßigkeit & Elastizität')}</td>
                         <td className="p-3.5 sm:p-4"><span className="px-2 py-0.5 rounded bg-blue-50 text-blue-800 font-mono text-[11px]">{tr('Vata, peaux matures', 'Dry or mature skin', 'Trockene, reife Haut')}</span></td>
                       </tr>
                       <tr className="hover:bg-[#FAF7F2]/60 transition-colors">
-                        <td className="p-3.5 sm:p-4 font-bold text-[#3E4A3D]">{tr('Avocat', 'Avocado', 'Avocado')}</td>
+                        <td className="p-3.5 sm:p-4 font-bold text-[#0F261E]">{tr('Avocat', 'Avocado', 'Avocado')}</td>
                         <td className="p-3.5 sm:p-4 text-slate-600">{tr('Acide palmitoléique', 'Palmitoleic acid', 'Palmitoleinsäure')}</td>
                         <td className="p-3.5 sm:p-4 font-medium text-amber-800">{tr('Profonde, nourrissante', 'Deep, rich feel', 'Tief, reichhaltig')}</td>
                         <td className="p-3.5 sm:p-4">{tr('Peaux sèches, sensibles, matures', 'Dry, delicate & mature skin', 'Trockene, sensible, reife Haut')}</td>
                         <td className="p-3.5 sm:p-4"><span className="px-2 py-0.5 rounded bg-blue-50 text-blue-800 font-mono text-[11px]">{tr('Vata', 'Dry skin', 'Trockene Haut')}</span></td>
                       </tr>
                       <tr className="hover:bg-[#FAF7F2]/60 transition-colors">
-                        <td className="p-3.5 sm:p-4 font-bold text-[#3E4A3D]">{tr('Sésame', 'Sesame', 'Sesam')}</td>
+                        <td className="p-3.5 sm:p-4 font-bold text-[#0F261E]">{tr('Sésame', 'Sesame', 'Sesam')}</td>
                         <td className="p-3.5 sm:p-4 text-slate-600">{tr('Acide linoléique, vitamine E', 'Linoleic acid, vitamin E', 'Linolsäure, Vitamin E')}</td>
                         <td className="p-3.5 sm:p-4 font-medium text-amber-800">{tr('Profonde, protectrice', 'Deep, protective', 'Tief, schützend')}</td>
                         <td className="p-3.5 sm:p-4">{tr('Massages ayurvédiques, réchauffant', 'Ayurvedic-style warming massage', 'Wärmende Körpermassagen')}</td>
                         <td className="p-3.5 sm:p-4"><span className="px-2 py-0.5 rounded bg-blue-50 text-blue-800 font-mono text-[11px]">{tr('Vata', 'Dry skin', 'Trockene Haut')}</span></td>
                       </tr>
                       <tr className="hover:bg-[#FAF7F2]/60 transition-colors">
-                        <td className="p-3.5 sm:p-4 font-bold text-[#3E4A3D]">{tr('Amande douce', 'Sweet Almond', 'Süßmandel')}</td>
+                        <td className="p-3.5 sm:p-4 font-bold text-[#0F261E]">{tr('Amande douce', 'Sweet Almond', 'Süßmandel')}</td>
                         <td className="p-3.5 sm:p-4 text-slate-600">{tr('Oméga-9, vitamine E', 'Omega-9, vitamin E', 'Omega-9, Vitamin E')}</td>
                         <td className="p-3.5 sm:p-4 font-medium text-amber-800">{tr('Profonde, émolliente', 'Deep, emollient', 'Tief, geschmeidig')}</td>
                         <td className="p-3.5 sm:p-4">{tr('Peaux sèches, irritées, bébés', 'Soothing softness for delicate skin', 'Sanfte Pflege für empfindliche Haut')}</td>
                         <td className="p-3.5 sm:p-4"><span className="px-2 py-0.5 rounded bg-slate-100 font-mono text-[11px]">{tr('Tous terrains', 'All skin types', 'Alle Hauttypen')}</span></td>
                       </tr>
                       <tr className="hover:bg-[#FAF7F2]/60 transition-colors">
-                        <td className="p-3.5 sm:p-4 font-bold text-[#3E4A3D]">{tr('Ricin', 'Castor', 'Rizinus')}</td>
+                        <td className="p-3.5 sm:p-4 font-bold text-[#0F261E]">{tr('Ricin', 'Castor', 'Rizinus')}</td>
                         <td className="p-3.5 sm:p-4 text-slate-600">{tr('Acide ricinoléique', 'Ricinoleic acid', 'Rizinolsäure')}</td>
                         <td className="p-3.5 sm:p-4 font-medium text-amber-800">{tr('Profonde, mais visqueuse', 'Rich & viscous', 'Tief, zähflüssig')}</td>
                         <td className="p-3.5 sm:p-4">{tr('Cheveux, cils, ongles, peau très sèche', 'Hair, lashes, nails & very dry areas', 'Haare, Wimpern, Nägel & sehr trockene Haut')}</td>
@@ -1999,7 +1999,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
               {/* TABLEAU 3: Huiles à action spécifique */}
               <div className="space-y-3 pt-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-base sm:text-lg font-bold text-[#3E4A3D] flex items-center gap-2">
+                  <h3 className="text-base sm:text-lg font-bold text-[#0F261E] flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-[#C8AB8A]" />
                     <span>{tr('3. Huiles à action spécifique', '3. Targeted botanical oils', '3. Spezialisierte Pflegeöle')}</span>
                   </h3>
@@ -2017,22 +2017,22 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
                     </thead>
                     <tbody className="divide-y divide-[#E7DFD3] text-slate-700">
                       <tr className="hover:bg-[#FAF7F2]/60 transition-colors">
-                        <td className="p-3.5 sm:p-4 font-bold text-[#3E4A3D]">{tr('Calophylle (Inophyle)', 'Tamanu (Calophyllum)', 'Tamanu (Calophyllum)')}</td>
+                        <td className="p-3.5 sm:p-4 font-bold text-[#0F261E]">{tr('Calophylle (Inophyle)', 'Tamanu (Calophyllum)', 'Tamanu (Calophyllum)')}</td>
                         <td className="p-3.5 sm:p-4 text-slate-600">{tr('Apaisante intense, tonique cutané', 'Soothing lipid richness & skin tonicity', 'Intensiv pflegend & hauttonisierend')}</td>
                         <td className="p-3.5 sm:p-4">{tr('Derme profond, massages des jambes et zones articulaires', 'Deep topical massage for tired legs & joint comfort', 'Tiefe Massagen für Beine & beanspruchte Gelenkzonen')}</td>
                       </tr>
                       <tr className="hover:bg-[#FAF7F2]/60 transition-colors">
-                        <td className="p-3.5 sm:p-4 font-bold text-[#3E4A3D]">{tr('Macadamia', 'Macadamia', 'Macadamia')}</td>
+                        <td className="p-3.5 sm:p-4 font-bold text-[#0F261E]">{tr('Macadamia', 'Macadamia', 'Macadamia')}</td>
                         <td className="p-3.5 sm:p-4 text-slate-600">{tr('Pénétration dermique et confort cellulaire', 'Smooth dermal absorption & lipid replenishment', 'Gute Aufnahme & Rückfettung der Hautbarriere')}</td>
                         <td className="p-3.5 sm:p-4">{tr('Massages tonifiants, soins peaux matures et déshydratées', 'Toning massage, dry or dehydrated skin care', 'Tonisierende Massagen, trockene & reife Haut')}</td>
                       </tr>
                       <tr className="hover:bg-[#FAF7F2]/60 transition-colors">
-                        <td className="p-3.5 sm:p-4 font-bold text-[#3E4A3D]">{tr('Noisette', 'Hazelnut', 'Haselnuss')}</td>
+                        <td className="p-3.5 sm:p-4 font-bold text-[#0F261E]">{tr('Noisette', 'Hazelnut', 'Haselnuss')}</td>
                         <td className="p-3.5 sm:p-4 text-slate-600">{tr('Astringente, pénétrante, équilibrante', 'Balancing, fast-absorbing & dry touch', 'Ausgleichend, schnell einziehend')}</td>
                         <td className="p-3.5 sm:p-4">{tr('Peaux mixtes à grasses, confort des peaux réactives', 'Combination to oily skin & delicate facial blends', 'Misch- bis ölige Haut & ausgleichende Gesichtspflege')}</td>
                       </tr>
                       <tr className="hover:bg-[#FAF7F2]/60 transition-colors">
-                        <td className="p-3.5 sm:p-4 font-bold text-[#3E4A3D]">{tr('Millepertuis (macérat)', "St. John's Wort (macerate)", 'Johanniskraut (Mazerat)')}</td>
+                        <td className="p-3.5 sm:p-4 font-bold text-[#0F261E]">{tr('Millepertuis (macérat)', "St. John's Wort (macerate)", 'Johanniskraut (Mazerat)')}</td>
                         <td className="p-3.5 sm:p-4 text-slate-600">{tr('Apaisante cutanée (hyperforine liposoluble)', 'Traditional soothing botanical oil (lipophilic extract)', 'Traditionell hautberuhigendes Mazerat (lipophile Auszüge)')}</td>
                         <td className="p-3.5 sm:p-4">{tr('Massages musculaires, après-soleil doux (photosensibilisant : usage soir uniquement)', 'Soothing evening body massage (photosensitizing: avoid sun exposure)', 'Wohltuende Abendmassagen (photosensibilisierend: Sonne meiden)')}</td>
                       </tr>
@@ -2043,18 +2043,18 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
 
               {/* Sous-section: Comment choisir son huile vectrice */}
               <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E7DFD3] space-y-4">
-                <h3 className="text-lg sm:text-xl font-bold text-[#3E4A3D]">
+                <h3 className="text-lg sm:text-xl font-bold text-[#0F261E]">
                   {tr('Comment choisir son huile vectrice en pratique', 'How to Choose Your Carrier Oil in Practice', 'So wählen Sie Ihr Trägeröl in der Praxis')}
                 </h3>
                 <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-light">
                   {tr("Le choix de l'huile pour un soin topique dépend de ", 'Selecting the right oil for a topical preparation depends on ', 'Die Wahl des passenden Öls für eine topische Zubereitung hängt von ')}
-                  <strong className="font-semibold text-[#3E4A3D]">{tr('trois critères clés', 'three key criteria', 'drei Kernkriterien')}</strong> :
+                  <strong className="font-semibold text-[#0F261E]">{tr('trois critères clés', 'three key criteria', 'drei Kernkriterien')}</strong> :
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
                   <div className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] space-y-2">
                     <span className="flex items-center justify-center w-6 h-6 rounded-full bg-[#A8B8A0] text-[#0F261E] text-xs font-bold">1</span>
-                    <h4 className="font-bold text-[#3E4A3D] text-sm">{tr('Le terrain de la personne', 'Skin & user profile', 'Haut- & Anwendungstyp')}</h4>
+                    <h4 className="font-bold text-[#0F261E] text-sm">{tr('Le terrain de la personne', 'Skin & user profile', 'Haut- & Anwendungstyp')}</h4>
                     <p className="text-xs text-slate-600 leading-relaxed">
                       {tr(
                         "Une peau réactive ou mixte préférera des huiles légères et sèches (jojoba, pépins de raisin). Une peau sèche ou mature appréciera des huiles plus nourrissantes (sésame, avocat, rose musquée).",
@@ -2066,7 +2066,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
 
                   <div className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] space-y-2">
                     <span className="flex items-center justify-center w-6 h-6 rounded-full bg-[#A8B8A0] text-[#0F261E] text-xs font-bold">2</span>
-                    <h4 className="font-bold text-[#3E4A3D] text-sm">{tr('Le résultat recherché', 'Desired skin finish', 'Gewünschtes Pflegegefühl')}</h4>
+                    <h4 className="font-bold text-[#0F261E] text-sm">{tr('Le résultat recherché', 'Desired skin finish', 'Gewünschtes Pflegegefühl')}</h4>
                     <p className="text-xs text-slate-600 leading-relaxed">
                       {tr(
                         "Pour une pénétration rapide d'actifs, choisissez des huiles fines (jojoba, argan, pépins de raisin). Pour un confort durable et un effet protecteur, privilégiez des huiles riches (rose musquée, avocat, sésame).",
@@ -2078,7 +2078,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
 
                   <div className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD3] space-y-2">
                     <span className="flex items-center justify-center w-6 h-6 rounded-full bg-[#A8B8A0] text-[#0F261E] text-xs font-bold">3</span>
-                    <h4 className="font-bold text-[#3E4A3D] text-sm">{tr('La synergie avec les actifs', 'Synergy with botanicals', 'Synergie mit Pflanzenstoffen')}</h4>
+                    <h4 className="font-bold text-[#0F261E] text-sm">{tr('La synergie avec les actifs', 'Synergy with botanicals', 'Synergie mit Pflanzenstoffen')}</h4>
                     <p className="text-xs text-slate-600 leading-relaxed">
                       {tr(
                         "Certaines huiles potentialisent la solubilisation de composés spécifiques grâce à leurs acides gras (ex : coco fractionnée ou jojoba) pour les préparations lipophiles.",
@@ -2095,7 +2095,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
             <section className="space-y-6">
               <div className="flex items-center gap-3">
                 <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#A8B8A0] text-[#0F261E] font-bold text-sm shrink-0">5</span>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#3E4A3D]">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F261E]">
                   {tr("L'Alcool : Pour les résines et les alcaloïdes", 'Alcohol: For Resins & Alkaloids', 'Alkohol: Für Harze & Alkaloide')}
                 </h2>
               </div>
@@ -2103,17 +2103,17 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
               <div className="space-y-4 text-base sm:text-lg text-slate-700 leading-relaxed font-light">
                 <p>
                   {tr("L'alcool permet d'extraire une gamme plus large d'actifs, notamment les ", 'Alcohol captures a broad spectrum of plant compounds, notably ', 'Alkohol erschließt ein breites Spektrum an Pflanzenstoffen, darunter ')}
-                  <strong className="font-semibold text-[#3E4A3D]">{tr('résines', 'resins', 'Harze')}</strong>, {tr('les ', '', '')}
-                  <strong className="font-semibold text-[#3E4A3D]">{tr('alcaloïdes', 'alkaloids', 'Alkaloide')}</strong> {tr('et certains ', 'and ', 'sowie bestimmte ')}
-                  <strong className="font-semibold text-[#3E4A3D]">{tr('glycosides', 'glycosides', 'Glykoside')}</strong> {tr("que l'eau ne peut pas dissoudre. C'est la base de ce qu'on appelle traditionnellement les ", 'that pure water cannot dissolve. It is the foundation of traditional ', 'die reines Wasser nicht lösen kann. Das bildet die Grundlage traditioneller ')}
-                  <strong className="font-semibold text-[#3E4A3D]">{tr('teintures mères', 'mother tinctures', 'Urtinkturen')}</strong>.
+                  <strong className="font-semibold text-[#0F261E]">{tr('résines', 'resins', 'Harze')}</strong>, {tr('les ', '', '')}
+                  <strong className="font-semibold text-[#0F261E]">{tr('alcaloïdes', 'alkaloids', 'Alkaloide')}</strong> {tr('et certains ', 'and ', 'sowie bestimmte ')}
+                  <strong className="font-semibold text-[#0F261E]">{tr('glycosides', 'glycosides', 'Glykoside')}</strong> {tr("que l'eau ne peut pas dissoudre. C'est la base de ce qu'on appelle traditionnellement les ", 'that pure water cannot dissolve. It is the foundation of traditional ', 'die reines Wasser nicht lösen kann. Das bildet die Grundlage traditioneller ')}
+                  <strong className="font-semibold text-[#0F261E]">{tr('teintures mères', 'mother tinctures', 'Urtinkturen')}</strong>.
                 </p>
               </div>
 
               {/* HISTOIRE DE TU YOUYOU */}
               <div 
                 className="p-6 sm:p-10 rounded-3xl relative overflow-hidden shadow-xl border border-white/10"
-                style={{ backgroundColor: '#3E4A3D', color: '#ffffff' }}
+                style={{ backgroundColor: '#0F261E', color: '#ffffff' }}
               >
                 <FlaskConical className="absolute top-[-30px] right-[-30px] w-64 h-64 text-white/5 rotate-12 pointer-events-none" />
                 <div className="relative z-10 space-y-4">
@@ -2157,7 +2157,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
 
               {/* Tableau des titres alcooliques */}
               <div className="space-y-3 pt-2">
-                <h3 className="text-base sm:text-lg font-bold text-[#3E4A3D]">
+                <h3 className="text-base sm:text-lg font-bold text-[#0F261E]">
                   {tr('Les différents titres alcooliques selon la matière végétale', 'Alcohol Strengths by Botanical Part', 'Alkoholstärken nach Pflanzenteil')}
                 </h3>
 
@@ -2174,19 +2174,19 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
                     <tbody className="divide-y divide-[#E7DFD3] text-slate-700">
                       <tr className="hover:bg-[#FAF7F2]/60 transition-colors">
                         <td className="p-3.5 sm:p-4 font-mono font-bold text-[#C8AB8A]">{tr('Alcool 40°–45°', '40–45% ABV', '40–45 % Vol.')}</td>
-                        <td className="p-3.5 sm:p-4 font-medium text-[#3E4A3D]">{tr('Fleurs délicates, feuilles fraîches, aromates', 'Delicate flowers, fresh leaves, aromatics', 'Zarte Blüten, frische Blätter, Aromapflanzen')}</td>
+                        <td className="p-3.5 sm:p-4 font-medium text-[#0F261E]">{tr('Fleurs délicates, feuilles fraîches, aromates', 'Delicate flowers, fresh leaves, aromatics', 'Zarte Blüten, frische Blätter, Aromapflanzen')}</td>
                         <td className="p-3.5 sm:p-4 text-slate-600">{tr('Flavonoïdes, acides phénoliques, composés aromatiques volatils', 'Flavonoids, phenolic acids, volatile aromatics', 'Flavonoide, Phenolsäuren, flüchtige Aromastoffe')}</td>
                         <td className="p-3.5 sm:p-4 italic">{tr('Mélisse, Menthe poivrée, Passiflore', 'Lemon Balm, Peppermint, Passionflower', 'Melisse, Pfefferminze, Passionsblume')}</td>
                       </tr>
                       <tr className="hover:bg-[#FAF7F2]/60 transition-colors">
                         <td className="p-3.5 sm:p-4 font-mono font-bold text-[#C8AB8A]">{tr('Alcool 55°–60°', '55–60% ABV', '55–60 % Vol.')}</td>
-                        <td className="p-3.5 sm:p-4 font-medium text-[#3E4A3D]">{tr('Racines, écorces, sommités denses', 'Roots, barks, dense aerial parts', 'Wurzeln, Rinden, dichte Pflanzenteile')}</td>
+                        <td className="p-3.5 sm:p-4 font-medium text-[#0F261E]">{tr('Racines, écorces, sommités denses', 'Roots, barks, dense aerial parts', 'Wurzeln, Rinden, dichte Pflanzenteile')}</td>
                         <td className="p-3.5 sm:p-4 text-slate-600">{tr('Alcaloïdes, hétérosides amers, tanins complexes', 'Alkaloids, bitter glycosides, complex tannins', 'Alkaloide, Bitterstoffglykoside, komplexe Gerbstoffe')}</td>
                         <td className="p-3.5 sm:p-4 italic">{tr('Gentiane, Salsepareille, Angélique', 'Gentian, Sarsaparilla, Angelica', 'Enzian, Sarsaparille, Engelwurz')}</td>
                       </tr>
                       <tr className="hover:bg-[#FAF7F2]/60 transition-colors">
                         <td className="p-3.5 sm:p-4 font-mono font-bold text-[#C8AB8A]">{tr('Alcool 70°–96°', '70–96% ABV', '70–96 % Vol.')}</td>
-                        <td className="p-3.5 sm:p-4 font-medium text-[#3E4A3D]">{tr('70° : champignons, racines ligneuses, alcaloïdes · 90–96° : résines pures, propolis', '70%: mushrooms, woody roots, alkaloids · 90–96%: pure resins, propolis', '70 %: Vitalpilze, holzige Wurzeln, Alkaloide · 90–96 %: reine Harze, Propolis')}</td>
+                        <td className="p-3.5 sm:p-4 font-medium text-[#0F261E]">{tr('70° : champignons, racines ligneuses, alcaloïdes · 90–96° : résines pures, propolis', '70%: mushrooms, woody roots, alkaloids · 90–96%: pure resins, propolis', '70 %: Vitalpilze, holzige Wurzeln, Alkaloide · 90–96 %: reine Harze, Propolis')}</td>
                         <td className="p-3.5 sm:p-4 text-slate-600">{tr('Résines triterpéniques, acides boswelliques, cires aromatiques, alcaloïdes denses', 'Triterpene resins, boswellic acids, aromatic waxes, dense alkaloids', 'Triterpenharze, Boswelliasäuren, Wachse, dichte Alkaloide')}</td>
                         <td className="p-3.5 sm:p-4 italic">{tr('Boswellia (Encens), Myrrhe, Propolis (90–96°) · Chaga, Mahonia (70°)', 'Boswellia, Myrrh, Propolis (90–96%) · Chaga, Mahonia (70%)', 'Weihrauch, Myrrhe, Propolis (90–96 %) · Chaga, Mahonie (70 %)')}</td>
                       </tr>
@@ -2200,7 +2200,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
             <section className="space-y-6">
               <div className="flex items-center gap-3">
                 <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#A8B8A0] text-[#0F261E] font-bold text-sm shrink-0">6</span>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#3E4A3D]">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F261E]">
                   {tr('Solvants alternatifs : Pour toute la famille', 'Alcohol-Free Alternatives: Glycerin & Cider Vinegar', 'Alkoholfreie Alternativen: Glycerin & Apfelessig')}
                 </h2>
               </div>
@@ -2213,7 +2213,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
                       <Feather className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-[#3E4A3D] text-lg">{tr('La Glycérine végétale', 'Vegetable Glycerin', 'Pflanzliches Glycerin')}</h3>
+                      <h3 className="font-bold text-[#0F261E] text-lg">{tr('La Glycérine végétale', 'Vegetable Glycerin', 'Pflanzliches Glycerin')}</h3>
                       <span className="text-xs text-slate-500 font-mono">{tr('Macérats hydro-glycérinés', 'Hydro-glycerin macerates', 'Hydro-Glycerin-Mazerate')}</span>
                     </div>
                   </div>
@@ -2227,9 +2227,9 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
                   </p>
 
                   <ul className="text-xs sm:text-sm text-slate-600 space-y-2 list-disc pl-5">
-                    <li><strong className="text-[#3E4A3D]">{tr('Pour qui ?', 'Ideal for:', 'Für wen?')}</strong> {tr("Profils souhaitant éviter l'alcool (sur avis d'un professionnel de santé pour enfants ou grossesse).", 'Anyone seeking an alcohol-free extraction (seek medical advice for children or pregnancy).', 'Ideal für alkoholfreie Auszüge (bei Kindern oder Schwangerschaft vorab ärztlichen Rat einholen).')}</li>
-                    <li><strong className="text-[#3E4A3D]">{tr('Cibles idéales :', 'Best targets:', 'Geeignete Pflanzenteile:')}</strong> {tr('Bourgeons frais (gemmothérapie), mucilages, tanins doux et flavonoïdes.', 'Fresh buds (gemmotherapy), mucilage, gentle tannins and flavonoids.', 'Frische Knospen (Gemmotherapie), Schleimstoffe, milde Gerbstoffe & Flavonoide.')}</li>
-                    <li><strong className="text-[#3E4A3D]">{tr('Usage BloomLab :', 'BloomLab setting:', 'BloomLab-Einsatz:')}</strong> {tr('Chauffage doux à 40°C pour fluidifier sa viscosité naturelle sans altération.', 'Gentle heating at 40°C to lower viscosity smoothly without overheating.', 'Sanfte Erwärmung auf 40°C zur Verringerung der Zähflüssigkeit ohne Überhitzung.')}</li>
+                    <li><strong className="text-[#0F261E]">{tr('Pour qui ?', 'Ideal for:', 'Für wen?')}</strong> {tr("Profils souhaitant éviter l'alcool (sur avis d'un professionnel de santé pour enfants ou grossesse).", 'Anyone seeking an alcohol-free extraction (seek medical advice for children or pregnancy).', 'Ideal für alkoholfreie Auszüge (bei Kindern oder Schwangerschaft vorab ärztlichen Rat einholen).')}</li>
+                    <li><strong className="text-[#0F261E]">{tr('Cibles idéales :', 'Best targets:', 'Geeignete Pflanzenteile:')}</strong> {tr('Bourgeons frais (gemmothérapie), mucilages, tanins doux et flavonoïdes.', 'Fresh buds (gemmotherapy), mucilage, gentle tannins and flavonoids.', 'Frische Knospen (Gemmotherapie), Schleimstoffe, milde Gerbstoffe & Flavonoide.')}</li>
+                    <li><strong className="text-[#0F261E]">{tr('Usage BloomLab :', 'BloomLab setting:', 'BloomLab-Einsatz:')}</strong> {tr('Chauffage doux à 40°C pour fluidifier sa viscosité naturelle sans altération.', 'Gentle heating at 40°C to lower viscosity smoothly without overheating.', 'Sanfte Erwärmung auf 40°C zur Verringerung der Zähflüssigkeit ohne Überhitzung.')}</li>
                   </ul>
                 </div>
 
@@ -2240,7 +2240,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
                       <Activity className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-[#3E4A3D] text-lg">{tr('Le Vinaigre de cidre bio', 'Organic Apple Cider Vinegar', 'Bio-Apfelessig')}</h3>
+                      <h3 className="font-bold text-[#0F261E] text-lg">{tr('Le Vinaigre de cidre bio', 'Organic Apple Cider Vinegar', 'Bio-Apfelessig')}</h3>
                       <span className="text-xs text-slate-500 font-mono">{tr('Vinaigres aromatiques & Oxymels', 'Botanical vinegars & Oxymels', 'Kräuteressige & Oxymels')}</span>
                     </div>
                   </div>
@@ -2254,9 +2254,9 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
                   </p>
 
                   <ul className="text-xs sm:text-sm text-slate-600 space-y-2 list-disc pl-5">
-                    <li><strong className="text-[#3E4A3D]">{tr('Affinité minérale :', 'Mineral affinity:', 'Mineralstoff-Affinität:')}</strong> {tr('Solubilise les minéraux (calcium, magnésium, fer) et aide à extraire certains alcaloïdes végétaux.', 'Helps solubilize plant minerals (calcium, magnesium, iron) and polar alkaloids.', 'Löst pflanzliche Mineralstoffe (Calcium, Magnesium, Eisen) und polare Alkaloide effektiv.')}</li>
-                    <li><strong className="text-[#3E4A3D]">{tr("L'Oxymel traditionnel :", 'Traditional Oxymel:', 'Traditionelles Oxymel:')}</strong> {tr('Synergie culinaire ancestrale de vinaigre de cidre et de miel brut pour vos préparations saisonnières.', 'Time-honored culinary blend of cider vinegar and raw honey for seasonal herbal tonics.', 'Bewährte Mischung aus Apfelessig und Rohhonig für saisonale Kräuteransätze.')}</li>
-                    <li><strong className="text-[#3E4A3D]">{tr('Usage BloomLab :', 'BloomLab setting:', 'BloomLab-Einsatz:')}</strong> {tr('Température modérée à 35–40°C pour préserver les enzymes naturelles du vinaigre.', 'Moderate 35–40°C cycle to protect raw vinegar enzymes and plant aromatics.', 'Moderate 35–40°C zum Schutz natürlicher Essigenzyme und feiner Aromen.')}</li>
+                    <li><strong className="text-[#0F261E]">{tr('Affinité minérale :', 'Mineral affinity:', 'Mineralstoff-Affinität:')}</strong> {tr('Solubilise les minéraux (calcium, magnésium, fer) et aide à extraire certains alcaloïdes végétaux.', 'Helps solubilize plant minerals (calcium, magnesium, iron) and polar alkaloids.', 'Löst pflanzliche Mineralstoffe (Calcium, Magnesium, Eisen) und polare Alkaloide effektiv.')}</li>
+                    <li><strong className="text-[#0F261E]">{tr("L'Oxymel traditionnel :", 'Traditional Oxymel:', 'Traditionelles Oxymel:')}</strong> {tr('Synergie culinaire ancestrale de vinaigre de cidre et de miel brut pour vos préparations saisonnières.', 'Time-honored culinary blend of cider vinegar and raw honey for seasonal herbal tonics.', 'Bewährte Mischung aus Apfelessig und Rohhonig für saisonale Kräuteransätze.')}</li>
+                    <li><strong className="text-[#0F261E]">{tr('Usage BloomLab :', 'BloomLab setting:', 'BloomLab-Einsatz:')}</strong> {tr('Température modérée à 35–40°C pour préserver les enzymes naturelles du vinaigre.', 'Moderate 35–40°C cycle to protect raw vinegar enzymes and plant aromatics.', 'Moderate 35–40°C zum Schutz natürlicher Essigenzyme und feiner Aromen.')}</li>
                   </ul>
                 </div>
               </div>
@@ -2266,7 +2266,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
             <section className="space-y-6">
               <div className="flex items-center gap-3">
                 <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#A8B8A0] text-[#0F261E] font-bold text-sm shrink-0">7</span>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#3E4A3D]">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F261E]">
                   {tr("Tableau de Synthèse : Les 5 Solvants d'Extraction Bloom", 'Summary Chart: The 5 Bloom Extraction Solvents', 'Übersichtstabelle: Die 5 Bloom-Extraktionslösungsmittel')}
                 </h2>
               </div>
@@ -2285,7 +2285,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
                   </thead>
                   <tbody className="divide-y divide-[#E7DFD3] text-slate-700">
                     <tr className="hover:bg-[#FAF7F2]/60 transition-colors">
-                      <td className="p-4 sm:p-5 font-bold text-[#3E4A3D] flex items-center gap-2">
+                      <td className="p-4 sm:p-5 font-bold text-[#0F261E] flex items-center gap-2">
                         <span className="w-2.5 h-2.5 rounded-full bg-blue-500 shrink-0" />
                         {tr('Eau de source', 'Spring water', 'Quellwasser')}
                       </td>
@@ -2297,7 +2297,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
                     </tr>
 
                     <tr className="hover:bg-[#FAF7F2]/60 transition-colors">
-                      <td className="p-4 sm:p-5 font-bold text-[#3E4A3D] flex items-center gap-2">
+                      <td className="p-4 sm:p-5 font-bold text-[#0F261E] flex items-center gap-2">
                         <span className="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0" />
                         {tr('Huile végétale', 'Carrier oil', 'Pflanzenöl')}
                       </td>
@@ -2309,7 +2309,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
                     </tr>
 
                     <tr className="hover:bg-[#FAF7F2]/60 transition-colors">
-                      <td className="p-4 sm:p-5 font-bold text-[#3E4A3D] flex items-center gap-2">
+                      <td className="p-4 sm:p-5 font-bold text-[#0F261E] flex items-center gap-2">
                         <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0" />
                         {tr('Alcool bio (45°–96°)', 'Organic alcohol (45–96% ABV)', 'Bio-Alkohol (45–96 % Vol.)')}
                       </td>
@@ -2321,7 +2321,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
                     </tr>
 
                     <tr className="hover:bg-[#FAF7F2]/60 transition-colors">
-                      <td className="p-4 sm:p-5 font-bold text-[#3E4A3D] flex items-center gap-2">
+                      <td className="p-4 sm:p-5 font-bold text-[#0F261E] flex items-center gap-2">
                         <span className="w-2.5 h-2.5 rounded-full bg-teal-500 shrink-0" />
                         {tr('Glycérine végétale', 'Vegetable glycerin', 'Pflanzliches Glycerin')}
                       </td>
@@ -2333,7 +2333,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
                     </tr>
 
                     <tr className="hover:bg-[#FAF7F2]/60 transition-colors">
-                      <td className="p-4 sm:p-5 font-bold text-[#3E4A3D] flex items-center gap-2">
+                      <td className="p-4 sm:p-5 font-bold text-[#0F261E] flex items-center gap-2">
                         <span className="w-2.5 h-2.5 rounded-full bg-purple-500 shrink-0" />
                         {tr('Vinaigre de cidre', 'Apple cider vinegar', 'Bio-Apfelessig')}
                       </td>
@@ -2352,7 +2352,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
             <section className="space-y-6">
               <div className="flex items-center gap-3">
                 <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#A8B8A0] text-[#0F261E] font-bold text-sm shrink-0">8</span>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#3E4A3D]">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F261E]">
                   {tr('Le Séquençage Actif A/B de BloomLab : La Révolution du Double Solvant', 'BloomLab Active A/B Sequencing: Dual-Solvent Precision', 'Aktive A/B-Sequenzierung mit BloomLab: Zwei-Phasen-Präzision')}
                 </h2>
               </div>
@@ -2370,7 +2370,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
                 </p>
                 <p>
                   {tr('Le ', 'The ', 'Die ')}
-                  <strong className="font-semibold text-[#3E4A3D]">{tr('Séquençage Actif A/B', 'Active A/B Sequencing', 'Aktive A/B-Sequenzierung')}</strong> {tr('développé pour BloomLab résout ce paradoxe :', 'method developed for BloomLab bridges both phases cleanly:', 'von BloomLab löst dieses Problem elegant:')}
+                  <strong className="font-semibold text-[#0F261E]">{tr('Séquençage Actif A/B', 'Active A/B Sequencing', 'Aktive A/B-Sequenzierung')}</strong> {tr('développé pour BloomLab résout ce paradoxe :', 'method developed for BloomLab bridges both phases cleanly:', 'von BloomLab löst dieses Problem elegant:')}
                 </p>
               </div>
 
@@ -2379,7 +2379,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
                   <span className="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[11px] font-bold uppercase tracking-wider font-mono">
                     {tr('Phase A — Hydrosoluble (70–75°C)', 'Phase A — Water-Soluble (70–75°C)', 'Phase A — Wasserlöslich (70–75°C)')}
                   </span>
-                  <h4 className="font-bold text-[#3E4A3D] text-base">{tr('Extraction de la matrice aqueuse', 'Aqueous Matrix Extraction', 'Extraktion der wässrigen Matrix')}</h4>
+                  <h4 className="font-bold text-[#0F261E] text-base">{tr('Extraction de la matrice aqueuse', 'Aqueous Matrix Extraction', 'Extraktion der wässrigen Matrix')}</h4>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                     {tr(
                       'Libération des minéraux, oligo-éléments, polysaccharides et flavonoïdes polaires dans une eau purifiée neutre.',
@@ -2393,7 +2393,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
                   <span className="inline-block px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[11px] font-bold uppercase tracking-wider font-mono">
                     {tr('Phase B — Liposoluble (45–50°C)', 'Phase B — Oil-Soluble (45–50°C)', 'Phase B — Fettlöslich (45–50°C)')}
                   </span>
-                  <h4 className="font-bold text-[#3E4A3D] text-base">{tr('Extraction du complexe lipophile', 'Lipophilic Complex Extraction', 'Extraktion des lipophilen Komplexes')}</h4>
+                  <h4 className="font-bold text-[#0F261E] text-base">{tr('Extraction du complexe lipophile', 'Lipophilic Complex Extraction', 'Extraktion des lipophilen Komplexes')}</h4>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                     {tr(
                       'Capture douce des terpènes aromatiques, résines, cires et pigments avec une huile végétale vierge protectrice ou de la glycérine végétale en BloomLab®.',
@@ -2405,7 +2405,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
               </div>
 
               <div className="p-6 sm:p-8 rounded-3xl bg-[#FAF7F2] border-2 border-[#C8AB8A]/20 space-y-3">
-                <h4 className="font-extrabold text-[#3E4A3D] text-base sm:text-lg flex items-center gap-2">
+                <h4 className="font-extrabold text-[#0F261E] text-base sm:text-lg flex items-center gap-2">
                   <Sparkles className="w-5 h-5 text-[#C8AB8A]" />
                   <span>{tr("L'union des deux phases : Le Totum Retrouvé", 'Uniting Both Phases: The Complete Totum', 'Beide Phasen vereint: Das vollständige Totum')}</span>
                 </h4>
@@ -2451,7 +2451,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
                     <MessageSquare className="w-4 h-4 text-[#C8AB8A]" />
                     <span>{tr('Une hésitation sur votre solvant ?', 'Unsure which solvent fits?', 'Unsicher bei der Wahl des Lösungsmittels?')}</span>
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-black text-[#3E4A3D]">
+                  <h3 className="text-xl sm:text-2xl font-black text-[#0F261E]">
                     {tr("Interrogez ALMA, l'assistante de Bloom", 'Ask ALMA, Your Bloom Guide', 'Fragen Sie ALMA, Ihre Bloom-Begleiterin')}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 max-w-lg">
@@ -2466,7 +2466,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
                 <button
                   type="button"
                   onClick={() => onNavigate ? onNavigate('chat') : window.location.assign('/chat')}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#3E4A3D] hover:bg-[#2D372C] text-white text-xs sm:text-sm font-bold tracking-wide shadow-md transition-all shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#0F261E] hover:bg-[#16382C] text-white text-xs sm:text-sm font-bold tracking-wide shadow-md transition-all shrink-0 cursor-pointer"
                 >
                   <span>{tr('Échanger avec ALMA', 'Chat with ALMA', 'Mit ALMA sprechen')}</span>
                   <ArrowRight className="w-4 h-4 text-[#C8AB8A]" />
@@ -2478,7 +2478,7 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
             <section className="pt-4">
               <div 
                 className="p-8 sm:p-12 rounded-3xl text-white text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-8 shadow-xl"
-                style={{ backgroundColor: '#3E4A3D', color: '#ffffff' }}
+                style={{ backgroundColor: '#0F261E', color: '#ffffff' }}
               >
                 <div className="space-y-3 max-w-xl">
                   <span className="inline-block px-3 py-1 rounded-full bg-white/10 text-[#C8AB8A] text-xs font-bold uppercase tracking-wider">
@@ -2513,25 +2513,25 @@ export const SolvantsExtraction = ({ lang, t, onNavigate, isPremium, onRequireAu
             {/* Aperçu flouté pour donner envie de poursuivre */}
             <div className="relative select-none pointer-events-none filter blur-[3px] opacity-40 overflow-hidden rounded-3xl border border-[#E7DFD3] bg-white p-6 sm:p-8 space-y-6" aria-hidden="true">
               <div className="flex items-center justify-between border-b border-[#E7DFD3] pb-3">
-                <span className="font-bold text-[#3E4A3D]">{tr('2. Huiles de nutrition profonde (réparation)', '2. Deeply nourishing oils (barrier support)', '2. Tiefennährende Öle (Barrierepflege)')}</span>
+                <span className="font-bold text-[#0F261E]">{tr('2. Huiles de nutrition profonde (réparation)', '2. Deeply nourishing oils (barrier support)', '2. Tiefennährende Öle (Barrierepflege)')}</span>
                 <span className="px-2 py-0.5 rounded bg-amber-50 text-amber-800 text-xs font-mono font-bold">{tr('Rose musquée, Avocat, Sésame...', 'Rosehip, Avocado, Sesame...', 'Hagebutte, Avocado, Sesam...')}</span>
               </div>
               <div className="flex items-center justify-between border-b border-[#E7DFD3] pb-3">
-                <span className="font-bold text-[#3E4A3D]">{tr('3. Huiles à action spécifique & Derme profond', '3. Targeted botanical oils & deep care', '3. Spezialöle & Tiefenpflege')}</span>
+                <span className="font-bold text-[#0F261E]">{tr('3. Huiles à action spécifique & Derme profond', '3. Targeted botanical oils & deep care', '3. Spezialöle & Tiefenpflege')}</span>
                 <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 text-xs font-mono font-bold">{tr('Calophylle, Macadamia, Millepertuis...', "Tamanu, Macadamia, St. John's Wort...", 'Tamanu, Macadamia, Johanniskraut...')}</span>
               </div>
               <div className="flex items-center justify-between border-b border-[#E7DFD3] pb-3">
-                <span className="font-bold text-[#3E4A3D]">{tr("5. L'Alcool & Le secret de Tu Youyou (Nobel 2015)", "5. Alcohol & Tu Youyou's 35°C Discovery (Nobel 2015)", '5. Alkohol & Tu Youyous 35°C-Entdeckung (Nobel 2015)')}</span>
+                <span className="font-bold text-[#0F261E]">{tr("5. L'Alcool & Le secret de Tu Youyou (Nobel 2015)", "5. Alcohol & Tu Youyou's 35°C Discovery (Nobel 2015)", '5. Alkohol & Tu Youyous 35°C-Entdeckung (Nobel 2015)')}</span>
                 <span className="px-2 py-0.5 rounded bg-blue-50 text-blue-800 text-xs font-mono font-bold">{tr('Extraction à 35°C & Titres 40°–85°', 'Extraction at 35°C & 40–85% ABV', 'Extraktion bei 35°C & 40–85 % Vol.')}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="font-bold text-[#3E4A3D]">{tr('6. Solvants alternatifs & Tableau comparatif intégral', '6. Alcohol-free solvents & full comparison chart', '6. Alkoholfreie Alternativen & Komplettübersicht')}</span>
+                <span className="font-bold text-[#0F261E]">{tr('6. Solvants alternatifs & Tableau comparatif intégral', '6. Alcohol-free solvents & full comparison chart', '6. Alkoholfreie Alternativen & Komplettübersicht')}</span>
                 <span className="px-2 py-0.5 rounded bg-teal-50 text-teal-800 text-xs font-mono font-bold">{tr('Glycérine, Vinaigre de cidre, Séquençage A/B', 'Glycerin, Cider Vinegar, A/B Sequencing', 'Glycerin, Apfelessig, A/B-Sequenzierung')}</span>
               </div>
             </div>
 
             {/* Carte Premium Gate */}
-            <div className="p-8 sm:p-12 rounded-[36px] bg-[#3E4A3D] text-white border-2 border-[#C8AB8A] shadow-2xl relative z-10 text-center">
+            <div className="p-8 sm:p-12 rounded-[36px] bg-[#0F261E] text-white border-2 border-[#C8AB8A] shadow-2xl relative z-10 text-center">
               <div className="w-16 h-16 rounded-2xl bg-[#C8AB8A]/20 border border-[#C8AB8A]/40 text-[#C8AB8A] flex items-center justify-center mx-auto mb-6">
                 <Lock className="w-8 h-8" />
               </div>
