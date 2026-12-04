@@ -446,6 +446,17 @@ export function calculateCheckoutOrder(params: {
     });
   }
 
+  // Stripe refuse une session d'abonnement mêlant des périodicités différentes
+  // (ex. Bloom Complet mensuel + Abonnement Intégral annuel) : on bloque avec un message clair.
+  const subscriptionIntervals = new Set(
+    items.filter((item) => item.isSubscription).map((item) => item.subscriptionInterval || 'month')
+  );
+  if (subscriptionIntervals.size > 1) {
+    throw new CheckoutValidationError(
+      'Un abonnement mensuel et un abonnement annuel ne peuvent pas être réglés dans la même commande. Merci de les commander séparément.'
+    );
+  }
+
   const physicalItems = items.filter((item) => !item.isDigital);
   const allDigital = physicalItems.length === 0;
   const requiresPhysicalShipping = !allDigital;

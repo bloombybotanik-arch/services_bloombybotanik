@@ -375,7 +375,30 @@ async function runTests() {
     assert.equal(emailTriggers[0].order.total, 284.99);
   }
 
-  console.log('✓ Tous les tests Phase 1 Checkout, Catalogue, Livraison, Merchant & Webhook ont réussi (6/6 blocs vérifiés).');
+  // 7. Abonnements de périodicités différentes → refus explicite (Stripe les rejette)
+  {
+    assert.throws(
+      () =>
+        calculateCheckoutOrder({
+          items: [
+            { id: 'bloom-complet', quantity: 1 },
+            { id: 'abonnement-integral', quantity: 1 },
+          ],
+          shippingMethod: 'colissimo',
+        }),
+      CheckoutValidationError
+    );
+    const sameInterval = calculateCheckoutOrder({
+      items: [
+        { id: 'bloom-complet', quantity: 1 },
+        { id: 'premium-access', quantity: 1 },
+      ],
+      shippingMethod: 'colissimo',
+    });
+    assert.equal(sameInterval.mode, 'subscription');
+  }
+
+  console.log('✓ Tous les tests Phase 1 Checkout, Catalogue, Livraison, Merchant & Webhook ont réussi (7/7 blocs vérifiés).');
 }
 
 runTests().catch((err) => {
