@@ -397,7 +397,7 @@ export const NeufAxesHistoriquesContent: React.FC<NeufAxesHistoriquesContentProp
             </button>
             <button
               onClick={() => onNavigate('metabolisme-insuline')}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#E8772E] hover:bg-[#D4651F] text-white text-xs font-black uppercase tracking-wider transition-all cursor-pointer shadow-md shadow-orange-900/20"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] text-xs font-black uppercase tracking-wider transition-all cursor-pointer shadow-md shadow-orange-900/20"
             >
               <span>{curT.btnInsulinDossier}</span>
             </button>
@@ -510,8 +510,8 @@ export const NeufAxesHistoriquesContent: React.FC<NeufAxesHistoriquesContentProp
         </section>
 
         {/* Section 4 : Pourquoi le dossier insuline s'ajoute à cette réflexion */}
-        <section className="space-y-4 p-6 sm:p-8 rounded-3xl bg-amber-50/70 border border-amber-200 shadow-xs">
-          <div className="text-[10px] font-black uppercase tracking-[0.25em] text-[#B45309] font-mono font-bold">
+        <section className="space-y-4 p-6 sm:p-8 rounded-3xl bg-[#F5E6D8]/70 border border-[#D4956A] shadow-xs">
+          <div className="text-xs font-black uppercase tracking-[0.2em] text-[#4A5D4A] font-mono font-bold">
             {curT.sec4Badge}
           </div>
           <h2 className="text-xl sm:text-2xl font-black text-[#0F261E] tracking-tight">
@@ -523,7 +523,7 @@ export const NeufAxesHistoriquesContent: React.FC<NeufAxesHistoriquesContentProp
           <div className="pt-2">
             <button
               onClick={() => onNavigate('metabolisme-insuline')}
-              className="px-5 py-2.5 rounded-xl bg-[#E8772E] hover:bg-[#D4651F] text-white text-xs font-bold transition-all inline-flex items-center gap-2 cursor-pointer shadow-md shadow-orange-900/20"
+              className="px-5 py-2.5 rounded-xl bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] text-xs font-bold transition-all inline-flex items-center gap-2 cursor-pointer shadow-md shadow-orange-900/15"
             >
               <span>{curT.sec4Btn}</span>
               <ArrowRight className="w-3.5 h-3.5" />

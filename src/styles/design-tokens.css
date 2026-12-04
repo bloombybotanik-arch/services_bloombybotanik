@@ -1,0 +1,42 @@
+/* ==========================================================================
+   BLOOM BY BOTANIK — DESIGN TOKENS OFFICIELS (WCAG 2.1 AA VALIDÉS)
+   ========================================================================== */
+
+:root {
+  /* Fonds & Surfaces */
+  --creme: #F9F6F0;
+  --creme-douce: #FAF7F2;
+  --creme-carte: #F5F0E6;
+  --ivoire-clair: #F5F1EB;
+  --blanc: #FFFFFF;
+  --bordure-douce: #E7DFD3;
+
+  /* Verts Structurels */
+  --vert-header: #1E2E25;        /* Texte principal & header (#FFFFFF sur #1E2E25 = 14.26:1) */
+  --vert-fonce: #1E2E25;
+  --vert-foret: #1B3022;         /* Fond sombre cartes (#F5F1EB sur #1B3022 = 12.51:1) */
+  --vert-profond: #0F261E;
+  --vert-moyen: #4A5D4A;         /* Sous-titres & labels (#4A5D4A sur #F9F6F0 = 6.31:1) */
+  --vert-sauve: #5C6E5C;         /* Texte secondaire accessible (#5C6E5C sur #F9F6F0 = 4.86:1) */
+  --vert-clair-menthe: #B8C4B8;  /* Texte secondaire sur fond sombre (#B8C4B8 sur #1E2E25 = 7.89:1) */
+
+  /* Échelle Orange (Actions & Accents — TOUJOURS texte #1E2E25, JAMAIS blanc) */
+  --orange-energie: #E8772E;       /* CTA primaire (#1E2E25 sur #E8772E = 4.83:1 — AA OK) */
+  --orange-energie-hover: #EE8A48; /* Survol CTA primaire (#1E2E25 sur #EE8A48 = 5.68:1 — AA OK) */
+  --orange-chaleur: #D4956A;       /* Badge/accent (#1E2E25 sur #D4956A = 5.64:1 — AA OK) */
+  --orange-brume: #F5E6D8;         /* Fond badge/callout (#4A5D4A sur #F5E6D8 = 5.82:1 — AA OK) */
+
+  /* Neutres & Or Botanique */
+  --sable-or: #C8AB8A;           /* Accent sur fond #1B3022 (6.46:1) — décoratif sur clair */
+  --gris-neutre: #6B6B6B;        /* Texte tertiaire sur crème (#6B6B6B sur #F9F6F0 = 4.74:1 — AA OK) */
+
+  /* Typographie */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+
+  /* Tailles minimales unifiées */
+  --text-body-mobile-min: 1rem;       /* 16px — prévient le zoom auto iOS sur inputs */
+  --text-legal-min: 0.8125rem;        /* 13px — mentions légales, prix, Omnibus 30 jours */
+  --text-badge-min: 0.75rem;          /* 12px — badges uniquement */
+}

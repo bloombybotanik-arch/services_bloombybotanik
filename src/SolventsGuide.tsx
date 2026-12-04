@@ -479,7 +479,7 @@ export default function SolventsGuide({ lang = 'fr', onNavigate }: SolventsGuide
                 <button
                   type="button"
                   onClick={() => scrollToSection('comparatif-solvants')}
-                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#E8772E] hover:bg-[#D4651F] text-white font-bold text-sm shadow-md transition-all cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] font-bold text-sm shadow-md transition-all cursor-pointer"
                 >
                   <span>{tr('Comparer les 4 solvants', 'Compare the 4 solvents', 'Die 4 Lösungsmittel vergleichen')}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -1123,7 +1123,7 @@ export default function SolventsGuide({ lang = 'fr', onNavigate }: SolventsGuide
               <a
                 href="/bloomlab/"
                 onClick={(e) => handleNavClick(e, 'machine')}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#E8772E] hover:bg-[#D4651F] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] font-bold text-xs uppercase tracking-wider transition-all shadow-md cursor-pointer"
               >
                 <span>{tr('Découvrir BloomLab®', 'Discover BloomLab®', 'BloomLab® entdecken')}</span>
                 <Sparkles className="w-4 h-4" />

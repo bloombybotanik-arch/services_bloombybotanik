@@ -130,8 +130,8 @@ export default function ExtractionKineticsChart({ lang = 'fr' }: { lang?: Lang }
     <section id="cinetique" className="py-16 md:py-24 bg-[#FAF7F2] border-y border-[#F3EEE6]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#F5E6D8] text-[#B45309] text-[10px] font-bold uppercase tracking-widest rounded-md border border-[#D97706]/30">
-            <FlaskConical className="w-3.5 h-3.5 text-[#B45309]" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#F5E6D8] text-[#4A5D4A] text-xs font-bold uppercase tracking-widest rounded-md border border-[#D4956A]">
+            <FlaskConical className="w-3.5 h-3.5 text-[#4A5D4A]" />
             <span>{s.badge}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0F261E] tracking-tight">{s.title}</h2>

@@ -28,21 +28,21 @@ const STR = {
   fr: {
     title: 'Notes & Évaluations Amazon.fr',
     subtitle: 'Notes collectées et hébergées par Amazon.fr',
-    reviews: 'notes',
+    reviews: 'avis',
     cta: 'Voir les avis sur Amazon.fr',
     activation: 'Espace Enregistrement Garantie & Manuel Français gratuit',
     updated: 'Mise à jour',
-    microCopy: 'Note Amazon.fr au 02/10/2026 — voir les avis sur la fiche produit',
+    microCopy: '4,3/5 · 7 avis sur Amazon.fr — fiche produit officielle',
     badgeLabel: 'sur Amazon.fr',
   },
   en: {
     title: 'Ratings & Reviews Amazon.fr',
     subtitle: 'Ratings collected and hosted by Amazon.fr',
-    reviews: 'ratings',
+    reviews: 'reviews',
     cta: 'View reviews on Amazon.fr',
     activation: 'Warranty Registration & Free Digital Manual Portal',
     updated: 'Updated',
-    microCopy: 'Amazon.fr rating as of 02/10/2026 — see reviews on product page',
+    microCopy: '4.3/5 · 7 reviews on Amazon.fr — official listing',
     badgeLabel: 'on Amazon.fr',
   },
   de: {
@@ -52,7 +52,7 @@ const STR = {
     cta: 'Bewertungen auf Amazon.fr ansehen',
     activation: 'Garantie-Registrierung & Kostenloses digitales Handbuch',
     updated: 'Stand',
-    microCopy: 'Amazon.fr Bewertung Stand 02.10.2026 — Rezensionen auf Produktseite ansehen',
+    microCopy: '4,3/5 · 7 Bewertungen auf Amazon.fr — Produktseite',
     badgeLabel: 'auf Amazon.fr',
   },
 } as const;
@@ -121,12 +121,12 @@ export function AmazonRatingBadge({
         className={`group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FAF7F2] border border-[#E7DFD3] hover:border-[#C8AB8A]/40 hover:bg-[#F5EFE6] transition-all text-[#0F261E] ${className}`}
         title={s.microCopy}
       >
-        <span className="font-bold text-xs text-[#0F261E]">{rating.toFixed(1).replace('.', ',')}/5</span>
+        <span className="font-bold text-xs text-[#1E2E25]">{rating.toFixed(1).replace('.', ',')}/5</span>
         <CompactStars value={rating} size="sm" />
-        <span className="text-[11px] font-medium text-slate-600 group-hover:text-[#0F261E] transition-colors">
-          ({count} {s.reviews} {s.badgeLabel})
+        <span className="text-xs font-medium text-[#4A5D4A] group-hover:text-[#1E2E25] transition-colors">
+          · {count} {s.reviews} {s.badgeLabel}
         </span>
-        <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-[#C8AB8A] transition-colors" />
+        <ExternalLink className="w-3 h-3 text-[#4A5D4A] group-hover:text-[#1E2E25] transition-colors" />
       </a>
     );
   }
@@ -137,15 +137,15 @@ export function AmazonRatingBadge({
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        className={`group inline-flex items-center gap-2 text-xs text-slate-600 hover:text-[#0F261E] transition-colors ${className}`}
+        className={`group inline-flex items-center gap-2 text-xs text-[#4A5D4A] hover:text-[#1E2E25] transition-colors ${className}`}
         title={s.microCopy}
       >
-        <span className="font-bold text-[#0F261E]">{rating.toFixed(1).replace('.', ',')}/5</span>
+        <span className="font-bold text-[#1E2E25]">{rating.toFixed(1).replace('.', ',')}/5</span>
         <CompactStars value={rating} size="sm" />
-        <span className="underline underline-offset-2 decoration-slate-300 group-hover:decoration-[#C8AB8A]">
-          {count} {s.reviews} {s.badgeLabel}
+        <span className="underline underline-offset-2 decoration-[#4A5D4A]/40 group-hover:decoration-[#1E2E25]">
+          · {count} {s.reviews} {s.badgeLabel}
         </span>
-        <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-[#C8AB8A]" />
+        <ExternalLink className="w-3 h-3 text-[#4A5D4A] group-hover:text-[#1E2E25]" />
       </a>
     );
   }
@@ -157,20 +157,20 @@ export function AmazonRatingBadge({
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        className="group inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#FAF7F2] border border-[#E7DFD3] hover:border-[#C8AB8A]/50 hover:bg-white transition-all text-[#0F261E]"
+        className="group inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#FAF7F2] border border-[#E7DFD3] hover:border-[#4A5D4A] hover:bg-white transition-all text-[#1E2E25]"
       >
-        <span className="text-sm font-black text-[#0F261E]">{rating.toFixed(1).replace('.', ',')}/5</span>
+        <span className="text-sm font-black text-[#1E2E25]">{rating.toFixed(1).replace('.', ',')}/5</span>
         <CompactStars value={rating} size="sm" />
-        <span className="text-xs font-semibold text-slate-600 group-hover:text-[#0F261E] transition-colors">
-          ({count} {s.reviews} {s.badgeLabel})
+        <span className="text-xs font-semibold text-[#4A5D4A] group-hover:text-[#1E2E25] transition-colors">
+          · {count} {s.reviews} {s.badgeLabel}
         </span>
-        <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#C8AB8A] transition-colors" />
+        <ExternalLink className="w-3.5 h-3.5 text-[#4A5D4A] group-hover:text-[#1E2E25] transition-colors" />
       </a>
       <a
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-[10px] text-slate-500 hover:text-[#0F261E] transition-colors pl-1 tracking-tight flex items-center gap-1 underline underline-offset-2"
+        className="text-xs text-[#4A5D4A] hover:text-[#1E2E25] transition-colors pl-1 tracking-tight flex items-center gap-1 underline underline-offset-2"
       >
         <span>{s.microCopy}</span>
       </a>
@@ -270,7 +270,7 @@ export default function AmazonSocialProof({
               <div key={i} className="flex items-center gap-2 text-[10px] font-bold text-slate-500">
                 <span className="w-6 text-right">{5 - i}★</span>
                 <div className="flex-1 h-2 bg-[#E7DFD3]/60 rounded-full overflow-hidden">
-                  <div className="h-full bg-[#D97706] rounded-full" style={{ width: `${(n / max) * 100}%` }} />
+                  <div className="h-full bg-[#E8772E] rounded-full" style={{ width: `${(n / max) * 100}%` }} />
                 </div>
                 <span className="w-8">{n}</span>
               </div>
@@ -283,7 +283,7 @@ export default function AmazonSocialProof({
               href={url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#D97706] hover:bg-[#B45309] text-white rounded-xl text-sm font-bold transition-all shadow-lg shadow-orange-900/20 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] rounded-xl text-sm font-bold transition-all shadow-lg shadow-orange-900/20 cursor-pointer"
             >
               {s.cta} <ExternalLink className="w-4 h-4" />
             </a>

@@ -14,6 +14,7 @@ export interface HomeOfferOption {
   badgeText?: string;
   priceTTC: number;
   priceHT: number;
+  taux_tva: 20 | 5.5; // À valider par l'expert-comptable
   alma3x: number;
   regularPriceTTC?: number;
   regularPriceHT?: number;
@@ -71,6 +72,7 @@ export interface RefillProductCard {
   subtitle: string;
   priceTTC: number;
   priceHT: number;
+  taux_tva: 20 | 5.5; // À valider par l'expert-comptable
   subscriptionPriceTTC?: number;
   subscriptionPriceHT?: number;
   imageKey: 'trio' | 'mineral' | 'seaMoss';
@@ -141,6 +143,7 @@ export function getHomeOffers(now: Date = new Date()): HomeOfferOption[] {
       badgeText: 'Solution clé en main',
       priceTTC: 269.0,
       priceHT: 224.17,
+      taux_tva: 20, // À valider par l'expert-comptable (coffret mixte : taux normal par défaut)
       alma3x: 89.67,
       description:
         'Extracteur BloomLab® (Inox 304) + 2 Kits Botaniques (2 × 50 g) + Accessoire de filtration fine + Guide illustré « 1er Cycle en 2 h » + Garantie légale 2 ans.',
@@ -153,6 +156,7 @@ export function getHomeOffers(now: Date = new Date()): HomeOfferOption[] {
       shortLabel: 'Appareil seul',
       priceTTC: soloPriceTTC,
       priceHT: soloPriceHT,
+      taux_tva: 20, // À valider par l'expert-comptable
       alma3x: soloAlma3x,
       regularPriceTTC: soloOfferActive ? CHRISTMAS_OFFER.regularPrice : undefined,
       regularPriceHT: soloOfferActive
@@ -197,7 +201,7 @@ export const HOME_PILLARS: HomePillar[] = [
     index: '05',
     title: 'Coffret complet prêt dès réception',
     summary:
-      'Livré avec 2 kits botaniques de 50 g, un accessoire de filtration fine, un guide illustré « 1er Cycle en 2 h » et la garantie légale de 2 ans (SAS GLOBSELL).',
+      'Livré avec 2 kits botaniques de 50 g, un accessoire de filtration fine, un guide illustré « 1er Cycle en 2 h » et la garantie légale de conformité de 2 ans.',
   },
 ];
 
@@ -347,6 +351,7 @@ export const HOME_REFILL_PRODUCTS: RefillProductCard[] = [
     subtitle: 'Plantes brutes sélectionnées · Format 50 g',
     priceTTC: 49.0,
     priceHT: 40.83,
+    taux_tva: 20, // À valider par l'expert-comptable (coffret multi-références)
     subscriptionPriceTTC: 44.1,
     subscriptionPriceHT: 36.75,
     imageKey: 'trio',
@@ -364,6 +369,7 @@ export const HOME_REFILL_PRODUCTS: RefillProductCard[] = [
     subtitle: 'Poudre minérale surfine pour préparations externes',
     priceTTC: 34.0,
     priceHT: 28.33,
+    taux_tva: 20, // À valider par l'expert-comptable (usage cosmétique/minéral)
     imageKey: 'mineral',
     imageUrl: '/img/produit/duo-argiles-1200x1200.jpg',
     imageAlt: 'Complexe Minéral Trio-Action Bloom by BotaniK®',
@@ -380,6 +386,7 @@ export const HOME_REFILL_PRODUCTS: RefillProductCard[] = [
     subtitle: 'Algue rouge entière séchée · 50 g (50 portions de 1 g)',
     priceTTC: 9.9,
     priceHT: 9.38,
+    taux_tva: 5.5, // À valider par l'expert-comptable (denrée alimentaire brute)
     imageKey: 'seaMoss',
     imageUrl: '/images/Chondrus_rouge.webp',
     imageAlt: 'Sachet kraft Chondrus, mousse de Bretagne, algue entière séchée, Bloom by BotaniK',
@@ -458,21 +465,44 @@ export const HOME_PRODUCT_SCHEMA: Record<string, any> = {
     '@type': 'Brand',
     name: 'Bloom by BotaniK',
   },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.3',
-    reviewCount: '7',
-  },
   offers: {
     '@type': 'Offer',
     url: 'https://bloombybotanik.com/',
     priceCurrency: 'EUR',
     price: '269.00',
+    priceValidUntil: '2026-12-31',
     availability: 'https://schema.org/InStock',
     itemCondition: 'https://schema.org/NewCondition',
     seller: {
       '@type': 'Organization',
       name: 'SAS GLOBSELL',
+    },
+    shippingDetails: {
+      '@type': 'OfferShippingDetails',
+      shippingRate: {
+        '@type': 'MonetaryAmount',
+        value: '15.99',
+        currency: 'EUR',
+      },
+      shippingDestination: {
+        '@type': 'DefinedRegion',
+        addressCountry: 'FR',
+      },
+      deliveryTime: {
+        '@type': 'ShippingDeliveryTime',
+        handlingTime: {
+          '@type': 'QuantitativeValue',
+          minValue: 1,
+          maxValue: 2,
+          unitCode: 'DAY',
+        },
+        transitTime: {
+          '@type': 'QuantitativeValue',
+          minValue: 2,
+          maxValue: 4,
+          unitCode: 'DAY',
+        },
+      },
     },
   },
 };

@@ -21,13 +21,7 @@ import {
   formatChristmasTemplate,
   isChristmasOfferActive,
 } from './config/christmasOffer';
-import {
-  COFFRET_DECOUVERTE_LINK,
-  getBloomLabSoloLink,
-  getPaymentTrustBadgeText,
-  getSingleStripePaymentLinkForCart,
-  openStripePaymentLink,
-} from './config/paymentLinks';
+import { getPaymentTrustBadgeText } from './config/paymentLinks';
 import {
   HERO_GALLERY_MEDIA,
   HOME_COFFRET_INCLUDES,
@@ -150,8 +144,6 @@ export default function IndexBisContent({
     [activeCart]
   );
 
-  const cartTotalHT = useMemo(() => cartTotalTTC / 1.2, [cartTotalTTC]);
-  const cartVAT = useMemo(() => cartTotalTTC - cartTotalHT, [cartTotalTTC, cartTotalHT]);
   const cartAlma3x = useMemo(() => cartTotalTTC / 3, [cartTotalTTC]);
 
   const scrollToSection = (sectionId: string) => {
@@ -169,7 +161,7 @@ export default function IndexBisContent({
         const existing = prev.find((p) => p.id === item.id);
         if (existing) {
           return prev.map((p) =>
-            p.id === item.id ? { ...p, quantity: (p.quantity || 1) + 1 } : p
+            p.id === item.id ? { ...p, quantity: Math.min(10, (p.quantity || 1) + 1) } : p
           );
         }
         return [...prev, { ...item, quantity: 1 }];
@@ -185,7 +177,7 @@ export default function IndexBisContent({
     }
     setLocalCart((prev) =>
       prev
-        .map((p) => (p.id === id ? { ...p, quantity: (p.quantity || 1) + delta } : p))
+        .map((p) => (p.id === id ? { ...p, quantity: Math.min(10, (p.quantity || 1) + delta) } : p))
         .filter((p) => (p.quantity || 1) > 0)
     );
   };
@@ -199,11 +191,19 @@ export default function IndexBisContent({
   };
 
   const handleAddSelectedOffer = () => {
-    const link =
-      selectedOffer.id === 'bloomlab'
-        ? getBloomLabSoloLink()
-        : COFFRET_DECOUVERTE_LINK;
-    openStripePaymentLink(link);
+    const item: CartItemInput = {
+      id: selectedOffer.id,
+      name: selectedOffer.title,
+      price: selectedOffer.priceTTC,
+      image: selectedOffer.image || '/img/produit/bloomlab-face-1200x1200.jpg',
+      category: 'hardware',
+    };
+    if (onAddToCart) {
+      onAddToCart(item, 1);
+      onNavigate('cart');
+      return;
+    }
+    handleAddItemToCart(item);
   };
 
   const resolveRefillImage = (card: RefillProductCard): string => {
@@ -273,7 +273,7 @@ export default function IndexBisContent({
         <span>
           {christmasActive
             ? formatChristmasTemplate(christmasT.banner, resolvedLang)
-            : 'SAS GLOBSELL (Paris) · Expédition 24/48 h · Essai 30 jours · Garantie légale 2 ans · Paiement 3x sans frais avec Klarna'}
+            : 'Bloom by BotaniK (Paris) · Expédition 24/48 h · Essai 30 jours · Garantie légale 2 ans · Paiement 3x sans frais avec Klarna'}
         </span>
       </div>
 
@@ -448,10 +448,15 @@ export default function IndexBisContent({
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs sm:text-sm text-[#1E2420]/85 border-t border-[#E5DDD0]">
-              <div className="inline-flex items-center gap-1.5 font-semibold text-[#1B3B2B]">
-                <Star className="w-4 h-4 fill-[#B58428] text-[#B58428]" aria-hidden="true" />
-                <span>Note moyenne 4,3/5 sur avis clients vérifiés</span>
-              </div>
+              <a
+                href="https://www.amazon.fr/dp/B0F7GGTMNR"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-semibold text-[#1B3B2B] hover:underline underline-offset-2"
+              >
+                <Star className="w-4 h-4 fill-[#E8772E] text-[#E8772E]" aria-hidden="true" />
+                <span>4,3/5 · 7 avis sur Amazon.fr</span>
+              </a>
               <span className="text-[#5E806A] font-medium">
                 Cuve Inox 304 sans PTFE/PFAS · Garantie légale 2 ans
               </span>
@@ -514,22 +519,22 @@ export default function IndexBisContent({
                               {offer.title}
                             </span>
                             {showChristmasSolo ? (
-                              <span className="inline-flex items-center px-2 py-0.5 rounded bg-[#B58428]/15 border border-[#B58428]/35 text-[11px] font-bold uppercase tracking-wider text-[#8A6118]">
+                              <span className="inline-flex items-center px-2 py-0.5 rounded bg-[#F5E6D8] border border-[#D4956A]/50 text-xs font-bold uppercase tracking-wider text-[#4A5D4A]">
                                 {christmasT.badge}
                               </span>
                             ) : (
                               offer.badgeText && (
-                                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#B58428]">
-                                  · {offer.badgeText}
+                                <span className="inline-flex items-center px-2 py-0.5 rounded bg-[#F5E6D8] text-xs font-semibold uppercase tracking-wider text-[#4A5D4A]">
+                                  {offer.badgeText}
                                 </span>
                               )
                             )}
                           </div>
-                          <p className="text-xs sm:text-sm text-[#1E2420]/75 leading-relaxed">
+                          <p className="text-xs sm:text-sm text-[#1E2420]/80 leading-relaxed">
                             {offer.description}
                           </p>
                           {showChristmasSolo && (
-                            <div className="pt-1 space-y-0.5 text-[11px] text-[#1E2420]/70">
+                            <div className="pt-1 space-y-0.5 text-[13px] text-[#1E2420] leading-snug">
                               <p>{formatChristmasTemplate(christmasT.lowestPrice30d, resolvedLang)}</p>
                               <p className="font-medium text-[#1B3B2B]">{christmasT.validity}</p>
                             </div>
@@ -540,7 +545,7 @@ export default function IndexBisContent({
                       <div className="text-right shrink-0 tabular-nums">
                         <div className="flex items-baseline justify-end gap-2">
                           {showChristmasSolo && offer.regularPriceTTC && (
-                            <span className="text-sm line-through text-[#1E2420]/45 font-medium">
+                            <span className="text-sm line-through text-[#1E2420]/60 font-medium">
                               {formatEuro(offer.regularPriceTTC)}
                             </span>
                           )}
@@ -548,8 +553,8 @@ export default function IndexBisContent({
                             {formatEuro(offer.priceTTC)}
                           </span>
                         </div>
-                        <div className="text-[11px] font-medium text-[#1E2420]/65">
-                          TTC ({formatEuro(offer.priceHT)} HT)
+                        <div className="text-[13px] font-medium text-[#1E2420]/75">
+                          TTC
                         </div>
                       </div>
                     </div>
@@ -594,7 +599,7 @@ export default function IndexBisContent({
                     type="button"
                     onClick={handleAddSelectedOffer}
                     aria-label={offerCtaLabel}
-                    className="w-full py-4 px-6 rounded-xl bg-[#1B3B2B] hover:bg-[#142D20] text-[#FAF7F2] font-semibold text-base sm:text-lg transition-colors flex items-center justify-center gap-3 shadow-sm cursor-pointer tabular-nums"
+                    className="w-full py-4 px-6 rounded-xl bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] font-bold text-base sm:text-lg transition-colors flex items-center justify-center gap-3 shadow-sm cursor-pointer tabular-nums"
                   >
                     <ShoppingBag className="w-5 h-5" aria-hidden="true" />
                     <span>{offerCtaLabel}</span>
@@ -877,8 +882,8 @@ export default function IndexBisContent({
           <div className="space-y-6">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="space-y-2">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5E806A]">
-                  Sous-bloc A · Contenu du Coffret (269,00 € TTC / 224,17 € HT)
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4A5D4A]">
+                  Sous-bloc A · Contenu du Coffret (269,00 € TTC)
                 </p>
                 <h2
                   style={HEADING_FONT}
@@ -965,8 +970,6 @@ export default function IndexBisContent({
                   isSubCard && card.subscriptionPriceTTC
                     ? card.subscriptionPriceTTC
                     : card.priceTTC;
-                const shownHT =
-                  isSubCard && card.subscriptionPriceHT ? card.subscriptionPriceHT : card.priceHT;
 
                 return (
                   <article
@@ -985,7 +988,7 @@ export default function IndexBisContent({
 
                       <div className="p-5 sm:p-6 space-y-3">
                         <div className="space-y-1">
-                          <p className="text-xs font-medium text-[#5E806A]">{card.subtitle}</p>
+                          <p className="text-xs font-medium text-[#4A5D4A]">{card.subtitle}</p>
                           <h3 style={HEADING_FONT} className="text-2xl font-bold text-[#1B3B2B]">
                             {card.title}
                           </h3>
@@ -995,8 +998,8 @@ export default function IndexBisContent({
                           <span className="text-2xl font-bold text-[#1B3B2B]">
                             {formatEuro(shownTTC)}
                           </span>
-                          <span className="text-xs font-medium text-[#1E2420]/65">
-                            TTC ({formatEuro(shownHT)} HT)
+                          <span className="text-[13px] font-medium text-[#1E2420]/75">
+                            TTC
                           </span>
                         </div>
 
@@ -1177,7 +1180,7 @@ export default function IndexBisContent({
       </section>
 
       {/* =================================================================== */}
-      {/* TIROIR PANIER LATÉRAL INTERACTIF (HT / TVA 20 % / TTC / ALMA 3X)    */}
+      {/* TIROIR PANIER LATÉRAL INTERACTIF (TTC / KLARNA 3X)                    */}
       {/* =================================================================== */}
       {isCartOpen && (
         <div className="fixed inset-0 z-[100] flex justify-end" role="dialog" aria-modal="true" aria-label="Panier Bloom by BotaniK">
@@ -1216,7 +1219,22 @@ export default function IndexBisContent({
                   </p>
                   <button
                     type="button"
-                    onClick={() => openStripePaymentLink(COFFRET_DECOUVERTE_LINK)}
+                    onClick={() => {
+                      const coffretItem: CartItemInput = {
+                        id: 'coffret-decouverte-bloomlab',
+                        name: 'Coffret Découverte BloomLab® — Extracteur + 2 Kits & Guide',
+                        price: 269,
+                        image: '/img/produit/bloomlab-face-1200x1200.jpg',
+                        category: 'hardware',
+                      };
+                      setIsCartOpen(false);
+                      if (onAddToCart) {
+                        onAddToCart(coffretItem, 1);
+                        onNavigate('cart');
+                        return;
+                      }
+                      handleAddItemToCart(coffretItem);
+                    }}
                     className="px-5 py-3 rounded-xl bg-[#1B3B2B] text-[#FAF7F2] text-sm font-semibold hover:bg-[#142D20] transition-colors cursor-pointer"
                   >
                     {resolvedLang === 'de'
@@ -1240,8 +1258,8 @@ export default function IndexBisContent({
                         <div className="font-semibold text-sm text-[#1B3B2B] leading-snug">
                           {item.name}
                         </div>
-                        <div className="text-xs text-[#1E2420]/65 tabular-nums">
-                          {formatEuro(unitPrice)} TTC ({formatEuro(unitPrice / 1.2)} HT) / unité
+                        <div className="text-[13px] text-[#1E2420]/75 tabular-nums">
+                          {formatEuro(unitPrice)} TTC / unité
                         </div>
                         <div className="flex items-center gap-2 pt-1">
                           <div className="inline-flex items-center border border-[#D8CEC0] rounded-lg bg-[#FAF7F2]">
@@ -1257,8 +1275,9 @@ export default function IndexBisContent({
                             <button
                               type="button"
                               aria-label="Augmenter la quantité"
+                              disabled={qty >= 10}
                               onClick={() => handleStepQuantity(item.id, 1)}
-                              className="p-1.5 text-[#1B3B2B] hover:bg-[#F0EAE0] rounded-r-lg cursor-pointer"
+                              className="p-1.5 text-[#1B3B2B] hover:bg-[#F0EAE0] rounded-r-lg cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
                             >
                               <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                             </button>
@@ -1284,23 +1303,15 @@ export default function IndexBisContent({
               )}
             </div>
 
-            {/* Récapitulatif HT / TVA / TTC / Alma + Actions */}
+            {/* Récapitulatif TTC / Klarna + Actions */}
             {activeCart.length > 0 && (
               <div className="p-6 bg-white border-t border-[#E5DDD0] space-y-4">
                 <div className="space-y-1.5 text-sm tabular-nums">
-                  <div className="flex justify-between text-[#1E2420]/75">
-                    <span>Total HT</span>
-                    <span>{formatEuro(cartTotalHT)}</span>
-                  </div>
-                  <div className="flex justify-between text-[#1E2420]/75">
-                    <span>TVA (20 %)</span>
-                    <span>{formatEuro(cartVAT)}</span>
-                  </div>
-                  <div className="flex justify-between text-base font-bold text-[#1B3B2B] pt-2 border-t border-[#E5DDD0]">
+                  <div className="flex justify-between text-base font-bold text-[#1B3B2B] pt-1">
                     <span>Total TTC</span>
                     <span>{formatEuro(cartTotalTTC)}</span>
                   </div>
-                  <p className="text-xs font-medium text-[#5E806A]">
+                  <p className="text-[13px] font-medium text-[#4A5D4A]">
                     Ou 3 × {formatEuro(cartAlma3x)} TTC sans frais avec Klarna
                   </p>
                 </div>
@@ -1319,13 +1330,8 @@ export default function IndexBisContent({
                   <button
                     type="button"
                     onClick={() => {
-                      const stripeLink = getSingleStripePaymentLinkForCart(activeCart);
                       setIsCartOpen(false);
-                      if (stripeLink) {
-                        openStripePaymentLink(stripeLink);
-                        return;
-                      }
-                      onNavigate('checkout');
+                      onNavigate('cart');
                     }}
                     className="w-full py-3.5 px-5 rounded-xl bg-[#1B3B2B] hover:bg-[#142D20] text-[#FAF7F2] font-semibold text-sm transition-colors cursor-pointer"
                   >

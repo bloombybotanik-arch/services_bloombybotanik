@@ -107,7 +107,7 @@ export const NavigationSidebar: React.FC<NavigationSidebarProps> = ({
               <span>{lang === 'fr' ? 'Panier' : lang === 'de' ? 'Warenkorb' : 'Cart'}</span>
             </span>
             {cartCount > 0 ? (
-              <span className="bg-[#E8772E] text-white text-[10px] font-black px-1.5 py-0.5 rounded-full min-w-[18px] text-center">
+              <span className="bg-[#E8772E] text-[#1E2E25] text-xs font-black px-1.5 py-0.5 rounded-full min-w-[20px] text-center">
                 {cartCount}
               </span>
             ) : (
@@ -146,12 +146,12 @@ export const NavigationSidebar: React.FC<NavigationSidebarProps> = ({
           <button
             type="button"
             onClick={onOpenCalculator}
-            className="flex-1 flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-[#E8772E] hover:bg-[#D4651F] text-[11px] font-bold text-white transition-all cursor-pointer shadow-md shadow-orange-900/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="flex-1 flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-[#E8772E] hover:bg-[#EE8A48] text-xs font-bold text-[#1E2E25] transition-all cursor-pointer shadow-md shadow-orange-900/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             id="sidebar-calculator-btn"
             title={calculatorTooltip}
             aria-label={calculatorTooltip}
           >
-            <Calculator className="w-3.5 h-3.5 text-white shrink-0" aria-hidden="true" />
+            <Calculator className="w-3.5 h-3.5 text-[#1E2E25] shrink-0" aria-hidden="true" />
             <span>{lang === 'fr' ? 'Calculatrice' : lang === 'de' ? 'Rechner' : 'Calculator'}</span>
           </button>
         </div>

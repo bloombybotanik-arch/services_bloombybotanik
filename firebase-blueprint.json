@@ -190,13 +190,20 @@
     },
     "Order": {
       "title": "Order",
-      "description": "A purchase record for products in the store.",
+      "description": "A purchase record for products in the store created/verified server-side via Stripe Checkout.",
       "type": "object",
       "properties": {
+        "orderId": { "type": "string" },
+        "stripeSessionId": { "type": "string" },
         "userId": { "type": "string" },
         "email": { "type": "string", "format": "email" },
         "customerName": { "type": "string" },
+        "phone": { "type": "string" },
         "address": { "type": "string" },
+        "shippingMethod": { "type": "string" },
+        "shippingPrice": { "type": "number" },
+        "totalWeightGrams": { "type": "number" },
+        "pickupPoint": { "type": "object" },
         "items": {
           "type": "array",
           "items": {
@@ -209,12 +216,26 @@
             }
           }
         },
+        "subtotal": { "type": "number" },
         "total": { "type": "number" },
         "status": { "type": "string", "enum": ["pending", "paid", "shipped", "canceled"] },
         "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
-      "required": ["userId", "email", "items", "total", "status", "createdAt", "updatedAt"]
+      "required": ["email", "items", "total", "status", "createdAt", "updatedAt"]
+    },
+    "StripeWebhookEvent": {
+      "title": "Processed Stripe Webhook Event",
+      "description": "Server-only idempotency registry for verified Stripe webhook event IDs.",
+      "type": "object",
+      "properties": {
+        "eventId": { "type": "string" },
+        "eventType": { "type": "string" },
+        "orderId": { "type": "string" },
+        "sessionId": { "type": "string" },
+        "processedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventId", "eventType", "orderId", "processedAt"]
     }
   },
   "firestore": {
@@ -237,6 +258,10 @@
     "/orders/{orderId}": {
       "schema": "Order",
       "description": "Collection of store orders."
+    },
+    "/processed_stripe_events/{eventId}": {
+      "schema": "StripeWebhookEvent",
+      "description": "Server-only webhook idempotency records."
     }
   }
 }

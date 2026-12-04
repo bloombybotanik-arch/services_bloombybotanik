@@ -1267,7 +1267,7 @@ export default function PhytotherapyResetPage({
                         onNavigate('recette-phycocyanine');
                       }
                     }}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1E2E25] hover:bg-[#E8772E] !text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1E2E25] hover:bg-[#E8772E] !text-white hover:!text-[#1E2E25] font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors"
                   >
                     <span>
                       {lang === 'en'

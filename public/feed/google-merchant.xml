@@ -5,7 +5,28 @@
     <link>https://bloombybotanik.com</link>
     <description>Instruments d'extraction de précision, herboristerie moderne et santé du terrain.</description>
 
-    <!-- 1. BloomLab Solo (Canonical Product) -->
+    <!-- 1. Coffret Découverte BloomLab® -->
+    <item>
+      <g:id>coffret-decouverte-bloomlab</g:id>
+      <g:title>Coffret Découverte BloomLab® — Extracteur Botanique + 2 Kits &amp; Guide</g:title>
+      <g:description>Extracteur botanique thermique à infusion contrôlée BloomLab® (cuve 100 % Inox 304 sans revêtement PTFE/PFAS, 0 à 121 °C, minuterie jusqu'à 12 h) avec 2 kits botaniques (2 × 50 g), accessoire de filtration fine et guide illustré 1er Cycle en 2 h.</g:description>
+      <g:link>https://bloombybotanik.com/</g:link>
+      <g:image_link>https://bloombybotanik.com/img/produit/bloomlab-face-1200x1200.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>269.00 EUR</g:price>
+      <g:brand>Bloom by BotaniK</g:brand>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:mpn>BLOOMLAB-COFFRET</g:mpn>
+      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Alternative Medicine</g:google_product_category>
+      <g:shipping>
+        <g:country>FR</g:country>
+        <g:service>Mondial Relay</g:service>
+        <g:price>15.99 EUR</g:price>
+      </g:shipping>
+    </item>
+
+    <!-- 2. BloomLab Solo -->
     <item>
       <g:id>bloomlab</g:id>
       <g:title>BloomLab® - L'Extracteur Botanique de Précision</g:title>
@@ -23,189 +44,260 @@
       <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Alternative Medicine</g:google_product_category>
       <g:shipping>
         <g:country>FR</g:country>
-        <g:service>Livraison 48h France Métropolitaine</g:service>
-        <g:price>0.00 EUR</g:price>
+        <g:service>Mondial Relay</g:service>
+        <g:price>15.99 EUR</g:price>
       </g:shipping>
     </item>
 
-    <!-- 2. Pack Signature -->
+    <!-- 3. Pack Signature -->
     <item>
       <g:id>pack-signature</g:id>
-      <g:title>Pack Signature BloomLab® + Collection 2026</g:title>
-      <g:description>L'autonomie botanique totale : BloomLab® accompagné de la collection intégrale des kits remèdes et du Duo Argiles.</g:description>
+      <g:title>Pack Signature — BloomLab® + Duo Argiles + Herbier</g:title>
+      <g:description>Extracteur botanique BloomLab® en acier inoxydable 304 accompagné du Duo Argiles (Zéolithe et Bentonite 6 µm), de L'Herbier Complet et du guide numérique de 100 recettes.</g:description>
       <g:link>https://bloombybotanik.com/boutique/pack-signature/</g:link>
-      <g:image_link>https://bloombybotanik.com/products/pack-signature.jpg</g:image_link>
+      <g:image_link>https://bloombybotanik.com/img/produit/bloomlab-face-1200x1200.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:price>269.00 EUR</g:price>
       <g:brand>Bloom by BotaniK</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:mpn>BLOOM-PACK-SIGNATURE</g:mpn>
       <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Alternative Medicine</g:google_product_category>
       <g:shipping>
         <g:country>FR</g:country>
-        <g:service>Livraison 48h France Métropolitaine</g:service>
-        <g:price>0.00 EUR</g:price>
+        <g:service>Mondial Relay</g:service>
+        <g:price>15.99 EUR</g:price>
       </g:shipping>
     </item>
 
-    <!-- 3. Bundle Apothicaire -->
+    <!-- 4. Kit Démarrage Autonomie Botanique -->
+    <item>
+      <g:id>kit-souverainete</g:id>
+      <g:title>Kit Démarrage Autonomie Botanique — BloomLab® + 1 Kit Plantes</g:title>
+      <g:description>Extracteur botanique BloomLab® v2 avec 1 kit de plantes médicinales biologiques prêt à l'emploi et guide pratique digital.</g:description>
+      <g:link>https://bloombybotanik.com/boutique/kit-souverainete/</g:link>
+      <g:image_link>https://bloombybotanik.com/img/produit/bloomlab-face-1200x1200.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>269.00 EUR</g:price>
+      <g:brand>Bloom by BotaniK</g:brand>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:mpn>BLOOM-KIT-SOUVERAINETE</g:mpn>
+      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Alternative Medicine</g:google_product_category>
+      <g:shipping>
+        <g:country>FR</g:country>
+        <g:service>Mondial Relay</g:service>
+        <g:price>15.99 EUR</g:price>
+      </g:shipping>
+    </item>
+
+    <!-- 5. L'Herbier Complet — Trio Apothicaire -->
     <item>
       <g:id>bundle-apothicaire</g:id>
-      <g:title>Bundle Apothicaire — Collection Intégrale Plantes Médicinales</g:title>
-      <g:description>Coffret complet réunissant les mélanges de plantes médicinales bio Bloom et le Duo Argiles micronisé.</g:description>
+      <g:title>L'Herbier Complet — Trio Apothicaire</g:title>
+      <g:description>Assortiment de mélanges botaniques biologiques sélectionnés pour vos infusions et macérats huileux maison.</g:description>
       <g:link>https://bloombybotanik.com/boutique/bundle-apothicaire/</g:link>
-      <g:image_link>https://bloombybotanik.com/products/bundle-apothicaire.jpg</g:image_link>
+      <g:image_link>https://bloombybotanik.com/img/produit/trio-pouches-1200x1200.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:price>49.00 EUR</g:price>
       <g:brand>Bloom by BotaniK</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
-      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Alternative Medicine</g:google_product_category>
+      <g:mpn>BLOOM-BUNDLE-APOTHICAIRE</g:mpn>
+      <g:google_product_category>Food, Beverages &amp; Tobacco &gt; Beverages &gt; Tea &amp; Infusions</g:google_product_category>
       <g:shipping>
         <g:country>FR</g:country>
-        <g:service>Livraison 48h France Métropolitaine</g:service>
-        <g:price>0.00 EUR</g:price>
+        <g:service>Mondial Relay</g:service>
+        <g:price>4.15 EUR</g:price>
       </g:shipping>
     </item>
 
-    <!-- 4. Duo Argiles -->
+    <!-- 6. Kits Botaniques Réassort (50 g) -->
+    <item>
+      <g:id>kits-botaniques-reassort</g:id>
+      <g:title>Kits Botaniques Réassort (50 g)</g:title>
+      <g:description>Coffret de réassort de kits botaniques biologiques prêts pour l'extraction thermique BloomLab®.</g:description>
+      <g:link>https://bloombybotanik.com/boutique/kits-botaniques-reassort/</g:link>
+      <g:image_link>https://bloombybotanik.com/img/produit/trio-pouches-1200x1200.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>49.00 EUR</g:price>
+      <g:brand>Bloom by BotaniK</g:brand>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:mpn>BLOOM-KITS-REASSORT</g:mpn>
+      <g:google_product_category>Food, Beverages &amp; Tobacco &gt; Beverages &gt; Tea &amp; Infusions</g:google_product_category>
+      <g:shipping>
+        <g:country>FR</g:country>
+        <g:service>Mondial Relay</g:service>
+        <g:price>4.15 EUR</g:price>
+      </g:shipping>
+    </item>
+
+    <!-- 7. Duo Argiles Bloom -->
     <item>
       <g:id>duo-argiles</g:id>
-      <g:title>Duo Argiles Bloom — Zéolithe &amp; Bentonite</g:title>
-      <g:description>Association de zéolithe et bentonite volcaniques micronisées à 6 microns pour préparations minérales domestiques.</g:description>
+      <g:title>Duo Argiles Bloom — Zéolithe &amp; Bentonite 6 µm</g:title>
+      <g:description>Synergie de zéolithe clinoptilolite micronisée et de bentonite de qualité supérieure pour préparations minérales et cosmétiques externes.</g:description>
       <g:link>https://bloombybotanik.com/boutique/duo-argiles/</g:link>
-      <g:image_link>https://bloombybotanik.com/products/duo-argiles.jpg</g:image_link>
+      <g:image_link>https://bloombybotanik.com/img/produit/duo-argiles-1200x1200.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:price>34.00 EUR</g:price>
       <g:brand>Bloom by BotaniK</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
-      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Alternative Medicine</g:google_product_category>
+      <g:mpn>BLOOM-DUO-ARGILES</g:mpn>
+      <g:google_product_category>Health &amp; Beauty &gt; Personal Care &gt; Cosmetics</g:google_product_category>
       <g:shipping>
         <g:country>FR</g:country>
-        <g:service>Livraison 48h France Métropolitaine</g:service>
-        <g:price>4.90 EUR</g:price>
+        <g:service>Mondial Relay</g:service>
+        <g:price>4.15 EUR</g:price>
       </g:shipping>
     </item>
 
-    <!-- 5. Kit Starter Sève Fondamentale -->
+    <!-- 8. Complexe Minéral Trio-Action -->
+    <item>
+      <g:id>complexe-mineral-trio-action</g:id>
+      <g:title>Complexe Minéral Trio-Action</g:title>
+      <g:description>Complexe minéral naturel destiné aux rituels externes, masques et préparations botaniques maison.</g:description>
+      <g:link>https://bloombybotanik.com/boutique/complexe-mineral-trio-action/</g:link>
+      <g:image_link>https://bloombybotanik.com/img/produit/duo-argiles-1200x1200.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>34.00 EUR</g:price>
+      <g:brand>Bloom by BotaniK</g:brand>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:mpn>BLOOM-COMPLEXE-MINERAL</g:mpn>
+      <g:google_product_category>Health &amp; Beauty &gt; Personal Care &gt; Cosmetics</g:google_product_category>
+      <g:shipping>
+        <g:country>FR</g:country>
+        <g:service>Mondial Relay</g:service>
+        <g:price>4.15 EUR</g:price>
+      </g:shipping>
+    </item>
+
+    <!-- 9. Sève Fondamentale -->
     <item>
       <g:id>kit-starter</g:id>
-      <g:title>Kit Starter Sève Fondamentale — Prêle, Ortie, Romarin &amp; Ginkgo</g:title>
-      <g:description>Mélange de plantes médicinales bio (prêle, ortie racine, romarin, ginkgo) calibré pour l'extraction séquentielle domestique.</g:description>
+      <g:title>Sève Fondamentale — Synergie Revitalisante (50 g)</g:title>
+      <g:description>Synergie de plantes biologiques sélectionnées pour vos préparations botaniques revitalisantes maison.</g:description>
       <g:link>https://bloombybotanik.com/boutique/kit-starter/</g:link>
-      <g:image_link>https://bloombybotanik.com/products/kit-starter.jpg</g:image_link>
+      <g:image_link>https://bloombybotanik.com/img/produit/seve-fondamentale-1200x1200.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:price>12.90 EUR</g:price>
       <g:brand>Bloom by BotaniK</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
-      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Alternative Medicine</g:google_product_category>
+      <g:mpn>BLOOM-KIT-STARTER</g:mpn>
+      <g:google_product_category>Food, Beverages &amp; Tobacco &gt; Beverages &gt; Tea &amp; Infusions</g:google_product_category>
       <g:shipping>
         <g:country>FR</g:country>
-        <g:service>Livraison 48h France Métropolitaine</g:service>
-        <g:price>4.90 EUR</g:price>
+        <g:service>Mondial Relay</g:service>
+        <g:price>4.15 EUR</g:price>
       </g:shipping>
     </item>
 
-    <!-- 6. Infusion Douceur du Soir -->
+    <!-- 10. Infusion Douceur du Soir -->
     <item>
       <g:id>kit-nuit</g:id>
-      <g:title>Infusion Douceur du Soir — Valériane &amp; Passiflore Bio</g:title>
-      <g:description>Mélange traditionnel de plantes bio (valériane et passiflore) sélectionnées pour les infusions aromatiques du soir.</g:description>
+      <g:title>Infusion Douceur du Soir (Valériane &amp; Passiflore)</g:title>
+      <g:description>Mélange botanique de valériane et passiflore biologiques pour vos infusions et extraits du soir.</g:description>
       <g:link>https://bloombybotanik.com/boutique/kit-nuit/</g:link>
-      <g:image_link>https://bloombybotanik.com/products/kit-nuit.jpg</g:image_link>
+      <g:image_link>https://bloombybotanik.com/img/produit/nuit-profonde-1200x1200.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:price>9.90 EUR</g:price>
       <g:brand>Bloom by BotaniK</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:mpn>BLOOM-KIT-NUIT</g:mpn>
       <g:google_product_category>Food, Beverages &amp; Tobacco &gt; Beverages &gt; Tea &amp; Infusions</g:google_product_category>
       <g:shipping>
         <g:country>FR</g:country>
-        <g:service>Livraison 48h France Métropolitaine</g:service>
-        <g:price>4.90 EUR</g:price>
+        <g:service>Mondial Relay</g:service>
+        <g:price>4.15 EUR</g:price>
       </g:shipping>
     </item>
 
-    <!-- 7. Infusion Fraîcheur & Légèreté -->
+    <!-- 11. Infusion Fraîcheur & Légèreté -->
     <item>
       <g:id>kit-digestion</g:id>
-      <g:title>Infusion Fraîcheur &amp; Légèreté — Aromates &amp; Plantes Bio</g:title>
-      <g:description>Aromates et plantes bio de tradition herboriste préparés en infusion après les repas.</g:description>
+      <g:title>Infusion Fraîcheur &amp; Légèreté (Aromates &amp; Plantes)</g:title>
+      <g:description>Synergie d'aromates et plantes biologiques pour rituels d'après-repas et infusions chaudes ou froides.</g:description>
       <g:link>https://bloombybotanik.com/boutique/kit-digestion/</g:link>
-      <g:image_link>https://bloombybotanik.com/products/kit-digestion.jpg</g:image_link>
+      <g:image_link>https://bloombybotanik.com/img/produit/digestion-1200x1200.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:price>9.90 EUR</g:price>
       <g:brand>Bloom by BotaniK</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:mpn>BLOOM-KIT-DIGESTION</g:mpn>
       <g:google_product_category>Food, Beverages &amp; Tobacco &gt; Beverages &gt; Tea &amp; Infusions</g:google_product_category>
       <g:shipping>
         <g:country>FR</g:country>
-        <g:service>Livraison 48h France Métropolitaine</g:service>
-        <g:price>4.90 EUR</g:price>
+        <g:service>Mondial Relay</g:service>
+        <g:price>4.15 EUR</g:price>
       </g:shipping>
     </item>
 
-    <!-- 8. Infusion Souplesse & Détente -->
+    <!-- 12. Infusion Souplesse & Détente -->
     <item>
       <g:id>kit-articulaire</g:id>
-      <g:title>Infusion Souplesse &amp; Détente — Reine-des-Prés, Gingembre &amp; Boswellia</g:title>
-      <g:description>Synergie botanique traditionnelle de reine-des-prés, gingembre et résine de boswellia sélectionnée dans la tradition herboriste.</g:description>
+      <g:title>Infusion Souplesse &amp; Détente (Reine-des-Prés &amp; Boswellia)</g:title>
+      <g:description>Synergie de reine-des-prés et boswellia pour macérations huileuses et préparations botaniques ciblées.</g:description>
       <g:link>https://bloombybotanik.com/boutique/kit-articulaire/</g:link>
-      <g:image_link>https://bloombybotanik.com/products/kit-articulaire.jpg</g:image_link>
+      <g:image_link>https://bloombybotanik.com/img/produit/feu-articulaire-1200x1200.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:price>9.90 EUR</g:price>
       <g:brand>Bloom by BotaniK</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:mpn>BLOOM-KIT-ARTICULAIRE</g:mpn>
       <g:google_product_category>Food, Beverages &amp; Tobacco &gt; Beverages &gt; Tea &amp; Infusions</g:google_product_category>
       <g:shipping>
         <g:country>FR</g:country>
-        <g:service>Livraison 48h France Métropolitaine</g:service>
-        <g:price>4.90 EUR</g:price>
+        <g:service>Mondial Relay</g:service>
+        <g:price>4.15 EUR</g:price>
       </g:shipping>
     </item>
 
-    <!-- 9. Infusion Épicée d'Hiver -->
+    <!-- 13. Infusion Épicée d'Hiver -->
     <item>
       <g:id>kit-hiver</g:id>
-      <g:title>Infusion Épicée d'Hiver — Gingembre, Girofle, Sureau &amp; Thym</g:title>
-      <g:description>Plantes aromatiques et épices de tradition herboriste sélectionnées pour les infusions chaudes des mois hivernaux.</g:description>
+      <g:title>Infusion Épicée d'Hiver</g:title>
+      <g:description>Mélange hivernal d'épices et plantes aromatiques biologiques prêt pour extraction lente BloomLab®.</g:description>
       <g:link>https://bloombybotanik.com/boutique/kit-hiver/</g:link>
-      <g:image_link>https://bloombybotanik.com/products/kit-bouclier-hiver.jpg</g:image_link>
+      <g:image_link>https://bloombybotanik.com/img/produit/bouclier-hiver-1200x1200.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:price>9.90 EUR</g:price>
       <g:brand>Bloom by BotaniK</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:mpn>BLOOM-KIT-HIVER</g:mpn>
       <g:google_product_category>Food, Beverages &amp; Tobacco &gt; Beverages &gt; Tea &amp; Infusions</g:google_product_category>
       <g:shipping>
         <g:country>FR</g:country>
-        <g:service>Livraison 48h France Métropolitaine</g:service>
-        <g:price>4.90 EUR</g:price>
+        <g:service>Mondial Relay</g:service>
+        <g:price>4.15 EUR</g:price>
       </g:shipping>
     </item>
 
-    <!-- 10. Chondrus — Mousse de Bretagne -->
+    <!-- 14. Chondrus — Mousse de Bretagne -->
     <item>
       <g:id>algue-sea-moss</g:id>
-      <g:title>Chondrus — Mousse de Bretagne, algue entière séchée 50 g — Bloom by BotaniK</g:title>
-      <g:description>Chondrus crispus entier, séché, 50 g (50 portions de 1 g). Lot analysé en laboratoire (métaux lourds, iode 224 µg/g, microbiologie).</g:description>
-      <g:link>https://bloombybotanik.com/boutique/chondrus/</g:link>
+      <g:title>Chondrus — Mousse de Bretagne (50 g)</g:title>
+      <g:description>Algue rouge Chondrus crispus séchée de Bretagne pour gels botaniques et soins cosmétiques maison.</g:description>
+      <g:link>https://bloombybotanik.com/boutique/algue-sea-moss/</g:link>
       <g:image_link>https://bloombybotanik.com/images/Chondrus_rouge.webp</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:price>9.90 EUR</g:price>
       <g:brand>Bloom by BotaniK</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
-      <g:mpn>CHONDRUS-50G</g:mpn>
-      <g:google_product_category>Food, Beverages &amp; Tobacco &gt; Food Items</g:google_product_category>
+      <g:mpn>BLOOM-ALGUE-SEA-MOSS</g:mpn>
+      <g:google_product_category>Health &amp; Beauty &gt; Personal Care &gt; Cosmetics</g:google_product_category>
       <g:shipping>
         <g:country>FR</g:country>
-        <g:service>Livraison 48h France Métropolitaine</g:service>
-        <g:price>4.90 EUR</g:price>
+        <g:service>Mondial Relay</g:service>
+        <g:price>4.15 EUR</g:price>
       </g:shipping>
     </item>
   </channel>

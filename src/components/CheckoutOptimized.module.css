@@ -305,7 +305,7 @@
 
 .promoBtn {
   padding: 0.65rem 1rem;
-  background: #A8B8A0;
+  background: #1E2E25;
   color: #FFFFFF;
   border-radius: 0.65rem;
   font-weight: 800;
@@ -329,8 +329,8 @@
 .submitBtn {
   width: 100%;
   padding: 1.25rem;
-  background: #C8AB8A;
-  color: #FFFFFF;
+  background: #E8772E;
+  color: #1E2E25;
   font-weight: 900;
   font-size: 1.05rem;
   border-radius: 9999px;
@@ -341,12 +341,12 @@
   justify-content: center;
   gap: 0.5rem;
   margin-top: 1.5rem;
-  box-shadow: 0 10px 25px rgba(200, 171, 138, 0.4);
+  box-shadow: 0 10px 25px rgba(232, 119, 46, 0.35);
   transition: all 0.2s ease;
 }
 
 .submitBtn:hover {
-  background: #B45309;
+  background: #EE8A48;
   transform: translateY(-2px);
 }
 

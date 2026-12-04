@@ -311,7 +311,7 @@ export default function Module0ChocParadigmeContent({
               </div>
               <button
                 onClick={() => onNavigate('axe-a1')}
-                className="px-6 py-3.5 rounded-xl bg-[#E8772E] hover:bg-[#D4651F] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md flex items-center gap-2 cursor-pointer shrink-0"
+                className="px-6 py-3.5 rounded-xl bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] font-bold text-xs uppercase tracking-wider transition-all shadow-md flex items-center gap-2 cursor-pointer shrink-0"
               >
                 <span>Explorer l'Axe A1</span>
                 <ArrowRight className="w-4 h-4" />

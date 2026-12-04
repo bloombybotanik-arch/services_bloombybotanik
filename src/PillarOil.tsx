@@ -163,7 +163,7 @@ export default function PillarOil({ lang, onNavigate }: PillarOilProps) {
                 <a
                   href="/cosmetiques-naturels-diy/"
                   onClick={(e) => goTo(e, 'cosmetiques')}
-                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#E8772E] hover:bg-[#d36823] !text-white font-bold text-sm transition-colors shadow-sm"
+                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#E8772E] hover:bg-[#EE8A48] !text-[#1E2E25] font-bold text-sm transition-colors shadow-sm"
                 >
                   <span>Voir les recettes de macérâts</span>
                   <ArrowRight className="w-4 h-4" />
@@ -765,7 +765,7 @@ export default function PillarOil({ lang, onNavigate }: PillarOilProps) {
             <a
               href="/cosmetiques-naturels-diy/"
               onClick={(e) => goTo(e, 'cosmetiques')}
-              className="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-[#E8772E] hover:bg-[#d36823] !text-white font-bold text-sm transition-colors"
+              className="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-[#E8772E] hover:bg-[#EE8A48] !text-[#1E2E25] font-bold text-sm transition-colors"
             >
               <span>Voir les recettes de macérâts</span>
               <ArrowRight className="w-4 h-4" />

@@ -242,15 +242,15 @@ export default function ProtocoleSiboContent({
                   <span>Durée : {t.hero.tagWeeks}</span>
                 </span>
                 <span className="px-3.5 py-1.5 rounded-xl bg-white border border-[#E7DFD3] text-[#0F261E] shadow-xs flex items-center gap-1.5">
-                  <Activity className="w-4 h-4 text-[#A8B8A0]" />
+                  <Activity className="w-4 h-4 text-[#4A5D4A]" />
                   <span>Cible : {t.hero.tagAxis}</span>
                 </span>
                 <span className="px-3.5 py-1.5 rounded-xl bg-white border border-[#E7DFD3] text-[#0F261E] shadow-xs flex items-center gap-1.5">
-                  <Leaf className="w-4 h-4 text-[#A8B8A0]" />
+                  <Leaf className="w-4 h-4 text-[#4A5D4A]" />
                   <span>Sécurité : {t.hero.tagSafety}</span>
                 </span>
                 <span className="px-3.5 py-1.5 rounded-xl bg-white border border-[#E7DFD3] text-[#0F261E] shadow-xs flex items-center gap-1.5">
-                  <Shield className="w-4 h-4 text-[#B45309]" />
+                  <Shield className="w-4 h-4 text-[#4A5D4A]" />
                   <span>Hygiène Vitale Validée</span>
                 </span>
               </div>

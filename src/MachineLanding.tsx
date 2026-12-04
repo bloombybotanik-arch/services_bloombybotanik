@@ -34,11 +34,7 @@ import {
   getBloomLabSoloPrice,
   isChristmasOfferActive,
 } from './config/christmasOffer';
-import {
-  getBloomLabSoloLink,
-  getPaymentTrustBadgeText,
-  openStripePaymentLink,
-} from './config/paymentLinks';
+import { getPaymentTrustBadgeText } from './config/paymentLinks';
 import { trackViewItem, trackFaqExpand } from './utils/analytics';
 import { AmazonRatingBadge } from './components/AmazonSocialProof';
 import SeoHead from './components/SeoHead';
@@ -64,7 +60,13 @@ const heroImg1 = heroViews[1].src;
 const bloomSoinsImg = "/assets/images/Bloom_Soins.jpg";
 const fourMmImg = "/assets/images/4MM.jpg";
 
-export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view: any, param?: string) => void, lang: Language }) {
+interface MachineLandingProps {
+  onNavigate: (view: any, param?: string) => void;
+  onAddToCart?: (product: any, quantity?: number) => void;
+  lang: Language;
+}
+
+export default function MachineLanding({ onNavigate, onAddToCart, lang }: MachineLandingProps) {
   const t = translations[lang].machine;
   const christmasT = translations[lang].christmasOffer;
   const christmasActive = isChristmasOfferActive();
@@ -73,6 +75,38 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
   const [selectedHeroImage, setSelectedHeroImage] = useState<string>(heroViews[0].src);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
   const [selectedOption, setSelectedOption] = useState<'solo' | 'signature'>('solo');
+
+  const handleOrderSolo = () => {
+    const soloProduct = {
+      id: 'bloomlab',
+      name: 'BloomLab® — Extracteur Botanique de Précision',
+      subtitle:
+        lang === 'fr'
+          ? 'Extracteur Botanique Inox 304'
+          : lang === 'de'
+          ? 'Botanischer Extraktor Edelstahl 304'
+          : '304 Stainless Botanical Extractor',
+      price: soloPrice,
+      image: '/img/produit/bloomlab-face-1200x1200.jpg',
+      category: 'hardware',
+    };
+    if (onAddToCart) {
+      onAddToCart(soloProduct, 1);
+    } else if (typeof window !== 'undefined') {
+      try {
+        const existing = JSON.parse(localStorage.getItem('bloom-cart') || '[]');
+        const items = Array.isArray(existing) ? existing : [];
+        const idx = items.findIndex((i: any) => i?.id === 'bloomlab');
+        if (idx >= 0) {
+          items[idx] = { ...items[idx], price: soloPrice, quantity: Math.min(10, (Number(items[idx].quantity) || 1) + 1) };
+        } else {
+          items.push({ ...soloProduct, quantity: 1 });
+        }
+        localStorage.setItem('bloom-cart', JSON.stringify(items));
+      } catch {}
+    }
+    onNavigate('cart');
+  };
 
   React.useEffect(() => {
     trackViewItem({
@@ -120,6 +154,33 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
       seller: {
         '@type': 'Organization',
         name: 'Bloom by BotaniK',
+      },
+      shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingRate: {
+          '@type': 'MonetaryAmount',
+          value: '15.99',
+          currency: 'EUR',
+        },
+        shippingDestination: {
+          '@type': 'DefinedRegion',
+          addressCountry: 'FR',
+        },
+        deliveryTime: {
+          '@type': 'ShippingDeliveryTime',
+          handlingTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 1,
+            maxValue: 2,
+            unitCode: 'DAY',
+          },
+          transitTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 2,
+            maxValue: 4,
+            unitCode: 'DAY',
+          },
+        },
       },
     },
   };
@@ -220,7 +281,7 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
       {/* Promotional Banner */}
       <div className={christmasActive
         ? "bg-[#0F261E] text-[#FAF7F2] border-b border-white/15 text-center py-2.5 px-4 text-xs font-semibold tracking-wide"
-        : "bg-[#D97706]/10 text-[#B45309] border-b border-[#D97706]/30 text-center py-2.5 px-4 text-[10px] md:text-xs font-black uppercase tracking-[0.2em]"
+        : "bg-[#F5E6D8] text-[#1E2E25] border-b border-[#D4956A] text-center py-2.5 px-4 text-xs font-black uppercase tracking-[0.18em]"
       }>
         {christmasActive
           ? formatChristmasTemplate(christmasT.banner, lang)
@@ -450,7 +511,7 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                         {lang === 'fr' ? "Infuseur Inox 304 + Panier 90 µm + 5 accessoires offerts + Bibliothèque numérique & 100 recettes incluses" : lang === 'de' ? "Edelstahl-Infuser + 90-µm-Korb + 5 Gratis-Zubehörteile + Digitale Bibliothek & 100 Rezepte inklusive" : "304 Steel Infuser + 90µm basket + 5 free accessories + Digital Library & 100 recipes included"}
                       </div>
                       {christmasActive && (
-                        <div className="text-[10px] text-white/75 mt-1 space-y-0.5">
+                        <div className="text-[13px] text-white/90 mt-1.5 space-y-0.5 leading-snug">
                           <div>{formatChristmasTemplate(christmasT.lowestPrice30d, lang)} · {formatChristmasTemplate(christmasT.installment3x, lang)}</div>
                           <div className="text-[#C8AB8A] font-semibold">{christmasT.validity}</div>
                         </div>
@@ -476,7 +537,7 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                     <div>
                       <div className="font-black text-sm flex flex-wrap items-center gap-2">
                         <span>{lang === 'fr' ? "Option 2 : Pack Signature" : lang === 'de' ? "Option 2: Signature-Paket" : "Option 2: Signature Pack"}</span>
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#E8772E] text-white font-black uppercase">
+                        <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#D4956A] text-[#1E2E25] font-black uppercase">
                           {lang === 'fr' ? "Coffret complet" : lang === 'de' ? "Komplettpaket" : "Complete kit"}
                         </span>
                       </div>
@@ -513,13 +574,13 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                     type="button"
                     onClick={() => {
                       if (selectedOption === 'solo') {
-                        openStripePaymentLink(getBloomLabSoloLink());
+                        handleOrderSolo();
                         return;
                       }
                       onNavigate('product-detail', 'pack-signature');
                     }}
                     aria-label={heroCtaLabel}
-                    className="w-full py-4 px-6 bg-[#E8772E] hover:bg-[#D4651F] text-white rounded-2xl font-black text-sm sm:text-base transition-all shadow-xl flex items-center justify-center gap-3 cursor-pointer"
+                    className="w-full py-4 px-6 bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] rounded-2xl font-black text-sm sm:text-base transition-all shadow-xl flex items-center justify-center gap-3 cursor-pointer"
                   >
                     <span>{heroCtaLabel}</span>
                     <ChevronRight className="w-5 h-5" />
@@ -1368,10 +1429,10 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
                     </span>
                   </div>
                   {christmasActive && (
-                    <div className="space-y-0.5 text-[11px] text-[#0F261E]/75">
+                    <div className="space-y-0.5 text-[13px] text-[#0F261E] leading-snug">
                       <p>{formatChristmasTemplate(christmasT.lowestPrice30d, lang)}</p>
                       <p className="font-semibold text-[#0F261E]">{formatChristmasTemplate(christmasT.installment3x, lang)}</p>
-                      <p className="text-[#5E806A] font-medium">{christmasT.validity}</p>
+                      <p className="text-[#4A5D4A] font-medium">{christmasT.validity}</p>
                     </div>
                   )}
                 </div>
@@ -1412,7 +1473,7 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
               </div>
               <div className="space-y-2">
                 <button 
-                  onClick={() => openStripePaymentLink(getBloomLabSoloLink())}
+                  onClick={handleOrderSolo}
                   aria-label={formatChristmasTemplate(christmasT.orderCta, lang)}
                   className="w-full py-4 bg-[#0F261E] hover:bg-[#16382C] text-white rounded-xl font-bold transition-all text-sm cursor-pointer shadow-md"
                 >
@@ -1591,7 +1652,7 @@ export default function MachineLanding({ onNavigate, lang }: { onNavigate: (view
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <button 
-              onClick={() => openStripePaymentLink(getBloomLabSoloLink())}
+              onClick={handleOrderSolo}
               className="w-full sm:w-auto px-10 py-5 bg-[#0F261E] hover:bg-[#16382C] text-white rounded-2xl font-bold text-lg transition-all flex items-center justify-center gap-3 cursor-pointer shadow-xl"
             >
               <span>{t.final_cta?.button || "Commander mon BloomLab®"}</span>

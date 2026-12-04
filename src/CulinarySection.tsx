@@ -249,18 +249,22 @@ export default function CulinarySection({
     {
       src: '/images/1_Elixir%20Beaute%CC%81.jpeg',
       alt: lang === 'de' ? 'Elixir de Beauté — Zutaten (Schritt 1)' : lang === 'en' ? 'Elixir de Beauté — Ingredients (Step 1)' : 'Recette Élixir de Beauté — Ingrédients (Étape 1)',
+      step: lang === 'de' ? 'Schritt 1 · Zutaten' : lang === 'en' ? 'Step 1 · Ingredients' : 'Étape 1 · Ingrédients',
     },
     {
       src: '/images/2_Elixir%20Beaute%CC%81.jpeg',
       alt: lang === 'de' ? 'Elixir de Beauté — Vorbereitung in BloomLab (Schritt 2)' : lang === 'en' ? 'Elixir de Beauté — Load BloomLab (Step 2)' : 'Élixir de Beauté — Préparez et chargez la machine (Étape 2)',
+      step: lang === 'de' ? 'Schritt 2 · Vorbereitung' : lang === 'en' ? 'Step 2 · Load BloomLab' : 'Étape 2 · Préparation',
     },
     {
       src: '/images/3_Elixir%20Beaute%CC%81.jpeg',
       alt: lang === 'de' ? 'Elixir de Beauté — Parameter (Schritt 3)' : lang === 'en' ? 'Elixir de Beauté — Settings (Step 3)' : 'Élixir de Beauté — Réglez les paramètres (Étape 3)',
+      step: lang === 'de' ? 'Schritt 3 · Parameter' : lang === 'en' ? 'Step 3 · Settings' : 'Étape 3 · Paramètres',
     },
     {
       src: '/images/4a_Elixir%20Beaute%CC%81.jpeg',
       alt: lang === 'de' ? 'Elixir de Beauté — Ergebnis (Schritt 4)' : lang === 'en' ? 'Elixir de Beauté — Ready to enjoy (Step 4)' : 'Élixir de Beauté — Extraction révélée (Étape 4)',
+      step: lang === 'de' ? 'Schritt 4 · Ergebnis' : lang === 'en' ? 'Step 4 · Extraction' : 'Étape 4 · Extraction',
     },
   ];
 
@@ -307,6 +311,7 @@ export default function CulinarySection({
     <div className="w-full pb-20">
       {/* En-tête contextuel PageIntroHeader harmonisé Vert Forêt */}
       <PageIntroHeader
+        compact
         breadcrumb="Accueil / Votre Pratique / Atelier Culinaire"
         badge="VOTRE PRATIQUE • EXTRACTION CULINAIRE"
         title={lang === 'fr' ? "Gastronomie Botanique : Huiles Parfumées & Infusions Culinaires" : lang === 'de' ? "Botanische Gastronomie: Aromatisierte Öle & Kulinarische Auszüge" : "Botanical Gastronomy: Aromatic Oils & Culinary Infusions"}
@@ -321,20 +326,20 @@ export default function CulinarySection({
               {elixirGalleryImages.map((img, idx) => (
                 <div
                   key={img.src}
-                  className="w-[72vw] sm:w-[46vw] md:w-auto shrink-0 snap-center rounded-2xl overflow-hidden border border-white/15 bg-white/5 shadow-md"
+                  className="w-[62vw] sm:w-[40vw] md:w-auto shrink-0 snap-center rounded-2xl overflow-hidden border border-white/15 bg-white/5 shadow-md"
                 >
                   <img
                     src={img.src}
                     alt={img.alt}
                     loading={idx === 0 ? 'eager' : 'lazy'}
                     decoding="async"
-                    className="w-full aspect-[9/16] object-cover object-center block"
+                    className="w-full h-28 sm:h-32 md:h-36 object-cover object-center block"
                   />
                 </div>
               ))}
             </div>
 
-            <div className="md:hidden mt-3 flex items-center justify-end">
+            <div className="md:hidden mt-2.5 flex items-center justify-end">
               <button
                 type="button"
                 onClick={handleScrollHeaderGallery}
@@ -350,9 +355,9 @@ export default function CulinarySection({
               type="button"
               onClick={handleScrollHeaderGallery}
               aria-label={lang === 'de' ? 'Nächstes Bild' : lang === 'en' ? 'Next image' : 'Image suivante'}
-              className="md:hidden absolute right-2 top-1/2 -translate-y-8 z-20 w-10 h-10 rounded-full bg-[#0F261E]/85 border border-white/30 text-white flex items-center justify-center shadow-lg backdrop-blur-xs cursor-pointer"
+              className="md:hidden absolute right-2 top-1/2 -translate-y-8 z-20 w-9 h-9 rounded-full bg-[#0F261E]/85 border border-white/30 text-white flex items-center justify-center shadow-lg backdrop-blur-xs cursor-pointer"
             >
-              <ChevronRight className="w-5 h-5" aria-hidden="true" />
+              <ChevronRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
         }
@@ -407,43 +412,28 @@ export default function CulinarySection({
           </div>
         </div>
 
-        {/* Deux images réelles produit & préparation indexables (RÈGLE V1) */}
-        <div className="grid sm:grid-cols-2 gap-6 mt-8">
-          <div className="rounded-2xl sm:rounded-3xl overflow-hidden border border-[#0F261E]/20 bg-white shadow-sm flex flex-col">
-            <div className="relative aspect-[16/10] overflow-hidden bg-[#FAF7F2]">
-              <img
-                src="/images/BloomLab_Labo.jpeg"
-                alt={lang === 'fr' ? "Extraction culinaire et infusion d'huiles aromatiques avec BloomLab® en cuisine" : lang === 'de' ? "Kulinarische Extraktion und aromatisierte Öle mit BloomLab® in der Küche" : "Culinary extraction and aromatic oil infusion with BloomLab® in kitchen"}
-                width={1200}
-                height={630}
-                loading="eager"
-                fetchPriority="high"
-                className="w-full h-full object-cover"
-              />
+        {/* Galerie Élixir de Beauté (remplacement des visuels atelier/romarin) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8">
+          {elixirGalleryImages.map((img, idx) => (
+            <div
+              key={`culinary-elixir-${img.src}`}
+              className="rounded-2xl sm:rounded-3xl overflow-hidden border border-[#0F261E]/20 bg-white shadow-sm flex flex-col"
+            >
+              <div className="relative aspect-[3/4] overflow-hidden bg-[#FAF7F2]">
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+              <div className="p-3 bg-[#FAF7F2] border-t border-[#0F261E]/15 flex items-center justify-between text-xs text-[#0F261E]">
+                <span className="font-bold text-[#0F261E]">{img.step}</span>
+                <span className="text-[10px] text-[#0F261E]/75 font-bold uppercase">Élixir de Beauté</span>
+              </div>
             </div>
-            <div className="p-3 bg-[#FAF7F2] border-t border-[#0F261E]/15 flex items-center justify-between text-xs text-[#0F261E]">
-              <span className="font-bold text-[#0F261E]">{lang === 'fr' ? "BloomLab® en atelier culinaire" : "BloomLab® in culinary workshop"}</span>
-              <span className="text-[10px] text-[#C8AB8A] font-bold uppercase">Extraction Douce</span>
-            </div>
-          </div>
-
-          <div className="rounded-2xl sm:rounded-3xl overflow-hidden border border-[#0F261E]/20 bg-white shadow-sm flex flex-col">
-            <div className="relative aspect-[16/10] overflow-hidden bg-[#FAF7F2]">
-              <img
-                src="/assets/images/BloomLab_rosemary_infusion.png"
-                alt={lang === 'fr' ? "Exemple de préparation culinaire : huile gastronomique infusée au romarin avec BloomLab" : lang === 'de' ? "Beispiel kulinarischer Zubereitung: Rosmarin-Öl-Infusion mit BloomLab" : "Culinary preparation example: rosemary infused gastronomic oil with BloomLab"}
-                width={1200}
-                height={750}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="p-3 bg-[#FAF7F2] border-t border-[#0F261E]/15 flex items-center justify-between text-xs text-[#0F261E]">
-              <span className="font-bold text-[#0F261E]">{lang === 'fr' ? "Exemple : Huile infusée au romarin" : "Example: Rosemary infused oil"}</span>
-              <span className="text-[10px] text-[#0F261E] font-bold uppercase">Préparation Maison</span>
-            </div>
-          </div>
+          ))}
         </div>
 
         {/* Recette Vedette MTC : Soupe de Beauté au Champignon des Neiges (Tremella) */}
@@ -503,7 +493,7 @@ export default function CulinarySection({
                     onNavigate('recette-soupe-tremella');
                   }
                 }}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1E2E25] hover:bg-[#E8772E] !text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1E2E25] hover:bg-[#E8772E] !text-white hover:!text-[#1E2E25] font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors"
               >
                 <span>
                   {lang === 'en'

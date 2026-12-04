@@ -106,7 +106,7 @@ export default function AccountContent({ user, onNavigate, onLogout, lang = 'fr'
 
           {/* Yearly Plan */}
           <div className="bg-botanik-green rounded-[40px] p-10 shadow-2xl relative overflow-hidden group flex flex-col">
-            <div className="absolute top-6 right-6 bg-botanik-orange text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">
+            <div className="absolute top-6 right-6 bg-[#E8772E] text-[#1E2E25] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest">
               {t.plans.yearly.save}
             </div>
             <div className="mb-8">
@@ -125,7 +125,7 @@ export default function AccountContent({ user, onNavigate, onLogout, lang = 'fr'
             </ul>
             <button 
               onClick={() => handleSubscribe('yearly')}
-              className="w-full py-4 bg-botanik-orange text-white rounded-2xl font-bold hover:bg-botanik-orange/90 transition-all shadow-xl"
+              className="w-full py-4 bg-[#E8772E] text-[#1E2E25] rounded-2xl font-bold hover:bg-[#EE8A48] transition-all shadow-xl cursor-pointer"
             >
               {t.plans.yearly.button}
             </button>
@@ -151,7 +151,7 @@ export default function AccountContent({ user, onNavigate, onLogout, lang = 'fr'
             <div className="w-24 h-24 bg-botanik-green rounded-full flex items-center justify-center mx-auto mb-6 relative">
               <User className="w-12 h-12 text-white" />
               {userData?.isPremium && (
-                <div className="absolute -bottom-2 -right-2 bg-botanik-orange text-white p-2 rounded-full shadow-lg">
+                <div className="absolute -bottom-2 -right-2 bg-[#E8772E] text-[#1E2E25] p-2 rounded-full shadow-lg">
                   <Award className="w-5 h-5" />
                 </div>
               )}
@@ -205,7 +205,7 @@ export default function AccountContent({ user, onNavigate, onLogout, lang = 'fr'
               <button 
                 onClick={handleVerifyEmail}
                 disabled={verificationSent}
-                className={`px-6 py-3 rounded-xl font-bold text-sm whitespace-nowrap transition-all ${verificationSent ? 'bg-botanik-green/10 text-botanik-green/40' : 'bg-botanik-orange text-white hover:bg-botanik-orange/90 shadow-lg shadow-botanik-orange/20'}`}
+                className={`px-6 py-3 rounded-xl font-bold text-sm whitespace-nowrap transition-all ${verificationSent ? 'bg-botanik-green/10 text-botanik-green/40' : 'bg-[#E8772E] text-[#1E2E25] hover:bg-[#EE8A48] shadow-lg cursor-pointer'}`}
               >
                 {verificationSent ? t.verify_email.sent : t.verify_email.button}
               </button>
@@ -252,7 +252,7 @@ export default function AccountContent({ user, onNavigate, onLogout, lang = 'fr'
                 <p className="text-sm text-botanik-green/60 max-w-md mx-auto mb-8">{t.subscription.upgrade_desc}</p>
                 <button 
                   onClick={() => setShowSubscription(true)}
-                  className="px-10 py-4 bg-botanik-orange text-white rounded-2xl font-bold hover:bg-botanik-orange/90 transition-all shadow-xl shadow-botanik-orange/20 uppercase tracking-widest text-sm"
+                  className="px-10 py-4 bg-[#E8772E] text-[#1E2E25] rounded-2xl font-bold hover:bg-[#EE8A48] transition-all shadow-xl uppercase tracking-widest text-sm cursor-pointer"
                 >
                   {t.subscription.upgrade_button}
                 </button>

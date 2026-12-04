@@ -414,7 +414,7 @@ export const LexiqueContent: React.FC<LexiqueContentProps> = ({
           <div className="flex flex-wrap justify-center gap-4 pt-2">
             <button
               onClick={() => onNavigate?.('phytotherapie-reset')}
-              className="px-6 py-3.5 rounded-xl bg-[#E8772E] hover:bg-[#D4651F] text-white font-bold text-xs sm:text-sm transition-all shadow-md cursor-pointer"
+              className="px-6 py-3.5 rounded-xl bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] font-bold text-xs sm:text-sm transition-all shadow-md cursor-pointer"
             >
               {tr("Découvrir le Protocole Reset", "Discover the Reset Protocol", "Reset-Protokoll entdecken")}
             </button>

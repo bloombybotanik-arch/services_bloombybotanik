@@ -15,7 +15,7 @@ export const AmazonActivationBanner: React.FC<AmazonActivationBannerProps> = ({ 
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3 text-white">
           <div className="w-9 h-9 rounded-full bg-[#E8772E] flex items-center justify-center shrink-0">
-            <Package className="w-4 h-4 text-white" />
+            <Package className="w-4 h-4 text-[#1E2E25]" />
           </div>
           <p className="text-xs sm:text-sm font-medium text-white">
             <span className="font-bold text-[#E8772E]">
@@ -32,7 +32,7 @@ export const AmazonActivationBanner: React.FC<AmazonActivationBannerProps> = ({ 
           <button 
             type="button"
             onClick={onActivate} 
-            className="px-5 py-2 bg-[#E8772E] hover:bg-[#D4651F] text-white text-xs font-black uppercase tracking-wider rounded-lg transition-all shadow-md whitespace-nowrap cursor-pointer shrink-0"
+            className="px-5 py-2 bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] text-xs font-black uppercase tracking-wider rounded-lg transition-all shadow-md whitespace-nowrap cursor-pointer shrink-0"
           >
             {isFR ? "Enregistrer & Télécharger le manuel" : isDE ? "Garantie & Handbuch öffnen" : "Register & Download Manual"}
           </button>

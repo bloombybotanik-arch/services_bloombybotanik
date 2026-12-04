@@ -1,5 +1,10 @@
 
+import { CHRISTMAS_OFFER, getBloomLabSoloPrice } from './config/christmasOffer';
+
 export type Language = 'fr' | 'en' | 'de';
+
+const SOLO_PRICE_LABEL = `${getBloomLabSoloPrice()} €`;
+const SOLO_SAVING_AMOUNT = Math.max(0, CHRISTMAS_OFFER.regularPrice - getBloomLabSoloPrice());
 
 export const translations = {
   fr: {
@@ -280,7 +285,7 @@ export const translations = {
         title: "Choisissez votre configuration.",
         solo: {
           title: "BloomLab Solo",
-          price: "229 €",
+          price: SOLO_PRICE_LABEL,
           tag: "L'essentiel",
           desc: "Machine BloomLab® Inox 304 + Panier filtrant micrométrique + Guide digital 100 recettes",
           cta: "Ajouter au panier"
@@ -975,12 +980,12 @@ export const translations = {
         methods: {
           mondialrelay: "Mondial Relay (4-5j)",
           mondialrelay_desc: "Point Relais de votre choix",
-          colissimo: "Colissimo 3.5kg (48h-72h)",
-          colissimo_desc: "Livraison à domicile",
-          laposte: "La Poste >1kg (48h)",
-          laposte_desc: "Courrier suivi prioritaires",
-          express: "Express (24h)",
-          express_desc: "Chronopost Premium"
+          colissimo: "Colissimo Domicile (48h-72h)",
+          colissimo_desc: "Tarif adapté au poids de la commande",
+          laposte: "La Poste Suivi (48h)",
+          laposte_desc: "Tarif postal selon le poids du colis",
+          express: "Chronopost Express (24h)",
+          express_desc: "Livraison express selon le poids"
         }
       },
       summary: {
@@ -1529,7 +1534,7 @@ export const translations = {
           title: "Extraction Intégrale",
           desc: "Maîtrisez l'infusion, l'activation thermique douce des résines et aromates et la macération pour vos sérums et baumes maison."
         },
-        price_save: "Économisez 49€"
+        price_save: SOLO_SAVING_AMOUNT > 0 ? `Économisez ${SOLO_SAVING_AMOUNT} €` : "Offre directe atelier"
       },
       levels: {
         title: "Trois Niveaux. Une Seule Machine.",
@@ -1922,7 +1927,7 @@ export const translations = {
         title: "Choose your configuration.",
         solo: {
           title: "BloomLab Solo",
-          price: "229 €",
+          price: SOLO_PRICE_LABEL,
           tag: "Essential",
           desc: "BloomLab® 304 steel machine + Micrometric filter basket + 100-recipe digital guide",
           cta: "Add to cart"
@@ -2613,12 +2618,12 @@ export const translations = {
         methods: {
           mondialrelay: "Mondial Relay (4-5d)",
           mondialrelay_desc: "Pick-up point of your choice",
-          colissimo: "Colissimo 3.5kg (48h-72h)",
-          colissimo_desc: "Home delivery",
-          laposte: "La Poste >1kg (48h)",
-          laposte_desc: "Priority tracked mail",
-          express: "Express (24h)",
-          express_desc: "Chronopost Premium"
+          colissimo: "Colissimo Home Delivery (48h-72h)",
+          colissimo_desc: "Rate adjusted to order weight",
+          laposte: "La Poste Tracked (48h)",
+          laposte_desc: "Postal rate based on parcel weight",
+          express: "Chronopost Express (24h)",
+          express_desc: "Express weight-based delivery"
         }
       },
       summary: {
@@ -3053,7 +3058,7 @@ export const translations = {
           title: "6-in-1 Extraction",
           desc: "Oils, serums, glycerin and aqueous macerates, syrups and complex infusions."
         },
-        price_save: "Save 49€"
+        price_save: SOLO_SAVING_AMOUNT > 0 ? `Save ${SOLO_SAVING_AMOUNT} €` : "Direct workshop offer"
       },
       levels: {
         title: "Three Levels. One Machine.",
@@ -3446,7 +3451,7 @@ export const translations = {
         title: "Wählen Sie Ihre Konfiguration.",
         solo: {
           title: "BloomLab Solo",
-          price: "229 €",
+          price: SOLO_PRICE_LABEL,
           tag: "Das Wesentliche",
           desc: "BloomLab® 304-Edelstahl-Maschine + Mikrometrischer Filterkorb + Digitaler 100-Rezepte-Leitfaden",
           cta: "In den Warenkorb"
@@ -4137,12 +4142,12 @@ export const translations = {
         methods: {
           mondialrelay: "Mondial Relay (4-5 Tage)",
           mondialrelay_desc: "Abholstation Ihrer Wahl",
-          colissimo: "Colissimo 3.5kg (48h-72h)",
-          colissimo_desc: "Lieferung nach Hause",
-          laposte: "La Poste >1kg (48h)",
-          laposte_desc: "Prioritäts-Einschreiben",
-          express: "Express (24h)",
-          express_desc: "Chronopost Premium"
+          colissimo: "Colissimo Heimlieferung (48h-72h)",
+          colissimo_desc: "Tarif nach Bestellgewicht",
+          laposte: "La Poste Verfolgt (48h)",
+          laposte_desc: "Posttarif nach Paketgewicht",
+          express: "Chronopost Express (24h)",
+          express_desc: "Expressversand nach Gewicht"
         }
       },
       summary: {
@@ -4577,7 +4582,7 @@ export const translations = {
           title: "6-in-1 Extraktion",
           desc: "Öle, Seren, wässrige Aufgüsse, Glycerin-Mazerate, Sirupe und komplexe Dekokte."
         },
-        price_save: "Sparen Sie 49€"
+        price_save: SOLO_SAVING_AMOUNT > 0 ? `Sparen Sie ${SOLO_SAVING_AMOUNT} €` : "Direktangebot"
       },
       levels: {
         title: "Drei Ebenen. Eine einzige Maschine.",

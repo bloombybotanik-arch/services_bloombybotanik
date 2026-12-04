@@ -97,7 +97,7 @@ export default function PillarInfusion({ lang, onNavigate }: PillarInfusionProps
                   href={lang === 'fr' ? '/bloomlab/' : `/${lang}/bloomlab/`}
                   onClick={(e) => handleLinkClick(e, 'machine')}
                   id="hero-cta-bloomlab"
-                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#E8772E] hover:bg-[#D4651F] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all"
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] font-bold text-sm shadow-md hover:shadow-lg transition-all"
                 >
                   <span>{t.meta.ctaBloomLab}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -631,7 +631,7 @@ export default function PillarInfusion({ lang, onNavigate }: PillarInfusionProps
               href={lang === 'fr' ? '/bloomlab/' : `/${lang}/bloomlab/`}
               onClick={(e) => handleLinkClick(e, 'machine')}
               id="footer-cta-bloomlab"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#E8772E] hover:bg-[#D4651F] text-white font-bold text-sm shadow-md transition-all"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] font-bold text-sm shadow-md transition-all"
             >
               <span>{t.section12.ctaMachine}</span>
               <ArrowRight className="w-4 h-4" />

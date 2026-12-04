@@ -186,7 +186,7 @@ export default function ActivationPage({ userId, onSuccess, lang, onRequireAuth 
                   w-full py-5 rounded-2xl font-bold flex items-center justify-center gap-3 transition-all
                   ${!file || loading || status === 'success'
                     ? 'bg-[#1B3022]/10 text-[#1B3022]/30 cursor-not-allowed'
-                    : 'bg-botanik-orange text-white shadow-xl shadow-botanik-orange/20 hover:-translate-y-1'}
+                    : 'bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] shadow-xl hover:-translate-y-1'}
                 `}
               >
                 {loading ? (

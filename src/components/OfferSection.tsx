@@ -9,11 +9,7 @@ import {
   getBloomLabSoloPrice,
   isChristmasOfferActive,
 } from '../config/christmasOffer';
-import {
-  getBloomLabSoloLink,
-  getPaymentTrustBadgeText,
-  openStripePaymentLink,
-} from '../config/paymentLinks';
+import { getPaymentTrustBadgeText } from '../config/paymentLinks';
 import styles from './OfferSection.module.css';
 
 export interface SelectedOfferData {
@@ -105,7 +101,7 @@ export const OfferSection: React.FC<OfferSectionProps> = ({
                   {isFR ? "L'essentiel pour débuter" : isDE ? "Das Wesentliche" : "Essential Starter"}
                 </span>
                 {christmasActive && (
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#B58428]/15 border border-[#B58428]/35 text-[#8A6118] text-[10px] font-black uppercase tracking-wider">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#F5E6D8] border border-[#D4956A] text-[#4A5D4A] text-xs font-black uppercase tracking-wider">
                     {christmasT.badge}
                   </span>
                 )}
@@ -140,7 +136,7 @@ export const OfferSection: React.FC<OfferSectionProps> = ({
                   : `or 3x €${getBloomLabSoloInstallment().toFixed(2)} fee-free`}
               </div>
               {christmasActive && (
-                <div className="text-xs opacity-80 space-y-0.5 mt-1.5 mb-2">
+                <div className="text-[13px] leading-snug space-y-0.5 mt-1.5 mb-2">
                   <p>{formatChristmasTemplate(christmasT.lowestPrice30d, resolvedLang)}</p>
                   <p className="font-semibold">{christmasT.validity}</p>
                 </div>
@@ -173,7 +169,11 @@ export const OfferSection: React.FC<OfferSectionProps> = ({
             <div>
               <button
                 type="button"
-                onClick={() => openStripePaymentLink(getBloomLabSoloLink())}
+                onClick={() => onSelectOffer({
+                  id: 'bloomlab',
+                  name: 'BloomLab® Solo',
+                  price: soloPrice,
+                })}
                 className={`${styles.orderButton} ${styles.orderButtonDefault}`}
                 aria-label={
                   christmasActive
@@ -301,9 +301,9 @@ export const OfferSection: React.FC<OfferSectionProps> = ({
                 className={`${styles.orderButton} ${styles.orderButtonFeatured}`}
                 aria-label={isFR ? "Commander le Kit Démarrage Autonomie Botanique à 269€" : isDE ? "Starterset Botanische Autonomie für 269€ bestellen" : "Order Botanical Autonomy Starter Kit for 269€"}
               >
-                <ShoppingBag className="w-5 h-5 text-white" />
+                <ShoppingBag className="w-5 h-5 text-[#1E2E25]" />
                 <span>{isFR ? "Choisir ce kit — 269€" : isDE ? "Dieses Set wählen — 269€" : "Choose this kit — 269€"}</span>
-                <ArrowRight className="w-5 h-5 text-white" />
+                <ArrowRight className="w-5 h-5 text-[#1E2E25]" />
               </button>
               <p className={`${styles.microCopy} ${styles.microCopyFeatured}`}>{microCopyText}</p>
             </div>
@@ -341,7 +341,7 @@ export const OfferSection: React.FC<OfferSectionProps> = ({
                 </li>
                 <li className={styles.featureItem}>
                   <Check className={styles.checkIcon} />
-                  <span className="font-semibold text-[#A8B8A0]">
+                  <span className="font-semibold text-[#4A5D4A]">
                     {isFR ? "Duo Argiles Bloom — Zéolithe & Bentonite 6 µm" : isDE ? "Bloom Erden-Duo — Zeolith & Bentonit 6 µm" : "Bloom Clay Duo — Zeolite & Bentonite 6 µm"}
                   </span>
                 </li>

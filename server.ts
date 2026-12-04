@@ -26,9 +26,15 @@ import dotenv from "dotenv";
 import { ROUTES_META, getRouteMeta, type RouteMeta } from "./src/seo/routesMeta";
 import {
   getBloomLabSoloPrice,
-  isBloomLabSoloItemId,
   isChristmasOfferActive,
 } from "./src/config/christmasOffer";
+import { CheckoutValidationError } from "./src/server/catalog";
+import {
+  createCheckoutSession,
+  processStripeWebhookEvent,
+  type PersistedOrderData,
+} from "./src/server/stripeCheckout";
+import firebaseAppletConfig from "./firebase-applet-config.json";
 
 dotenv.config();
 
@@ -173,7 +179,10 @@ let db: Firestore | null = null;
 async function ensureFirebaseAdminApp() {
   const { initializeApp, getApps, cert, applicationDefault } = await import("firebase-admin/app");
   if (!getApps().length) {
-    const projectId = process.env.FIREBASE_PROJECT_ID || "ai-studio-bloombybotanik";
+    const projectId =
+      process.env.FIREBASE_PROJECT_ID ||
+      firebaseAppletConfig.projectId ||
+      "gen-lang-client-0781708429";
     const clientEmail = process.env.FIREBASE_CLIENT_EMAIL;
     const privateKey = process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, "\n");
     if (clientEmail && privateKey) {
@@ -189,7 +198,11 @@ async function getDb(): Promise<Firestore> {
   if (!db) {
     await ensureFirebaseAdminApp();
     const { getFirestore } = await import("firebase-admin/firestore");
-    db = getFirestore();
+    const databaseId =
+      process.env.FIREBASE_DATABASE_ID ||
+      firebaseAppletConfig.firestoreDatabaseId ||
+      "(default)";
+    db = databaseId && databaseId !== "(default)" ? getFirestore(databaseId) : getFirestore();
   }
   return db;
 }
@@ -396,26 +409,28 @@ app.use(cors({
  * -------------------------------------------------------------------------- */
 app.post("/api/webhooks/stripe", express.raw({ type: "application/json" }), async (req, res) => {
   const sig = req.headers["stripe-signature"];
+  const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET || "";
+  if (!webhookSecret) {
+    console.error("[Stripe Webhook] STRIPE_WEBHOOK_SECRET is not configured");
+    return res.status(500).json({ error: "Stripe webhook secret not configured" });
+  }
   let event: Stripe.Event;
   try {
-    event = (await getStripe()).webhooks.constructEvent(req.body, sig as string, process.env.STRIPE_WEBHOOK_SECRET || "");
+    event = (await getStripe()).webhooks.constructEvent(req.body, sig as string, webhookSecret);
   } catch (err: any) {
     console.error(`[Stripe Webhook] Signature verification failed: ${err.message}`);
     return res.status(400).send(`Webhook Error: ${err.message}`);
   }
   try {
-    if (event.type === "payment_intent.succeeded" || event.type === "checkout.session.completed") {
-      const obj: any = event.data.object;
-      const orderId = obj.metadata?.orderId;
-      if (orderId) {
-        const orderDoc = await (await getDb()).collection("orders").doc(orderId).get();
-        if (orderDoc.exists) await handleSuccessfulPayment(orderDoc.data(), orderId);
-      }
-    }
-  } catch (err) {
+    const result = await processStripeWebhookEvent(event, {
+      getDb,
+      handleSuccessfulOrder: handleSuccessfulPayment,
+    });
+    return res.json(result);
+  } catch (err: any) {
     console.error("[Stripe Webhook] handling error:", err);
+    return res.status(500).json({ error: "Webhook processing failure" });
   }
-  res.json({ received: true });
 });
 
 app.use(express.json({ limit: "10mb" }));
@@ -559,59 +574,8 @@ Tu dois impérativement répondre au format JSON :
 }`;
 
 /* ----------------------------------------------------------------------------
- * PRIX & LIVRAISON
+ * PRIX & LIVRAISON : centralisés dans src/server/catalog.ts & src/lib/shippingUtils.ts
  * -------------------------------------------------------------------------- */
-const PRODUCT_PRICES: Record<string, number> = {
-  "coffret-decouverte-bloomlab": 269.00,
-  "kits-botaniques-reassort": 49.00,
-  "kits-botaniques-reassort-abo": 44.10,
-  "complexe-mineral-trio-action": 34.00,
-  "algue-sea-moss": 9.90,
-  "chondrus": 9.90,
-  "bundle-apothicaire": 49.00,
-  "pack-signature": 269.00,
-  "kit-souverainete": 269.00,
-  "kit-starter": 12.90,
-  "kit-nuit": 9.90,
-  "kit-digestion": 9.90,
-  "kit-articulaire": 9.90,
-  "kit-hiver": 9.90,
-  "kit-bouclier-hiver": 9.90,
-  "kit-reset": 34.00,
-  "duo-argiles": 34.00,
-  "premium-access": 9.00,
-  "freemium-access": 0.00,
-};
-
-function getOfficialProductPrice(itemId: string, fallbackPrice: number): number {
-  if (isBloomLabSoloItemId(itemId)) {
-    return getBloomLabSoloPrice();
-  }
-  return PRODUCT_PRICES[itemId] ?? fallbackPrice;
-}
-
-const getShippingPrice = (method: string, cart: any[]): number => {
-  const hasBloomLab = cart.some((i) => isBloomLabSoloItemId(i.id) || i.id === "coffret-decouverte-bloomlab");
-  const sachetCount = cart
-    .filter((i) => !i.isDigital && !isBloomLabSoloItemId(i.id) && i.id !== "coffret-decouverte-bloomlab")
-    .reduce((sum, i) => sum + (i.quantity || 1), 0);
-  if (hasBloomLab) {
-    switch (method) {
-      case "mondialrelay": return 7.90;
-      case "colissimo": return 12.90;
-      case "laposte": return 5.90;
-      case "express": return 21.90;
-      default: return 7.90;
-    }
-  }
-  switch (method) {
-    case "mondialrelay": return sachetCount >= 3 ? 0 : 3.90;
-    case "colissimo": return sachetCount >= 3 ? 0 : 4.90;
-    case "laposte": return 5.90;
-    case "express": return 21.90;
-    default: return 3.90;
-  }
-};
 
 /* ----------------------------------------------------------------------------
  * BREVO CRM
@@ -646,32 +610,40 @@ async function notifyOrderToBrevo(orderData: { email: string; customerName: stri
 /* ----------------------------------------------------------------------------
  * FACTURE PDF & PAIEMENT
  * -------------------------------------------------------------------------- */
-async function generateInvoicePDF(order: any, orderId: string) {
+async function generateInvoicePDF(order: Partial<PersistedOrderData>, orderId: string) {
   const { jsPDF } = await import("jspdf");
   const doc = new jsPDF();
   doc.setFontSize(22); doc.setTextColor(27, 48, 34);
   doc.text("Bloom by BotaniK", 20, 20);
   doc.setFontSize(10); doc.setTextColor(100);
   doc.text("L'Ingénierie au service du vivant", 20, 27);
-  doc.setFontSize(14); doc.setTextColor(0);
-  doc.text(`FACTURE: ${orderId}`, 140, 20);
-  doc.text(`Date: ${new Date().toLocaleDateString("fr-FR")}`, 140, 30);
-  doc.setFontSize(12);
+  doc.setFontSize(12); doc.setTextColor(0);
+  doc.text(`FACTURE: ${orderId.slice(0, 28)}`, 120, 20);
+  doc.text(`Date: ${new Date().toLocaleDateString("fr-FR")}`, 120, 28);
+  doc.setFontSize(11);
   doc.setFont("helvetica", "bold"); doc.text("Vendu par:", 20, 45);
   doc.setFont("helvetica", "normal");
-  doc.text("BotaniK Labs", 20, 52); doc.text("France", 20, 59);
-  doc.setFont("helvetica", "bold"); doc.text("Facturé à:", 120, 45);
+  doc.text("Bloom by BotaniK", 20, 52); doc.text("58 rue Monceau, 75008 Paris", 20, 59);
+  doc.setFont("helvetica", "bold"); doc.text("Facturé / Expédié à:", 110, 45);
   doc.setFont("helvetica", "normal");
-  doc.text(order.customerName || "Client Bloom", 120, 52);
-  doc.text(order.email || "", 120, 59);
-  doc.text(order.address || "", 120, 66);
-  let y = 85;
+  doc.text(order.customerName || "Client Bloom", 110, 52);
+  doc.text(order.email || "", 110, 59);
+  if (order.address) {
+    doc.text(String(order.address).slice(0, 65), 110, 66);
+  }
+  let headerBottom = 75;
+  if (order.pickupPoint) {
+    const relayText = `Point retrait (${order.pickupPoint.carrier}): ${order.pickupPoint.name} (${order.pickupPoint.id}) - ${order.pickupPoint.postalCode} ${order.pickupPoint.city}`;
+    doc.text(relayText.slice(0, 95), 20, 75);
+    headerBottom = 85;
+  }
+  let y = Math.max(85, headerBottom + 5);
   doc.setFont("helvetica", "bold");
   doc.text("Produit", 20, y); doc.text("Qté", 120, y); doc.text("Prix Unit.", 140, y); doc.text("Total", 170, y);
   doc.line(20, y + 2, 190, y + 2); y += 10;
   doc.setFont("helvetica", "normal");
   (order.items || []).forEach((item: any) => {
-    doc.text(String(item.name), 20, y);
+    doc.text(String(item.name).slice(0, 52), 20, y);
     doc.text(String(item.quantity), 120, y);
     doc.text(`${Number(item.price).toFixed(2)} €`, 140, y);
     doc.text(`${(Number(item.price) * Number(item.quantity)).toFixed(2)} €`, 170, y);
@@ -679,56 +651,83 @@ async function generateInvoicePDF(order: any, orderId: string) {
   });
   y += 5;
   doc.line(120, y, 190, y); y += 10;
+  const totalVal = Number(order.total || 0);
+  const shipVal = Number(order.shippingPrice || 0);
   doc.text("Sous-total:", 120, y);
-  doc.text(`${(Number(order.total) - Number(order.shippingPrice)).toFixed(2)} €`, 170, y);
+  doc.text(`${(totalVal - shipVal).toFixed(2)} €`, 170, y);
   y += 8;
   doc.text("Livraison:", 120, y);
-  doc.text(`${Number(order.shippingPrice).toFixed(2)} €`, 170, y);
+  doc.text(`${shipVal.toFixed(2)} €`, 170, y);
   y += 10;
   doc.setFontSize(14); doc.setFont("helvetica", "bold");
   doc.text("TOTAL:", 120, y);
-  doc.text(`${Number(order.total).toFixed(2)} €`, 170, y);
+  doc.text(`${totalVal.toFixed(2)} €`, 170, y);
   doc.setFontSize(10); doc.setFont("helvetica", "italic");
   doc.text("Merci de votre confiance. Faites fleurir votre bien-être.", 20, 270);
   doc.text("Facture acquittée - Paiement sécurisé via Stripe", 20, 277);
   return Buffer.from(doc.output("arraybuffer"));
 }
 
-async function handleSuccessfulPayment(orderData: any, orderId: string) {
+async function handleSuccessfulPayment(orderData: PersistedOrderData, orderId: string) {
   const firestore = await getDb();
-  await firestore.collection("orders").doc(orderId).update({
-    status: "paid",
-    updatedAt: new Date().toISOString(),
-  });
-  const userRef = firestore.collection("users").doc(orderData.userId);
-  const premiumUntil = new Date();
-  premiumUntil.setMonth(premiumUntil.getMonth() + 1);
-  await userRef.set({
-    status: "premium",
-    isPremiumUntil: premiumUntil.toISOString(),
-    updatedAt: new Date().toISOString(),
-  }, { merge: true });
+  if (orderData.userId) {
+    const userRef = firestore.collection("users").doc(orderData.userId);
+    const premiumUntil = new Date();
+    premiumUntil.setMonth(premiumUntil.getMonth() + 1);
+    await userRef.set({
+      status: "premium",
+      isPremiumUntil: premiumUntil.toISOString(),
+      updatedAt: new Date().toISOString(),
+    }, { merge: true });
+  }
 
-  const pdfBuffer = await generateInvoicePDF(orderData, orderId);
-  const transporter = await getTransporter();
+  const tasks: Promise<any>[] = [];
+  const hasSmtp = Boolean(process.env.SMTP_USER && process.env.SMTP_PASS);
+  if (hasSmtp) {
+    const pdfBuffer = await generateInvoicePDF(orderData, orderId);
+    const transporter = await getTransporter();
 
-  await Promise.allSettled([
-    transporter.sendMail({
-      from: `"Bloom by BotaniK" <${process.env.SMTP_USER}>`,
-      to: orderData.email,
-      subject: `Confirmation de votre commande ${orderId} - Bloom by BotaniK`,
-      text: `Bonjour,\n\nMerci pour votre confiance ! Votre commande ${orderId} est bien validée.\n\nVous trouverez votre facture en pièce jointe.\n\nCADEAU : votre accès Premium d'un mois est activé (3 bibliothèques : Atelier Culinaire, Soin Cosmétique, Reset Homéostasique).\n\nL'équipe Bloom`,
-      attachments: [{ filename: `Facture-${orderId}.pdf`, content: pdfBuffer }],
-    }),
-    transporter.sendMail({
-      from: `"Système de Commande" <${process.env.SMTP_USER}>`,
-      to: ADMIN_EMAIL,
-      subject: `URGENT - NOUVELLE COMMANDE ${orderId}`,
-      text: `Client : ${orderData.customerName} (${orderData.email})\nID : ${orderId}\nTotal : ${Number(orderData.total).toFixed(2)} €\nLivraison : ${orderData.shippingMethod}\nAdresse : ${orderData.address}\n\nItems :\n${(orderData.items || []).map((i: any) => `- ${i.name} x${i.quantity}`).join("\n")}\n\nAction requise : préparer l'expédition.`,
-      attachments: [{ filename: `Facture-${orderId}.pdf`, content: pdfBuffer }],
-    }),
-    notifyOrderToBrevo(orderData),
-  ]);
+    if (orderData.email) {
+      tasks.push(
+        transporter.sendMail({
+          from: `"Bloom by BotaniK" <${process.env.SMTP_USER}>`,
+          to: orderData.email,
+          subject: `Confirmation de votre commande ${orderId} - Bloom by BotaniK`,
+          text: `Bonjour,\n\nMerci pour votre confiance ! Votre commande ${orderId} est bien validée.\n\nVous trouverez votre facture en pièce jointe.\n\nL'équipe Bloom`,
+          attachments: [{ filename: `Facture-${orderId}.pdf`, content: pdfBuffer }],
+        })
+      );
+    }
+
+    const pickupLines = orderData.pickupPoint
+      ? `\nPoint Relais (${orderData.pickupPoint.carrier}) : ${orderData.pickupPoint.name} [${orderData.pickupPoint.id}]\nAdresse Relais : ${orderData.pickupPoint.address}, ${orderData.pickupPoint.postalCode} ${orderData.pickupPoint.city} (${orderData.pickupPoint.country})`
+      : "";
+
+    tasks.push(
+      transporter.sendMail({
+        from: `"Système de Commande" <${process.env.SMTP_USER}>`,
+        to: ADMIN_EMAIL,
+        subject: `URGENT - NOUVELLE COMMANDE ${orderId}`,
+        text: `Client : ${orderData.customerName} (${orderData.email || "email non fourni"})\nTéléphone : ${orderData.phone || "N/A"}\nID : ${orderId}\nTotal : ${Number(orderData.total).toFixed(2)} €\nPoids total : ${orderData.totalWeightGrams || 0} g\nLivraison : ${orderData.shippingLabel || orderData.shippingMethod} (${Number(orderData.shippingPrice || 0).toFixed(2)} €)\nAdresse : ${orderData.address}${pickupLines}\n\nItems :\n${(orderData.items || []).map((i: any) => `- ${i.name} x${i.quantity} (${Number(i.price).toFixed(2)} €)`).join("\n")}\n\nAction requise : préparer l'expédition.`,
+        attachments: [{ filename: `Facture-${orderId}.pdf`, content: pdfBuffer }],
+      })
+    );
+  }
+
+  if (orderData.email) {
+    tasks.push(
+      notifyOrderToBrevo({
+        email: orderData.email,
+        customerName: orderData.customerName || "Client Bloom",
+        items: orderData.items || [],
+        total: Number(orderData.total || 0),
+      })
+    );
+  }
+
+  if (tasks.length > 0) {
+    await Promise.allSettled(tasks);
+  }
 }
 
 /* ----------------------------------------------------------------------------
@@ -1362,40 +1361,56 @@ RÈGLES DE VÉRIFICATION STRICTES :
     }
   });
 
-  /* --- CHECKOUT STRIPE --- */
-  app.post("/api/checkout/create-payment-intent", createRateLimiter(60_000, 20), async (req, res) => {
+  /* --- CHECKOUT STRIPE SESSION (PHASE 1) --- */
+  app.post("/api/checkout", createRateLimiter(60_000, 30), async (req, res) => {
     try {
-      const { cart, shippingMethod, formData, userId, userEmail } = req.body || {};
-      if (!cart || !userId || !userEmail) return res.status(400).json({ error: "Données de commande incomplètes" });
-      let subtotal = 0;
-      const validatedItems = cart.map((item: any) => {
-        const officialPrice = getOfficialProductPrice(item.id, item.price);
-        subtotal += officialPrice * (item.quantity || 1);
-        return { id: item.id, name: item.name, price: officialPrice, quantity: item.quantity || 1 };
+      const proto = (req.get("x-forwarded-proto") || req.protocol || "https").split(",")[0].trim();
+      const host = req.get("host");
+      const origin = req.get("origin") || (host ? `${proto}://${host}` : undefined);
+
+      const result = await createCheckoutSession({
+        body: req.body,
+        origin,
+        getStripe,
       });
-      const shippingPrice = getShippingPrice(shippingMethod, validatedItems);
-      const total = subtotal + shippingPrice;
-      const firestore = await getDb();
-      const orderId = `BLM-${Math.random().toString(36).substr(2, 9).toUpperCase()}`;
-      await firestore.collection("orders").doc(orderId).set({
-        userId, email: userEmail,
-        customerName: `${formData?.firstName ?? ""} ${formData?.lastName ?? ""}`.trim(),
-        address: `${formData?.address ?? ""}, ${formData?.zipCode ?? ""} ${formData?.city ?? ""}, ${formData?.country ?? ""}`,
-        items: validatedItems, shippingMethod, shippingPrice, total,
-        status: "pending",
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      });
-      const paymentIntent = await (await getStripe()).paymentIntents.create({
-        amount: Math.round(total * 100),
-        currency: "eur",
-        metadata: { orderId, userId },
-        receipt_email: userEmail,
-      });
-      res.json({ clientSecret: paymentIntent.client_secret, orderId, total });
+      return res.json(result);
     } catch (error: any) {
+      if (error instanceof CheckoutValidationError) {
+        return res.status(error.status).json({ error: error.message });
+      }
       console.error("[Checkout] error:", error);
-      res.status(500).json({ error: error.message });
+      return res.status(500).json({ error: "Impossible d'initialiser le paiement sécurisé Stripe." });
+    }
+  });
+
+  app.post("/api/checkout/create-payment-intent", (_req, res) => {
+    return res.status(410).json({ error: "Route remplacée par POST /api/checkout" });
+  });
+
+  /* --- AUTH WIDGET COLISSIMO POINT RETRAIT --- */
+  app.post("/api/shipping/colissimo-token", createRateLimiter(60_000, 30), async (_req, res) => {
+    const contractNumber = process.env.COLISSIMO_CONTRACT_NUMBER?.trim();
+    const password = process.env.COLISSIMO_PASSWORD?.trim();
+    if (!contractNumber || !password) {
+      return res.json({ configured: false, reason: "missing_credentials" });
+    }
+    try {
+      const response = await fetch("https://ws.colissimo.fr/widget-colissimo/rest/authenticate.rest", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ login: contractNumber, password }),
+      });
+      if (!response.ok) {
+        return res.status(502).json({ configured: true, error: `Colissimo auth failed (${response.status})` });
+      }
+      const data: any = await response.json();
+      if (!data?.token) {
+        return res.status(502).json({ configured: true, error: "Token Colissimo absent dans la réponse" });
+      }
+      return res.json({ configured: true, token: data.token });
+    } catch (error: any) {
+      console.error("[Colissimo Auth] error:", error);
+      return res.status(502).json({ configured: true, error: "Erreur réseau vers Colissimo" });
     }
   });
 
@@ -2361,7 +2376,7 @@ function injectServerSEO(html: string, reqPath: string): { html: string; statusC
             "@type": "OfferShippingDetails",
             "shippingRate": {
               "@type": "MonetaryAmount",
-              "value": (route.sku && route.sku.includes("BLOOMLAB")) ? "7.90" : "5.90",
+              "value": (route.sku && route.sku.includes("BLOOMLAB")) ? "15.99" : "4.15",
               "currency": "EUR"
             },
             "shippingDestination": {

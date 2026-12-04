@@ -42,7 +42,7 @@ export const ROUTES_META: Record<string, RouteMeta> = {
     price: '269.00',
     sku: 'BLOOMLAB-COFFRET',
     ssrSummaryHtml:
-      'Le Coffret Découverte BloomLab® (cuve 100 % acier inoxydable 304 de qualité alimentaire sans revêtement PTFE/PFAS) réunit l’extracteur botanique thermique à infusion contrôlée (0 à 121 °C, minuterie programmable de 30 min à 12 h, agitation douce sans lames broyeuses), 2 kits botaniques de démarrage (2 × 50 g), 1 accessoire de filtration fine et le guide illustré « 1er Cycle en 2 h ». Proposé à 269,00 € TTC (224,17 € HT) ou 3 × 89,67 € TTC sans frais avec Klarna.',
+      'Le Coffret Découverte BloomLab® (cuve 100 % acier inoxydable 304 de qualité alimentaire sans revêtement PTFE/PFAS) réunit l’extracteur botanique thermique à infusion contrôlée (0 à 121 °C, minuterie programmable de 30 min à 12 h, agitation douce sans lames broyeuses), 2 kits botaniques de démarrage (2 × 50 g), 1 accessoire de filtration fine et le guide illustré « 1er Cycle en 2 h ». Proposé à 269,00 € TTC ou 3 × 89,67 € TTC sans frais avec Klarna.',
     images: [
       {
         url: '/img/produit/bloomlab-face-1200x1200.jpg',
@@ -73,7 +73,7 @@ export const ROUTES_META: Record<string, RouteMeta> = {
     image1080: '/images/og/produit-bloomlab-1080x1080.jpg',
     alt: 'Extracteur et infuseur botanique BloomLab® Bloom by BotaniK en acier inoxydable 304',
     type: 'product',
-    price: '229.00',
+    price: getBloomLabSoloPrice().toFixed(2),
     sku: 'BLOOMLAB-V2',
     ssrSummaryHtml:
       'Extracteur botanique en acier inoxydable 304 avec thermorégulation nominale annoncée par le fabricant à ±0,5 °C, agitation dynamique douce et mode manuel TEMP/TIME (0–121 °C, 30 min–12 h). Accès complet à la Bibliothèque numérique et aux 100 recettes inclus avec votre BloomLab®. Garantie légale de conformité 2 ans.',
@@ -811,7 +811,7 @@ export const ROUTES_META: Record<string, RouteMeta> = {
     image1080: '/images/og/produit-bloomlab-1080x1080.jpg',
     alt: 'Extracteur et infuseur botanique de précision BloomLab® Bloom by BotaniK',
     type: 'website',
-    price: '229.00',
+    price: getBloomLabSoloPrice().toFixed(2),
     sku: 'BLOOMLAB-V2',
     images: [
       {
@@ -829,7 +829,7 @@ export const ROUTES_META: Record<string, RouteMeta> = {
     image1080: '/images/og/produit-bloomlab-1080x1080.jpg',
     alt: 'Acheter l’extracteur BloomLab® dans la boutique officielle Bloom by BotaniK',
     type: 'website',
-    price: '229.00',
+    price: getBloomLabSoloPrice().toFixed(2),
     sku: 'BLOOMLAB-V2',
     images: [
       {

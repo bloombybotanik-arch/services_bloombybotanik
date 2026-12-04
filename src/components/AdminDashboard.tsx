@@ -189,7 +189,7 @@ export default function AdminDashboard({ lang = 'fr' }: AdminDashboardProps) {
                       </div>
                     </td>
                     <td className="px-6 py-4">
-                      <span className={`px-2 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${u.isPremium ? 'bg-botanik-orange text-white' : 'bg-botanik-green/5 text-botanik-green/40'}`}>
+                      <span className={`px-2 py-1 rounded-full text-xs font-black uppercase tracking-widest ${u.isPremium ? 'bg-[#E8772E] text-[#1E2E25]' : 'bg-botanik-green/5 text-botanik-green/60'}`}>
                         {u.isPremium ? 'Premium' : 'Gratuit'}
                       </span>
                     </td>

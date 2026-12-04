@@ -52,7 +52,7 @@ const PlantAccordion: React.FC<{
           >
             <Star className={`w-4 h-4 ${isFavorite ? 'fill-botanik-orange' : ''}`} />
           </button>
-          <div className="w-8 h-8 rounded-full bg-botanik-green/5 flex items-center justify-center text-botanik-green group-hover:bg-botanik-orange group-hover:text-white transition-all">
+          <div className="w-8 h-8 rounded-full bg-botanik-green/5 flex items-center justify-center text-botanik-green group-hover:bg-[#E8772E] group-hover:text-[#1E2E25] transition-all">
             <ChevronRight className="w-4 h-4" />
           </div>
         </div>
@@ -649,9 +649,9 @@ export default function HerbariumContent({
                   </div>
                 )}
 
-                <div className="p-6 sm:p-8 bg-amber-50/80 border border-amber-200 rounded-3xl">
-                  <p className="text-xs font-bold text-[#B45309] uppercase tracking-widest mb-2 flex items-center gap-2">
-                    <AlertTriangle className="w-4 h-4" />{" "}
+                <div className="p-6 sm:p-8 bg-[#F5E6D8]/70 border border-[#D4956A] rounded-3xl">
+                  <p className="text-xs font-bold text-[#1E2E25] uppercase tracking-widest mb-2 flex items-center gap-2">
+                    <AlertTriangle className="w-4 h-4 text-[#4A5D4A]" />{" "}
                     {lang === 'fr'
                       ? "Précautions d'emploi et contre-indications"
                       : lang === 'de'
@@ -862,9 +862,9 @@ export default function HerbariumContent({
         actions={
           <button
             onClick={() => onNavigate('extraction-botanique')}
-            className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#E8772E] hover:bg-[#D4651F] text-white font-bold rounded-xl text-sm uppercase tracking-wider transition-all shadow-md cursor-pointer"
+            className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] font-bold rounded-xl text-sm uppercase tracking-wider transition-all shadow-md cursor-pointer"
           >
-            <BookOpen className="w-4 h-4 text-white" />
+            <BookOpen className="w-4 h-4 text-[#1E2E25]" />
             <span>{lang === 'fr' ? "Guide : L'Extraction Botanique & le Totum →" : "Botanical Extraction Guide →"}</span>
           </button>
         }

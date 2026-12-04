@@ -214,7 +214,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
           <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-bold pt-4">
             <button
               onClick={() => onNavigate('comment-lire-modele-bloom')}
-              className="px-6 py-3.5 rounded-xl bg-[#E8772E] hover:bg-[#D4651F] text-white font-black uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer shadow-lg shadow-orange-900/30"
+              className="px-6 py-3.5 rounded-xl bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] font-black uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer shadow-lg shadow-orange-900/30"
             >
               <Compass className="w-4 h-4" />
               <span>{lang === 'fr' ? 'Charte de recherche & modèle Bloom' : lang === 'de' ? 'Forschungscharta & Bloom-Modell' : 'Research Charter & Bloom Model'}</span>
@@ -1053,7 +1053,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
                     <Brain className="w-6 h-6" />
                   </div>
                   {!hasAccess && (
-                    <span className="text-[9px] uppercase font-bold text-[#D97706] bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full flex items-center gap-1">
+                    <span className="text-xs uppercase font-bold text-[#4A5D4A] bg-[#F5E6D8] border border-[#D4956A] px-2.5 py-0.5 rounded-full flex items-center gap-1">
                       <Lock className="w-3 h-3" />
                       <span>{lang === 'fr' ? 'Abonnement' : lang === 'de' ? 'Abo' : 'Subscription'}</span>
                     </span>
@@ -1077,7 +1077,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
                 >
                   {!hasAccess ? (
                     <>
-                      <Lock className="w-3.5 h-3.5 text-[#D97706]" />
+                      <Lock className="w-3.5 h-3.5 text-[#4A5D4A]" />
                       <span>{lang === 'fr' ? 'Débloquer le protocole' : lang === 'de' ? 'Protokoll freischalten' : 'Unlock protocol'}</span>
                     </>
                   ) : (
@@ -1347,7 +1347,7 @@ export default function BloomAcademiePage({ onNavigate, lang }: BloomAcademiePag
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-4 rounded-2xl bg-[#E8772E] hover:bg-[#D4651F] text-white font-black text-sm uppercase tracking-wider transition-all shadow-lg hover:shadow-xl cursor-pointer flex items-center justify-center gap-2"
+                  className="w-full py-4 rounded-2xl bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] font-black text-sm uppercase tracking-wider transition-all shadow-lg hover:shadow-xl cursor-pointer flex items-center justify-center gap-2"
                 >
                   {isSubmitting ? (
                     <span>Inscription en cours...</span>

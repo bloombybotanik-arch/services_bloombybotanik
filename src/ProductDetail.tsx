@@ -7,12 +7,8 @@ import {
   getBloomLabSoloPrice,
   isChristmasOfferActive,
 } from './config/christmasOffer';
-import {
-  COFFRET_DECOUVERTE_LINK,
-  getBloomLabSoloLink,
-  getPaymentTrustBadgeText,
-  openStripePaymentLink,
-} from './config/paymentLinks';
+import { getPaymentTrustBadgeText } from './config/paymentLinks';
+import { getCarrierRateByWeight, getItemWeightGrams } from './lib/shippingUtils';
 import { getProductSheets } from './data/productDetailsData';
 import { AmazonRatingBadge } from './components/AmazonSocialProof';
 import SeoHead from './components/SeoHead';
@@ -101,7 +97,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
         "@type": "OfferShippingDetails",
         "shippingRate": {
           "@type": "MonetaryAmount",
-          "value": productId === 'bloomlab' ? "7.90" : "5.90",
+          "value": getCarrierRateByWeight('mondialrelay', getItemWeightGrams({ id: productId })).toFixed(2),
           "currency": "EUR"
         },
         "shippingDestination": {
@@ -174,11 +170,14 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
       return;
     }
     if (isBloomLab && bloomlabOption === 'solo') {
-      openStripePaymentLink(getBloomLabSoloLink());
-      return;
-    }
-    if (productId === 'coffret-decouverte-bloomlab') {
-      openStripePaymentLink(COFFRET_DECOUVERTE_LINK);
+      onAddToCart({
+        id: 'bloomlab',
+        name: sheet.name,
+        subtitle: sheet.subtitle,
+        price: soloPrice,
+        image: sheet.images[0]
+      });
+      onNavigate('cart');
       return;
     }
     onAddToCart({
@@ -188,6 +187,9 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
       price: sheet.price,
       image: sheet.images[0]
     });
+    if (productId === 'coffret-decouverte-bloomlab') {
+      onNavigate('cart');
+    }
   };
 
   return (
@@ -207,7 +209,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
       {/* Promotional Banner */}
       <div className={christmasActive && isBloomLab
         ? "bg-[#0F261E] text-[#FAF7F2] border-b border-white/15 text-center py-2.5 px-4 text-xs font-semibold tracking-wide"
-        : "bg-[#D97706]/10 text-[#B45309] border-b border-[#D97706]/30 text-center py-2.5 px-4 text-[10px] md:text-xs font-black uppercase tracking-[0.2em]"
+        : "bg-[#F5E6D8] text-[#1E2E25] border-b border-[#D4956A] text-center py-2.5 px-4 text-xs font-black uppercase tracking-[0.18em]"
       }>
         {christmasActive && isBloomLab
           ? formatChristmasTemplate(christmasT.banner, lang)
@@ -364,8 +366,8 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
         <div className={`lg:w-1/2 flex flex-col justify-center ${
           isEditorialCard ? 'p-6 sm:p-8 lg:p-10' : isBloomLab ? 'p-6 sm:p-8 lg:p-12' : 'p-5 sm:p-8 md:p-16 lg:p-20'
         }`}>
-          <div className="flex items-center gap-2 text-[#A8B8A0] font-bold uppercase tracking-widest text-[9px] sm:text-[10px] mb-2 sm:mb-2.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#C8AB8A]" /> 
+          <div className="flex items-center gap-2 text-[#4A5D4A] font-bold uppercase tracking-widest text-xs mb-2 sm:mb-2.5">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#4A5D4A]" /> 
             <span>
               {isChondrus && sheet.eyebrow
                 ? sheet.eyebrow
@@ -450,7 +452,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                     onClick={() => setBloomlabOption('solo')}
                     className={`w-full p-3.5 sm:p-4 rounded-2xl border text-left transition-all cursor-pointer flex items-center justify-between gap-3 ${
                       bloomlabOption === 'solo'
-                        ? 'bg-white border-[#D97706] ring-2 ring-[#D97706]/30 shadow-sm'
+                        ? 'bg-white border-[#E8772E] ring-2 ring-[#E8772E]/30 shadow-sm'
                         : 'bg-white/60 border-[#1B3022]/10 hover:bg-white'
                     }`}
                   >
@@ -458,12 +460,12 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                       <div className="text-xs sm:text-sm font-black text-[#1B3022] flex flex-wrap items-center gap-2">
                         <span>{lang === 'fr' ? "OPTION 1 : BloomLab® Solo" : lang === 'de' ? "OPTION 1: BloomLab® Solo" : "OPTION 1: BloomLab® Solo"}</span>
                         {christmasActive && (
-                          <span className="text-[9px] px-2 py-0.5 rounded-full bg-[#B58428]/15 border border-[#B58428]/35 text-[#8A6118] font-black uppercase tracking-wider">
+                          <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#F5E6D8] border border-[#D4956A] text-[#4A5D4A] font-black uppercase tracking-wider">
                             {christmasT.badge}
                           </span>
                         )}
                       </div>
-                      <div className="text-[11px] text-[#1B3022]/65">
+                      <div className="text-xs text-[#1B3022]/75">
                         {lang === 'fr'
                           ? "5 accessoires inclus + Accès complet Bibliothèque numérique & 100 recettes inclus"
                           : lang === 'de'
@@ -471,7 +473,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                           : "5 accessories included + Full Digital Library & 100 recipes included"}
                       </div>
                       {christmasActive && (
-                        <div className="text-[10px] text-[#1B3022]/75 mt-1 space-y-0.5">
+                        <div className="text-[13px] text-[#1B3022] mt-1.5 space-y-0.5 leading-snug">
                           <div>{formatChristmasTemplate(christmasT.lowestPrice30d, lang)} · {formatChristmasTemplate(christmasT.installment3x, lang)}</div>
                           <div className="font-semibold text-[#1B3022]">{christmasT.validity}</div>
                         </div>
@@ -479,7 +481,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                     </div>
                     <div className="text-right shrink-0">
                       {christmasActive && (
-                        <div className="text-xs line-through text-[#1B3022]/45 font-bold">{CHRISTMAS_OFFER.regularPrice} €</div>
+                        <div className="text-xs line-through text-[#1B3022]/60 font-bold">{CHRISTMAS_OFFER.regularPrice} €</div>
                       )}
                       <div className="text-xl font-black text-[#1B3022]">{soloPrice} €</div>
                     </div>
@@ -490,18 +492,18 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                     onClick={() => setBloomlabOption('signature')}
                     className={`w-full p-3.5 sm:p-4 rounded-2xl border text-left transition-all cursor-pointer flex items-center justify-between gap-3 ${
                       bloomlabOption === 'signature'
-                        ? 'bg-white border-[#D97706] ring-2 ring-[#D97706]/30 shadow-sm'
+                        ? 'bg-white border-[#E8772E] ring-2 ring-[#E8772E]/30 shadow-sm'
                         : 'bg-white/60 border-[#1B3022]/10 hover:bg-white'
                     }`}
                   >
                     <div>
                       <div className="text-xs sm:text-sm font-black text-[#1B3022] flex flex-wrap items-center gap-2">
                         <span>{lang === 'fr' ? "OPTION 2 : Pack Signature" : lang === 'de' ? "OPTION 2: Signature-Paket" : "OPTION 2: Signature Pack"}</span>
-                        <span className="text-[9px] px-2 py-0.5 rounded-full bg-[#D97706] text-white font-black uppercase tracking-wider">
+                        <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#D4956A] text-[#1E2E25] font-black uppercase tracking-wider">
                           {lang === 'fr' ? "Recommandé • Coffret complet" : lang === 'de' ? "Empfohlen • Komplettpaket" : "Recommended • Full Kit"}
                         </span>
                       </div>
-                      <div className="text-[11px] text-[#1B3022]/65">
+                      <div className="text-xs text-[#1B3022]/75">
                         {lang === 'fr' ? "Le coffret complet + Bibliothèque numérique & 100 recettes incluses" : lang === 'de' ? "Komplettpaket + Digitale Bibliothek & 100 Rezepte inklusive" : "Complete kit + Digital Library & 100 recipes included"}
                       </div>
                     </div>
@@ -519,7 +521,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                       ? formatChristmasTemplate(christmasT.orderCta, lang)
                       : undefined
                   }
-                  className="w-full bg-[#D97706] hover:bg-[#B45309] active:bg-[#92400E] text-white rounded-xl font-black tracking-wide transition-all flex items-center justify-center gap-2.5 shadow-lg shadow-orange-900/20 transform hover:-translate-y-0.5 cursor-pointer px-6 py-4 text-sm sm:text-base min-h-[48px]"
+                  className="w-full bg-[#E8772E] hover:bg-[#EE8A48] active:bg-[#EE8A48] text-[#1E2E25] rounded-xl font-black tracking-wide transition-all flex items-center justify-center gap-2.5 shadow-lg shadow-orange-900/15 transform hover:-translate-y-0.5 cursor-pointer px-6 py-4 text-sm sm:text-base min-h-[48px]"
                 >
                   <ShoppingBag className="w-4 h-4 shrink-0" />
                   <span>
@@ -557,7 +559,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                   <span className={`${
                     isEditorialCard ? 'text-2xl sm:text-3xl font-bold text-[#0F261E]' : 'text-2xl sm:text-3xl md:text-5xl font-bold text-[#1B3022]'
                   }`}>{sheet.price.toFixed(2).replace('.', ',')} €</span>
-                  <span className="text-[9px] font-bold uppercase tracking-wider bg-[#D97706]/10 text-[#B45309] border border-[#D97706]/30 px-2 py-0.5 rounded-full whitespace-nowrap">
+                  <span className="text-xs font-bold uppercase tracking-wider bg-[#F5E6D8] text-[#4A5D4A] border border-[#D4956A] px-2.5 py-0.5 rounded-full whitespace-nowrap">
                     {lang === 'fr' ? 'Édition 2026' : lang === 'de' ? 'Edition 2026' : '2026 Edition'}
                   </span>
                 </div>
@@ -569,23 +571,18 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                 
                 <button 
                   onClick={() => {
-                    if (productId === 'coffret-decouverte-bloomlab') {
-                      openStripePaymentLink(COFFRET_DECOUVERTE_LINK);
-                      return;
-                    }
-                    if (productId === 'bloomlab') {
-                      openStripePaymentLink(getBloomLabSoloLink());
-                      return;
-                    }
                     onAddToCart({
                       id: productId,
                       name: sheet.name,
                       subtitle: sheet.subtitle,
-                      price: sheet.price,
+                      price: productId === 'bloomlab' ? soloPrice : sheet.price,
                       image: sheet.images[0]
                     });
+                    if (productId === 'coffret-decouverte-bloomlab' || productId === 'bloomlab') {
+                      onNavigate('cart');
+                    }
                   }}
-                  className={`w-full bg-[#D97706] hover:bg-[#B45309] active:bg-[#92400E] text-white rounded-xl font-bold tracking-wide transition-all flex items-center justify-center gap-2.5 shadow-lg shadow-orange-900/20 transform hover:-translate-y-0.5 cursor-pointer ${
+                  className={`w-full bg-[#E8772E] hover:bg-[#EE8A48] active:bg-[#EE8A48] text-[#1E2E25] rounded-xl font-bold tracking-wide transition-all flex items-center justify-center gap-2.5 shadow-lg shadow-orange-900/15 transform hover:-translate-y-0.5 cursor-pointer ${
                     isEditorialCard ? 'px-4 py-3 text-sm min-h-[44px]' : 'px-6 py-4 md:py-5 text-base sm:text-lg md:text-xl min-h-[48px]'
                   }`}
                 >
@@ -709,7 +706,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                     {lang === 'fr' ? "Sérum Capillaire Fortifiant" : lang === 'de' ? "Kräftigendes Haarserum" : "Fortifying Hair Serum"}
                   </h3>
                   <div className="flex flex-wrap gap-2 text-xs font-bold">
-                    <span className="px-2.5 py-1 rounded-md bg-amber-50 text-[#B45309] border border-amber-200">
+                    <span className="px-2.5 py-1 rounded-md bg-[#F5E6D8] text-[#4A5D4A] border border-[#D4956A]/60">
                       {lang === 'fr' ? "Phase : Phase B (Liposoluble)" : lang === 'de' ? "Phase: Phase B (Fettlöslich)" : "Phase: Phase B (Fat-soluble)"}
                     </span>
                     <span className="px-2.5 py-1 rounded-md bg-[#1B3022]/5 text-[#1B3022] border border-[#1B3022]/10">
@@ -730,7 +727,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                     {lang === 'fr' ? "Baume Apaisant au Calendula" : lang === 'de' ? "Beruhigender Calendula-Balsam" : "Soothing Calendula Balm"}
                   </h3>
                   <div className="flex flex-wrap gap-2 text-xs font-bold">
-                    <span className="px-2.5 py-1 rounded-md bg-amber-50 text-[#B45309] border border-amber-200">
+                    <span className="px-2.5 py-1 rounded-md bg-[#F5E6D8] text-[#4A5D4A] border border-[#D4956A]/60">
                       {lang === 'fr' ? "Phase : Phase B (Liposoluble)" : lang === 'de' ? "Phase: Phase B (Fettlöslich)" : "Phase: Phase B (Fat-soluble)"}
                     </span>
                     <span className="px-2.5 py-1 rounded-md bg-[#1B3022]/5 text-[#1B3022] border border-[#1B3022]/10">
@@ -763,7 +760,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                 <div className="bg-white border border-[#1B3022]/15 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-6">
                   <div className="space-y-4">
                     <div>
-                      <div className="text-xs font-black uppercase tracking-widest text-[#B45309] mb-1">
+                      <div className="text-xs font-black uppercase tracking-widest text-[#4A5D4A] mb-1">
                         {lang === 'fr' ? "OPTION 1" : "OPTION 1"}
                       </div>
                       <h3 className="text-xl sm:text-2xl font-black text-[#1B3022]">
@@ -784,15 +781,15 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
 
                     <ul className="space-y-2.5 text-sm text-[#1B3022]/85">
                       <li className="flex items-start gap-2.5">
-                        <Check className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" />
+                        <Check className="w-4 h-4 text-[#4A5D4A] shrink-0 mt-0.5" />
                         <span>{lang === 'fr' ? "Extracteur BloomLab® v2 (Cuve Inox 304 + Couvercle hermétique)" : lang === 'de' ? "Extraktor BloomLab® v2 (Edelstahl 304 + hermetischer Deckel)" : "BloomLab® v2 Extractor (304 Steel Tank + Airtight Lid)"}</span>
                       </li>
                       <li className="flex items-start gap-2.5">
-                        <Check className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" />
+                        <Check className="w-4 h-4 text-[#4A5D4A] shrink-0 mt-0.5" />
                         <span>{lang === 'fr' ? "Sac de filtration en maille fine (90 µm)" : lang === 'de' ? "Feinmaschiger Filterbeutel (90 µm)" : "Fine mesh filtration bag (90 µm)"}</span>
                       </li>
                       <li className="flex items-start gap-2.5">
-                        <Check className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" />
+                        <Check className="w-4 h-4 text-[#4A5D4A] shrink-0 mt-0.5" />
                         <span>
                           {lang === 'fr'
                             ? "5 Accessoires Offerts pour bien débuter : 1 flacon pipette 100 ml en verre opaque capuchon en bambou, 1 pot crème 50 g verre opaque couvercle en bambou, 1 distributeur de sérum pour cuir chevelu, 1 sac de filtration 90 microns, 1 gant silicone anti-brûlure"
@@ -802,7 +799,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                         </span>
                       </li>
                       <li className="flex items-start gap-2.5">
-                        <Check className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" />
+                        <Check className="w-4 h-4 text-[#4A5D4A] shrink-0 mt-0.5" />
                         <span>
                           {lang === 'fr'
                             ? "Accès complet à la Bibliothèque numérique et aux 100 recettes inclus avec votre BloomLab®"
@@ -812,7 +809,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                         </span>
                       </li>
                       <li className="flex items-start gap-2.5">
-                        <Check className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" />
+                        <Check className="w-4 h-4 text-[#4A5D4A] shrink-0 mt-0.5" />
                         <span>{lang === 'fr' ? "Manuel d'utilisation & Accès au Guide Digital \"100 Recettes Pas-à-Pas\"" : lang === 'de' ? "Bedienungsanleitung & Zugang zum digitalen Rezeptbuch \"100 Schritt-für-Schritt-Rezepte\"" : "User manual & access to the \"100 Step-by-Step Recipes\" Digital Guide"}</span>
                       </li>
                     </ul>
@@ -821,21 +818,21 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                   <div className="pt-4 border-t border-[#1B3022]/10 space-y-4">
                     <div className="space-y-1">
                       <div className="flex items-baseline gap-3 flex-wrap">
-                        <span className="text-xs font-black uppercase tracking-wider text-[#B45309]">
+                        <span className="text-xs font-black uppercase tracking-wider text-[#4A5D4A]">
                           {lang === 'fr' ? "Tarif net accessoires & bibliothèque inclus :" : lang === 'de' ? "Komplettpreis inkl. Zubehör & Bibliothek:" : "Net price with accessories & library included:"}
                         </span>
                         <span className="text-3xl font-black text-[#1B3022]">{soloPrice} €</span>
                         {christmasActive && (
                           <>
-                            <span className="text-lg line-through text-[#1B3022]/45 font-bold">{CHRISTMAS_OFFER.regularPrice} €</span>
-                            <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#B58428]/15 border border-[#B58428]/35 text-[#8A6118] font-black uppercase tracking-wider">
+                            <span className="text-lg line-through text-[#1B3022]/60 font-bold">{CHRISTMAS_OFFER.regularPrice} €</span>
+                            <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#F5E6D8] border border-[#D4956A] text-[#4A5D4A] font-black uppercase tracking-wider">
                               {christmasT.badge}
                             </span>
                           </>
                         )}
                       </div>
                       {christmasActive && (
-                        <div className="text-xs text-[#1B3022]/75 space-y-0.5">
+                        <div className="text-[13px] text-[#1B3022] space-y-0.5 leading-snug">
                           <p>{formatChristmasTemplate(christmasT.lowestPrice30d, lang)} · {formatChristmasTemplate(christmasT.installment3x, lang)}</p>
                           <p className="font-semibold text-[#1B3022]">{christmasT.validity}</p>
                         </div>
@@ -843,7 +840,16 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                     </div>
                     <button
                       type="button"
-                      onClick={() => openStripePaymentLink(getBloomLabSoloLink())}
+                      onClick={() => {
+                        onAddToCart({
+                          id: 'bloomlab',
+                          name: sheet.name,
+                          subtitle: sheet.subtitle,
+                          price: soloPrice,
+                          image: sheet.images[0]
+                        });
+                        onNavigate('cart');
+                      }}
                       aria-label={
                         christmasActive
                           ? formatChristmasTemplate(christmasT.orderCta, lang)
@@ -866,10 +872,10 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                 </div>
 
                 {/* OPTION 2 : Pack Signature */}
-                <div className="bg-[#1B3022] text-white border-2 border-[#D97706] rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col justify-between space-y-6 relative">
+                <div className="bg-[#1B3022] text-white border-2 border-[#E8772E] rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col justify-between space-y-6 relative">
                   <div className="space-y-4">
                     <div>
-                      <div className="inline-block px-3 py-1 rounded-full bg-[#D97706] text-white text-[10px] font-black uppercase tracking-widest mb-2">
+                      <div className="inline-block px-3 py-1 rounded-full bg-[#D4956A] text-[#1E2E25] text-xs font-black uppercase tracking-widest mb-2">
                         {lang === 'fr' ? "OPTION 2 • RECOMMANDÉ" : lang === 'de' ? "OPTION 2 • EMPFOHLEN" : "OPTION 2 • RECOMMENDED"}
                       </div>
                       <h3 className="text-xl sm:text-2xl font-black text-white !text-white">
@@ -924,7 +930,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                         price: 269.00,
                         image: packSignatureSheet?.images?.[0] || sheet.images[0]
                       })}
-                      className="w-full py-3.5 px-5 bg-[#E8772E] hover:bg-[#D4651F] text-white rounded-xl font-black text-sm sm:text-base transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg"
+                      className="w-full py-3.5 px-5 bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] rounded-xl font-black text-sm sm:text-base transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg"
                     >
                       <span>👉 {lang === 'fr' ? "Commander le Pack Signature — Expédition 24/48h" : lang === 'de' ? "Signature-Paket bestellen — Versand 24/48h" : "Order Signature Pack — Ships 24/48h"}</span>
                     </button>

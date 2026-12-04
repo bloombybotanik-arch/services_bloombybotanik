@@ -81,7 +81,7 @@ export const NewsletterSection: React.FC<NewsletterSectionProps> = ({ lang }) =>
   };
 
   return (
-    <section className="py-20 bg-[#A8B8A0] relative overflow-hidden">
+    <section className="py-20 bg-[#1E2E25] relative overflow-hidden">
       {/* Decorative background elements */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-800/20 rounded-full blur-3xl -mr-48 -mt-48" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-emerald-900/20 rounded-full blur-3xl -ml-48 -mb-48" />
@@ -137,7 +137,7 @@ export const NewsletterSection: React.FC<NewsletterSectionProps> = ({ lang }) =>
                       value={firstName}
                       onChange={(e) => setFirstName(e.target.value)}
                       placeholder="Jean"
-                      className="w-full px-5 py-4 rounded-2xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#A8B8A0]/20 transition-all text-sm"
+                      className="w-full px-5 py-4 rounded-2xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#E8772E]/30 transition-all text-base"
                     />
                   </div>
                   <div className="space-y-2">
@@ -148,7 +148,7 @@ export const NewsletterSection: React.FC<NewsletterSectionProps> = ({ lang }) =>
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="jean@exemple.com"
-                      className="w-full px-5 py-4 rounded-2xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#A8B8A0]/20 transition-all text-sm"
+                      className="w-full px-5 py-4 rounded-2xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#E8772E]/30 transition-all text-base"
                     />
                   </div>
                 </div>
@@ -156,7 +156,7 @@ export const NewsletterSection: React.FC<NewsletterSectionProps> = ({ lang }) =>
                 <button 
                   type="submit" 
                   disabled={status === 'loading'}
-                  className="w-full py-5 rounded-2xl bg-[#D97706] hover:bg-[#B45309] text-white font-black text-lg transition-all shadow-lg shadow-orange-900/20 hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3 cursor-pointer"
+                  className="w-full py-5 rounded-2xl bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] font-black text-lg transition-all shadow-lg shadow-orange-900/15 hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3 cursor-pointer"
                 >
                   {status === 'loading' ? (
                     <Loader2 className="w-6 h-6 animate-spin" />

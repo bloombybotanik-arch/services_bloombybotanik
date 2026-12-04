@@ -815,7 +815,7 @@ export default function WomenAcademy({
                 <a
                   href="/bloomlab/"
                   onClick={(e) => handleLinkClick(e, 'machine')}
-                  className="px-6 py-3 rounded-xl bg-[#E8772E] hover:bg-[#D4651F] !text-white text-xs sm:text-sm font-bold transition-colors inline-flex items-center gap-2"
+                  className="px-6 py-3 rounded-xl bg-[#E8772E] hover:bg-[#EE8A48] !text-[#1E2E25] text-xs sm:text-sm font-bold transition-colors inline-flex items-center gap-2"
                 >
                   <span>{copy.concCtaMachine}</span>
                   <ArrowRight className="w-4 h-4" />

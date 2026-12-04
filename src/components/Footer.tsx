@@ -142,11 +142,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, lang = 'fr' }) => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={isFR ? "Votre adresse email..." : isDE ? "Ihre E-Mail-Adresse..." : "Your email address..."}
-                className="flex-1 px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-xs sm:text-sm text-white placeholder:text-white/55 focus:outline-none focus:border-[#E8772E]"
+                className="flex-1 px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-base sm:text-sm text-white placeholder:text-white/55 focus:outline-none focus:border-[#E8772E]"
               />
               <button 
                 type="submit" 
-                className="px-5 py-2.5 rounded-xl bg-[#E8772E] hover:bg-[#D4651F] text-white text-xs sm:text-sm font-bold transition-all shadow-md cursor-pointer shrink-0"
+                className="px-5 py-2.5 rounded-xl bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] text-xs sm:text-sm font-bold transition-all shadow-md cursor-pointer shrink-0"
               >
                 {isFR ? "S'inscrire" : isDE ? "Abonnieren" : "Subscribe"}
               </button>

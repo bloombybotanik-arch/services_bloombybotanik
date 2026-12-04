@@ -1,12 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { ShieldCheck, Lock, Truck, CreditCard, ArrowLeft } from 'lucide-react';
 import { PaymentBadges } from './PaymentBadges';
+import { PickupPointSelector } from './PickupPointSelector';
+import { getPaymentTrustBadgeText } from '../config/paymentLinks';
 import {
-  getCartFallbackMessage,
-  getPaymentTrustBadgeText,
-  getSingleStripePaymentLinkForCart,
-  openStripePaymentLink,
-} from '../config/paymentLinks';
+  SHIPPING_CARRIERS,
+  ShippingMethod,
+  PickupPoint,
+  getShippingPrice,
+  isDigitalProduct,
+} from '../lib/shippingUtils';
+import { startStripeCheckout } from '../services/checkoutApi';
 import styles from './CheckoutOptimized.module.css';
 
 interface CartItem {
@@ -28,14 +32,13 @@ interface CheckoutOptimizedProps {
 
 export const CheckoutOptimized: React.FC<CheckoutOptimizedProps> = ({
   cart,
-  total,
   user,
-  onSuccess,
   onCancel,
   lang = 'fr',
 }) => {
   const isDE = lang === 'de';
   const isFR = lang === 'fr';
+  const resolvedLang: 'fr' | 'en' | 'de' = isFR ? 'fr' : isDE ? 'de' : 'en';
   const tr = (fr: string, en: string, de: string) => (isFR ? fr : isDE ? de : en);
 
   const [formData, setFormData] = useState(() => {
@@ -55,9 +58,10 @@ export const CheckoutOptimized: React.FC<CheckoutOptimizedProps> = ({
     };
   });
 
-  const [shippingMethod, setShippingMethod] = useState<'colissimo' | 'express'>('colissimo');
+  const [shippingMethod, setShippingMethod] = useState<ShippingMethod>('mondialrelay');
+  const [pickupPoint, setPickupPoint] = useState<PickupPoint | null>(null);
   const [validationError, setValidationError] = useState<string | null>(null);
-  const [isProcessing] = useState(false);
+  const [isProcessing, setIsProcessing] = useState(false);
 
   useEffect(() => {
     try {
@@ -65,32 +69,70 @@ export const CheckoutOptimized: React.FC<CheckoutOptimizedProps> = ({
     } catch {}
   }, [formData]);
 
-  const shippingPrice = shippingMethod === 'express' ? 12.9 : total >= 200 ? 0 : 7.9;
+  const allDigital = cart.length > 0 && cart.every((item) => isDigitalProduct(item));
+  const shippingPrice = allDigital ? 0 : getShippingPrice(shippingMethod, cart);
   const rawSubtotal = cart.reduce((acc, item) => acc + item.price * (item.quantity || 1), 0);
   const finalTotal = Math.max(0, rawSubtotal + shippingPrice);
+  const activePickupForMethod =
+    pickupPoint && pickupPoint.carrier === shippingMethod ? pickupPoint : null;
 
   const handleInputChange = (field: string, value: string) => {
     if (validationError) setValidationError(null);
     setFormData((prev: any) => ({ ...prev, [field]: value }));
   };
 
-  const directStripeLink = getSingleStripePaymentLinkForCart(cart);
-
-  const handleCompleteOrder = () => {
-    if (directStripeLink) {
-      openStripePaymentLink(directStripeLink);
+  const handleCompleteOrder = async () => {
+    setValidationError(null);
+    if (
+      !allDigital &&
+      (shippingMethod === 'mondialrelay' || shippingMethod === 'laposte') &&
+      !activePickupForMethod
+    ) {
+      setValidationError(
+        shippingMethod === 'mondialrelay'
+          ? tr(
+              'Veuillez sélectionner un Point Relais® Mondial Relay avant de procéder au paiement.',
+              'Please select a Mondial Relay pick-up point before checkout.',
+              'Bitte wählen Sie einen Mondial Relay Paketshop aus.'
+            )
+          : tr(
+              'Veuillez sélectionner un Point de retrait Colissimo avant de procéder au paiement.',
+              'Please select a Colissimo pick-up point before checkout.',
+              'Bitte wählen Sie einen Colissimo-Abholpunkt aus.'
+            )
+      );
       return;
     }
-    setValidationError(getCartFallbackMessage(lang));
+
+    setIsProcessing(true);
+    try {
+      await startStripeCheckout({
+        items: cart.map((item) => ({ id: item.id, quantity: item.quantity || 1 })),
+        shippingMethod,
+        pickupPoint: activePickupForMethod,
+        lang: resolvedLang,
+        userId: user?.uid || null,
+        customerEmail: formData.email || user?.email || null,
+      });
+    } catch (err: any) {
+      setValidationError(
+        err?.message ||
+          tr(
+            "Impossible d'ouvrir le paiement sécurisé Stripe.",
+            'Unable to open Stripe Checkout.',
+            'Stripe-Zahlung konnte nicht gestartet werden.'
+          )
+      );
+    } finally {
+      setIsProcessing(false);
+    }
   };
 
   return (
     <div className={styles.checkoutContainer}>
       <div className={styles.checkoutLayout}>
-        
         {/* Left Column: Checkout Form */}
         <div className={styles.mainColumn}>
-          
           <button
             type="button"
             onClick={onCancel}
@@ -99,29 +141,6 @@ export const CheckoutOptimized: React.FC<CheckoutOptimizedProps> = ({
             <ArrowLeft className="w-4 h-4" />
             <span>{tr("Retourner à la boutique", "Back to store", "Zurück zum Shop")}</span>
           </button>
-
-          {/* Express Checkout Options */}
-          {directStripeLink && (
-            <div className={styles.expressSection}>
-              <div className={styles.expressTitle}>
-                {tr("Paiement Express en 1 Clic", "Express 1-Click Checkout", "1-Klick-Expresszahlung")}
-              </div>
-              <div className={styles.expressButtons}>
-                <button
-                  type="button"
-                  onClick={() => openStripePaymentLink(directStripeLink)}
-                  className={styles.expressBtnApple}
-                >
-                  <span>Pay</span>
-                  <span className="text-xs">Express</span>
-                </button>
-              </div>
-            </div>
-          )}
-
-          <div className={styles.divider}>
-            <span>{tr("Ou coordonnées standard", "Or standard details", "Oder Standardangaben")}</span>
-          </div>
 
           {/* Step 1: Customer Contact & Shipping */}
           <div className={styles.box}>
@@ -174,115 +193,64 @@ export const CheckoutOptimized: React.FC<CheckoutOptimizedProps> = ({
                   required
                 />
               </div>
-
-              <div className={`${styles.inputGroup} ${styles.fullWidth}`}>
-                <label className={styles.label}>{tr("Adresse de livraison", "Shipping address", "Lieferadresse")}</label>
-                <input
-                  type="text"
-                  value={formData.address}
-                  onChange={(e) => handleInputChange('address', e.target.value)}
-                  placeholder={tr("12 rue des Plantes", "12 Botanical Street", "Kräuterstraße 12")}
-                  className={styles.input}
-                  required
-                />
-              </div>
-
-              <div className={styles.inputGroup}>
-                <label className={styles.label}>{tr("Code Postal", "Postal Code", "Postleitzahl")}</label>
-                <input
-                  type="text"
-                  value={formData.postalCode}
-                  onChange={(e) => handleInputChange('postalCode', e.target.value)}
-                  placeholder={tr("75001", "SW1A 1AA", "10115")}
-                  className={styles.input}
-                  required
-                />
-              </div>
-
-              <div className={styles.inputGroup}>
-                <label className={styles.label}>{tr("Ville", "City", "Stadt")}</label>
-                <input
-                  type="text"
-                  value={formData.city}
-                  onChange={(e) => handleInputChange('city', e.target.value)}
-                  placeholder={tr("Paris", "London", "Berlin")}
-                  className={styles.input}
-                  required
-                />
-              </div>
-
-              <div className={`${styles.inputGroup} ${styles.fullWidth}`}>
-                <label className={styles.label}>{tr("Téléphone (pour le livreur)", "Phone number (for carrier)", "Telefonnummer (für Zusteller)")}</label>
-                <input
-                  type="tel"
-                  value={formData.phone}
-                  onChange={(e) => handleInputChange('phone', e.target.value)}
-                  placeholder={tr("06 12 34 56 78", "+44 7700 900077", "+49 151 23456789")}
-                  className={styles.input}
-                />
-              </div>
             </div>
 
             {/* Shipping Mode Selector */}
-            <div className="mt-6 pt-6 border-t border-slate-100">
-              <label className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 block">
-                {tr("Mode d'expédition prioritaire :", "Shipping speed:", "Versandart:")}
-              </label>
+            {!allDigital && (
+              <div className="mt-6 pt-6 border-t border-slate-100">
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 block">
+                  {tr("Mode d'expédition :", "Shipping method:", "Versandart:")}
+                </label>
 
-              <div
-                onClick={() => setShippingMethod('colissimo')}
-                className={`${styles.shippingOption} ${shippingMethod === 'colissimo' ? styles.shippingOptionActive : ''}`}
-              >
-                <div className="flex items-center gap-3">
-                  <input
-                    type="radio"
-                    name="shipping"
-                    checked={shippingMethod === 'colissimo'}
-                    onChange={() => setShippingMethod('colissimo')}
-                    className="accent-[#C8AB8A]"
-                  />
-                  <div>
-                    <div className="font-bold text-sm text-[#0F261E]">
-                      {tr("Colissimo Suivi Domicile (24-48h)", "Tracked Standard Delivery (48-72h)", "Standardversand mit Sendungsverfolgung (48-72 Std.)")}
+                {SHIPPING_CARRIERS.map((carrier) => {
+                  const optionPrice = getShippingPrice(carrier.id, cart);
+                  const label = isFR ? carrier.label.fr : isDE ? carrier.label.de : carrier.label.en;
+                  const desc = isFR ? carrier.description.fr : isDE ? carrier.description.de : carrier.description.en;
+                  return (
+                    <div
+                      key={carrier.id}
+                      onClick={() => {
+                        setShippingMethod(carrier.id);
+                        setValidationError(null);
+                        if (pickupPoint && pickupPoint.carrier !== carrier.id) {
+                          setPickupPoint(null);
+                        }
+                      }}
+                      className={`${styles.shippingOption} ${shippingMethod === carrier.id ? styles.shippingOptionActive : ''}`}
+                    >
+                      <div className="flex items-center gap-3">
+                        <input
+                          type="radio"
+                          name="shipping"
+                          checked={shippingMethod === carrier.id}
+                          onChange={() => setShippingMethod(carrier.id)}
+                          className="accent-[#C8AB8A]"
+                        />
+                        <div>
+                          <div className="font-bold text-sm text-[#0F261E]">{label}</div>
+                          <div className="text-xs text-slate-500">{desc}</div>
+                        </div>
+                      </div>
+                      <div className="font-bold text-sm text-[#0F261E] tabular-nums">
+                        {optionPrice === 0 ? tr("Inclus", "Included", "Inklusive") : `${optionPrice.toFixed(2).replace('.', ',')} €`}
+                      </div>
                     </div>
-                    <div className="text-xs text-slate-500">
-                      {tr("Remise en boîte aux lettres avec numéro de suivi", "Tracked home delivery", "Haustürlieferung mit Sendungsnummer")}
-                    </div>
-                  </div>
-                </div>
-                <div className="font-bold text-sm text-[#0F261E]">
-                  {total >= 200 ? (
-                    <span className="text-emerald-600 uppercase font-black text-xs">{tr("Gratuit", "Free", "Kostenlos")}</span>
-                  ) : (
-                    "7,90 €"
-                  )}
-                </div>
-              </div>
+                  );
+                })}
 
-              <div
-                onClick={() => setShippingMethod('express')}
-                className={`${styles.shippingOption} ${shippingMethod === 'express' ? styles.shippingOptionActive : ''}`}
-              >
-                <div className="flex items-center gap-3">
-                  <input
-                    type="radio"
-                    name="shipping"
-                    checked={shippingMethod === 'express'}
-                    onChange={() => setShippingMethod('express')}
-                    className="accent-[#C8AB8A]"
+                {(shippingMethod === 'mondialrelay' || shippingMethod === 'laposte') && (
+                  <PickupPointSelector
+                    carrier={shippingMethod}
+                    selectedPoint={activePickupForMethod}
+                    onSelectPoint={(pt) => {
+                      setPickupPoint(pt);
+                      setValidationError(null);
+                    }}
+                    lang={resolvedLang}
                   />
-                  <div>
-                    <div className="font-bold text-sm text-[#0F261E]">
-                      {tr("Chronopost Express 24h Garanti", "Express 24h Delivery", "Expressversand 24 Std.")}
-                    </div>
-                    <div className="text-xs text-slate-500">
-                      {tr("Livraison le lendemain avant 13h", "Priority next-day delivery", "Prioritätslieferung am nächsten Werktag")}
-                    </div>
-                  </div>
-                </div>
-                <div className="font-bold text-sm text-[#0F261E]">12,90 €</div>
+                )}
               </div>
-            </div>
+            )}
           </div>
 
           {/* Step 2: Payment Security */}
@@ -296,27 +264,18 @@ export const CheckoutOptimized: React.FC<CheckoutOptimizedProps> = ({
             </div>
 
             <div className="space-y-4">
-              {directStripeLink ? (
-                <div className="p-4 bg-[#FAF7F2] rounded-xl border border-[#D8CBB7] space-y-3">
-                  <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <span className="text-sm font-bold text-[#0F261E] flex items-center gap-2">
-                      <CreditCard className="w-4 h-4 text-[#C8AB8A]" />
-                      <span>{getPaymentTrustBadgeText(lang)}</span>
-                    </span>
-                    <span className="text-[10px] uppercase font-black bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
-                      3D Secure 2.0
-                    </span>
-                  </div>
-                  <PaymentBadges className="justify-start" />
+              <div className="p-4 bg-[#FAF7F2] rounded-xl border border-[#D8CBB7] space-y-3">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <span className="text-sm font-bold text-[#0F261E] flex items-center gap-2">
+                    <CreditCard className="w-4 h-4 text-[#C8AB8A]" />
+                    <span>{getPaymentTrustBadgeText(lang)}</span>
+                  </span>
+                  <span className="text-[10px] uppercase font-black bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
+                    3D Secure 2.0
+                  </span>
                 </div>
-              ) : (
-                <div role="status" className="p-4 rounded-xl bg-[#FFF8EB] border border-[#C8AB8A] text-sm text-[#0F261E] leading-relaxed">
-                  <p>{getCartFallbackMessage(lang)}</p>
-                  <a href="mailto:contact@bloombybotanik.com" className="inline-block mt-1.5 font-bold underline text-[#0F261E]">
-                    contact@bloombybotanik.com
-                  </a>
-                </div>
-              )}
+                <PaymentBadges className="justify-start" />
+              </div>
 
               <div className="text-xs text-slate-500 flex items-center gap-2">
                 <Lock className="w-3.5 h-3.5 text-emerald-600" />
@@ -330,7 +289,6 @@ export const CheckoutOptimized: React.FC<CheckoutOptimizedProps> = ({
               </div>
             </div>
           </div>
-
         </div>
 
         {/* Right Column: Order Summary */}
@@ -340,7 +298,6 @@ export const CheckoutOptimized: React.FC<CheckoutOptimizedProps> = ({
               {tr("Récapitulatif de commande", "Order Summary", "Bestellübersicht")}
             </h3>
 
-            {/* Cart Items */}
             <div className={styles.itemsList}>
               {cart.map((item, index) => (
                 <div key={`${item.id}-${index}`} className={styles.itemRow}>
@@ -354,23 +311,22 @@ export const CheckoutOptimized: React.FC<CheckoutOptimizedProps> = ({
                     <span className={styles.itemSub}>{tr("Qté :", "Qty:", "Menge:")} {item.quantity || 1}</span>
                   </div>
                   <span className={styles.itemPrice}>
-                    {item.price * (item.quantity || 1)} €
+                    {(item.price * (item.quantity || 1)).toFixed(2).replace('.', ',')} €
                   </span>
                 </div>
               ))}
             </div>
 
-            {/* Financial calculation */}
             <div className="space-y-2 text-sm text-slate-600 pt-2 border-t border-slate-100">
               <div className="flex justify-between">
                 <span>{tr("Sous-total articles", "Items subtotal", "Zwischensumme")}</span>
-                <span className="font-semibold text-slate-800">{rawSubtotal} €</span>
+                <span className="font-semibold text-slate-800">{rawSubtotal.toFixed(2).replace('.', ',')} €</span>
               </div>
 
               <div className="flex justify-between">
                 <span>{tr("Frais de livraison", "Shipping", "Versandkosten")}</span>
                 <span className="font-semibold text-slate-800">
-                  {shippingPrice === 0 ? tr("Offerts", "Free", "Kostenlos") : `${shippingPrice.toFixed(2)} €`}
+                  {shippingPrice === 0 ? tr("Offerts", "Free", "Kostenlos") : `${shippingPrice.toFixed(2).replace('.', ',')} €`}
                 </span>
               </div>
             </div>
@@ -378,7 +334,7 @@ export const CheckoutOptimized: React.FC<CheckoutOptimizedProps> = ({
             <div className={styles.totalRow}>
               <span>{tr("Total à régler", "Total", "Gesamtbetrag")}</span>
               <span className="text-2xl font-black text-[#C8AB8A]">
-                {finalTotal.toFixed(2)} €
+                {finalTotal.toFixed(2).replace('.', ',')} €
               </span>
             </div>
 
@@ -397,7 +353,7 @@ export const CheckoutOptimized: React.FC<CheckoutOptimizedProps> = ({
               <Lock className="w-4 h-4" />
               <span>
                 {isProcessing
-                  ? tr("Validation en cours...", "Processing...", "Wird bearbeitet...")
+                  ? tr("Redirection vers Stripe...", "Redirecting to Stripe...", "Weiterleitung zu Stripe...")
                   : tr("Confirmer et Payer", "Confirm and Pay", "Bestätigen & Bezahlen")}
               </span>
             </button>
@@ -415,7 +371,6 @@ export const CheckoutOptimized: React.FC<CheckoutOptimizedProps> = ({
             </div>
           </div>
         </div>
-
       </div>
     </div>
   );

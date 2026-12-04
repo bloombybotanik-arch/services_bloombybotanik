@@ -181,6 +181,11 @@ service cloud.firestore {
       allow update, delete: if false; // Interactions are immutable records
     }
 
+    // Processed Stripe webhook events (server-only via Admin SDK)
+    match /processed_stripe_events/{eventId} {
+      allow read, write: if false;
+    }
+
     // Admin lookup
     match /admins/{adminId} {
       allow read: if isSignedIn();

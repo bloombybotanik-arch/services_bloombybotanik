@@ -2,17 +2,7 @@ import React from 'react';
 import { X, Check, ShoppingBag, Lock } from 'lucide-react';
 import { PaymentBadges } from './PaymentBadges';
 import { AmazonRatingBadge } from './AmazonSocialProof';
-import { isBloomLabSoloItemId } from '../config/christmasOffer';
-import {
-  COFFRET_DECOUVERTE_LINK,
-  buildOrderMailtoHref,
-  getBloomLabSoloLink,
-  getCartFallbackMessage,
-  getEmailOrderButtonLabel,
-  getPaymentTrustBadgeText,
-  isCoffretDecouverteItemId,
-  openStripePaymentLink,
-} from '../config/paymentLinks';
+import { getPaymentTrustBadgeText } from '../config/paymentLinks';
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -31,6 +21,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   onClose,
   onCheckout,
   cartItem = {
+    id: 'kit-demarrage',
     title: "Kit Démarrage Autonomie Botanique — BloomLab® + 1 Kit Plantes",
     price: 269,
   },
@@ -41,17 +32,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
   if (!isOpen) return null;
 
-  const directStripeLink = isBloomLabSoloItemId(cartItem?.id)
-    ? getBloomLabSoloLink()
-    : isCoffretDecouverteItemId(cartItem?.id)
-    ? COFFRET_DECOUVERTE_LINK
-    : null;
-
   const handleDrawerCheckout = () => {
-    if (directStripeLink) {
-      openStripePaymentLink(directStripeLink);
-      return;
-    }
+    onClose();
     onCheckout();
   };
 
@@ -95,10 +77,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               <Check className="w-4 h-4 text-emerald-600" />
               <span>
                 {isFR
-                  ? "Expédition prioritaire sous 24/48h incluse"
+                  ? "Expédition prioritaire sous 24/48h"
                   : isDE
-                  ? "Bevorzugter Versand innerhalb von 24/48h inklusive"
-                  : "Priority 24/48h shipping included"}
+                  ? "Bevorzugter Versand innerhalb von 24/48h"
+                  : "Priority 24/48h dispatch"}
               </span>
             </div>
             <div className="text-emerald-700/80">
@@ -116,32 +98,14 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         </div>
 
         <div className="space-y-4 pt-6 border-t border-slate-100">
-          {directStripeLink ? (
-            <button 
-              type="button"
-              onClick={handleDrawerCheckout} 
-              className="w-full bg-[#D97706] hover:bg-[#B45309] active:bg-[#B45309] text-white py-4 sm:py-5 rounded-full font-black text-base sm:text-lg transition-all cursor-pointer shadow-lg shadow-orange-900/20 flex items-center justify-center gap-3"
-            >
-              <ShoppingBag className="w-5 h-5" />
-              <span>{isFR ? "Commander maintenant" : isDE ? "Jetzt bestellen" : "Proceed to Checkout"}</span>
-            </button>
-          ) : (
-            <>
-              <a
-                href={buildOrderMailtoHref([{ title: cartItem.title, quantity: 1 }])}
-                className="w-full bg-[#D97706] hover:bg-[#B45309] active:bg-[#B45309] text-white py-4 sm:py-5 px-4 rounded-full font-black text-base sm:text-lg transition-all cursor-pointer shadow-lg shadow-orange-900/20 flex items-center justify-center gap-3 text-center"
-              >
-                <ShoppingBag className="w-5 h-5 shrink-0" />
-                <span>{getEmailOrderButtonLabel(lang)}</span>
-              </a>
-              <div role="status" className="p-4 rounded-2xl bg-[#FFF8EB] border border-[#C8AB8A] text-xs text-[#0F261E] leading-relaxed">
-                <p>{getCartFallbackMessage(lang)}</p>
-                <a href="mailto:contact@bloombybotanik.com" className="inline-block mt-1.5 font-bold underline text-[#0F261E]">
-                  contact@bloombybotanik.com
-                </a>
-              </div>
-            </>
-          )}
+          <button 
+            type="button"
+            onClick={handleDrawerCheckout} 
+            className="w-full bg-[#E8772E] hover:bg-[#EE8A48] active:bg-[#EE8A48] text-[#1E2E25] py-4 sm:py-5 rounded-full font-black text-base sm:text-lg transition-all cursor-pointer shadow-lg shadow-orange-900/15 flex items-center justify-center gap-3"
+          >
+            <ShoppingBag className="w-5 h-5" />
+            <span>{isFR ? "Commander maintenant" : isDE ? "Jetzt bestellen" : "Proceed to Checkout"}</span>
+          </button>
 
           <div className="flex items-center justify-center gap-1.5 text-[11px] font-medium text-[#0F261E]/75 text-center">
             <Lock className="w-3.5 h-3.5 text-[#0F261E] shrink-0" />

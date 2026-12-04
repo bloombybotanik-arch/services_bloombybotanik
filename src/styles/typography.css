@@ -1,0 +1,64 @@
+/* ==========================================================================
+   BLOOM BY BOTANIK — RÈGLES TYPOGRAPHIQUES & ACCESSIBILITÉ MOBILE (P0.2/P0.3)
+   ========================================================================== */
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-mobile-min); /* Minimum 16px sur mobile et desktop */
+  line-height: 1.65;
+  color: var(--vert-fonce);
+  background-color: var(--creme);
+}
+
+/* Prévenir tout zoom automatique sur iOS Safari lors de la saisie */
+input,
+select,
+textarea {
+  font-size: max(1rem, 16px);
+}
+
+/* Tailles minimales obligatoires */
+.omnibus-notice,
+[data-omnibus],
+.legal-notice,
+.price,
+[data-price] {
+  font-size: max(0.8125rem, 13px); /* >= 13px obligatoire */
+  line-height: 1.45;
+}
+
+.badge-caps,
+.label-caps,
+[data-badge] {
+  font-size: max(0.75rem, 12px); /* >= 12px obligatoire */
+}
+
+/* CTA Primaire unifié : Orange Énergie #E8772E + Texte Vert Header #1E2E25 (Ratio 4.83:1) */
+.btn-primary,
+button[data-cta="cart"],
+.btn-add-to-cart {
+  background-color: var(--orange-energie) !important;
+  color: var(--vert-header) !important;
+  font-weight: 800 !important;
+  min-height: 48px;
+}
+
+.btn-primary:hover,
+button[data-cta="cart"]:hover,
+.btn-add-to-cart:hover {
+  background-color: var(--orange-energie-hover) !important;
+  color: var(--vert-header) !important;
+}
+
+/* Badge Solution clé en main : #4A5D4A sur #F5E6D8 (5.82:1) ou #1E2E25 sur #D4956A (5.64:1) */
+.badge-turnkey {
+  background-color: var(--orange-brume);
+  color: var(--vert-moyen);
+  border: 1px solid var(--orange-chaleur);
+  font-size: var(--text-badge-min);
+  font-weight: 700;
+}

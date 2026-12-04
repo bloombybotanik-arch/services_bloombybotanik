@@ -151,7 +151,7 @@ export default function GuideContent({ onNavigate, lang }: GuideContentProps) {
               <Leaf className="w-8 h-8 text-botanik-orange" />
             </div>
             <div className="flex items-center gap-2 mb-4">
-              <span className="w-6 h-6 rounded-full bg-botanik-orange text-white text-[10px] font-bold flex items-center justify-center">1</span>
+              <span className="w-6 h-6 rounded-full bg-[#E8772E] text-[#1E2E25] text-xs font-bold flex items-center justify-center">1</span>
               <span className="text-[10px] font-black uppercase tracking-[0.2em] text-botanik-orange">{t.guide.levels.lvl1.status}</span>
             </div>
             <h3 className="text-2xl font-bold text-botanik-green mb-4 leading-tight group-hover:text-botanik-green transition-colors">{t.guide.levels.lvl1.title}</h3>
@@ -174,7 +174,7 @@ export default function GuideContent({ onNavigate, lang }: GuideContentProps) {
               <FlaskConical className="w-8 h-8 text-botanik-orange" />
             </div>
             <div className="flex items-center gap-2 mb-4">
-              <span className="w-6 h-6 rounded-full bg-botanik-orange text-white text-[10px] font-bold flex items-center justify-center">2</span>
+              <span className="w-6 h-6 rounded-full bg-[#E8772E] text-[#1E2E25] text-xs font-bold flex items-center justify-center">2</span>
               <span className="text-[10px] font-black uppercase tracking-[0.2em] text-botanik-orange">{t.guide.levels.lvl2.status}</span>
             </div>
             <h3 className="text-2xl font-bold text-botanik-green mb-4 leading-tight group-hover:text-botanik-green transition-colors">{t.guide.levels.lvl2.title}</h3>
@@ -197,7 +197,7 @@ export default function GuideContent({ onNavigate, lang }: GuideContentProps) {
               <Activity className="w-8 h-8 text-botanik-orange" />
             </div>
             <div className="flex items-center gap-2 mb-4">
-              <span className="w-6 h-6 rounded-full bg-botanik-orange text-white text-[10px] font-bold flex items-center justify-center">3</span>
+              <span className="w-6 h-6 rounded-full bg-[#E8772E] text-[#1E2E25] text-xs font-bold flex items-center justify-center">3</span>
               <span className="text-[10px] font-black uppercase tracking-[0.2em] text-botanik-orange">{t.guide.levels.lvl3.status}</span>
             </div>
             <h3 className="text-2xl font-bold text-botanik-green mb-4 leading-tight group-hover:text-botanik-green transition-colors">{t.guide.levels.lvl3.title}</h3>

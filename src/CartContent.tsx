@@ -25,15 +25,19 @@ import {
   isBloomLabSoloItemId,
   isChristmasOfferActive,
 } from './config/christmasOffer';
+import { getPaymentTrustBadgeText } from './config/paymentLinks';
 import {
-  buildOrderMailtoHref,
-  getCartFallbackMessage,
-  getEmailOrderButtonLabel,
-  getPaymentTrustBadgeText,
-  getSingleStripePaymentLinkForCart,
-  openStripePaymentLink,
-} from './config/paymentLinks';
-import { getShippingPrice, ShippingMethod, isDigitalProduct } from './lib/shippingUtils';
+  formatWeightLabel,
+  getCartTotalWeightGrams,
+  getItemWeightGrams,
+  getShippingPrice,
+  PickupPoint,
+  SHIPPING_CARRIERS,
+  ShippingMethod,
+  isDigitalProduct,
+} from './lib/shippingUtils';
+import { PickupPointSelector } from './components/PickupPointSelector';
+import { startStripeCheckout } from './services/checkoutApi';
 import { AmazonRatingBadge } from './components/AmazonSocialProof';
 import { PaymentBadges } from './components/PaymentBadges';
 import { trackBeginCheckout } from './utils/analytics';
@@ -57,6 +61,8 @@ interface CartContentProps {
   lang?: Language;
   shippingMethod: ShippingMethod;
   setShippingMethod: (method: ShippingMethod) => void;
+  userId?: string | null;
+  customerEmail?: string | null;
 }
 
 export default function CartContent({ 
@@ -68,10 +74,11 @@ export default function CartContent({
   onNavigate, 
   lang = 'fr',
   shippingMethod,
-  setShippingMethod
+  setShippingMethod,
+  userId = null,
+  customerEmail = null,
 }: CartContentProps) {
   const t = translations[lang].cart;
-  const common = translations[lang].common;
   const isFR = lang === 'fr';
   const isDE = lang === 'de';
   const tr = (fr: string, en: string, de: string) => (isFR ? fr : isDE ? de : en);
@@ -83,18 +90,31 @@ export default function CartContent({
   
   const [completConsent, setCompletConsent] = useState(false);
   const [showConsentWarning, setShowConsentWarning] = useState(false);
-  const directStripeLink = getSingleStripePaymentLinkForCart(items);
+  const [pickupPoint, setPickupPoint] = useState<PickupPoint | null>(null);
+  const [checkoutLoading, setCheckoutLoading] = useState(false);
+  const [checkoutError, setCheckoutError] = useState<string | null>(null);
   
   const getItemUnitPrice = (item: CartItem) =>
     isBloomLabSoloItemId(item.id) ? getBloomLabSoloPrice() : item.price;
 
   const subtotal = items.reduce((sum, item) => sum + (getItemUnitPrice(item) * item.quantity), 0);
   const allDigital = items.length > 0 && items.every(item => isDigitalProduct(item));
-  
+  const totalWeightGrams = getCartTotalWeightGrams(items);
+  const formattedTotalWeight = formatWeightLabel(totalWeightGrams, lang);
+
   const shipping = allDigital ? 0 : getShippingPrice(shippingMethod, items);
   const total = subtotal + shipping;
+  const requiresRelayPoint = !allDigital && (shippingMethod === 'mondialrelay' || shippingMethod === 'laposte');
+  const activePickupForMethod =
+    pickupPoint && pickupPoint.carrier === shippingMethod ? pickupPoint : null;
 
-  const sachetCount = items.filter(item => !isBloomLabSoloItemId(item.id) && !isDigitalProduct(item)).reduce((acc, item) => acc + item.quantity, 0);
+  const handleSelectCarrier = (method: ShippingMethod) => {
+    setShippingMethod(method);
+    setCheckoutError(null);
+    if (pickupPoint && pickupPoint.carrier !== method) {
+      setPickupPoint(null);
+    }
+  };
 
   const getMethodPriceLabel = (method: ShippingMethod) => {
     const price = getShippingPrice(method, items);
@@ -105,11 +125,29 @@ export default function CartContent({
     );
   };
 
-  const handleProceedCheckout = () => {
+  const handleProceedCheckout = async () => {
+    setCheckoutError(null);
     if (hasBloomComplet && !completConsent) {
       setShowConsentWarning(true);
       return;
     }
+    if (requiresRelayPoint && !activePickupForMethod) {
+      setCheckoutError(
+        shippingMethod === 'mondialrelay'
+          ? tr(
+              'Veuillez sélectionner un Point Relais® Mondial Relay avant de procéder au paiement.',
+              'Please select a Mondial Relay pick-up point before proceeding to checkout.',
+              'Bitte wählen Sie einen Mondial Relay Paketshop aus, bevor Sie zur Zahlung gehen.'
+            )
+          : tr(
+              'Veuillez sélectionner un Point de retrait Colissimo avant de procéder au paiement.',
+              'Please select a Colissimo pick-up point before proceeding to checkout.',
+              'Bitte wählen Sie einen Colissimo-Abholpunkt aus, bevor Sie zur Zahlung gehen.'
+            )
+      );
+      return;
+    }
+
     trackBeginCheckout(
       items.map((item) => ({
         id: item.id,
@@ -120,8 +158,28 @@ export default function CartContent({
       })),
       total
     );
-    if (directStripeLink) {
-      openStripePaymentLink(directStripeLink);
+
+    setCheckoutLoading(true);
+    try {
+      await startStripeCheckout({
+        items: items.map((item) => ({ id: item.id, quantity: item.quantity })),
+        shippingMethod,
+        pickupPoint: activePickupForMethod,
+        lang,
+        userId,
+        customerEmail,
+      });
+    } catch (err: any) {
+      setCheckoutError(
+        err?.message ||
+          tr(
+            "Impossible d'ouvrir le paiement sécurisé Stripe.",
+            'Unable to open Stripe secure checkout.',
+            'Sichere Stripe-Zahlung konnte nicht gestartet werden.'
+          )
+      );
+    } finally {
+      setCheckoutLoading(false);
     }
   };
 
@@ -135,7 +193,7 @@ export default function CartContent({
         <p className="text-[#1B3022]/60 mb-10 max-w-md mx-auto">{t.empty.subtitle}</p>
         <button 
           onClick={onBack}
-          className="bg-[#D97706] hover:bg-[#B45309] text-white px-10 py-4 rounded-xl font-bold transition-all shadow-lg shadow-orange-900/20 cursor-pointer"
+          className="bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] px-10 py-4 rounded-xl font-bold transition-all shadow-lg shadow-orange-900/15 cursor-pointer"
         >
           {t.empty.button}
         </button>
@@ -214,6 +272,12 @@ export default function CartContent({
                       )}
                     </div>
                     <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#1B3022] leading-tight">{item.name}</h3>
+                    {!isDigitalProduct(item) && (
+                      <div className="text-xs text-[#1B3022]/65 font-medium tabular-nums">
+                        {tr("Poids unitaire estimé :", "Estimated unit weight:", "Geschätztes Stückgewicht:")}{' '}
+                        {formatWeightLabel(getItemWeightGrams(item), lang)}
+                      </div>
+                    )}
                     <div className="text-lg sm:text-xl font-bold text-[#1B3022] whitespace-nowrap flex items-baseline gap-2 justify-center sm:justify-start flex-wrap">
                       <span>{displayUnitPrice.toFixed(2).replace('.', ',')} €</span>
                       {isSolo && christmasActive && (
@@ -224,7 +288,7 @@ export default function CartContent({
                       {isComplet && <span className="text-xs font-normal text-[#1B3022]/60 ml-1">{tr("/mois", "/mo", "/Monat")}</span>}
                     </div>
                     {isSolo && christmasActive && (
-                      <p className="text-[11px] text-[#1B3022]/70">
+                      <p className="text-[13px] text-[#1B3022] leading-snug">
                         {formatChristmasTemplate(christmasT.lowestPrice30d, lang)} · {formatChristmasTemplate(christmasT.installment3x, lang)} · {christmasT.validity}
                       </p>
                     )}
@@ -247,8 +311,11 @@ export default function CartContent({
                     </button>
                     <span className="font-bold w-6 text-center text-sm sm:text-base">{item.quantity}</span>
                     <button 
+                      type="button"
                       onClick={() => onUpdateQuantity(item.id, 1)}
-                      className="w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center hover:bg-white rounded-lg transition-colors cursor-pointer min-h-[36px] min-w-[36px]"
+                      disabled={item.quantity >= 10}
+                      aria-label={tr("Augmenter la quantité", "Increase quantity", "Menge erhöhen")}
+                      className="w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center hover:bg-white rounded-lg transition-colors cursor-pointer min-h-[36px] min-w-[36px] disabled:opacity-35 disabled:cursor-not-allowed"
                     >
                       <Plus className="w-4 h-4" />
                     </button>
@@ -356,11 +423,11 @@ export default function CartContent({
           )}
 
           {/* Logic & Coherence Section */}
-          <div className="bg-[#1B3022] text-white p-10 md:p-14 rounded-[48px] relative overflow-hidden">
+          <div className="bg-[#1B3022] text-[#F5F1EB] p-10 md:p-14 rounded-[48px] relative overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl -mr-32 -mt-32"></div>
             <Sparkles className="w-10 h-10 text-[#C8AB8A] mb-6" />
-            <h3 className="text-2xl md:text-3xl font-bold mb-4">{t.why_works.title}</h3>
-            <p className="text-base md:text-lg text-white/75 leading-relaxed mb-6 font-light">
+            <h3 className="text-2xl md:text-3xl font-bold mb-4 !text-[#F5F1EB]">{t.why_works.title}</h3>
+            <p className="text-base md:text-lg !text-[#F5F1EB] leading-relaxed mb-6 font-light">
               {hasBloomLab 
                 ? t.why_works.bloomlab
                 : t.why_works.remedies}
@@ -370,7 +437,7 @@ export default function CartContent({
                 <div className="flex items-center gap-3 text-[#C8AB8A] font-bold uppercase text-[10px] tracking-[0.2em] mb-2">
                   <ShieldCheck className="w-4 h-4" /> {t.why_works.offer_badge}
                 </div>
-                <p className="text-sm text-white/90">
+                <p className="text-sm !text-[#F5F1EB]">
                   {t.why_works.offer_desc}
                 </p>
               </div>
@@ -416,6 +483,10 @@ export default function CartContent({
                 <Truck className="w-6 h-6 text-[#1B3022]" />
                 <div>
                   <h2 className="text-xl sm:text-2xl font-bold text-[#1B3022]">{t.shipping.title}</h2>
+                  <p className="text-xs sm:text-sm text-[#1B3022]/75 font-medium mt-1 tabular-nums">
+                    {tr("Poids total du colis :", "Calculated parcel weight:", "Berechnetes Gesamtgewicht:")}{' '}
+                    <strong className="text-[#1B3022]">{formattedTotalWeight}</strong>
+                  </p>
                   {hasBloomComplet && (
                     <p className="text-xs text-[#C8AB8A] font-bold mt-1">
                       {tr("Livraison mensuelle standard incluse avec l'abonnement Bloom Complet", "Standard monthly shipping included with Bloom Complete", "Monatlicher Standardversand im Bloom Complet Abo enthalten")}
@@ -423,56 +494,60 @@ export default function CartContent({
                   )}
                 </div>
               </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-                <button 
-                  onClick={() => setShippingMethod('mondialrelay')}
-                  className={`p-4 sm:p-6 rounded-2xl sm:rounded-3xl border-2 transition-all text-left flex flex-col justify-between h-full cursor-pointer min-h-[48px] ${shippingMethod === 'mondialrelay' ? 'border-[#C8AB8A] bg-[#C8AB8A]/5 shadow-inner' : 'border-[#1B3022]/10 hover:border-[#1B3022]/30 bg-white'}`}
-                >
-                  <div>
-                    <div className="font-bold text-[#1B3022] mb-1 text-sm sm:text-base">{t.shipping.methods.mondialrelay}</div>
-                    <div className="text-xs opacity-60 leading-relaxed">{t.shipping.methods.mondialrelay_desc}</div>
-                  </div>
-                  <div className="mt-4 font-bold text-[#C8AB8A] text-base sm:text-lg">
-                    {getMethodPriceLabel('mondialrelay')}
-                  </div>
-                </button>
-                <button 
-                  onClick={() => setShippingMethod('colissimo')}
-                  className={`p-4 sm:p-6 rounded-2xl sm:rounded-3xl border-2 transition-all text-left flex flex-col justify-between h-full cursor-pointer min-h-[48px] ${shippingMethod === 'colissimo' ? 'border-[#C8AB8A] bg-[#C8AB8A]/5 shadow-inner' : 'border-[#1B3022]/10 hover:border-[#1B3022]/30 bg-white'}`}
-                >
-                  <div>
-                    <div className="font-bold text-[#1B3022] mb-1 text-sm sm:text-base">{t.shipping.methods.colissimo}</div>
-                    <div className="text-xs opacity-60 leading-relaxed">{t.shipping.methods.colissimo_desc}</div>
-                  </div>
-                  <div className="mt-4 font-bold text-[#C8AB8A] text-base sm:text-lg">
-                    {getMethodPriceLabel('colissimo')}
-                  </div>
-                </button>
-                <button 
-                  onClick={() => setShippingMethod('laposte')}
-                  className={`p-4 sm:p-6 rounded-2xl sm:rounded-3xl border-2 transition-all text-left flex flex-col justify-between h-full cursor-pointer min-h-[48px] ${shippingMethod === 'laposte' ? 'border-[#C8AB8A] bg-[#C8AB8A]/5 shadow-inner' : 'border-[#1B3022]/10 hover:border-[#1B3022]/30 bg-white'}`}
-                >
-                  <div>
-                    <div className="font-bold text-[#1B3022] mb-1 text-sm sm:text-base">{t.shipping.methods.laposte}</div>
-                    <div className="text-xs opacity-60 leading-relaxed">{t.shipping.methods.laposte_desc}</div>
-                  </div>
-                  <div className="mt-4 font-bold text-[#C8AB8A] text-base sm:text-lg">
-                    {getMethodPriceLabel('laposte')}
-                  </div>
-                </button>
-                <button 
-                  onClick={() => setShippingMethod('express')}
-                  className={`p-4 sm:p-6 rounded-2xl sm:rounded-3xl border-2 transition-all text-left flex flex-col justify-between h-full cursor-pointer min-h-[48px] ${shippingMethod === 'express' ? 'border-[#C8AB8A] bg-[#C8AB8A]/5 shadow-inner' : 'border-[#1B3022]/10 hover:border-[#1B3022]/30 bg-white'}`}
-                >
-                  <div>
-                    <div className="font-bold text-[#1B3022] mb-1 text-sm sm:text-base">{t.shipping.methods.express}</div>
-                    <div className="text-xs opacity-60 leading-relaxed">{t.shipping.methods.express_desc}</div>
-                  </div>
-                  <div className="mt-4 font-bold text-[#C8AB8A] text-base sm:text-lg">
-                    {getMethodPriceLabel('express')}
-                  </div>
-                </button>
+                {SHIPPING_CARRIERS.map((carrier) => {
+                  const isSelected = shippingMethod === carrier.id;
+                  const carrierTitle =
+                    carrier.id === 'mondialrelay'
+                      ? t.shipping.methods.mondialrelay
+                      : carrier.id === 'colissimo'
+                      ? t.shipping.methods.colissimo
+                      : carrier.id === 'laposte'
+                      ? t.shipping.methods.laposte
+                      : t.shipping.methods.express;
+                  const carrierDesc =
+                    carrier.id === 'mondialrelay'
+                      ? t.shipping.methods.mondialrelay_desc
+                      : carrier.id === 'colissimo'
+                      ? t.shipping.methods.colissimo_desc
+                      : carrier.id === 'laposte'
+                      ? t.shipping.methods.laposte_desc
+                      : t.shipping.methods.express_desc;
+                  return (
+                    <button
+                      key={carrier.id}
+                      type="button"
+                      onClick={() => handleSelectCarrier(carrier.id)}
+                      className={`p-4 sm:p-6 rounded-2xl sm:rounded-3xl border-2 transition-all text-left flex flex-col justify-between h-full cursor-pointer min-h-[48px] ${
+                        isSelected
+                          ? 'border-[#C8AB8A] bg-[#C8AB8A]/5 shadow-inner'
+                          : 'border-[#1B3022]/10 hover:border-[#1B3022]/30 bg-white'
+                      }`}
+                    >
+                      <div>
+                        <div className="font-bold text-[#1B3022] mb-1 text-sm sm:text-base">{carrierTitle}</div>
+                        <div className="text-xs opacity-60 leading-relaxed">{carrierDesc}</div>
+                      </div>
+                      <div className="mt-4 font-bold text-[#1B3022] text-base sm:text-lg tabular-nums">
+                        {getMethodPriceLabel(carrier.id)}
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
+
+              {(shippingMethod === 'mondialrelay' || shippingMethod === 'laposte') && (
+                <PickupPointSelector
+                  carrier={shippingMethod}
+                  selectedPoint={activePickupForMethod}
+                  onSelectPoint={(point) => {
+                    setPickupPoint(point);
+                    setCheckoutError(null);
+                  }}
+                  lang={lang}
+                />
+              )}
             </div>
           )}
         </div>
@@ -480,23 +555,38 @@ export default function CartContent({
         {/* Summary Sidebar */}
         <div className="space-y-6">
           <div className="bg-[#1B3022] text-white p-5 sm:p-8 rounded-3xl sm:rounded-[40px] sticky top-24">
-            <h2 className="text-2xl font-bold mb-6">{t.summary.title}</h2>
+            <h2 className="text-2xl font-bold mb-6 !text-white">{t.summary.title}</h2>
             
             <div className="space-y-4 mb-6">
-              <div className="flex justify-between text-white/60 whitespace-nowrap">
+              <div className="flex justify-between text-white/80 whitespace-nowrap">
                 <span>{hasBloomComplet ? tr("Abonnement mensuel", "Monthly plan", "Monatsabo") : t.summary.subtotal}</span>
                 <span className="font-bold text-white">{subtotal.toFixed(2).replace('.', ',')} €</span>
               </div>
-              <div className="flex justify-between text-white/60 whitespace-nowrap">
-                <span>{hasBloomComplet ? tr("Livraison mensuelle", "Monthly shipping", "Monatlicher Versand") : (allDigital ? tr('Livraison', 'Delivery', 'Lieferung') : t.summary.shipping)}</span>
-                <span className="font-bold text-white">
-                  {hasBloomComplet 
-                    ? tr("Incluse (Offerte)", "Included (Free)", "Inklusive (Kostenlos)") 
-                    : (allDigital ? tr('Inclus / Gratuit', t.summary.free, t.summary.free) : (shipping === 0 ? t.summary.free : `${shipping.toFixed(2).replace('.', ',')} €`))}
-                </span>
+              {!allDigital && (
+                <div className="flex justify-between text-white/80 whitespace-nowrap text-sm">
+                  <span>{tr("Poids calculé", "Parcel weight", "Gesamtgewicht")}</span>
+                  <span className="font-semibold text-white tabular-nums">{formattedTotalWeight}</span>
+                </div>
+              )}
+              <div className="space-y-1">
+                <div className="flex justify-between text-white/80 whitespace-nowrap">
+                  <span>{hasBloomComplet ? tr("Livraison mensuelle", "Monthly shipping", "Monatlicher Versand") : (allDigital ? tr('Livraison', 'Delivery', 'Lieferung') : t.summary.shipping)}</span>
+                  <span className="font-bold text-white tabular-nums">
+                    {shipping === 0
+                      ? (hasBloomComplet
+                          ? tr("Incluse (Offerte)", "Included (Free)", "Inklusive (Kostenlos)")
+                          : (allDigital ? tr('Inclus / Gratuit', t.summary.free, t.summary.free) : t.summary.free))
+                      : `${shipping.toFixed(2).replace('.', ',')} €`}
+                  </span>
+                </div>
+                {activePickupForMethod && (
+                  <p className="text-[11px] !text-white/85 text-right truncate">
+                    {activePickupForMethod.name} ({activePickupForMethod.postalCode})
+                  </p>
+                )}
               </div>
               <div className="pt-4 border-t border-white/10 flex justify-between items-center whitespace-nowrap">
-                <span className="text-lg font-bold">{t.summary.total}</span>
+                <span className="text-lg font-bold !text-white">{t.summary.total}</span>
                 <span className="text-3xl font-bold text-[#C8AB8A]">
                   {total.toFixed(2).replace('.', ',')} €
                   {hasBloomComplet && <span className="text-xs font-normal text-white/70 ml-1">{tr("/mois", "/mo", "/Monat")}</span>}
@@ -534,50 +624,35 @@ export default function CartContent({
               </div>
             )}
 
-            {directStripeLink ? (
-              <button 
-                onClick={handleProceedCheckout}
-                className="w-full bg-[#D97706] text-white py-5 rounded-2xl font-bold text-lg hover:bg-[#B45309] transition-all flex items-center justify-center gap-3 shadow-lg shadow-orange-900/20 mb-4 cursor-pointer"
-              >
-                {t.summary.checkout} <ChevronRight className="w-5 h-5" />
-              </button>
-            ) : (
-              <div className="space-y-3 mb-4">
-                <a
-                  href={buildOrderMailtoHref(items)}
-                  onClick={(e) => {
-                    if (hasBloomComplet && !completConsent) {
-                      e.preventDefault();
-                      setShowConsentWarning(true);
-                    }
-                  }}
-                  className="w-full bg-[#D97706] text-white py-5 px-4 rounded-2xl font-bold text-base sm:text-lg hover:bg-[#B45309] transition-all flex items-center justify-center gap-3 shadow-lg shadow-orange-900/20 cursor-pointer text-center"
-                >
-                  <span>{getEmailOrderButtonLabel(lang)}</span> <ChevronRight className="w-5 h-5 shrink-0" />
-                </a>
-                <div
-                  role="status"
-                  className="p-4 rounded-2xl border bg-white/10 border-white/20 text-white/90 text-xs leading-relaxed"
-                >
-                  <p>{getCartFallbackMessage(lang)}</p>
-                  <a
-                    href="mailto:contact@bloombybotanik.com"
-                    className="inline-block mt-2 font-bold underline text-[#C8AB8A]"
-                  >
-                    contact@bloombybotanik.com
-                  </a>
-                </div>
+            {checkoutError && (
+              <div role="alert" className="mb-4 p-3.5 rounded-xl bg-rose-950/80 border border-rose-400/50 text-xs text-white flex items-start gap-2">
+                <AlertCircle className="w-4 h-4 text-rose-300 shrink-0 mt-0.5" aria-hidden="true" />
+                <span>{checkoutError}</span>
               </div>
             )}
 
+            <button 
+              type="button"
+              onClick={handleProceedCheckout}
+              disabled={checkoutLoading}
+              className="w-full bg-[#E8772E] text-[#1E2E25] py-5 rounded-2xl font-bold text-lg hover:bg-[#EE8A48] transition-all flex items-center justify-center gap-3 shadow-lg shadow-orange-900/15 mb-4 cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+            >
+              <span>
+                {checkoutLoading
+                  ? tr("Redirection vers Stripe...", "Redirecting to Stripe...", "Weiterleitung zu Stripe...")
+                  : t.summary.checkout}
+              </span>
+              {!checkoutLoading && <ChevronRight className="w-5 h-5" />}
+            </button>
+
             {hasBloomLab && christmasActive && (
-              <p className="text-xs text-white/90 text-center mb-6 leading-relaxed">
+              <p className="text-xs !text-white/95 text-center mb-6 leading-relaxed">
                 {christmasT.deliveryBeforeChristmas}
               </p>
             )}
 
             <div className="text-center mb-6">
-              <p className="text-[10px] text-white/50 leading-relaxed">
+              <p className="text-[10px] !text-white/75 leading-relaxed">
                 {tr("En validant votre commande, vous acceptez nos", "By confirming your order, you accept our", "Mit Ihrer Bestellung akzeptieren Sie unsere")}{' '}
                 <button onClick={() => onNavigate('legal', undefined, 'cgv')} className="underline hover:text-[#C8AB8A] transition-colors cursor-pointer">
                   {tr("CGV", "Terms of Sale", "AGB")}
@@ -590,7 +665,7 @@ export default function CartContent({
             </div>
 
             <div className="space-y-4">
-              <div className="flex items-center gap-2.5 text-xs text-white/80">
+              <div className="flex items-center gap-2.5 text-xs text-white/90">
                 <Lock className="w-4 h-4 text-[#C8AB8A] shrink-0" />
                 <span>{getPaymentTrustBadgeText(lang)}</span>
               </div>
@@ -604,17 +679,17 @@ export default function CartContent({
                 <div className="flex items-start gap-3">
                   <ShieldCheck className="w-5 h-5 text-green-400 shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="text-xs font-bold mb-0.5">{t.summary.guarantee}</h4>
-                    <p className="text-[11px] text-white/50 leading-relaxed">{t.summary.guarantee_desc}</p>
+                    <h4 className="text-xs font-bold mb-0.5 !text-white">{t.summary.guarantee}</h4>
+                    <p className="text-[11px] !text-white/75 leading-relaxed">{t.summary.guarantee_desc}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <Truck className="w-5 h-5 text-[#C8AB8A] shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="text-xs font-bold mb-0.5">
+                    <h4 className="text-xs font-bold mb-0.5 !text-white">
                       {hasBloomComplet ? tr("Livraison mensuelle suivie", "Tracked monthly delivery", "Monatlicher Versand mit Tracking") : t.summary.shipping_24h}
                     </h4>
-                    <p className="text-[11px] text-white/50 leading-relaxed">
+                    <p className="text-[11px] !text-white/75 leading-relaxed">
                       {hasBloomComplet 
                         ? tr("Votre préparation botanique mensuelle est expédiée chaque mois avec suivi.", "Your monthly botanical preparation is shipped every month with tracking.", "Ihre monatliche Zubereitung wird jeden Monat mit Sendungsverfolgung verschickt.")
                         : t.summary.shipping_desc}

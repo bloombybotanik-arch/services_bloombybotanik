@@ -173,21 +173,21 @@
   justify-content: center;
   gap: 0.65rem;
   padding: 1rem 1.85rem;
-  background-color: #C8AB8A;
-  color: #FFFFFF;
+  background-color: #E8772E;
+  color: #1E2E25;
   font-weight: 800;
   font-size: 0.95rem;
   border-radius: 9999px;
   transition: all 0.25s ease;
-  box-shadow: 0 10px 25px -5px rgba(200, 171, 138, 0.45);
+  box-shadow: 0 10px 25px -5px rgba(232, 119, 46, 0.4);
   cursor: pointer;
   border: none;
 }
 
 .primaryCta:hover {
-  background-color: #B45309;
+  background-color: #EE8A48;
   transform: translateY(-2px);
-  box-shadow: 0 15px 30px -5px rgba(200, 171, 138, 0.6);
+  box-shadow: 0 15px 30px -5px rgba(232, 119, 46, 0.55);
 }
 
 .secondaryCta {

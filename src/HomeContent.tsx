@@ -96,7 +96,7 @@ export default function HomeContent({ onNavigate, lang }: HomeContentProps) {
         >
           <button 
             onClick={() => onNavigate('machine')}
-            className="w-full sm:w-auto px-8 py-4 bg-[#D97706] hover:bg-[#B45309] active:bg-[#B45309] text-white rounded-2xl font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-orange-900/20 cursor-pointer"
+            className="w-full sm:w-auto px-8 py-4 bg-[#E8772E] hover:bg-[#EE8A48] active:bg-[#EE8A48] text-[#1E2E25] rounded-2xl font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-orange-900/15 cursor-pointer"
           >
             {h.hero.cta_primary} <ArrowRight className="w-4 h-4" />
           </button>
@@ -383,14 +383,14 @@ export default function HomeContent({ onNavigate, lang }: HomeContentProps) {
           </div>
           
           {/* Offer 2: Signature */}
-          <div className="bg-white rounded-[40px] p-10 border-2 border-[#D97706] flex flex-col relative group hover:shadow-2xl transition-all duration-500">
-            <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-[#D97706] text-white px-6 py-2 rounded-full text-xs font-black uppercase tracking-widest shadow-lg shadow-orange-900/20">
+          <div className="bg-white rounded-[40px] p-10 border-2 border-[#E8772E] flex flex-col relative group hover:shadow-2xl transition-all duration-500">
+            <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-[#D4956A] text-[#1E2E25] px-6 py-2 rounded-full text-xs font-black uppercase tracking-widest shadow-lg shadow-orange-900/15">
               {tr("Recommandé", "Recommended", "Empfohlen")}
             </div>
             <div className="flex justify-between items-start mb-8">
               <div>
                 <h3 className="text-2xl font-bold text-botanik-green mb-2">{h.offers.signature.title}</h3>
-                <span className="inline-block px-3 py-1 bg-[#D97706]/10 text-[#B45309] border border-[#D97706]/30 text-[10px] font-black uppercase tracking-widest rounded-full">{h.offers.signature.tag}</span>
+                <span className="inline-block px-3 py-1 bg-[#F5E6D8] text-[#4A5D4A] border border-[#D4956A] text-xs font-black uppercase tracking-widest rounded-full">{h.offers.signature.tag}</span>
               </div>
               <div className="text-3xl font-black text-botanik-green">{h.offers.signature.price}</div>
             </div>
@@ -399,7 +399,7 @@ export default function HomeContent({ onNavigate, lang }: HomeContentProps) {
             </p>
             <button 
               onClick={() => onNavigate('product-detail', 'pack_signature')}
-              className="w-full py-4 bg-[#D97706] hover:bg-[#B45309] text-white rounded-2xl font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-orange-900/20 cursor-pointer"
+              className="w-full py-4 bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] rounded-2xl font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-orange-900/15 cursor-pointer"
             >
               <ShoppingBag className="w-5 h-5" /> {h.offers.signature.cta}
             </button>

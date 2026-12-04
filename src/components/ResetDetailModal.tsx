@@ -30,7 +30,7 @@ export const ResetDetailModal: React.FC<ResetDetailModalProps> = ({ detail, onCl
       >
         <button 
           onClick={onClose}
-          className="absolute top-6 right-6 w-12 h-12 rounded-full bg-[#0F261E] flex items-center justify-center text-white hover:bg-botanik-orange transition-all shadow-md z-10"
+          className="absolute top-6 right-6 w-12 h-12 rounded-full bg-[#0F261E] flex items-center justify-center text-white hover:bg-[#E8772E] hover:text-[#1E2E25] transition-all shadow-md z-10 cursor-pointer"
         >
           <X className="w-6 h-6" />
         </button>

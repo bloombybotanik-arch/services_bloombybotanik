@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { CheckCircle2, Mail, ArrowRight, PackageCheck } from 'lucide-react';
 import SeoHead from './components/SeoHead';
 import { Language } from './translations';
@@ -7,6 +7,7 @@ import { View } from './types';
 interface ThankYouPageProps {
   lang?: Language;
   onNavigate: (view: View, id?: string) => void;
+  onClearCart?: () => void;
 }
 
 const COPY: Record<
@@ -54,11 +55,24 @@ const COPY: Record<
   },
 };
 
-export default function ThankYouPage({ lang = 'fr', onNavigate }: ThankYouPageProps) {
+export default function ThankYouPage({ lang = 'fr', onNavigate, onClearCart }: ThankYouPageProps) {
   const resolvedLang: Language = lang === 'de' ? 'de' : lang === 'en' ? 'en' : 'fr';
   const copy = COPY[resolvedLang];
   const canonicalPath =
     resolvedLang === 'en' ? '/en/merci/' : resolvedLang === 'de' ? '/de/merci/' : '/merci/';
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.has('session_id')) {
+      try {
+        localStorage.removeItem('bloom-cart');
+      } catch {
+        // Ignore storage errors
+      }
+      onClearCart?.();
+    }
+  }, [onClearCart]);
 
   return (
     <>

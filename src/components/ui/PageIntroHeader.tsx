@@ -11,6 +11,7 @@ export interface PageIntroHeaderProps {
   media?: React.ReactNode;
   belowContext?: React.ReactNode;
   theme?: 'dark' | 'light' | 'sage';
+  compact?: boolean;
 }
 
 export const PageIntroHeader: React.FC<PageIntroHeaderProps> = ({ 
@@ -22,7 +23,8 @@ export const PageIntroHeader: React.FC<PageIntroHeaderProps> = ({
   className = '',
   actions,
   media,
-  belowContext
+  belowContext,
+  compact = false
 }) => {
   return (
     <header className={`w-full bg-[#0F261E] text-white relative overflow-hidden border-b border-white/15 ${className}`}>
@@ -104,7 +106,7 @@ export const PageIntroHeader: React.FC<PageIntroHeaderProps> = ({
           </div>
         </div>
       ) : (
-        <div className="px-4 md:px-8 py-12 md:py-20 max-w-7xl mx-auto flex flex-col items-center text-center relative z-10">
+        <div className={`px-4 md:px-8 ${compact ? 'py-6 md:py-9' : 'py-12 md:py-20'} max-w-7xl mx-auto flex flex-col items-center text-center relative z-10`}>
           {/* Badge écosystème */}
           {badge && (
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1 text-[11px] sm:text-xs font-bold tracking-widest rounded-full mb-3.5 uppercase shadow-xs border bg-white/10 border-white/20 text-white">
@@ -119,13 +121,13 @@ export const PageIntroHeader: React.FC<PageIntroHeaderProps> = ({
           </h1>
 
           {/* Sous-titre objectif */}
-          <h2 className="text-sm sm:text-lg md:text-xl font-semibold mb-5 sm:mb-6 leading-snug text-white/80 max-w-3xl">
+          <h2 className={`text-sm sm:text-lg md:text-xl font-semibold ${compact ? 'mb-3 sm:mb-4' : 'mb-5 sm:mb-6'} leading-snug text-white/80 max-w-3xl`}>
             {subtitle}
           </h2>
 
           {/* Section explicative "Où suis-je ?" */}
           {context && (
-            <div className="bg-white/5 border border-white/10 text-white/80 p-6 rounded-2xl max-w-2xl mx-auto mt-6 text-left shadow-xs">
+            <div className={`bg-white/5 border border-white/10 text-white/80 ${compact ? 'p-4 sm:p-5 mt-3' : 'p-6 mt-6'} rounded-2xl max-w-2xl mx-auto text-left shadow-xs`}>
               <div className="flex items-center justify-start gap-1.5 mb-1.5">
                 <span className="text-[10px] sm:text-[11px] uppercase tracking-wider font-bold font-mono text-[#E8772E]">
                   Où suis-je ?
@@ -138,7 +140,7 @@ export const PageIntroHeader: React.FC<PageIntroHeaderProps> = ({
           )}
 
           {belowContext && (
-            <div className="w-full mt-8 text-left">
+            <div className={`w-full ${compact ? 'mt-5' : 'mt-8'} text-left`}>
               {belowContext}
             </div>
           )}

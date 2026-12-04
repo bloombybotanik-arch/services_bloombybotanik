@@ -23,16 +23,17 @@
   /* Verts (Structure & Ancrage) */
   --color-botanik-dark: #0F261E;    /* Vert Forêt Sombre (Texte / Fonds très sombres) */
   --vert-fonce: #1E2E25;            /* Vert profond pour textes forts */
-  --vert-moyen: #4A5D4A;            /* Vert moyen pour sous-titres */
+  --vert-moyen: #4A5D4A;            /* Vert moyen pour sous-titres (6.31:1 sur crème) */
   --color-botanik-green: #0F261E;   /* Vert Profond (Signature) */
-  --color-botanik-sage: #A8B8A0;    /* Sauge / Verveine (Sidebar, Footer, Hero) */
-  --vert-clair-lisible: #7A8E7A;    /* Vert clair accessible (Ratio 4.6:1) */
+  --color-botanik-sage: #A8B8A0;    /* Sauge décorative uniquement (jamais texte sur crème) */
+  --vert-sauve: #5C6E5C;            /* Vert sauge lisible (4.86:1 sur crème) */
 
-  /* Échelle Orange (Action & Dynamisme) */
-  --orange-energie: #E8772E;        /* CTA Principaux, Actions fortes */
-  --orange-chaleur: #D4956A;        /* Accents, Badges, Liens */
-  --orange-brume: #F5E6D8;          /* Fonds de cartes, Hover states */
-  --color-botanik-ash: #8A8177;     /* Taupe / Gris Chaud */
+  /* Échelle Orange (Action & Dynamisme — TOUJOURS texte #1E2E25) */
+  --orange-energie: #E8772E;        /* CTA Principaux (#1E2E25 sur #E8772E = 4.83:1) */
+  --orange-energie-hover: #EE8A48;  /* Hover CTA (#1E2E25 sur #EE8A48 = 5.68:1) */
+  --orange-chaleur: #D4956A;        /* Badges (#1E2E25 sur #D4956A = 5.64:1) */
+  --orange-brume: #F5E6D8;          /* Fonds de cartes, Badges (#4A5D4A sur #F5E6D8 = 5.82:1) */
+  --color-botanik-ash: #6B6B6B;     /* Gris Neutre accessible (4.74:1 sur crème) */
 
   /* Animations */
   --animate-loading-bar: loading-bar 2s ease-in-out infinite;
@@ -133,23 +134,24 @@ p, li { font-size: 1rem; line-height: 1.7; max-width: 75ch; color: var(--vert-fo
    ========================================================================== */
 .btn-primary, button[data-cta="cart"], .btn-add-to-cart {
   background-color: var(--orange-energie) !important;
-  color: #FFFFFF !important;
-  font-weight: 700 !important;
+  color: var(--vert-fonce) !important;
+  font-weight: 800 !important;
   letter-spacing: 0.02em;
   border-radius: 0.75rem !important;
   transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
   box-shadow: 0 4px 14px rgba(232, 119, 46, 0.3);
 }
 .btn-primary:hover, button[data-cta="cart"]:hover, .btn-add-to-cart:hover {
-  background-color: #D4651F !important;
+  background-color: var(--orange-energie-hover) !important;
+  color: var(--vert-fonce) !important;
   transform: translateY(-1px);
   box-shadow: 0 6px 20px rgba(232, 119, 46, 0.4);
 }
 
 .btn-secondary {
   background-color: transparent !important;
-  color: var(--orange-energie) !important;
-  border: 1px solid var(--orange-energie) !important;
+  color: var(--vert-fonce) !important;
+  border: 1.5px solid var(--vert-fonce) !important;
   font-weight: 600 !important;
   transition: all 0.2s ease;
 }
@@ -175,7 +177,7 @@ p, li { font-size: 1rem; line-height: 1.7; max-width: 75ch; color: var(--vert-fo
 
 .badge-ecommerce-accent, .badge-new, .badge-sale {
   background-color: var(--orange-brume) !important;
-  color: var(--orange-energie) !important;
+  color: var(--vert-moyen) !important;
   border: 1px solid var(--orange-chaleur) !important;
   border-radius: 9999px;
   font-weight: 700;
@@ -186,20 +188,20 @@ p, li { font-size: 1rem; line-height: 1.7; max-width: 75ch; color: var(--vert-fo
    ========================================================================== */
 p a:not([class*="btn"]):not([class*="button"]):not([class*="bg-"]):not([class*="rounded-full"]),
 .prose a:not([class*="btn"]):not([class*="button"]):not([class*="bg-"]) {
-  color: var(--orange-energie);
+  color: var(--vert-fonce);
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-color: var(--orange-energie);
   text-decoration-thickness: 1.5px;
   transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
-p a:hover, .prose a:hover { color: var(--vert-fonce); text-decoration-color: var(--vert-fonce); }
+p a:hover, .prose a:hover { color: var(--vert-moyen); text-decoration-color: var(--vert-moyen); }
 
 /* ==========================================================================
    SÉCURITÉ CONTRASTE (WCAG 2.1 AA+)
    ========================================================================== */
 .btn-primary {
-  color: #FFFFFF !important;
+  color: var(--vert-fonce) !important;
 }
 
 /* ==========================================================================
@@ -218,10 +220,13 @@ p a:hover, .prose a:hover { color: var(--vert-fonce); text-decoration-color: var
 
 .funnel-micro-cta {
   background-color: var(--orange-brume);
-  color: var(--orange-energie);
+  color: #1E2E25 !important;
   border: 1px solid var(--orange-chaleur);
   border-radius: 0.75rem;
   font-weight: 700;
   transition: all 0.2s ease;
 }
-.funnel-micro-cta:hover { background-color: var(--orange-energie); color: #FFFFFF; }
+.funnel-micro-cta:hover {
+  background-color: var(--orange-energie);
+  color: #1E2E25 !important;
+}

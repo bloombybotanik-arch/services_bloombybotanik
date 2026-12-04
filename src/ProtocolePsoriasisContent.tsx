@@ -228,10 +228,10 @@ export default function ProtocolePsoriasisContent({
                 <Calendar className="w-4 h-4 text-[#C8AB8A]" /> {t.hero.tagWeeks}
               </span>
               <span className="px-3.5 py-1.5 rounded-xl bg-white border border-[#E7DFD3] text-[#0F261E] shadow-xs flex items-center gap-1.5">
-                <Activity className="w-4 h-4 text-[#A8B8A0]" /> {t.hero.tagAxis}
+                <Activity className="w-4 h-4 text-[#4A5D4A]" /> {t.hero.tagAxis}
               </span>
               <span className="px-3.5 py-1.5 rounded-xl bg-white border border-[#E7DFD3] text-[#0F261E] shadow-xs flex items-center gap-1.5">
-                <Shield className="w-4 h-4 text-[#B45309]" /> {t.hero.tagSafety}
+                <Shield className="w-4 h-4 text-[#4A5D4A]" /> {t.hero.tagSafety}
               </span>
             </div>
           </div>
@@ -383,7 +383,7 @@ export default function ProtocolePsoriasisContent({
             {t.prereqs.items.map((item, index) => (
               <div key={index} className="p-6 bg-white rounded-3xl border border-[#E7DFD3] shadow-xs hover:border-[#C8AB8A]/40 transition-colors flex flex-col justify-between">
                 <div>
-                  <div className="w-10 h-10 rounded-2xl bg-[#EAF2ED] text-[#A8B8A0] flex items-center justify-center font-black text-sm mb-4">
+                  <div className="w-10 h-10 rounded-2xl bg-[#EAF2ED] text-[#4A5D4A] flex items-center justify-center font-black text-sm mb-4">
                     {index + 1}
                   </div>
                   <h3 className="font-bold text-base text-[#0F261E] mb-2">
@@ -472,7 +472,7 @@ export default function ProtocolePsoriasisContent({
             Phase 0 : Déverrouillage des Émonctoires & Amorçage Hépato-Rénal
           </h2>
           <div className="flex flex-wrap items-center gap-3 mb-6 text-xs font-bold">
-            <span className="px-3 py-1 rounded-lg bg-[#EAF2ED] text-[#A8B8A0] border border-[#D2E2D8]">
+            <span className="px-3 py-1 rounded-lg bg-[#EAF2ED] text-[#4A5D4A] border border-[#D2E2D8]">
               Durée : Semaines 1 à 2
             </span>
             <span className="px-3 py-1 rounded-lg bg-white text-[#0F261E] border border-[#E7DFD3]">
@@ -521,13 +521,13 @@ export default function ProtocolePsoriasisContent({
                     <td className="py-3 px-3">Eau tiède + Jus d'un 1/2 citron frais ou 1 c.à.s d'hydrolat de Romarin verbénone</td>
                     <td className="py-3 px-3 text-[#0F261E]/70">—</td>
                     <td className="py-3 px-3">300 ml</td>
-                    <td className="py-3 px-3 text-[#A8B8A0] font-semibold">Attendre 15 min avant petit-déjeuner</td>
+                    <td className="py-3 px-3 text-[#4A5D4A] font-semibold">Attendre 15 min avant petit-déjeuner</td>
                   </tr>
                   <tr>
                     <td className="py-3 px-3 font-bold text-[#0F261E]">Matinée (10h)</td>
                     <td className="py-3 px-3">Racine de Pissenlit (<em>Taraxacum officinale</em>) 10g + Aubier de Tilleul 10g</td>
                     <td className="py-3 px-3">
-                      <span className="inline-block px-2 py-0.5 rounded bg-[#FAF2E6] text-[#92400E] text-[11px] font-bold">
+                      <span className="inline-block px-2 py-0.5 rounded bg-[#FAF2E6] text-[#92400E] text-xs font-bold">
                         80°C • 30 min (Phase A)
                       </span>
                     </td>
@@ -538,12 +538,12 @@ export default function ProtocolePsoriasisContent({
                     <td className="py-3 px-3 font-bold text-[#0F261E]">Après-midi (16h)</td>
                     <td className="py-3 px-3">Mauve (<em>Malva sylvestris</em>) 5g + Romarin (<em>Rosmarinus officinalis</em>) 5g</td>
                     <td className="py-3 px-3">
-                      <span className="inline-block px-2 py-0.5 rounded bg-[#FAF2E6] text-[#92400E] text-[11px] font-bold">
+                      <span className="inline-block px-2 py-0.5 rounded bg-[#FAF2E6] text-[#92400E] text-xs font-bold">
                         65°C • 20 min (Mucilages)
                       </span>
                     </td>
                     <td className="py-3 px-3">200 ml</td>
-                    <td className="py-3 px-3 text-[#B45309] font-bold">
+                    <td className="py-3 px-3 text-[#4A5D4A] font-bold">
                       1 c.à.c de Charbon actif 50 min après
                     </td>
                   </tr>
@@ -551,12 +551,12 @@ export default function ProtocolePsoriasisContent({
                     <td className="py-3 px-3 font-bold text-[#0F261E]">Soirée (21h)</td>
                     <td className="py-3 px-3">Mélisse (<em>Melissa officinalis</em>) + Camomille matricaire (<em>Matricaria chamomilla</em>)</td>
                     <td className="py-3 px-3">
-                      <span className="inline-block px-2 py-0.5 rounded bg-[#FAF2E6] text-[#92400E] text-[11px] font-bold">
+                      <span className="inline-block px-2 py-0.5 rounded bg-[#FAF2E6] text-[#92400E] text-xs font-bold">
                         75°C • 15 min
                       </span>
                     </td>
                     <td className="py-3 px-3">200 ml</td>
-                    <td className="py-3 px-3 text-[#A8B8A0] font-semibold">2h après tout repas ou médicament</td>
+                    <td className="py-3 px-3 text-[#4A5D4A] font-semibold">2h après tout repas ou médicament</td>
                   </tr>
                 </tbody>
               </table>
@@ -625,7 +625,7 @@ export default function ProtocolePsoriasisContent({
                         </span>
                       </td>
                       <td className="py-3 px-3">200 ml</td>
-                      <td className="py-3 px-3 text-[#B45309] font-bold">
+                      <td className="py-3 px-3 text-[#4A5D4A] font-bold">
                         Zéolite clinoptilolite 1 c.à.c 1h après
                       </td>
                     </tr>
@@ -633,12 +633,12 @@ export default function ProtocolePsoriasisContent({
                       <td className="py-3 px-3 font-bold">Soir (20h30)</td>
                       <td className="py-3 px-3">Ortie racine (10g) + Mélisse (10g) + L-Glutamine (3g)</td>
                       <td className="py-3 px-3">
-                        <span className="inline-block px-2 py-0.5 rounded bg-[#FAF2E6] text-[#92400E] text-[11px] font-bold">
+                        <span className="inline-block px-2 py-0.5 rounded bg-[#FAF2E6] text-[#92400E] text-xs font-bold">
                           Phase A : 65°C • 20 min
                         </span>
                       </td>
                       <td className="py-3 px-3">250 ml</td>
-                      <td className="py-3 px-3 text-[#A8B8A0] font-semibold">
+                      <td className="py-3 px-3 text-[#4A5D4A] font-semibold">
                         Distance de 2h avec médicaments
                       </td>
                     </tr>
@@ -783,18 +783,18 @@ export default function ProtocolePsoriasisContent({
                         </span>
                       </td>
                       <td className="py-3 px-3">Usage selon fiche (cuve vidée et séchée avant Phase B ; pour l'alcool : pièce ventilée, aucune flamme nue, couvercle verrouillé, ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)</td>
-                      <td className="py-3 px-3 text-[#A8B8A0] font-semibold">Au cours du petit-déjeuner</td>
+                      <td className="py-3 px-3 text-[#4A5D4A] font-semibold">Au cours du petit-déjeuner</td>
                     </tr>
                     <tr>
                       <td className="py-3 px-3 font-bold">Midi</td>
                       <td className="py-3 px-3">Thym à linalol (10g) + Bardane (10g)</td>
                       <td className="py-3 px-3">
-                        <span className="inline-block px-2 py-0.5 rounded bg-[#FAF2E6] text-[#92400E] text-[11px] font-bold">
+                        <span className="inline-block px-2 py-0.5 rounded bg-[#FAF2E6] text-[#92400E] text-xs font-bold">
                           Phase A : 85°C • 20 min
                         </span>
                       </td>
                       <td className="py-3 px-3">200 ml</td>
-                      <td className="py-3 px-3 text-[#B45309] font-bold">
+                      <td className="py-3 px-3 text-[#4A5D4A] font-bold">
                         Binder 45 min après
                       </td>
                     </tr>
@@ -802,12 +802,12 @@ export default function ProtocolePsoriasisContent({
                       <td className="py-3 px-3 font-bold">Soir</td>
                       <td className="py-3 px-3">Scutellaire de Baïkal (<em>Scutellaria</em>) + Mauve</td>
                       <td className="py-3 px-3">
-                        <span className="inline-block px-2 py-0.5 rounded bg-[#FAF2E6] text-[#92400E] text-[11px] font-bold">
+                        <span className="inline-block px-2 py-0.5 rounded bg-[#FAF2E6] text-[#92400E] text-xs font-bold">
                           Phase A : 70°C • 30 min
                         </span>
                       </td>
                       <td className="py-3 px-3">200 ml</td>
-                      <td className="py-3 px-3 text-[#A8B8A0] font-semibold">Rituel calme du soir</td>
+                      <td className="py-3 px-3 text-[#4A5D4A] font-semibold">Rituel calme du soir</td>
                     </tr>
                   </tbody>
                 </table>

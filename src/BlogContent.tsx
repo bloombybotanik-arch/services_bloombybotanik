@@ -118,7 +118,7 @@ export default function BlogContent({ lang, onNavigate, initialSlug }: { lang: L
           {/* Internal linking pillar banner */}
           <div className="mt-12 p-8 bg-white rounded-3xl border border-botanik-green/10 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div className="space-y-1">
-              <span className="text-[10px] font-black uppercase tracking-widest text-[#D97706]">
+              <span className="text-xs font-black uppercase tracking-widest text-[#4A5D4A]">
                 {lang === 'fr' ? 'Pilier Central du Cocoon' : lang === 'de' ? 'Zentraler Leitfaden' : 'Core Pillar Guide'}
               </span>
               <h4 className="text-xl font-bold text-botanik-green">
@@ -130,7 +130,7 @@ export default function BlogContent({ lang, onNavigate, initialSlug }: { lang: L
             </div>
             <button
               onClick={() => onNavigate('extraction-botanique')}
-              className="px-6 py-3 bg-botanik-green text-white text-xs font-bold rounded-xl hover:bg-[#D97706] transition-colors cursor-pointer flex-shrink-0"
+              className="px-6 py-3 bg-botanik-green text-white text-xs font-bold rounded-xl hover:bg-[#E8772E] hover:text-[#1E2E25] transition-colors cursor-pointer flex-shrink-0"
             >
               {lang === 'fr' ? "Consulter le Guide" : lang === 'de' ? "Leitfaden ansehen" : "Explore Guide"}
             </button>
@@ -156,7 +156,7 @@ export default function BlogContent({ lang, onNavigate, initialSlug }: { lang: L
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <button 
                   onClick={() => onNavigate('machine')}
-                  className="px-10 py-5 bg-botanik-orange text-white rounded-2xl font-bold hover:bg-botanik-orange/90 transition-all shadow-xl hover:scale-105 active:scale-95"
+                  className="px-10 py-5 bg-[#E8772E] text-[#1E2E25] rounded-2xl font-bold hover:bg-[#EE8A48] transition-all shadow-xl hover:scale-105 active:scale-95 cursor-pointer"
                 >
                   {lang === 'fr' ? 'Découvrir BloomLab®' : lang === 'de' ? 'BloomLab® entdecken' : 'Discover BloomLab®'}
                 </button>
@@ -265,7 +265,7 @@ export default function BlogContent({ lang, onNavigate, initialSlug }: { lang: L
           href="https://blog.bloombybotanik.com" 
           target="_blank" 
           rel="noopener noreferrer"
-          className="group cursor-pointer bg-gradient-to-br from-[#0F261E] via-[#1C3F34] to-[#0F261E] text-white rounded-[40px] border border-[#D97706]/40 overflow-hidden shadow-sm hover:shadow-2xl hover:border-[#D97706] transition-all duration-500 flex flex-col justify-between"
+          className="group cursor-pointer bg-gradient-to-br from-[#0F261E] via-[#1C3F34] to-[#0F261E] text-white rounded-[40px] border border-[#E8772E]/40 overflow-hidden shadow-sm hover:shadow-2xl hover:border-[#E8772E] transition-all duration-500 flex flex-col justify-between"
         >
           <div className="aspect-[4/3] overflow-hidden relative bg-[#0F261E]">
             <img 
@@ -277,7 +277,7 @@ export default function BlogContent({ lang, onNavigate, initialSlug }: { lang: L
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0F261E] via-transparent to-black/30" />
             <div className="absolute top-6 left-6">
-              <span className="inline-flex items-center gap-1.5 bg-[#D97706] text-white px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest shadow-md">
+              <span className="inline-flex items-center gap-1.5 bg-[#D4956A] text-[#1E2E25] px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest shadow-md">
                 <Sparkles className="w-3 h-3" />
                 <span>{lang === 'fr' ? "Plateforme Complète" : lang === 'de' ? "Komplette Plattform" : "Full Platform"}</span>
               </span>
@@ -285,11 +285,11 @@ export default function BlogContent({ lang, onNavigate, initialSlug }: { lang: L
           </div>
           <div className="p-8 flex flex-col flex-1 justify-between">
             <div>
-              <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-widest text-[#D97706] mb-4">
+              <div className="flex items-center gap-3 text-xs font-black uppercase tracking-widest text-[#E8772E] mb-4">
                 <Tag className="w-3 h-3" />
                 <span>blog.bloombybotanik.com</span>
               </div>
-              <h3 className="text-xl font-bold text-white mb-4 leading-tight group-hover:text-[#D97706] transition-colors">
+              <h3 className="text-xl font-bold text-white mb-4 leading-tight group-hover:text-[#EE8A48] transition-colors">
                 {lang === 'fr' 
                   ? "Explorez tous nos sujets & dossiers sur blog.bloombybotanik.com" 
                   : lang === 'de' 
@@ -304,7 +304,7 @@ export default function BlogContent({ lang, onNavigate, initialSlug }: { lang: L
                   : "Integrative health, plant pharmacy, advanced extraction protocols and clinical analyses: all topics are thoroughly explored on our official blog."}
               </p>
             </div>
-            <div className="flex items-center justify-between mt-auto pt-6 border-t border-white/15 text-[#D97706] group-hover:text-white transition-colors">
+            <div className="flex items-center justify-between mt-auto pt-6 border-t border-white/15 text-[#EE8A48] group-hover:text-white transition-colors">
               <span className="text-xs font-bold">{lang === 'fr' ? "Accéder à blog.bloombybotanik.com" : lang === 'de' ? "Zu blog.bloombybotanik.com" : "Visit blog.bloombybotanik.com"}</span>
               <ExternalLink className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform" />
             </div>

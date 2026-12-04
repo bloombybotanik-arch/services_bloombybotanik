@@ -310,7 +310,7 @@ export default function ChatContent({
                 <p className="text-xl font-bold mb-4">{t.solution_title}</p>
                 <button 
                   onClick={() => onNavigate('phytotherapie-reset')}
-                  className="bg-[#0F261E] hover:bg-[#D97706] active:bg-[#D97706] text-white px-8 py-4 rounded-xl font-bold text-sm shadow-lg shadow-black/10 transition-all hover:-translate-y-0.5 cursor-pointer"
+                  className="bg-[#E8772E] hover:bg-[#EE8A48] active:bg-[#EE8A48] text-[#1E2E25] px-8 py-4 rounded-xl font-bold text-sm shadow-lg shadow-black/10 transition-all hover:-translate-y-0.5 cursor-pointer"
                 >
                   {t.discover_reset}
                 </button>
@@ -332,7 +332,7 @@ export default function ChatContent({
                    className={`bg-white p-8 rounded-[32px] border transition-all ${offer.color} ${offer.featured ? 'scale-105 shadow-xl' : ''}`}
                  >
                    {offer.featured && (
-                     <div className="bg-botanik-orange text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full w-fit mb-4">
+                     <div className="bg-[#E8772E] text-[#1E2E25] text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full w-fit mb-4">
                        {t.recommended_for_you}
                      </div>
                    )}
@@ -350,7 +350,7 @@ export default function ChatContent({
                         onNavigate('machine');
                       }
                     }}
-                    className={`w-full py-4 rounded-2xl font-bold text-sm transition-all ${offer.featured ? 'bg-botanik-orange text-white shadow-lg shadow-botanik-orange/20' : 'bg-botanik-green/5 text-botanik-green hover:bg-botanik-green/10'}`}
+                    className={`w-full py-4 rounded-2xl font-bold text-sm transition-all ${offer.featured ? 'bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] shadow-lg' : 'bg-botanik-green/5 text-botanik-green hover:bg-botanik-green/10'}`}
                    >
                      {offer.featured ? t.choose_bloom_complet : t.discover}
                    </button>
@@ -489,7 +489,7 @@ export default function ChatContent({
             <button 
               type="submit"
               disabled={!inputText.trim() || isTyping}
-              className="bg-[#0F261E] hover:bg-[#D97706] active:bg-[#D97706] text-white p-4 rounded-2xl transition-all disabled:opacity-50 disabled:hover:bg-[#0F261E] shadow-lg shadow-black/10 cursor-pointer"
+              className="bg-[#E8772E] hover:bg-[#EE8A48] active:bg-[#EE8A48] text-[#1E2E25] p-4 rounded-2xl transition-all disabled:opacity-50 disabled:hover:bg-[#E8772E] shadow-lg shadow-black/10 cursor-pointer"
             >
               <Send className="w-6 h-6" />
             </button>

@@ -139,21 +139,44 @@
             "@type": "Brand",
             "name": "Bloom by BotaniK"
           },
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "4.3",
-            "reviewCount": "7"
-          },
           "offers": {
             "@type": "Offer",
             "url": "https://bloombybotanik.com/",
             "priceCurrency": "EUR",
             "price": "269.00",
+            "priceValidUntil": "2026-12-31",
             "availability": "https://schema.org/InStock",
             "itemCondition": "https://schema.org/NewCondition",
             "seller": {
               "@type": "Organization",
               "name": "SAS GLOBSELL"
+            },
+            "shippingDetails": {
+              "@type": "OfferShippingDetails",
+              "shippingRate": {
+                "@type": "MonetaryAmount",
+                "value": "15.99",
+                "currency": "EUR"
+              },
+              "shippingDestination": {
+                "@type": "DefinedRegion",
+                "addressCountry": "FR"
+              },
+              "deliveryTime": {
+                "@type": "ShippingDeliveryTime",
+                "handlingTime": {
+                  "@type": "QuantitativeValue",
+                  "minValue": 1,
+                  "maxValue": 2,
+                  "unitCode": "DAY"
+                },
+                "transitTime": {
+                  "@type": "QuantitativeValue",
+                  "minValue": 2,
+                  "maxValue": 4,
+                  "unitCode": "DAY"
+                }
+              }
             }
           }
         },

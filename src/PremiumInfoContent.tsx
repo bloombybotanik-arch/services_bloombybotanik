@@ -304,7 +304,7 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
   return (
     <div data-product-page="true" className="product-detail flex-1 bg-[#F9F9F7] min-h-screen">
       {/* Promotional Banner */}
-      <div className="bg-[#D97706]/10 text-[#B45309] border-b border-[#D97706]/30 text-center py-2.5 px-4 text-[10px] md:text-xs font-black uppercase tracking-[0.2em]">
+      <div className="bg-[#F5E6D8] text-[#1E2E25] border-b border-[#D4956A] text-center py-2.5 px-4 text-xs font-black uppercase tracking-[0.18em]">
         {isFR
           ? '🇫🇷 Ingénierie Botanique Française • Expédition 24/48h • Garantie légale 2 ans • Paiement en 3x sans frais'
           : isDE

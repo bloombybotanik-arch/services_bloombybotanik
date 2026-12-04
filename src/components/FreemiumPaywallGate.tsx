@@ -176,7 +176,7 @@ export const FreemiumPaywallGate: React.FC<FreemiumPaywallGateProps> = ({
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
             <button
               onClick={() => onNavigate('abonnement')}
-              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#E8772E] hover:bg-[#D4651F] text-white font-black text-xs uppercase tracking-wider transition-all shadow-xl hover:shadow-2xl flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] font-black text-xs uppercase tracking-wider transition-all shadow-xl hover:shadow-2xl flex items-center justify-center gap-2 cursor-pointer"
             >
               <Sparkles className="w-4 h-4 fill-current" />
               <span>{lang === 'fr' ? 'Découvrir les Abonnements (dès 9 €)' : lang === 'de' ? 'Abonnements ansehen (ab 9 €)' : 'View Subscriptions (from €9)'}</span>

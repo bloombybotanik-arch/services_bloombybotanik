@@ -657,7 +657,7 @@ export default function PillarExtraction({ lang, onNavigate }: { lang: Language,
           style={{ backgroundColor: '#1E2E25', color: '#ffffff' }}
         >
           <h2 className="text-2xl md:text-3xl font-bold flex items-center gap-3">
-            <span className="w-8 h-8 rounded-full bg-[#E8772E] text-white flex items-center justify-center text-sm font-bold">7</span>
+            <span className="w-8 h-8 rounded-full bg-[#E8772E] text-[#1E2E25] flex items-center justify-center text-sm font-bold">7</span>
             {tr("Comment BloomLab applique la méthode A/B", "How BloomLab applies the A/B method", "Wie BloomLab die A/B-Methode anwendet")}
           </h2>
 
@@ -672,7 +672,7 @@ export default function PillarExtraction({ lang, onNavigate }: { lang: Language,
           <div className="pt-4">
             <button 
               onClick={() => onNavigate('machine')}
-              className="px-8 py-4 bg-[#E8772E] hover:bg-[#D4651F] text-white font-bold rounded-2xl transition-all duration-300 inline-flex items-center gap-2 shadow-lg cursor-pointer"
+              className="px-8 py-4 bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] font-bold rounded-2xl transition-all duration-300 inline-flex items-center gap-2 shadow-lg cursor-pointer"
             >
               {tr("Voir comment BloomLab applique la méthode A/B", "See how BloomLab applies the A/B method", "Sehen, wie BloomLab die A/B-Methode anwendet")}
               <ArrowRight className="w-4 h-4" />
@@ -856,7 +856,7 @@ export default function PillarExtraction({ lang, onNavigate }: { lang: Language,
             <a
               href="/bloomlab/"
               onClick={(e) => { if (!e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); onNavigate('machine'); } }}
-              className="px-7 py-4 rounded-2xl font-black text-sm transition-all shadow-lg shadow-orange-900/20 hover:shadow-xl hover:bg-[#D4651F] cursor-pointer inline-flex items-center justify-center gap-2 bg-[#E8772E] text-white"
+              className="px-7 py-4 rounded-2xl font-black text-sm transition-all shadow-lg shadow-orange-900/20 hover:shadow-xl hover:bg-[#EE8A48] cursor-pointer inline-flex items-center justify-center gap-2 bg-[#E8772E] text-[#1E2E25]"
             >
               {tr("Découvrir la BloomLab®", "Discover BloomLab®", "BloomLab® entdecken")}
               <ArrowRight className="w-4 h-4" />

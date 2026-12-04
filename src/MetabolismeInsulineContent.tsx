@@ -573,7 +573,7 @@ export const MetabolismeInsulineContent: React.FC<MetabolismeInsulineContentProp
         {/* 6. Conclusion & Recommandation Méthodologique */}
         <section className="bg-white rounded-3xl border border-[#E7DFD3] shadow-xs p-8 sm:p-10 space-y-6">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#E8772E] text-white flex items-center justify-center font-black">
+            <div className="w-10 h-10 rounded-xl bg-[#E8772E] text-[#1E2E25] flex items-center justify-center font-black">
               4
             </div>
             <div>
@@ -589,7 +589,7 @@ export const MetabolismeInsulineContent: React.FC<MetabolismeInsulineContentProp
           <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#E7DFD3]">
             <button
               onClick={() => onNavigate('academie')}
-              className="px-6 py-3 rounded-xl bg-[#E8772E] hover:bg-[#D4651F] text-white font-black uppercase text-xs tracking-wider flex items-center gap-2 cursor-pointer transition-all shadow-md shadow-orange-900/20"
+              className="px-6 py-3 rounded-xl bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] font-black uppercase text-xs tracking-wider flex items-center gap-2 cursor-pointer transition-all shadow-md shadow-orange-900/20"
             >
               <span>{t.backAcademy}</span>
               <ArrowRight className="w-4 h-4" />

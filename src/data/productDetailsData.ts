@@ -59,6 +59,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
         name: "BloomLab®",
         subtitle: isFR ? "EXTRACTION BOTANIQUE DE PRÉCISION — ÉDITION 2026" : isDE ? "BOTANISCHE PRÄZISIONSEXTRAKTION — EDITION 2026" : "PRECISION BOTANICAL EXTRACTION — 2026 EDITION",
         price: bloomLabPrice,
+        taux_tva: 20, // À valider par l'expert-comptable
         images: [bloomLabImg, img2_1, img3_1, img4_1, img5_1, img6_1],
         description: isFR 
           ? "Transformez vos plantes brutes en sérums capillaires, huiles de soin et infusions concentrées en quelques heures. La BloomLab® remplace l'improvisation du bain-marie par une régulation thermique automatisée, en préservant l'intégralité du Totum végétal."
@@ -271,6 +272,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
       name: isFR ? "Pack Herbier Complet — 4 Mélanges + Duo Argiles" : isDE ? "Vollständiges Herbarium — 4 Mischungen + Erden-Duo" : "Complete Herbarium Pack — 4 Blends + Clay Duo",
       subtitle: isFR ? "TOUS LES KITS BOTANIQUES + DUO ARGILES" : isDE ? "ALLE PFLANZEN-SETS + ERDEN-DUO" : "ALL BOTANICAL KITS + CLAY DUO",
       price: 49.00,
+      taux_tva: 20, // À valider par l'expert-comptable (coffret mixte plantes + argiles)
       images: [trioPouchesImg, duoArgilesImg, seveFondamentaleImg],
       description: isFR 
         ? "Le coffret complet réunissant l'intégralité de nos 4 mélanges (Sève, Douceur du Soir, Fraîcheur & Légèreté, Souplesse & Détente) et le Duo Argiles."
@@ -323,6 +325,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
       name: isFR ? "PACK SIGNATURE — BloomLab® + Herbier Complet + Bibliothèque numérique incluse" : isDE ? "SIGNATURE-PAKET — BloomLab® + Vollständiges Herbarium + Digitale Bibliothek inklusive" : "SIGNATURE PACK — BloomLab® + Complete Herbarium + Digital Library Included",
       subtitle: isFR ? "LE PLUS POPULAIRE — L'AUTONOMIE BOTANIQUE TOTALE" : isDE ? "AM BELIEBTESTEN — VOLLE BOTANISCHE AUTONOMIE" : "MOST POPULAR — TOTAL BOTANICAL AUTONOMY",
       price: 269.00,
+      taux_tva: 20, // À valider par l'expert-comptable (coffret mixte machine + accessoires)
       images: ["/img/produit/pack-signature-1200x1200.jpg", bloomLabImg, trioPouchesImg, duoArgilesImg, seveFondamentaleImg, nuitProfondeImg],
       description: isFR 
         ? "Machine BloomLab® Inox 304, Kit accessoires apothicaire, L'Herbier Complet (4 mélanges), Duo Argiles (Zéolithe-Bentonite) et accès complet à la Bibliothèque numérique & 100 recettes inclus."
@@ -497,6 +500,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
       name: isFR ? "SÈVE FONDAMENTALE" : isDE ? "GRUNDLEGENDER SAFT" : "FUNDAMENTAL SAP",
       subtitle: isFR ? "VITALITÉ & STRUCTURE" : isDE ? "VITALITÄT & STRUKTUR" : "VITALITY & STRUCTURE",
       price: 12.90,
+      taux_tva: 5.5, // À valider par l'expert-comptable (plantes séchées pour infusion)
       images: [seveFondamentaleImg, trioPouchesImg, "/assets/images/herbs_close_up_cleaned_1786616800877.jpg", "/assets/images/home_lab_vibe_cleaned_1786616854146.jpg"],
       description: isFR 
         ? "La SÈVE FONDAMENTALE est un mélange séquentiel (Prêle, Ortie, Romarin, Ginkgo) pensé pour préparer des extraits minéraux et aromatiques dans une démarche éducative non médicale."
@@ -632,6 +636,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
       name: isFR ? "Infusion Douceur du Soir — Valériane & Passiflore Bio" : isDE ? "Sanfter Abendaufguss — Bio-Baldrian & Passionsblume" : "Evening Calm Infusion — Organic Valerian & Passionflower",
       subtitle: isFR ? "INFUSION DOUCEUR DU SOIR" : isDE ? "ABENDRITUAL" : "EVENING RITUAL",
       price: 9.90,
+      taux_tva: 5.5, // À valider par l'expert-comptable (plantes séchées pour infusion)
       images: [nuitProfondeImg, trioPouchesImg, "/assets/images/herbs_close_up_cleaned_1786616800877.jpg", "/assets/images/modern_herbalist_shelves_1786699793560.jpg"],
       description: isFR 
         ? "L'INFUSION DOUCEUR DU SOIR associe racines de Valériane et parties aériennes de Passiflore bio pour vos rituels botaniques du soir."
@@ -755,6 +760,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
       name: isFR ? "Infusion Fraîcheur & Légèreté — Aromates & Plantes Bio" : isDE ? "Frische- & Leichtigkeit-Aufguss — Aromaten & Bio-Kräuter" : "Freshness & Lightness Infusion — Organic Herbs & Aromatics",
       subtitle: isFR ? "INFUSION FRAÎCHEUR & LÉGÈRETÉ" : isDE ? "KRÄUTER & AUFGÜSSE" : "HERBS & INFUSIONS",
       price: 9.90,
+      taux_tva: 5.5, // À valider par l'expert-comptable (plantes séchées pour infusion)
       images: [digestionImg, trioPouchesImg, "/assets/images/herbs_close_up_cleaned_1786616800877.jpg", "/assets/images/natural_remedies_cleaned_1786616831671.jpg"],
       description: isFR 
         ? "L'INFUSION FRAÎCHEUR & LÉGÈRETÉ associe Brou de Noix, Gingembre, Romarin et Ginkgo bio dans un rituel aromatique traditionnel d'après-repas."
@@ -878,6 +884,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
       name: isFR ? "Infusion Souplesse & Détente — Reine-des-Prés, Gingembre & Boswellia" : isDE ? "Geschmeidigkeits- & Entspannungsaufguss — Mädesüß, Ingwer & Boswellia" : "Suppleness & Relaxation Infusion — Meadowsweet, Ginger & Boswellia",
       subtitle: isFR ? "INFUSION SOUPLESSE & DÉTENTE" : isDE ? "HARZ & KRÄUTER-SYNERGIE" : "RESIN & HERBAL SYNERGY",
       price: 9.90,
+      taux_tva: 5.5, // À valider par l'expert-comptable (plantes séchées pour infusion)
       images: [feuArticulaireImg, trioPouchesImg, "/assets/images/herbs_close_up_cleaned_1786616800877.jpg", "/assets/images/extraction_precision_cleaned_1786616821723.jpg"],
       description: isFR 
         ? "L'INFUSION SOUPLESSE & DÉTENTE associe Reine-des-Prés, Gingembre et résine de Boswellia Serrata dans une extraction séquencée en deux paliers."
@@ -1005,6 +1012,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
       name: isFR ? "Infusion Épicée d'Hiver — Gingembre, Girofle, Sureau & Thym" : isDE ? "Würziger Winteraufguss — Ingwer, Nelke, Holunder & Thymian" : "Spiced Winter Infusion — Ginger, Clove, Elderberry & Thyme",
       subtitle: isFR ? "INFUSION ÉPICÉE D'HIVER" : isDE ? "SAISONALE KRÄUTERMISCHUNG" : "SEASONAL BOTANICALS",
       price: 9.90,
+      taux_tva: 5.5, // À valider par l'expert-comptable (plantes séchées pour infusion)
       images: [bouclierHiverImg, trioPouchesImg, "/assets/images/herbs_close_up_cleaned_1786616800877.jpg", "/assets/images/natural_remedies_cleaned_1786616831671.jpg"],
       description: isFR 
         ? "L'INFUSION ÉPICÉE D'HIVER associe Gingembre, Girofle, baies de Sureau, Thym et Romarin dans une extraction séquencée de saison."
@@ -1128,6 +1136,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
       name: isFR ? "Duo Argiles — Synergie Minérale Zeolithe-Bentonite" : isDE ? "Erden-Duo — Mineralische Synergie Zeolith-Bentonit" : "Clays Duo — Mineral Synergy Zeolite-Bentonite",
       subtitle: isFR ? "MINÉRAUX MICROPOREUX 6 µm" : isDE ? "MIKROPORÖSE MINERALIEN 6 µm" : "MICROPOROUS MINERALS 6 µm",
       price: 34.00,
+      taux_tva: 20, // À valider par l'expert-comptable (poudre minérale)
       images: [duoArgilesImg],
       description: isFR 
         ? "Une association de zéolithe clinoptilolite et de bentonite montmorillonite naturelles sélectionnées pour leur structure microporeuse et leur granulométrie fine."
@@ -1240,6 +1249,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
       name: isFR ? "Accès Découverte" : isDE ? "Entdecker-Zugang" : "Discovery Access",
       subtitle: isFR ? "OFFERT" : isDE ? "KOSTENLOS" : "FREE",
       price: 0,
+      taux_tva: 20, // À valider par l'expert-comptable
       images: [img4],
       description: isFR
         ? "Commencez votre voyage avec nos 10 recettes fondamentales en accès libre."
@@ -1304,6 +1314,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
       name: isFR ? "Abonnement Précision" : isDE ? "Präzisions-Abo" : "Precision Subscription",
       subtitle: isFR ? "ACCÈS TOTAL ILLIMITÉ" : isDE ? "UNBEGRENZTER VOLLZUGANG" : "UNLIMITED FULL ACCESS",
       price: 9.00,
+      taux_tva: 20, // À valider par l'expert-comptable
       images: [modernShelvesImg],
       description: isFR
         ? "L'intégralité des protocoles et savoirs Bloom en accès illimité : protocoles, vidéos et bibliothèque de recettes."
@@ -1339,6 +1350,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
       name: isFR ? "Abonnement Découverte" : isDE ? "Entdecker-Abo" : "Discovery Plan",
       subtitle: isFR ? "L'ESSENTIEL BOTANIQUE" : isDE ? "BOTANISCHE GRUNDLAGEN" : "BOTANICAL ESSENTIALS",
       price: 4.90,
+      taux_tva: 20, // À valider par l'expert-comptable
       images: [img4],
       description: isFR ? "Accès aux 10 recettes fondamentales et guides d'initiation." : isDE ? "Zugriff auf die 10 Basisrezepte und Einführungsleitfäden." : "Access to 10 fundamental recipes and beginner guides.",
       fullDescription: isFR ? `
@@ -1353,6 +1365,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
       name: isFR ? "Abonnement Précision" : isDE ? "Präzisions-Abo" : "Precision Plan",
       subtitle: isFR ? "ACCÈS TOTAL ILLIMITÉ" : isDE ? "UNBEGRENZTER VOLLZUGANG" : "UNLIMITED FULL ACCESS",
       price: 9.00,
+      taux_tva: 20, // À valider par l'expert-comptable
       images: [modernShelvesImg],
       description: isFR ? "Protocoles complets, fiches botaniques et mises à jour mensuelles." : isDE ? "Alle Protokolle, Pflanzenmonografien und monatliche Updates." : "Full access to botanical protocols, monographs, and monthly updates.",
       fullDescription: isFR ? `
@@ -1367,6 +1380,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
       name: isFR ? "Abonnement Intégral" : isDE ? "Integral-Abo" : "Integral Plan",
       subtitle: isFR ? "ACCOMPAGNEMENT & EXPERTISE" : isDE ? "BEGLEITUNG & EXPERTISE" : "GUIDANCE & EXPERTISE",
       price: 79.00,
+      taux_tva: 20, // À valider par l'expert-comptable
       images: [bloomLabImg],
       description: isFR ? "Accès total à la bibliothèque, masterclasses exclusives et ressources complètes." : isDE ? "Vollzugriff auf Bibliothek, exklusive Masterclasses und alle Fachressourcen." : "Comprehensive annual access including exclusive masterclasses and full library.",
       fullDescription: isFR ? `
@@ -1421,6 +1435,7 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
     keywordLabel: isFR ? "ALGUE ROUGE ENTIÈRE • LOT ANALYSÉ" : isDE ? "GANZE ROTALGE • ANALYSIERTE CHARGE" : "WHOLE RED SEAWEED • ANALYZED BATCH",
     formatInfo: isFR ? "50 g, soit 50 portions de 1 g · Prix au kilo : 198,00 € TTC" : isDE ? "50 g, entspricht 50 Portionen à 1 g · 198,00 €/kg inkl. MwSt." : "50 g, 50 portions of 1 g · €198.00/kg incl. VAT",
     price: 9.90,
+    taux_tva: 5.5, // À valider par l'expert-comptable (algue alimentaire brute)
     images: ["/images/Chondrus_rouge.webp"],
     description: isFR
       ? "Une algue rouge entière, séchée, vendue avec les résultats d’analyse de son lot et une portion calculée sur sa teneur réelle en iode."

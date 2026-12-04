@@ -212,7 +212,7 @@ export const TooltipLexique: React.FC<TooltipLexiqueProps> = ({
           {children || entry.terme}
         </span>
         <span
-          className="inline-flex items-center justify-center w-3 h-3 text-[#E8772E] group-hover:text-[#D4651F] transition-colors translate-y-0.5 opacity-90 ml-0.5 shrink-0"
+          className="inline-flex items-center justify-center w-3 h-3 text-[#E8772E] group-hover:text-[#EE8A48] transition-colors translate-y-0.5 opacity-90 ml-0.5 shrink-0"
           aria-hidden="true"
         >
           <Info className="w-3 h-3" />
@@ -305,7 +305,7 @@ export const TooltipLexique: React.FC<TooltipLexiqueProps> = ({
             <a
               href={`/lexique#${entry.slug}`}
               onClick={handleLinkClick}
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#E8772E] hover:text-[#D4651F] transition-colors group/link py-0.5"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[#1E2E25] hover:text-[#4A5D4A] underline decoration-[#E8772E] transition-colors group/link py-0.5"
             >
               <span>→ Voir dans le Lexique</span>
               <ArrowRight className="w-3 h-3 group-hover/link:translate-x-0.5 transition-transform" />

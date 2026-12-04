@@ -282,7 +282,7 @@ export default function CommentLireModeleBloomContent({ onNavigate, lang = 'fr' 
                   onNavigate('machine');
                 }
               }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#E8772E] hover:bg-[#D4651F] text-white text-xs font-bold transition-all shadow-md shadow-orange-900/20 cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] text-xs font-bold transition-all shadow-md shadow-orange-900/20 cursor-pointer"
             >
               <Sparkles className="w-4 h-4" />
               <span>{cur.ctaBloomLab}</span>
@@ -575,7 +575,7 @@ export default function CommentLireModeleBloomContent({ onNavigate, lang = 'fr' 
 
           <div 
             onClick={() => onNavigate('metabolisme-insuline')}
-            className="p-5 rounded-2xl bg-white border-2 border-[#E8772E] hover:border-[#D4651F] flex items-center justify-between gap-4 cursor-pointer transition-all hover:-translate-y-0.5 shadow-sm group"
+            className="p-5 rounded-2xl bg-white border-2 border-[#E8772E] hover:border-[#EE8A48] flex items-center justify-between gap-4 cursor-pointer transition-all hover:-translate-y-0.5 shadow-sm group"
           >
             <div className="flex items-center gap-3">
               <Sparkles className="w-5 h-5 text-[#E8772E] shrink-0 group-hover:scale-110 transition-transform" />
@@ -589,7 +589,7 @@ export default function CommentLireModeleBloomContent({ onNavigate, lang = 'fr' 
               </div>
             </div>
             <div className="flex items-center gap-2 shrink-0">
-              <span className="px-2.5 py-1 rounded-full bg-[#E8772E] text-white text-[10px] font-mono uppercase tracking-wider font-bold">
+              <span className="px-2.5 py-1 rounded-full bg-[#E8772E] text-[#1E2E25] text-xs font-mono uppercase tracking-wider font-bold">
                 {cur.sec4CardBadge}
               </span>
               <ArrowRight className="w-4 h-4 text-[#E8772E]" />
@@ -690,7 +690,7 @@ export default function CommentLireModeleBloomContent({ onNavigate, lang = 'fr' 
 
             <button
               onClick={() => onNavigate('metabolisme-insuline')}
-              className="p-5 rounded-2xl bg-white border-2 border-[#E8772E] hover:border-[#D4651F] text-left transition-all group cursor-pointer shadow-xs"
+              className="p-5 rounded-2xl bg-white border-2 border-[#E8772E] hover:border-[#EE8A48] text-left transition-all group cursor-pointer shadow-xs"
             >
               <div className="text-[10px] font-mono text-[#E8772E] uppercase tracking-wider mb-1 font-bold">
                 Pilier 06 · {lang === 'fr' ? 'Nouveau Dossier' : lang === 'de' ? 'Neues Dossier' : 'New Dossier'}
@@ -753,7 +753,7 @@ export default function CommentLireModeleBloomContent({ onNavigate, lang = 'fr' 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <button
               onClick={() => onNavigate('4-architectures')}
-              className="px-6 py-3.5 rounded-2xl bg-[#E8772E] hover:bg-[#D4651F] text-white text-xs font-black uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer shadow-lg shadow-orange-900/20"
+              className="px-6 py-3.5 rounded-2xl bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] text-xs font-black uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer shadow-lg shadow-orange-900/20"
             >
               <span>{cur.btnExploreCourses}</span>
               <ArrowRight className="w-4 h-4" />

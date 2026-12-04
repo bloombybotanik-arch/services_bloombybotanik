@@ -423,7 +423,7 @@ export const AcademyNavigation: React.FC<AcademyNavigationProps> = ({
                 <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" />
                 <span className="font-bold">{texts.meta}</span>
               </span>
-              <span className="text-[9px] uppercase px-1.5 py-0.5 rounded bg-[#D97706]/10 text-[#B45309] border border-[#D97706]/30 font-bold">
+              <span className="text-xs uppercase px-2 py-0.5 rounded bg-[#D4956A] text-[#1E2E25] font-bold">
                 {lang === 'fr' ? 'Nouveau' : lang === 'de' ? 'Neu' : 'New'}
               </span>
             </button>

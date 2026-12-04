@@ -703,7 +703,7 @@ export default function TremellaBeautySoupRecipe({
               <a
                 href="/bloomlab/"
                 onClick={(e) => handleLinkClick(e, 'machine')}
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#E8772E] hover:bg-[#d16521] !text-white font-bold text-sm transition-colors shadow-md"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#E8772E] hover:bg-[#EE8A48] !text-[#1E2E25] font-bold text-sm transition-colors shadow-md"
               >
                 <span>{copy.cta.primaryBtn}</span>
                 <ArrowRight className="w-4 h-4" />

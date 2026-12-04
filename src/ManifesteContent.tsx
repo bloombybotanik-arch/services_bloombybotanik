@@ -810,9 +810,9 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
               {/* CTA 1 : Découvrir BloomLab */}
               <button 
                 onClick={() => navigate('product-detail', 'bloomlab')}
-                className="w-full sm:w-auto px-7 py-4 bg-[#D97706] hover:bg-[#B45309] text-white rounded-full font-black text-sm sm:text-base shadow-lg shadow-orange-900/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto px-7 py-4 bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] rounded-full font-black text-sm sm:text-base shadow-lg shadow-orange-900/15 transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Cpu className="w-4 h-4 text-white" />
+                <Cpu className="w-4 h-4 text-[#1E2E25]" />
                 <span>{isFR ? 'Découvrir BloomLab' : isDE ? 'BloomLab entdecken' : 'Discover BloomLab'}</span>
                 <ArrowRight className="w-4 h-4 ml-1" />
               </button>
@@ -822,7 +822,7 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
                 onClick={() => navigate('herbier')}
                 className="w-full sm:w-auto px-7 py-4 bg-white hover:bg-[#F3EEE6] active:bg-[#E7DFD3] text-[#0F261E] border border-[#0F261E]/30 hover:border-[#0F261E] rounded-full font-bold text-sm sm:text-base shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
-                <BookOpen className="w-4 h-4 text-[#A8B8A0]" />
+                <BookOpen className="w-4 h-4 text-[#4A5D4A]" />
                 <span>{isFR ? "Explorer l'Herbier Scientifique" : isDE ? 'Wissenschaftliches Herbarium' : 'Explore Scientific Herbarium'}</span>
               </button>
 

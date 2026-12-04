@@ -37,11 +37,6 @@ import {
   getBloomLabSoloPrice,
   isChristmasOfferActive,
 } from './config/christmasOffer';
-import {
-  COFFRET_DECOUVERTE_LINK,
-  getBloomLabSoloLink,
-  openStripePaymentLink,
-} from './config/paymentLinks';
 
 export const getProducts = (lang: Language) => {
   const t = translations[lang].store.products;
@@ -60,13 +55,15 @@ export const getProducts = (lang: Language) => {
       description: t.bloomlab.description,
       bullets: t.bloomlab.bullets,
       tags: ['Best-Seller', 'Inox 304', 'Autonomie Botanique'],
-      featured: true
+      featured: true,
+      taux_tva: 20, // À valider par l'expert-comptable
     },
     {
       id: 'bundle-apothicaire',
       name: t.bundle_apothicaire.name,
       subtitle: t.bundle_apothicaire.subtitle,
       price: 49.00,
+      taux_tva: 20, // À valider par l'expert-comptable (coffret mixte plantes + argiles)
       image: trioPouchesImg,
       description: t.bundle_apothicaire.description,
       tags: ['Coffret Complet', 'Best-Value'],
@@ -77,6 +74,7 @@ export const getProducts = (lang: Language) => {
       name: t.pack_signature.name,
       subtitle: t.pack_signature.subtitle,
       price: 269.00,
+      taux_tva: 20, // À valider par l'expert-comptable (coffret mixte appareil + accessoires)
       image: packSignatureImg,
       description: t.pack_signature.description,
       tags: ['Le plus populaire', 'Complet', 'Best-Seller'],
@@ -87,6 +85,7 @@ export const getProducts = (lang: Language) => {
       name: t.kit_starter.name,
       subtitle: t.kit_starter.subtitle,
       price: 12.90,
+      taux_tva: 5.5, // À valider par l'expert-comptable (plantes séchées pour infusion)
       image: seveFondamentaleImg,
       description: t.kit_starter.description,
       tags: ['Kit', 'Plantes']
@@ -96,6 +95,7 @@ export const getProducts = (lang: Language) => {
       name: t.kit_nuit.name,
       subtitle: t.kit_nuit.subtitle,
       price: 9.90,
+      taux_tva: 5.5, // À valider par l'expert-comptable (plantes séchées pour infusion)
       image: nuitProfondeImg,
       description: t.kit_nuit.description,
       tags: ['Rituel du soir']
@@ -105,6 +105,7 @@ export const getProducts = (lang: Language) => {
       name: t.kit_digestion.name,
       subtitle: t.kit_digestion.subtitle,
       price: 9.90,
+      taux_tva: 5.5, // À valider par l'expert-comptable (plantes séchées pour infusion)
       image: digestionImg,
       description: t.kit_digestion.description,
       tags: ['Aromates']
@@ -114,6 +115,7 @@ export const getProducts = (lang: Language) => {
       name: t.kit_articulaire.name,
       subtitle: t.kit_articulaire.subtitle,
       price: 9.90,
+      taux_tva: 5.5, // À valider par l'expert-comptable (plantes séchées pour infusion)
       image: feuArticulaireImg,
       description: t.kit_articulaire.description,
       tags: ['Résine & Plantes']
@@ -123,6 +125,7 @@ export const getProducts = (lang: Language) => {
       name: t.kit_hiver.name,
       subtitle: t.kit_hiver.subtitle,
       price: 9.90,
+      taux_tva: 5.5, // À valider par l'expert-comptable (plantes séchées pour infusion)
       image: bouclierHiverImg,
       description: t.kit_hiver.description,
       tags: ['Saisonnier', 'Hiver']
@@ -132,6 +135,7 @@ export const getProducts = (lang: Language) => {
       name: t.kit_reset.name,
       subtitle: t.kit_reset.subtitle,
       price: 34.00,
+      taux_tva: 20, // À valider par l'expert-comptable (poudre minérale)
       image: duoArgilesImg,
       description: t.kit_reset.description,
       tags: ['Duo Argiles', 'Minéraux 6 µm']
@@ -141,6 +145,7 @@ export const getProducts = (lang: Language) => {
       name: lang === 'fr' ? 'Chondrus — Mousse de Bretagne' : lang === 'de' ? 'Chondrus — Irisch Moos' : 'Chondrus — Irish Moss',
       subtitle: lang === 'fr' ? 'Algue rouge entière séchée · 50 g (50 portions)' : lang === 'de' ? 'Ganze getrocknete Rotalge · 50 g' : 'Whole dried red seaweed · 50 g',
       price: 9.90,
+      taux_tva: 5.5, // À valider par l'expert-comptable (algue alimentaire brute)
       image: '/images/Chondrus_rouge.webp',
       description: lang === 'fr'
         ? 'Une algue rouge entière, séchée, vendue avec les résultats d’analyse de son lot et une portion de 1 g calculée sur sa teneur réelle en iode (224 µg/g).'
@@ -154,6 +159,7 @@ export const getProducts = (lang: Language) => {
       name: t.freemium_access.name,
       subtitle: t.freemium_access.subtitle,
       price: 0.00,
+      taux_tva: 20, // À valider par l'expert-comptable
       image: herbsCloseUpImg,
       description: t.freemium_access.description,
       tags: ['Gratuit', 'Digital', 'Découverte'],
@@ -266,7 +272,7 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
           {formatChristmasTemplate(translations[lang].christmasOffer.banner, lang)}
         </div>
       ) : (
-        <div className="bg-[#D97706]/10 text-[#B45309] border-y border-[#D97706]/30 text-center py-2.5 px-4 text-[10px] md:text-xs font-black uppercase tracking-[0.2em]">
+        <div className="bg-[#F5E6D8] text-[#1E2E25] border-y border-[#D4956A] text-center py-2.5 px-4 text-xs font-black uppercase tracking-[0.18em]">
           {isFR 
             ? "🇫🇷 Conception Bloom by BotaniK • Expédition 24/48h • Garantie légale de conformité 2 ans" 
             : isDE
@@ -350,10 +356,10 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
                         <span className="text-2xl font-black text-[#0F261E]">{getBloomLabSoloPrice()} €</span>
                         <span className="text-sm line-through text-botanik-green/45 font-semibold">{CHRISTMAS_OFFER.regularPrice} €</span>
                       </div>
-                      <p className="text-xs text-botanik-green/75">
+                      <p className="text-[13px] text-botanik-green">
                         {formatChristmasTemplate(translations[lang].christmasOffer.lowestPrice30d, lang)} · {formatChristmasTemplate(translations[lang].christmasOffer.installment3x, lang)}
                       </p>
-                      <p className="text-xs font-semibold text-[#0F261E]">
+                      <p className="text-[13px] font-semibold text-[#0F261E]">
                         {translations[lang].christmasOffer.validity}
                       </p>
                     </div>
@@ -379,9 +385,17 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
                       {isChristmasOfferActive() && (
                         <button
                           type="button"
-                          onClick={() => openStripePaymentLink(getBloomLabSoloLink())}
+                          onClick={() => {
+                            const soloProduct = products.find((p) => p.id === 'bloomlab');
+                            if (soloProduct) {
+                              onAddToCart(soloProduct);
+                            }
+                            if (onNavigate) {
+                              onNavigate('cart');
+                            }
+                          }}
                           aria-label={formatChristmasTemplate(translations[lang].christmasOffer.orderCta, lang)}
-                          className="w-full sm:w-auto px-6 py-4 bg-[#D97706] hover:bg-[#B45309] text-white rounded-2xl font-bold flex items-center justify-center gap-2 transition-all shadow-lg cursor-pointer min-h-[48px]"
+                          className="w-full sm:w-auto px-6 py-4 bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] rounded-2xl font-bold flex items-center justify-center gap-2 transition-all shadow-lg cursor-pointer min-h-[48px]"
                         >
                           <ShoppingBag className="w-4 h-4" />
                           <span>{formatChristmasTemplate(translations[lang].christmasOffer.orderCta, lang)}</span>
@@ -465,7 +479,7 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
                     <button 
                       type="button"
                       onClick={(e) => { e.preventDefault(); e.stopPropagation(); onAddToCart(product); }}
-                      className="w-12 h-12 bg-[#D97706] hover:bg-[#B45309] text-white rounded-2xl flex items-center justify-center shadow-lg shadow-orange-900/20 transition-all cursor-pointer shrink-0"
+                      className="w-12 h-12 bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] rounded-2xl flex items-center justify-center shadow-lg shadow-orange-900/15 transition-all cursor-pointer shrink-0"
                       aria-label={`${isFR ? 'Ajouter au panier' : isDE ? 'In den Warenkorb' : 'Add to cart'} ${product.name}`}
                     >
                       <ShoppingBag className="w-5 h-5" />
@@ -533,7 +547,7 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
                           {lang === 'fr' ? 'Gratuit' : lang === 'en' ? 'Free' : 'Gratis'}
                         </span>
                         <div 
-                          className="w-10 h-10 bg-[#0F261E] text-white rounded-xl flex items-center justify-center group-hover:bg-botanik-orange transition-colors shrink-0"
+                          className="w-10 h-10 bg-[#0F261E] text-white rounded-xl flex items-center justify-center group-hover:bg-[#E8772E] group-hover:text-[#1E2E25] transition-colors shrink-0"
                           aria-label={`${isFR ? 'Découvrir' : isDE ? 'Entdecken' : 'Discover'} ${product.name}`}
                         >
                           <ArrowRight className="w-5 h-5" />
@@ -573,7 +587,7 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
                         {isFR ? "Inclus avec la machine" : isDE ? "Mit Gerät inklusive" : "Included with BloomLab®"}
                       </span>
                       <div
-                        className="w-10 h-10 bg-[#0F261E] text-white rounded-xl flex items-center justify-center group-hover:bg-botanik-orange transition-colors shrink-0"
+                        className="w-10 h-10 bg-[#0F261E] text-white rounded-xl flex items-center justify-center group-hover:bg-[#E8772E] group-hover:text-[#1E2E25] transition-colors shrink-0"
                         aria-label={isFR ? "Découvrir BloomLab®" : isDE ? "BloomLab® entdecken" : "Discover BloomLab®"}
                       >
                         <ArrowRight className="w-5 h-5" />
@@ -707,17 +721,9 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
                     onClick={(e) => { 
                       e.preventDefault(); 
                       e.stopPropagation(); 
-                      if (product.id === 'bloomlab') {
-                        openStripePaymentLink(getBloomLabSoloLink());
-                        return;
-                      }
-                      if (product.id === 'coffret-decouverte-bloomlab') {
-                        openStripePaymentLink(COFFRET_DECOUVERTE_LINK);
-                        return;
-                      }
                       onAddToCart(product); 
                     }}
-                    className="absolute bottom-3 right-3 w-10 h-10 sm:w-11 sm:h-11 bg-[#D97706] hover:bg-[#B45309] text-white rounded-xl flex items-center justify-center shadow-lg shadow-orange-900/20 transition-all cursor-pointer"
+                    className="absolute bottom-3 right-3 w-10 h-10 sm:w-11 sm:h-11 bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] rounded-xl flex items-center justify-center shadow-lg shadow-orange-900/15 transition-all cursor-pointer"
                     aria-label={`${isFR ? 'Ajouter au panier' : isDE ? 'In den Warenkorb' : 'Add to cart'} ${product.name}`}
                   >
                     <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -732,19 +738,26 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
                       {product.name}
                     </h4>
                   </div>
-                  <div className="flex items-center justify-between mt-auto pt-2">
-                    <div className="flex items-baseline gap-2 flex-wrap">
-                      <span className="text-base sm:text-lg font-bold text-botanik-green">{formatPrice(product.price)}</span>
-                      {product.id === 'bloomlab' && isChristmasOfferActive() && (
-                        <>
-                          <span className="text-xs line-through text-botanik-green/45">{formatPrice(CHRISTMAS_OFFER.regularPrice)}</span>
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#B58428]/15 text-[#8A6118]">
-                            {translations[lang].christmasOffer.badge}
-                          </span>
-                        </>
-                      )}
+                  <div className="mt-auto pt-2 space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-baseline gap-2 flex-wrap">
+                        <span className="text-base sm:text-lg font-bold text-botanik-green">{formatPrice(product.price)}</span>
+                        {product.id === 'bloomlab' && isChristmasOfferActive() && (
+                          <>
+                            <span className="text-[13px] line-through text-[#1E2E25]/60">{formatPrice(CHRISTMAS_OFFER.regularPrice)}</span>
+                            <span className="text-xs font-bold px-2 py-0.5 rounded bg-[#F5E6D8] text-[#4A5D4A]">
+                              {translations[lang].christmasOffer.badge}
+                            </span>
+                          </>
+                        )}
+                      </div>
+                      <ArrowRight className="w-4 h-4 md:w-5 md:h-5 text-botanik-green/40 group-hover:text-botanik-green transition-colors" />
                     </div>
-                    <ArrowRight className="w-4 h-4 md:w-5 md:h-5 text-botanik-green/30 group-hover:text-botanik-green transition-colors" />
+                    {product.id === 'bloomlab' && isChristmasOfferActive() && (
+                      <p className="text-[13px] text-[#4A5D4A] leading-snug">
+                        {formatChristmasTemplate(translations[lang].christmasOffer.lowestPrice30d, lang)}
+                      </p>
+                    )}
                   </div>
                 </div>
               </a>

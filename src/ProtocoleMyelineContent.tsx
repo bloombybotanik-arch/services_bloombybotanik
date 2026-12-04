@@ -243,15 +243,15 @@ export default function ProtocoleMyelineContent({
                   <span>Durée : 21j ON / 7j OFF</span>
                 </span>
                 <span className="px-3.5 py-1.5 rounded-xl bg-white border border-[#E7DFD3] text-[#0F261E] shadow-xs flex items-center gap-1.5">
-                  <Brain className="w-4 h-4 text-[#A8B8A0]" />
+                  <Brain className="w-4 h-4 text-[#4A5D4A]" />
                   <span>Piste étudiée : Oligodendrocytes &amp; FGF17 (préclinique)</span>
                 </span>
                 <span className="px-3.5 py-1.5 rounded-xl bg-white border border-[#E7DFD3] text-[#0F261E] shadow-xs flex items-center gap-1.5">
-                  <Leaf className="w-4 h-4 text-[#A8B8A0]" />
+                  <Leaf className="w-4 h-4 text-[#4A5D4A]" />
                   <span>Volume Total : ~730 ml (Flacons A+B+C)</span>
                 </span>
                 <span className="px-3.5 py-1.5 rounded-xl bg-white border border-[#E7DFD3] text-[#0F261E] shadow-xs flex items-center gap-1.5">
-                  <Shield className="w-4 h-4 text-[#B45309]" />
+                  <Shield className="w-4 h-4 text-[#4A5D4A]" />
                   <span>Posologie : 15ml A + 10ml B + 5ml C</span>
                 </span>
               </div>

@@ -628,6 +628,7 @@ export default function App() {
   };
 
   const addToCart = (product: any, quantity: number = 1) => {
+    const clampedQty = Math.min(10, Math.max(1, Math.trunc(Number(quantity) || 1)));
     const effectiveProduct = isBloomLabSoloItemId(product?.id)
       ? { ...product, price: getBloomLabSoloPrice() }
       : product;
@@ -635,7 +636,7 @@ export default function App() {
       id: effectiveProduct.id,
       name: effectiveProduct.name,
       price: Number(effectiveProduct.price || 0),
-      quantity,
+      quantity: clampedQty,
       category: effectiveProduct.category || 'botanical_extraction',
     });
     setCart((prev) => {
@@ -644,11 +645,11 @@ export default function App() {
       if (existing) {
         updated = prev.map((item) =>
           item.id === effectiveProduct.id
-            ? { ...item, price: effectiveProduct.price, quantity: item.quantity + quantity }
+            ? { ...item, price: effectiveProduct.price, quantity: Math.min(10, item.quantity + clampedQty) }
             : item
         );
       } else {
-        updated = [...prev, { ...effectiveProduct, quantity }];
+        updated = [...prev, { ...effectiveProduct, quantity: clampedQty }];
       }
       try {
         localStorage.setItem('bloom-cart', JSON.stringify(updated));
@@ -664,7 +665,7 @@ export default function App() {
       const updated = prev
         .map((item) => {
           if (item.id === id) {
-            const q = item.quantity + delta;
+            const q = Math.min(10, item.quantity + delta);
             return q > 0 ? { ...item, quantity: q } : null;
           }
           return item;
@@ -690,6 +691,15 @@ export default function App() {
       return updated;
     });
   };
+
+  const clearCart = React.useCallback(() => {
+    setCart([]);
+    try {
+      localStorage.removeItem('bloom-cart');
+    } catch (e) {
+      console.error(e);
+    }
+  }, []);
 
   const cartCount = useMemo(() => {
     return cart.reduce((total, item) => total + (item.quantity || 1), 0);
@@ -845,7 +855,7 @@ export default function App() {
                     setIsCalculatorOpen(true);
                     setMobileMenuOpen(false);
                   }}
-                  className="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-[#E8772E] hover:bg-[#D4651F] text-white font-bold text-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  className="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] font-bold text-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   aria-label={
                     selectedLanguage === 'fr'
                       ? 'Calculateur de dilution (alcool 96° / eau)'
@@ -854,7 +864,7 @@ export default function App() {
                       : 'Dilution calculator (96° alcohol / water)'
                   }
                 >
-                  <Calculator className="w-4 h-4 text-white" aria-hidden="true" />
+                  <Calculator className="w-4 h-4 text-[#1E2E25]" aria-hidden="true" />
                   <span>
                     {selectedLanguage === 'fr'
                       ? 'Calculatrice (dilution alcool / eau)'
@@ -922,7 +932,7 @@ export default function App() {
             onRemoveFromCart={removeFromCart}
           />
         ) : currentView === 'machine' ? (
-          <MachineLanding onNavigate={navigateTo} lang={selectedLanguage} />
+          <MachineLanding onNavigate={navigateTo} onAddToCart={addToCart} lang={selectedLanguage} />
         ) : currentView === 'protocole-psoriasis' ? (
           <ProtocolePsoriasisContent
             isPremium={isSubscribed}
@@ -1121,6 +1131,8 @@ export default function App() {
             lang={selectedLanguage}
             shippingMethod={shippingMethod}
             setShippingMethod={(m: any) => setShippingMethod(m)}
+            userId={user?.uid || null}
+            customerEmail={user?.email || null}
           />
         ) : currentView === 'checkout' ? (
           <CheckoutFlow
@@ -1210,7 +1222,7 @@ export default function App() {
         ) : currentView === 'plantes-adaptogenes' ? (
           <PillarAdaptogens lang={selectedLanguage} onNavigate={navigateTo} />
         ) : currentView === 'merci' ? (
-          <ThankYouPage lang={selectedLanguage} onNavigate={navigateTo} />
+          <ThankYouPage lang={selectedLanguage} onNavigate={navigateTo} onClearCart={clearCart} />
         ) : currentView === 'pending' ? (
           <PendingContent onBack={() => navigateTo('indexbis')} lang={selectedLanguage} />
         ) : currentView === 'admin' ? (
