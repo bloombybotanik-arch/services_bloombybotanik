@@ -25,7 +25,12 @@ import {
   isBloomLabSoloItemId,
   isChristmasOfferActive,
 } from './config/christmasOffer';
-import { getPaymentTrustBadgeText } from './config/paymentLinks';
+import {
+  getPaymentTrustBadgeText,
+  isSingleCoffretOrBloomLab,
+  openStripePaymentLink,
+  getCartFallbackMessage,
+} from './config/paymentLinks';
 import {
   formatWeightLabel,
   getCartTotalWeightGrams,
@@ -41,6 +46,7 @@ import { startStripeCheckout } from './services/checkoutApi';
 import { AmazonRatingBadge } from './components/AmazonSocialProof';
 import { PaymentBadges } from './components/PaymentBadges';
 import { trackBeginCheckout } from './utils/analytics';
+import { formatPrice } from './lib/formatPrice';
 
 interface CartItem {
   id: string;
@@ -99,6 +105,8 @@ export default function CartContent({
 
   const subtotal = items.reduce((sum, item) => sum + (getItemUnitPrice(item) * item.quantity), 0);
   const allDigital = items.length > 0 && items.every(item => isDigitalProduct(item));
+  const isStripeOrder = isSingleCoffretOrBloomLab(items);
+  const minShipping = !allDigital && !isStripeOrder ? Math.min(...SHIPPING_CARRIERS.map(c => getShippingPrice(c.id, items))) : 7.90;
   const totalWeightGrams = getCartTotalWeightGrams(items);
   const formattedTotalWeight = formatWeightLabel(totalWeightGrams, lang);
 
@@ -120,7 +128,7 @@ export default function CartContent({
     const price = getShippingPrice(method, items);
     return price === 0 ? t.summary.free : (
       <span className="whitespace-nowrap">
-        {price.toFixed(2).replace('.', ',')} €
+        {formatPrice(price, lang)}
       </span>
     );
   };
@@ -229,9 +237,9 @@ export default function CartContent({
               return (
                 <div 
                   key={item.id} 
-                  className={`bg-white p-4 sm:p-6 rounded-2xl sm:rounded-[32px] border ${isComplet ? 'border-2 border-[#C8AB8A] shadow-lg' : 'border-[#1B3022]/10'} flex flex-col sm:flex-row gap-5 sm:gap-8 items-center group hover:shadow-xl transition-all duration-500`}
+                  className={`bg-white p-4 sm:p-6 rounded-2xl sm:rounded-[32px] border ${isComplet ? 'border-2 border-[#C8AB8A] shadow-lg' : 'border-[#1B3022]/10'} flex flex-col sm:flex-row gap-4 sm:gap-6 items-start sm:items-center group hover:shadow-xl transition-all duration-500`}
                 >
-                  <div className="w-28 sm:w-48 h-28 sm:h-48 aspect-square rounded-2xl overflow-hidden bg-[#F9F9F7] flex-shrink-0 relative border border-[#1B3022]/5">
+                  <div className="w-24 sm:w-36 h-24 sm:h-36 aspect-square rounded-2xl overflow-hidden bg-[#F9F9F7] shrink-0 relative border border-[#1B3022]/5">
                     <div className="absolute inset-2 overflow-hidden rounded-xl">
                       <img 
                         src={item.image || `/products/${item.id}.jpg`} 
@@ -255,8 +263,8 @@ export default function CartContent({
                       />
                     </div>
                   </div>
-                  <div className="flex-1 min-w-0 text-center sm:text-left space-y-2">
-                    <div className="flex flex-wrap items-center gap-2 mb-1 justify-center sm:justify-start">
+                  <div className="flex-1 min-w-0 w-full sm:w-auto text-left space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2 mb-1">
                       <span className="text-[10px] font-bold text-[#C8AB8A] uppercase tracking-widest">
                         {item.subtitle}
                       </span>
@@ -271,25 +279,25 @@ export default function CartContent({
                         </span>
                       )}
                     </div>
-                    <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#1B3022] leading-tight">{item.name}</h3>
+                    <h3 className="text-base sm:text-lg md:text-xl font-bold text-[#1B3022] leading-snug break-words">{item.name}</h3>
                     {!isDigitalProduct(item) && (
                       <div className="text-xs text-[#1B3022]/65 font-medium tabular-nums">
                         {tr("Poids unitaire estimé :", "Estimated unit weight:", "Geschätztes Stückgewicht:")}{' '}
                         {formatWeightLabel(getItemWeightGrams(item), lang)}
                       </div>
                     )}
-                    <div className="text-lg sm:text-xl font-bold text-[#1B3022] whitespace-nowrap flex items-baseline gap-2 justify-center sm:justify-start flex-wrap">
-                      <span>{displayUnitPrice.toFixed(2).replace('.', ',')} €</span>
+                    <div className="text-base sm:text-lg font-bold text-[#1B3022] whitespace-nowrap flex items-baseline gap-2 flex-wrap">
+                      <span>{formatPrice(displayUnitPrice, lang)}</span>
                       {isSolo && christmasActive && (
                         <span className="text-sm line-through text-[#1B3022]/45 font-semibold">
-                          {CHRISTMAS_OFFER.regularPrice.toFixed(2).replace('.', ',')} €
+                          {formatPrice(CHRISTMAS_OFFER.regularPrice, lang)}
                         </span>
                       )}
                       {isComplet && <span className="text-xs font-normal text-[#1B3022]/60 ml-1">{tr("/mois", "/mo", "/Monat")}</span>}
                     </div>
                     {isSolo && christmasActive && (
                       <p className="text-[13px] text-[#1B3022] leading-snug">
-                        {formatChristmasTemplate(christmasT.lowestPrice30d, lang)} · {formatChristmasTemplate(christmasT.installment3x, lang)} · {christmasT.validity}
+                        {formatChristmasTemplate(christmasT.lowestPrice30d, lang)} · {christmasT.validity}
                       </p>
                     )}
                     {isComplet && (
@@ -302,31 +310,33 @@ export default function CartContent({
                       </p>
                     )}
                   </div>
-                  <div className="flex items-center gap-3 sm:gap-4 bg-[#F9F9F7] p-2 rounded-xl">
+                  <div className="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-3 pt-3 sm:pt-0 border-t sm:border-t-0 border-[#1B3022]/10 shrink-0">
+                    <div className="flex items-center gap-2 bg-[#F9F9F7] p-1.5 rounded-xl">
+                      <button 
+                        onClick={() => onUpdateQuantity(item.id, -1)}
+                        className="w-8 h-8 flex items-center justify-center hover:bg-white rounded-lg transition-colors cursor-pointer"
+                      >
+                        <Minus className="w-4 h-4" />
+                      </button>
+                      <span className="font-bold w-6 text-center text-sm">{item.quantity}</span>
+                      <button 
+                        type="button"
+                        onClick={() => onUpdateQuantity(item.id, 1)}
+                        disabled={item.quantity >= 10}
+                        aria-label={tr("Augmenter la quantité", "Increase quantity", "Menge erhöhen")}
+                        className="w-8 h-8 flex items-center justify-center hover:bg-white rounded-lg transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
+                      >
+                        <Plus className="w-4 h-4" />
+                      </button>
+                    </div>
                     <button 
-                      onClick={() => onUpdateQuantity(item.id, -1)}
-                      className="w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center hover:bg-white rounded-lg transition-colors cursor-pointer min-h-[36px] min-w-[36px]"
+                      onClick={() => onRemove(item.id)}
+                      className="p-2.5 text-red-500 hover:bg-red-50 rounded-xl transition-colors cursor-pointer flex items-center justify-center"
+                      aria-label={tr("Supprimer l'article", "Remove item", "Artikel entfernen")}
                     >
-                      <Minus className="w-4 h-4" />
-                    </button>
-                    <span className="font-bold w-6 text-center text-sm sm:text-base">{item.quantity}</span>
-                    <button 
-                      type="button"
-                      onClick={() => onUpdateQuantity(item.id, 1)}
-                      disabled={item.quantity >= 10}
-                      aria-label={tr("Augmenter la quantité", "Increase quantity", "Menge erhöhen")}
-                      className="w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center hover:bg-white rounded-lg transition-colors cursor-pointer min-h-[36px] min-w-[36px] disabled:opacity-35 disabled:cursor-not-allowed"
-                    >
-                      <Plus className="w-4 h-4" />
+                      <Trash2 className="w-5 h-5" />
                     </button>
                   </div>
-                  <button 
-                    onClick={() => onRemove(item.id)}
-                    className="p-3 text-red-500 hover:bg-red-50 rounded-xl transition-colors cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
-                    aria-label={tr("Supprimer l'article", "Remove item", "Artikel entfernen")}
-                  >
-                    <Trash2 className="w-5 h-5" />
-                  </button>
                 </div>
               );
             })}
@@ -401,9 +411,9 @@ export default function CartContent({
                 </span>
                 <p>
                   {tr(
-                    "59 €/mois. La livraison standard mensuelle de votre préparation est incluse. Vous pouvez suspendre ou résilier votre abonnement à tout moment depuis votre compte client.",
-                    "59 €/month. Monthly standard shipping is included. You can pause or cancel anytime from your account.",
-                    "59 €/Monat. Der monatliche Standardversand ist inklusive. Sie können Ihr Abo jederzeit im Kundenkonto pausieren oder kündigen."
+                    "59 €/mois. Livraison dès 7,90 € par mois (choix du transporteur à la commande). Vous pouvez suspendre ou résilier votre abonnement à tout moment depuis votre compte client.",
+                    "59 €/month. Shipping from €7.90/month (carrier chosen at order). You can pause or cancel anytime from your account.",
+                    "59 €/Monat. Versand ab 7,90 €/Monat (Transporteurwahl bei Bestellung). Sie können Ihr Abo jederzeit im Kundenkonto pausieren oder kündigen."
                   )}
                 </p>
               </div>
@@ -482,71 +492,106 @@ export default function CartContent({
               <div className="flex items-center gap-3 mb-6 sm:mb-8">
                 <Truck className="w-6 h-6 text-[#1B3022]" />
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#1B3022]">{t.shipping.title}</h2>
-                  <p className="text-xs sm:text-sm text-[#1B3022]/75 font-medium mt-1 tabular-nums">
-                    {tr("Poids total du colis :", "Calculated parcel weight:", "Berechnetes Gesamtgewicht:")}{' '}
-                    <strong className="text-[#1B3022]">{formattedTotalWeight}</strong>
-                  </p>
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#1B3022]">
+                    {isStripeOrder ? t.shipping.title : tr("Estimation des frais de livraison", "Estimated shipping fees", "Geschätzte Versandkosten")}
+                  </h2>
+                  {!isStripeOrder ? (
+                    <p className="text-[13px] font-medium text-[#1B3022]/80 mt-1">
+                      {tr("Estimation, confirmée par e-mail avant tout paiement", "Estimate, confirmed by email before any payment", "Schätzung, vor jeder Zahlung per E-Mail bestätigt")}
+                    </p>
+                  ) : (
+                    <p className="text-xs sm:text-sm text-[#1B3022]/75 font-medium mt-1">
+                      {tr("Mode de livraison à choisir à l'étape de paiement", "Shipping method to be chosen at checkout", "Versandart im Zahlungs Schritt zu wählen")}
+                    </p>
+                  )}
+                  {!isStripeOrder && (
+                    <p className="text-xs sm:text-sm text-[#1B3022]/75 font-medium mt-1 tabular-nums">
+                      {tr("Poids total du colis :", "Calculated parcel weight:", "Berechnetes Gesamtgewicht:")}{' '}
+                      <strong className="text-[#1B3022]">{formattedTotalWeight}</strong>
+                    </p>
+                  )}
                   {hasBloomComplet && (
                     <p className="text-xs text-[#C8AB8A] font-bold mt-1">
-                      {tr("Livraison mensuelle standard incluse avec l'abonnement Bloom Complet", "Standard monthly shipping included with Bloom Complete", "Monatlicher Standardversand im Bloom Complet Abo enthalten")}
+                      {tr("Livraison dès 7,90 € avec l'abonnement Bloom Complet", "Shipping from €7.90 with Bloom Complete", "Versand ab 7,90 € im Bloom Complet Abo")}
                     </p>
                   )}
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-                {SHIPPING_CARRIERS.map((carrier) => {
-                  const isSelected = shippingMethod === carrier.id;
-                  const carrierTitle =
-                    carrier.id === 'mondialrelay'
-                      ? t.shipping.methods.mondialrelay
-                      : carrier.id === 'colissimo'
-                      ? t.shipping.methods.colissimo
-                      : carrier.id === 'laposte'
-                      ? t.shipping.methods.laposte
-                      : t.shipping.methods.express;
-                  const carrierDesc =
-                    carrier.id === 'mondialrelay'
-                      ? t.shipping.methods.mondialrelay_desc
-                      : carrier.id === 'colissimo'
-                      ? t.shipping.methods.colissimo_desc
-                      : carrier.id === 'laposte'
-                      ? t.shipping.methods.laposte_desc
-                      : t.shipping.methods.express_desc;
-                  return (
-                    <button
-                      key={carrier.id}
-                      type="button"
-                      onClick={() => handleSelectCarrier(carrier.id)}
-                      className={`p-4 sm:p-6 rounded-2xl sm:rounded-3xl border-2 transition-all text-left flex flex-col justify-between h-full cursor-pointer min-h-[48px] ${
-                        isSelected
-                          ? 'border-[#C8AB8A] bg-[#C8AB8A]/5 shadow-inner'
-                          : 'border-[#1B3022]/10 hover:border-[#1B3022]/30 bg-white'
-                      }`}
-                    >
-                      <div>
-                        <div className="font-bold text-[#1B3022] mb-1 text-sm sm:text-base">{carrierTitle}</div>
-                        <div className="text-xs opacity-60 leading-relaxed">{carrierDesc}</div>
-                      </div>
-                      <div className="mt-4 font-bold text-[#1B3022] text-base sm:text-lg tabular-nums">
-                        {getMethodPriceLabel(carrier.id)}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
+              {isStripeOrder ? (
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="p-4 rounded-2xl border border-[#1B3022]/10 bg-white">
+                    <div className="font-bold text-[#1B3022] text-sm mb-1">{tr("Point relais Mondial Relay", "Mondial Relay pickup point", "Mondial Relay Paketshop")}</div>
+                    <div className="text-xs text-[#1B3022]/60 mb-2">{tr("Retrait en point relais", "Pick up at relay point", "Abholung im Paketshop")}</div>
+                    <div className="font-bold text-[#1B3022] text-base">7,90 €</div>
+                  </div>
+                  <div className="p-4 rounded-2xl border border-[#1B3022]/10 bg-white">
+                    <div className="font-bold text-[#1B3022] text-sm mb-1">{tr("Colissimo à domicile", "Colissimo home delivery", "Colissimo nach Hause")}</div>
+                    <div className="text-xs text-[#1B3022]/60 mb-2">{tr("Livraison à l'adresse", "Delivery to address", "Lieferung an Adresse")}</div>
+                    <div className="font-bold text-[#1B3022] text-base">12,90 €</div>
+                  </div>
+                  <div className="p-4 rounded-2xl border border-[#1B3022]/10 bg-white">
+                    <div className="font-bold text-[#1B3022] text-sm mb-1">{tr("Livraison express", "Express delivery", "Expressversand")}</div>
+                    <div className="text-xs text-[#1B3022]/60 mb-2">{tr("Expédition prioritaire", "Priority shipping", "Prioritärer Versand")}</div>
+                    <div className="font-bold text-[#1B3022] text-base">21,90 €</div>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                    {SHIPPING_CARRIERS.map((carrier) => {
+                      const isSelected = shippingMethod === carrier.id;
+                      const carrierTitle =
+                        carrier.id === 'mondialrelay'
+                          ? t.shipping.methods.mondialrelay
+                          : carrier.id === 'colissimo'
+                          ? t.shipping.methods.colissimo
+                          : carrier.id === 'laposte'
+                          ? t.shipping.methods.laposte
+                          : t.shipping.methods.express;
+                      const carrierDesc =
+                        carrier.id === 'mondialrelay'
+                          ? t.shipping.methods.mondialrelay_desc
+                          : carrier.id === 'colissimo'
+                          ? t.shipping.methods.colissimo_desc
+                          : carrier.id === 'laposte'
+                          ? t.shipping.methods.laposte_desc
+                          : t.shipping.methods.express_desc;
+                      return (
+                        <button
+                          key={carrier.id}
+                          type="button"
+                          onClick={() => handleSelectCarrier(carrier.id)}
+                          className={`p-4 sm:p-6 rounded-2xl sm:rounded-3xl border-2 transition-all text-left flex flex-col justify-between h-full cursor-pointer min-h-[48px] ${
+                            isSelected
+                              ? 'border-[#C8AB8A] bg-[#C8AB8A]/5 shadow-inner'
+                              : 'border-[#1B3022]/10 hover:border-[#1B3022]/30 bg-white'
+                          }`}
+                        >
+                          <div>
+                            <div className="font-bold text-[#1B3022] mb-1 text-sm sm:text-base">{carrierTitle}</div>
+                            <div className="text-xs opacity-60 leading-relaxed">{carrierDesc}</div>
+                          </div>
+                          <div className="mt-4 font-bold text-[#1B3022] text-base sm:text-lg tabular-nums">
+                            {getMethodPriceLabel(carrier.id)}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
 
-              {(shippingMethod === 'mondialrelay' || shippingMethod === 'laposte') && (
-                <PickupPointSelector
-                  carrier={shippingMethod}
-                  selectedPoint={activePickupForMethod}
-                  onSelectPoint={(point) => {
-                    setPickupPoint(point);
-                    setCheckoutError(null);
-                  }}
-                  lang={lang}
-                />
+                  {(shippingMethod === 'mondialrelay' || shippingMethod === 'laposte') && (
+                    <PickupPointSelector
+                      carrier={shippingMethod}
+                      selectedPoint={activePickupForMethod}
+                      onSelectPoint={(point) => {
+                        setPickupPoint(point);
+                        setCheckoutError(null);
+                      }}
+                      lang={lang}
+                    />
+                  )}
+                </>
               )}
             </div>
           )}
@@ -560,23 +605,26 @@ export default function CartContent({
             <div className="space-y-4 mb-6">
               <div className="flex justify-between text-white/80 whitespace-nowrap">
                 <span>{hasBloomComplet ? tr("Abonnement mensuel", "Monthly plan", "Monatsabo") : t.summary.subtotal}</span>
-                <span className="font-bold text-white">{subtotal.toFixed(2).replace('.', ',')} €</span>
+                <span className="font-bold text-white">{formatPrice(subtotal, lang)}</span>
               </div>
-              {!allDigital && (
-                <div className="flex justify-between text-white/80 whitespace-nowrap text-sm">
-                  <span>{tr("Poids calculé", "Parcel weight", "Gesamtgewicht")}</span>
-                  <span className="font-semibold text-white tabular-nums">{formattedTotalWeight}</span>
-                </div>
-              )}
+
               <div className="space-y-1">
-                <div className="flex justify-between text-white/80 whitespace-nowrap">
-                  <span>{hasBloomComplet ? tr("Livraison mensuelle", "Monthly shipping", "Monatlicher Versand") : (allDigital ? tr('Livraison', 'Delivery', 'Lieferung') : t.summary.shipping)}</span>
-                  <span className="font-bold text-white tabular-nums">
-                    {shipping === 0
-                      ? (hasBloomComplet
-                          ? tr("Incluse (Offerte)", "Included (Free)", "Inklusive (Kostenlos)")
-                          : (allDigital ? tr('Inclus / Gratuit', t.summary.free, t.summary.free) : t.summary.free))
-                      : `${shipping.toFixed(2).replace('.', ',')} €`}
+                <div className="flex justify-between items-baseline gap-3 text-white/80">
+                  <span className="shrink-0">{hasBloomComplet ? tr("Livraison mensuelle", "Monthly shipping", "Monatlicher Versand") : (allDigital ? tr('Livraison', 'Delivery', 'Lieferung') : t.summary.shipping)}</span>
+                  <span className="font-bold text-white tabular-nums text-right">
+                    {allDigital
+                      ? tr('Inclus', 'Included', 'Inklusive')
+                      : isStripeOrder
+                      ? tr(
+                          'À partir de 7,90 € (choix au paiement)',
+                          'From €7.90 (chosen at checkout)',
+                          'Ab 7,90 € (Auswahl bei der Zahlung)'
+                        )
+                      : tr(
+                          `Estimation : à partir de ${minShipping.toFixed(2).replace('.', ',')} € (confirmée par e-mail)`,
+                          `Estimate: from €${minShipping.toFixed(2)} (confirmed by e-mail)`,
+                          `Schätzung: ab ${minShipping.toFixed(2).replace('.', ',')} € (per E-Mail bestätigt)`
+                        )}
                   </span>
                 </div>
                 {activePickupForMethod && (
@@ -585,12 +633,25 @@ export default function CartContent({
                   </p>
                 )}
               </div>
-              <div className="pt-4 border-t border-white/10 flex justify-between items-center whitespace-nowrap">
-                <span className="text-lg font-bold !text-white">{t.summary.total}</span>
-                <span className="text-3xl font-bold text-[#C8AB8A]">
-                  {total.toFixed(2).replace('.', ',')} €
-                  {hasBloomComplet && <span className="text-xs font-normal text-white/70 ml-1">{tr("/mois", "/mo", "/Monat")}</span>}
-                </span>
+              <div className="pt-4 border-t border-white/10 space-y-1">
+                <div className="flex justify-between items-center whitespace-nowrap">
+                  <span className="text-lg font-bold !text-white">
+                    {tr('Total hors livraison', 'Total excl. shipping', 'Gesamt ohne Versand')}
+                  </span>
+                  <span className="text-3xl font-bold text-[#C8AB8A]">
+                    {formatPrice(subtotal, lang)}
+                    {hasBloomComplet && <span className="text-xs font-normal text-white/70 ml-1">{tr("/mois", "/mo", "/Monat")}</span>}
+                  </span>
+                </div>
+                {!allDigital && isStripeOrder && (
+                  <p className="text-[11px] text-white/70 text-right">
+                    {tr(
+                      'Mondial Relay 7,90 € · Colissimo 12,90 € · Express 21,90 €',
+                      'Mondial Relay €7.90 · Colissimo €12.90 · Express €21.90',
+                      'Mondial Relay 7,90 € · Colissimo 12,90 € · Express 21,90 €'
+                    )}
+                  </p>
+                )}
               </div>
             </div>
 
@@ -609,9 +670,9 @@ export default function CartContent({
                   />
                   <span>
                     {tr(
-                      "J'ai pris connaissance du contenu de l'abonnement Bloom Complet (59 €/mois), de la livraison mensuelle incluse, des conditions de résiliation sans engagement et des précautions associées.",
-                      "I acknowledge the contents of Bloom Complete (59 €/month), monthly shipping included, commitment-free cancellation, and associated precautions.",
-                      "Ich habe den Inhalt des Abonnements Bloom Complet (59 €/Monat), den monatlichen Versand inklusive, die monatliche Kündbarkeit und die Hinweise zur Kenntnis genommen."
+                      "J'ai pris connaissance du contenu de l'abonnement Bloom Complet (59 €/mois), de la livraison dès 7,90 €, des conditions de résiliation sans engagement et des précautions associées.",
+                      "I acknowledge the contents of Bloom Complete (59 €/month), shipping from €7.90, commitment-free cancellation, and associated precautions.",
+                      "Ich habe den Inhalt des Abonnements Bloom Complet (59 €/Monat), den Versand ab 7,90 €, die monatliche Kündbarkeit und die Hinweise zur Kenntnis genommen."
                     )}
                   </span>
                 </label>
@@ -631,19 +692,40 @@ export default function CartContent({
               </div>
             )}
 
-            <button 
-              type="button"
-              onClick={handleProceedCheckout}
-              disabled={checkoutLoading}
-              className="w-full bg-[#E8772E] text-[#1E2E25] py-5 rounded-2xl font-bold text-lg hover:bg-[#EE8A48] transition-all flex items-center justify-center gap-3 shadow-lg shadow-orange-900/15 mb-4 cursor-pointer disabled:opacity-60 disabled:cursor-wait"
-            >
-              <span>
-                {checkoutLoading
-                  ? tr("Redirection vers Stripe...", "Redirecting to Stripe...", "Weiterleitung zu Stripe...")
-                  : t.summary.checkout}
-              </span>
-              {!checkoutLoading && <ChevronRight className="w-5 h-5" />}
-            </button>
+            {isSingleCoffretOrBloomLab(items) ? (
+              <button 
+                type="button"
+                data-primary-cta
+                data-keep-clear-of-chat
+                onClick={() => {
+                  trackBeginCheckout(
+                    items.map((item) => ({
+                      id: item.id,
+                      name: item.name,
+                      price: getItemUnitPrice(item),
+                      quantity: item.quantity,
+                      category: 'botanical_extraction',
+                    })),
+                    total
+                  );
+                  openStripePaymentLink(items[0].id);
+                }}
+                className="w-full bg-[#E8772E] text-[#1E2E25] py-5 rounded-2xl font-bold text-lg hover:bg-[#EE8A48] transition-all flex items-center justify-center gap-3 shadow-lg shadow-orange-900/15 mb-4 cursor-pointer"
+              >
+                <span>{t.summary.checkout}</span>
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            ) : (
+              <a
+                href={`mailto:contact@bloombybotanik.com?subject=Commande%20Bloom%20by%20BotaniK&body=${encodeURIComponent(getCartFallbackMessage(items, lang))}`}
+                data-primary-cta
+                data-keep-clear-of-chat
+                className="w-full bg-[#E8772E] text-[#1E2E25] py-5 rounded-2xl font-bold text-lg hover:bg-[#EE8A48] transition-all flex items-center justify-center gap-3 shadow-lg shadow-orange-900/15 mb-4 cursor-pointer text-center"
+              >
+                <span>{tr("Nous écrire pour commander", "Email us to order", "Schreiben Sie uns zur Bestellung")}</span>
+                <ChevronRight className="w-5 h-5" />
+              </a>
+            )}
 
             {hasBloomLab && christmasActive && (
               <p className="text-xs !text-white/95 text-center mb-6 leading-relaxed">
@@ -665,11 +747,23 @@ export default function CartContent({
             </div>
 
             <div className="space-y-4">
-              <div className="flex items-center gap-2.5 text-xs text-white/90">
-                <Lock className="w-4 h-4 text-[#C8AB8A] shrink-0" />
-                <span>{getPaymentTrustBadgeText(lang)}</span>
-              </div>
-              <PaymentBadges />
+              {isStripeOrder ? (
+                <>
+                  <div className="flex items-center gap-2.5 text-xs text-white/90">
+                    <Lock className="w-4 h-4 text-[#C8AB8A] shrink-0" />
+                    <span>{getPaymentTrustBadgeText(lang)}</span>
+                  </div>
+                  <PaymentBadges />
+                </>
+              ) : (
+                <p className="text-xs text-white/90 leading-relaxed py-2">
+                  {tr(
+                    "Nous vous répondons sous 24 h ouvrées avec le total exact et un lien de paiement sécurisé.",
+                    "We reply within 24 business hours with the exact total and a secure payment link.",
+                    "Wir antworten innerhalb von 24 Geschäftsstunden mit der genauen Summe und einem sicheren Zahlungslink."
+                  )}
+                </p>
+              )}
 
               {/* Garanties */}
               <div className="pt-6 border-t border-white/10 space-y-4">

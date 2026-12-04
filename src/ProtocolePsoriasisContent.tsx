@@ -144,34 +144,9 @@ export default function ProtocolePsoriasisContent({
         }
       `}</style>
 
-      {/* 1. Top Breadcrumb & Actions Bar */}
+      {/* 1. Actions Bar */}
       <div className="border-b border-[#E7DFD3] bg-[#FAF7F2]/80 backdrop-blur-md sticky top-0 z-30 no-print">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#0F261E]/70 overflow-hidden text-ellipsis whitespace-nowrap">
-            <button 
-              onClick={() => onNavigate('home')} 
-              className="hover:text-[#C8AB8A] transition-colors cursor-pointer"
-            >
-              Accueil
-            </button>
-            <ChevronRight className="w-3.5 h-3.5 text-[#0F261E]/40 shrink-0" />
-            <button 
-              onClick={() => onNavigate('academie')} 
-              className="hover:text-[#C8AB8A] transition-colors cursor-pointer"
-            >
-              Bloom Académie
-            </button>
-            <ChevronRight className="w-3.5 h-3.5 text-[#0F261E]/40 shrink-0" />
-            <button 
-              onClick={() => onNavigate('phytotherapie-reset')} 
-              className="hover:text-[#C8AB8A] transition-colors cursor-pointer"
-            >
-              Protocoles Systémiques
-            </button>
-            <ChevronRight className="w-3.5 h-3.5 text-[#0F261E]/40 shrink-0" />
-            <span className="text-[#0F261E] font-bold truncate">Protocole Psoriasis</span>
-          </div>
-
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-end gap-4">
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={handleShare}

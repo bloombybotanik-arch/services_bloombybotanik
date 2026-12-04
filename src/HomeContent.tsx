@@ -365,7 +365,7 @@ export default function HomeContent({ onNavigate, lang }: HomeContentProps) {
             </p>
             {isChristmasOfferActive() && (
               <div className="text-xs text-botanik-green/75 space-y-0.5 mb-6">
-                <p>{formatChristmasTemplate(t.christmasOffer.lowestPrice30d, lang)} · {formatChristmasTemplate(t.christmasOffer.installment3x, lang)}</p>
+                <p>{formatChristmasTemplate(t.christmasOffer.lowestPrice30d, lang)}</p>
                 <p className="font-semibold text-botanik-green">{t.christmasOffer.validity}</p>
               </div>
             )}

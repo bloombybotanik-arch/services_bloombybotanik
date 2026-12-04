@@ -63,21 +63,10 @@ export const AcademyNavigation: React.FC<AcademyNavigationProps> = ({
         </p>
       </div>
 
-      {/* 2. Top Breadcrumb + Brand Row */}
+      {/* 2. Top Brand Row */}
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-4">
-        {/* Left: Breadcrumb & Academy Brand */}
+        {/* Left: Academy Brand */}
         <div className="flex items-center gap-2 overflow-x-auto w-full py-1 whitespace-nowrap hide-scrollbar min-w-0">
-          <button
-            onClick={() => onNavigate('indexbis')}
-            className="flex items-center gap-1.5 text-xs text-white/80 hover:text-[#F5F0E6] transition-colors py-1 shrink-0 whitespace-nowrap cursor-pointer"
-            title="Retour au site principal"
-          >
-            <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
-            <span className="shrink-0 whitespace-nowrap">{texts.home}</span>
-          </button>
-
-          <span className="text-white/40 shrink-0 whitespace-nowrap">/</span>
-
           <button
             onClick={() => onNavigate('academie')}
             className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-white/10 text-[#c9a84c] border border-[#c9a84c]/30 text-xs font-bold shrink-0 whitespace-nowrap hover:bg-white/20 hover:text-white transition-colors cursor-pointer"
@@ -85,18 +74,6 @@ export const AcademyNavigation: React.FC<AcademyNavigationProps> = ({
             <Compass className="w-3.5 h-3.5 shrink-0" />
             <span className="tracking-wide uppercase font-mono text-[11px] shrink-0 whitespace-nowrap">Bloom Academy</span>
           </button>
-
-          <span className="text-white/40 shrink-0 whitespace-nowrap">/</span>
-
-          <span className="text-xs text-white/80 shrink-0 whitespace-nowrap">
-            {sectionName}
-          </span>
-
-          <span className="text-white/40 shrink-0 whitespace-nowrap">/</span>
-
-          <span className="text-xs text-white font-semibold shrink-0 whitespace-nowrap">
-            {currentPageTitle}
-          </span>
         </div>
 
         {/* Right: Commercial Return Link & Mobile Toggle */}

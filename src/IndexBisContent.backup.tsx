@@ -78,8 +78,8 @@ const translationsIndexBis = {
       secondaryCtaProduct: "Découvrir la BloomLab®",
       footerLine: "CULINAIRE · COSMÉTIQUE · SYSTÉMIQUE",
       buyBtn: "Découvrir la BloomLab®",
-      installment: "Paiement en 3x sans frais par Klarna",
-      installmentSub: "Soit 79,66€ / mois",
+      installment: "Paiement sécurisé Stripe",
+      installmentSub: "",
       guarantee: "Garantie 1 an constructeur",
       shipping: "Expédié sous 24/48h",
       benefits: [
@@ -93,7 +93,7 @@ const translationsIndexBis = {
         { label: "🧴 Cosmétique", mode: "cosmetique", desc: "Sérums & macérats botaniques purs" }
       ],
       reassuranceBadges: [
-        "Paiement en 3x sans frais",
+        "Paiement sécurisé Stripe",
         "Garantie 1 an",
         "Expédié sous 24/48h"
       ],
@@ -182,7 +182,7 @@ const translationsIndexBis = {
       subtitle: "Avec la BloomLab, vous ne vous contentez plus de \"consommer\" des préparations opaques. Vous créez vos soins en toute autonomie, avec la rigueur d'un laboratoire et l'intelligence de la plante. Notre mission est de vous redonner la maîtrise de votre herboristerie domestique.",
       italic: "Une alternative concrète et accessible pour soutenir votre terrain au quotidien, en respectant son équilibre profond.",
       quote: "L'intégrité des molécules actives thermolabiles est préservée grâce à la maîtrise millimétrique du temps, de la température et de l'agitation. Une rigueur qui fait de BloomLab la référence de l'extraction botanique de précision.",
-      btn: "👉 Découvrir la BloomLab – Paiement en 3x sans frais",
+      btn: "👉 Découvrir la BloomLab",
       noteTitle: "Note Technique & Biologique Appliquée",
       totumNote: "*Le <strong>Totum</strong> d'une plante représente l'intégralité de ses principes actifs agissant en synergie. Contrairement aux molécules isolées par l'industrie pharmaceutique, le Totum respecte la complexité biologique du vivant et évite les effets secondaires liés à l'isolement chimique. Son extraction de précision à basse température garantit une biodisponibilité optimale pour l'organisme humain. En maîtrisant la thermorégulation, la BloomLab® empêche la dégradation des enzymes et des vitamines sensibles, favorisant ainsi un rééquilibrage profond et durable du terrain biologique. C'est la garantie d'un soin vivant, vibrant et pleinement actif pour votre microbiome et votre santé globale."
     },
@@ -254,8 +254,8 @@ const translationsIndexBis = {
       secondaryCtaProduct: "Discover BloomLab®",
       footerLine: "CULINARY · COSMETIC · SYSTEMIC",
       buyBtn: "Discover BloomLab®",
-      installment: "3x interest-free payment by Klarna",
-      installmentSub: "Or €79.66 / month",
+      installment: "Secure payment by Stripe",
+      installmentSub: "",
       guarantee: "1-year manufacturer warranty",
       shipping: "Shipped within 24/48h",
       benefits: [
@@ -269,7 +269,7 @@ const translationsIndexBis = {
         { label: "🧴 Cosmetic", mode: "cosmetique", desc: "Pure serums & botanical macerates" }
       ],
       reassuranceBadges: [
-        "3x interest-free payment",
+        "Secure Stripe payment",
         "1-year warranty",
         "Shipped within 24/48h"
       ],
@@ -358,7 +358,7 @@ const translationsIndexBis = {
       subtitle: "With BloomLab, you no longer just \"consume\" opaque products. You create your botanical care in total autonomy, with laboratory rigor and plant wisdom.",
       italic: "A concrete and accessible alternative to support your biological terrain daily, respecting its deep balance.",
       quote: "The integrity of delicate active molecules is preserved thanks to the millimetric control of time, temperature and agitation. A rigor that makes BloomLab the benchmark for precision botanical extraction.",
-      btn: "👉 Discover BloomLab – Payment in 3x interest-free",
+      btn: "👉 Discover BloomLab",
       noteTitle: "Applied Technical & Biological Note",
       totumNote: "*The <strong>Totum</strong> of a plant represents all of its active principles acting in synergy. Unlike industry's isolated molecules, the Totum respects the biological complexity of life. Its precision extraction at low temperature guarantees optimal bioavailability for the human organism. By mastering thermoregulation, BloomLab® prevents the degradation of sensitive enzymes and vitamins, thus promoting a deep and lasting support of the biological terrain."
     },
@@ -430,8 +430,8 @@ const translationsIndexBis = {
       secondaryCtaProduct: "Die BloomLab® entdecken",
       footerLine: "KULINARISCH · KOSMETISCH · SYSTEMISCH",
       buyBtn: "Die BloomLab® entdecken",
-      installment: "Zahlung in 3 zinsfreien Raten von Klarna",
-      installmentSub: "Oder 79,66 € / Monat",
+      installment: "Sichere Zahlung mit Stripe",
+      installmentSub: "",
       guarantee: "1 Jahr Herstellergarantie",
       shipping: "Versand innerhalb von 24/48h",
       benefits: [
@@ -445,7 +445,7 @@ const translationsIndexBis = {
         { label: "🧴 Kosmetik", mode: "cosmetique", desc: "Reine Seren & botanische Mazerate" }
       ],
       reassuranceBadges: [
-        "3x zinsfreie Zahlung",
+        "Sichere Stripe-Zahlung",
         "1 Jahr Garantie",
         "Versand in 24/48h"
       ],
@@ -534,7 +534,7 @@ const translationsIndexBis = {
       subtitle: "Mit der BloomLab konsumieren Sie nicht länger undurchsichtige Produkte. Sie kreieren Ihre botanische Pflege in völliger Autonomie, mit Laborstrenge und Pflanzenweisheit.",
       italic: "Eine konkrete und zugängliche Alternative, um Ihr biologisches Terrain täglich im Einklang mit seinen tiefen Bedürfnissen zu unterstützen.",
       quote: "Die Unversehrtheit empfindlicher Wirkstoffmoleküle wird dank der millimetergenauen Kontrolle von Zeit, Temperatur und Rührung bewahrt. Eine wissenschaftliche Exzellenz, die BloomLab zur Referenz der botanischen Präzisionsextraktion macht.",
-      btn: "👉 BloomLab entdecken – Zahlung in 3x zinsfreien Raten",
+      btn: "👉 BloomLab entdecken",
       noteTitle: "Angewandte technische und biologische Anmerkung",
       totumNote: "*Das <strong>Totum</strong> einer Pflanze stellt die Gesamtheit ihrer Wirkstoffe dar, die synergetisch wirken. Im Gegensatz zu den isolierten Molekülen der Industrie respektiert das Totum die biologische Komplexität des Lebens. Seine Präzisionsextraktion bei niedriger Temperatur garantiert eine optimale Bioverfügbarkeit für den menschlichen Organismus. Durch die Beherrschung der Thermoregulation verhindert BloomLab® den Abbau empfindlicher Enzyme und Vitamine und fördert so eine tiefe und dauerhafte Unterstützung des biologischen Terrains."
     },

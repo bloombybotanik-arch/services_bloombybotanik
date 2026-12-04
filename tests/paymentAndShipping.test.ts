@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import type Stripe from 'stripe';
 import type { Firestore } from 'firebase-admin/firestore';
 import {
@@ -19,9 +19,18 @@ import {
   isChristmasOfferActive,
 } from '../src/config/christmasOffer';
 import {
+  SHIPPING_CUSTOMER_SHARE,
+  formatWeightLabel,
+  getCarrierRateByWeight,
   getCartTotalWeightGrams,
   getShippingPrice,
 } from '../src/lib/shippingUtils';
+import {
+  STRIPE_PAYMENT_LINKS,
+  getStripePaymentLinkUrl,
+  isSingleCoffretOrBloomLab,
+  getCartFallbackMessage,
+} from '../src/config/paymentLinks';
 
 const beforeEndOfferParis = new Date('2026-12-18T23:59:59+01:00');
 const afterEndOfferParis = new Date('2026-12-19T00:00:00+01:00');
@@ -182,30 +191,32 @@ async function runTests() {
       ),
       true
     );
-    assert.equal(merchantXml.includes('<g:price>15.99 EUR</g:price>'), true);
-    assert.equal(merchantXml.includes('<g:price>4.15 EUR</g:price>'), true);
+    assert.equal(merchantXml.includes('<g:price>7.90 EUR</g:price>'), true);
 
     const paymentLinksTs = readFileSync(
       resolve(process.cwd(), 'src/config/paymentLinks.ts'),
       'utf8'
     );
-    assert.equal(paymentLinksTs.includes('buy.stripe.com'), false);
+    assert.equal(paymentLinksTs.includes('buy.stripe.com'), true);
 
     const indexHtml = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8');
     assert.equal(indexHtml.toLowerCase().includes('aggregaterating'), false);
-    assert.equal(indexHtml.includes('"15.99"'), true);
+    assert.equal(indexHtml.includes('"7.90"'), true);
   }
 
-  // TEST 3: Exact weight-based shipping fees for 4.5 kg cart across all 4 carriers
+  // TEST 3: Exact weight-based shipping fees (public grid & 50% displayed customer share) for 4.5 kg cart across all 4 carriers
   {
-    // 3500g (coffret) + 450g (duo-argiles) + 450g (complexe-mineral) + 100g? Let's make exact 4500g:
-    // coffret (3500g) + duo-argiles (450g) + trio (250g) + 3x sachet? Better: 10 x duo-argiles = 4500g!
     const cart4500 = [{ id: 'duo-argiles', quantity: 10 }]; // 10 * 450g = 4500g (4.5 kg)
     assert.equal(getCartTotalWeightGrams(cart4500), 4500);
-    assert.equal(getShippingPrice('mondialrelay', cart4500), 15.99);
-    assert.equal(getShippingPrice('colissimo', cart4500), 17.39);
-    assert.equal(getShippingPrice('laposte', cart4500), 16.69);
-    assert.equal(getShippingPrice('express', cart4500), 28.8);
+    assert.equal(getCarrierRateByWeight('mondialrelay', 4500), 15.99);
+    assert.equal(getCarrierRateByWeight('colissimo', 4500), 17.39);
+    assert.equal(getCarrierRateByWeight('laposte', 4500), 16.69);
+    assert.equal(getCarrierRateByWeight('express', 4500), 28.8);
+    assert.equal(SHIPPING_CUSTOMER_SHARE, 0.5);
+    assert.equal(getShippingPrice('mondialrelay', cart4500), 8.0);
+    assert.equal(getShippingPrice('colissimo', cart4500), 8.7);
+    assert.equal(getShippingPrice('laposte', cart4500), 8.35);
+    assert.equal(getShippingPrice('express', cart4500), 14.4);
   }
 
   // TEST 4: Mixed cart with quantity: 2 + PickupPoint persistence + quantity > 10 rejection
@@ -235,8 +246,8 @@ async function runTests() {
       now: beforeEndOfferParis,
     });
 
-    // Weight = 2*3200 + 2*80 = 6560g -> Mondial Relay <= 10kg = 21.99 EUR
-    assert.equal(result.orderSummary.totalWeightGrams, 6560);
+    // Weight = 2*4500 + 2*80 = 9160g -> Mondial Relay <= 10kg = 21.99 EUR
+    assert.equal(result.orderSummary.totalWeightGrams, 9160);
     assert.equal(result.orderSummary.shippingTTC, 21.99);
     assert.equal(result.orderSummary.subtotalTTC, 209 * 2 + 9.9 * 2);
     assert.equal(captured[0].metadata?.pickupPointId, 'FR-004210');
@@ -375,7 +386,112 @@ async function runTests() {
     assert.equal(emailTriggers[0].order.total, 284.99);
   }
 
-  console.log('✓ Tous les tests Phase 1 Checkout, Catalogue, Livraison, Merchant & Webhook ont réussi (6/6 blocs vérifiés).');
+  // TEST 7: Pack Signature fallback, 4.5 kg / 50% share & mixed subscription interval rejection
+  {
+    const cartPack = [{ id: 'pack-signature', name: 'Pack Signature', quantity: 1, price: 269 }];
+    assert.equal(isSingleCoffretOrBloomLab(cartPack), false);
+    assert.equal(getCartTotalWeightGrams(cartPack), 5200);
+    const msg = getCartFallbackMessage(cartPack, 'fr');
+    assert.ok(msg.includes('Pack Signature'));
+
+    const bloomlabSolo = [{ id: 'bloomlab', quantity: 1 }];
+    assert.equal(getCartTotalWeightGrams(bloomlabSolo), 4500);
+    assert.equal(formatWeightLabel(getCartTotalWeightGrams(bloomlabSolo), 'fr'), '4,5 kg');
+    const publicMondialRelay4500 = getCarrierRateByWeight('mondialrelay', 4500);
+    assert.equal(publicMondialRelay4500, 15.99);
+    assert.equal(
+      getShippingPrice('mondialrelay', bloomlabSolo),
+      Math.ceil(Math.round(publicMondialRelay4500 * 100) * 0.5) / 100
+    );
+    assert.equal(getShippingPrice('mondialrelay', bloomlabSolo), 8.0);
+
+    // Abonnements de périodicités différentes → refus explicite (Stripe les rejette)
+    assert.throws(
+      () =>
+        calculateCheckoutOrder({
+          items: [
+            { id: 'bloom-complet', quantity: 1 },
+            { id: 'abonnement-integral', quantity: 1 },
+          ],
+          shippingMethod: 'colissimo',
+        }),
+      CheckoutValidationError
+    );
+    const sameInterval = calculateCheckoutOrder({
+      items: [
+        { id: 'bloom-complet', quantity: 1 },
+        { id: 'premium-access', quantity: 1 },
+      ],
+      shippingMethod: 'colissimo',
+    });
+    assert.equal(sameInterval.mode, 'subscription');
+  }
+
+  // TEST 8: Valid Stripe Payment Links only (269 / 209 Christmas / 229 regular) & zero "Klarna" in src/
+  {
+    const expectedLinks = [
+      'https://buy.stripe.com/9B6eVda3GeJ01vI1WW4ko02',
+      'https://buy.stripe.com/8x29ATcbO9oG4HU3104ko00',
+      'https://buy.stripe.com/5kQaEX7VydEW1vI5984ko01',
+    ];
+    const paymentLinksSource = readFileSync(
+      resolve(process.cwd(), 'src/config/paymentLinks.ts'),
+      'utf8'
+    );
+    const foundStripeLinks = [...paymentLinksSource.matchAll(/https:\/\/buy\.stripe\.com\/[A-Za-z0-9_-]+/g)].map(
+      (m) => m[0]
+    );
+    assert.deepEqual([...new Set(foundStripeLinks)].sort(), [...expectedLinks].sort());
+    assert.equal(foundStripeLinks.length, 3);
+
+    assert.equal(
+      getStripePaymentLinkUrl('coffret-decouverte-bloomlab', beforeEndOfferParis),
+      STRIPE_PAYMENT_LINKS.coffretDecouverte
+    );
+    assert.equal(
+      getStripePaymentLinkUrl('coffret-decouverte-bloomlab', afterEndOfferParis),
+      'https://buy.stripe.com/9B6eVda3GeJ01vI1WW4ko02'
+    );
+    assert.equal(
+      getStripePaymentLinkUrl('bloomlab', beforeEndOfferParis),
+      'https://buy.stripe.com/8x29ATcbO9oG4HU3104ko00'
+    );
+    assert.equal(
+      getStripePaymentLinkUrl('bloomlab-solo', beforeEndOfferParis),
+      'https://buy.stripe.com/8x29ATcbO9oG4HU3104ko00'
+    );
+    assert.equal(
+      getStripePaymentLinkUrl('bloomlab', afterEndOfferParis),
+      'https://buy.stripe.com/5kQaEX7VydEW1vI5984ko01'
+    );
+    assert.equal(
+      getStripePaymentLinkUrl('bloomlab-solo', afterEndOfferParis),
+      'https://buy.stripe.com/5kQaEX7VydEW1vI5984ko01'
+    );
+    assert.equal(getStripePaymentLinkUrl('pack-signature', beforeEndOfferParis), null);
+
+    // Vérifie qu'aucun fichier de src/ ne contient « Klarna » (insensible à la casse)
+    const srcRoot = resolve(process.cwd(), 'src');
+    const klarnaHits: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of readdirSync(dir)) {
+        const fullPath = join(dir, entry);
+        const st = statSync(fullPath);
+        if (st.isDirectory()) {
+          walk(fullPath);
+        } else if (!/\.(mp4|png|jpe?g|webp|gif|ico|woff2?|pdf)$/i.test(entry)) {
+          const content = readFileSync(fullPath, 'utf8');
+          if (/klarna/i.test(content)) {
+            klarnaHits.push(fullPath);
+          }
+        }
+      }
+    };
+    walk(srcRoot);
+    assert.deepEqual(klarnaHits, [], `Mentions Klarna restantes dans src/ : ${klarnaHits.join(', ')}`);
+  }
+
+  console.log('✓ Tous les tests Phase 1 Checkout, Catalogue, Livraison, Merchant & Webhook ont réussi (8/8 blocs vérifiés).');
 }
 
 runTests().catch((err) => {

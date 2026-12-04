@@ -306,10 +306,10 @@ export default function PremiumInfoContent({ onNavigate, onAddToCart, lang }: Pr
       {/* Promotional Banner */}
       <div className="bg-[#F5E6D8] text-[#1E2E25] border-b border-[#D4956A] text-center py-2.5 px-4 text-xs font-black uppercase tracking-[0.18em]">
         {isFR
-          ? '🇫🇷 Ingénierie Botanique Française • Expédition 24/48h • Garantie légale 2 ans • Paiement en 3x sans frais'
+          ? '🇫🇷 Ingénierie Botanique Française • Expédition 24/48h • Garantie légale 2 ans'
           : isDE
-          ? '🇫🇷 Französische Botanik-Ingenieurskunst • Versand 24/48h • 2 Jahre gesetzliche Gewährleistung • 3x zinsfrei'
-          : '🇫🇷 French Botanical Engineering • 24/48h Shipping • 2-Year Legal Conformity Warranty • 3x Fee-Free'}
+          ? '🇫🇷 Französische Botanik-Ingenieurskunst • Versand 24/48h • 2 Jahre gesetzliche Gewährleistung'
+          : '🇫🇷 French Botanical Engineering • 24/48h Shipping • 2-Year Legal Conformity Warranty'}
       </div>
 
       {/* 1. Breadcrumb */}

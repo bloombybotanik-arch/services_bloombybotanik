@@ -1,0 +1,116 @@
+/* Cartes d'offre de l'accueil (Coffret Découverte / Extracteur BloomLab® seul).
+   La mise en page dépend de la largeur réelle de la carte (container query),
+   pas de celle de l'écran : à 1024 px le menu latéral rend la carte étroite.
+
+   Carte étroite : [radio 24px][contenu], prix sous le titre.
+   Carte large (≥ 600 px) ou écran ≥ 1024 px : titre en face du prix. */
+
+.offer-group {
+  container-type: inline-size;
+}
+
+.offer-card {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  column-gap: 12px;
+  row-gap: 8px;
+  padding: 16px;
+}
+
+.offer-card > * {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.offer-card > .offer-radio {
+  grid-column: 1;
+  grid-row: 1;
+  margin-top: 2px;
+}
+
+.offer-card > .offer-title {
+  grid-row: 1;
+}
+
+.offer-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  white-space: nowrap;
+}
+
+.offer-badge {
+  justify-self: start;
+  align-self: start;
+  width: fit-content;
+  white-space: nowrap;
+}
+
+/* Mention Omnibus : sur toute la largeur intérieure de la carte pour tenir
+   en 2 lignes à 360 px (chaque phrase mesure ~290 px en 13 px). */
+.offer-card > .offer-legal {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: #5c6e5c;
+}
+
+.offer-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-size: 0.875rem;
+}
+
+/* Titre en face du prix, puis description / mention / pied sur toute la largeur.
+   Actif quand la carte est large (tablette) OU sur ordinateur (≥ 1024 px, hero en 5/7). */
+@container (min-width: 600px) {
+  .offer-card {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    padding: 20px;
+  }
+  .offer-card > .offer-price {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  .offer-card > .offer-desc,
+  .offer-card > .offer-footer {
+    grid-column: 2 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .offer-card {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    padding: 20px;
+  }
+  .offer-card > .offer-price {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  /* Colonne prix étroite : prix barré au-dessus du prix actuel */
+  .offer-card > .offer-price .offer-price-main {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  .offer-card > .offer-desc,
+  .offer-card > .offer-footer {
+    grid-column: 2 / -1;
+  }
+}
+
+/* ≥ 1280 px : assez de place pour garder prix barré et prix actuel sur la même ligne */
+@media (min-width: 1280px) {
+  .offer-card > .offer-price .offer-price-main {
+    flex-direction: row;
+    align-items: baseline;
+  }
+}

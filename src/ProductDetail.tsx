@@ -97,7 +97,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
         "@type": "OfferShippingDetails",
         "shippingRate": {
           "@type": "MonetaryAmount",
-          "value": getCarrierRateByWeight('mondialrelay', getItemWeightGrams({ id: productId })).toFixed(2),
+          "value": "7.90",
           "currency": "EUR"
         },
         "shippingDestination": {
@@ -167,6 +167,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
         price: 269.00,
         image: packSignatureSheet.images[0] || sheet.images[0]
       });
+      onNavigate('cart');
       return;
     }
     if (isBloomLab && bloomlabOption === 'solo') {
@@ -187,9 +188,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
       price: sheet.price,
       image: sheet.images[0]
     });
-    if (productId === 'coffret-decouverte-bloomlab') {
-      onNavigate('cart');
-    }
+    onNavigate('cart');
   };
 
   return (
@@ -221,38 +220,8 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
       </div>
 
       <article data-product-page="true" className="product-detail w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 md:py-16 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8">
-        <nav aria-label="Fil d'Ariane" className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] sm:text-xs text-[#1B3022]/60">
-          <a 
-            href="/" 
-            onClick={(e) => {
-              if (!e.ctrlKey && !e.metaKey && !e.shiftKey) {
-                e.preventDefault();
-                onNavigate('home');
-              }
-            }}
-            className="hover:text-[#1B3022] hover:underline"
-          >
-            {lang === 'fr' ? 'Accueil' : lang === 'de' ? 'Startseite' : 'Home'}
-          </a>
-          <span>/</span>
-          <a 
-            href="/boutique/" 
-            onClick={(e) => {
-              if (!e.ctrlKey && !e.metaKey && !e.shiftKey) {
-                e.preventDefault();
-                onNavigate('boutique');
-              }
-            }}
-            className="hover:text-[#1B3022] hover:underline"
-          >
-            {lang === 'fr' ? 'Boutique' : lang === 'de' ? 'Shop' : 'Store'}
-          </a>
-          <span>/</span>
-          <span className="text-[#1B3022] font-semibold truncate max-w-[200px] sm:max-w-none">{sheet.name}</span>
-        </nav>
-
-        {!isBloomLab && (
+      {!isBloomLab && (
+        <div className="flex items-center justify-end mb-6 sm:mb-8">
           <a 
             href="/boutique/"
             onClick={(e) => {
@@ -266,8 +235,8 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
             {t.back}
           </a>
-        )}
-      </div>
+        </div>
+      )}
 
       <div className="flex flex-col lg:flex-row items-stretch bg-white border border-[#1B3022]/5 rounded-3xl sm:rounded-[48px] overflow-hidden shadow-2xl mb-16 sm:mb-24 min-h-0 lg:min-h-[580px]">
         {/* Left Side: Visual Showcase & Gallery */}
@@ -337,7 +306,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                     key={i} 
                     type="button"
                     onClick={(e) => { e.stopPropagation(); setActiveImage(i); }}
-                    className={`relative rounded-2xl overflow-hidden border-2 transition-all p-1.5 bg-white cursor-pointer shadow-sm ${
+                    className={`relative rounded-xl overflow-hidden border-2 transition-all p-0.5 bg-white cursor-pointer shadow-sm ${
                       isEditorialCard ? 'w-20 h-20 sm:w-24 sm:h-24 md:w-26 md:h-26' : 'w-12 h-12 sm:w-14 sm:h-14'
                     } ${
                       activeImage === i 
@@ -353,7 +322,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                       height={120} 
                       loading="lazy" 
                       decoding="async" 
-                      className="w-full h-full object-contain rounded-xl" 
+                      className="w-full h-full object-cover rounded-lg" 
                     />
                   </button>
                 ))}
@@ -474,7 +443,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                       </div>
                       {christmasActive && (
                         <div className="text-[13px] text-[#1B3022] mt-1.5 space-y-0.5 leading-snug">
-                          <div>{formatChristmasTemplate(christmasT.lowestPrice30d, lang)} · {formatChristmasTemplate(christmasT.installment3x, lang)}</div>
+                          <div>{formatChristmasTemplate(christmasT.lowestPrice30d, lang)}</div>
                           <div className="font-semibold text-[#1B3022]">{christmasT.validity}</div>
                         </div>
                       )}
@@ -570,6 +539,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                 )}
                 
                 <button 
+                  type="button"
                   onClick={() => {
                     onAddToCart({
                       id: productId,
@@ -578,9 +548,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                       price: productId === 'bloomlab' ? soloPrice : sheet.price,
                       image: sheet.images[0]
                     });
-                    if (productId === 'coffret-decouverte-bloomlab' || productId === 'bloomlab') {
-                      onNavigate('cart');
-                    }
+                    onNavigate('cart');
                   }}
                   className={`w-full bg-[#E8772E] hover:bg-[#EE8A48] active:bg-[#EE8A48] text-[#1E2E25] rounded-xl font-bold tracking-wide transition-all flex items-center justify-center gap-2.5 shadow-lg shadow-orange-900/15 transform hover:-translate-y-0.5 cursor-pointer ${
                     isEditorialCard ? 'px-4 py-3 text-sm min-h-[44px]' : 'px-6 py-4 md:py-5 text-base sm:text-lg md:text-xl min-h-[48px]'
@@ -833,7 +801,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                       </div>
                       {christmasActive && (
                         <div className="text-[13px] text-[#1B3022] space-y-0.5 leading-snug">
-                          <p>{formatChristmasTemplate(christmasT.lowestPrice30d, lang)} · {formatChristmasTemplate(christmasT.installment3x, lang)}</p>
+                          <p>{formatChristmasTemplate(christmasT.lowestPrice30d, lang)}</p>
                           <p className="font-semibold text-[#1B3022]">{christmasT.validity}</p>
                         </div>
                       )}
@@ -923,13 +891,16 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
                     </div>
                     <button
                       type="button"
-                      onClick={() => onAddToCart({
-                        id: 'pack-signature',
-                        name: packSignatureSheet?.name || 'Pack Signature — BloomLab®',
-                        subtitle: packSignatureSheet?.subtitle || sheet.subtitle,
-                        price: 269.00,
-                        image: packSignatureSheet?.images?.[0] || sheet.images[0]
-                      })}
+                      onClick={() => {
+                        onAddToCart({
+                          id: 'pack-signature',
+                          name: packSignatureSheet?.name || 'Pack Signature — BloomLab®',
+                          subtitle: packSignatureSheet?.subtitle || sheet.subtitle,
+                          price: 269.00,
+                          image: packSignatureSheet?.images?.[0] || sheet.images[0]
+                        });
+                        onNavigate('cart');
+                      }}
                       className="w-full py-3.5 px-5 bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] rounded-xl font-black text-sm sm:text-base transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg"
                     >
                       <span>👉 {lang === 'fr' ? "Commander le Pack Signature — Expédition 24/48h" : lang === 'de' ? "Signature-Paket bestellen — Versand 24/48h" : "Order Signature Pack — Ships 24/48h"}</span>

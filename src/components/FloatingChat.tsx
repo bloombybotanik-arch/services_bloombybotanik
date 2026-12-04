@@ -10,7 +10,15 @@ interface Message {
   sender: 'alma' | 'user';
 }
 
-export const FloatingChat = ({ user, lang }: { user?: FirebaseUser | null, lang: Language }) => {
+export const FloatingChat = ({
+  user,
+  lang,
+  currentView,
+}: {
+  user?: FirebaseUser | null;
+  lang: Language;
+  currentView?: string;
+}) => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputText, setInputText] = useState('');
@@ -20,6 +28,115 @@ export const FloatingChat = ({ user, lang }: { user?: FirebaseUser | null, lang:
   const [chatHistory, setChatHistory] = useState<{ role: 'user' | 'model', text: string }[]>([]);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const t = translations[lang];
+
+  // La bulle ne doit jamais masquer un prix, une vignette, le texte d'une offre ni un CTA d'achat :
+  // - masquée sur /panier/ (et checkout)
+  // - masquée tant qu'elle chevauche un élément [data-keep-clear-of-chat]
+  // - masquée tant qu'un bouton d'achat principal [data-primary-cta] est visible à l'écran
+  const fabWrapperRef = useRef<HTMLDivElement>(null);
+  const [fabOverlapsContent, setFabOverlapsContent] = useState(false);
+  const [primaryCtaVisible, setPrimaryCtaVisible] = useState(false);
+  const [isCartRoute, setIsCartRoute] = useState<boolean>(() => {
+    if (currentView === 'cart' || currentView === 'checkout') return true;
+    if (typeof window !== 'undefined') {
+      return /(^|\/)(panier|cart|warenkorb|checkout)(\/|$)/i.test(window.location.pathname);
+    }
+    return false;
+  });
+
+  useEffect(() => {
+    const checkCartRoute = () => {
+      const onCart =
+        currentView === 'cart' ||
+        currentView === 'checkout' ||
+        /(^|\/)(panier|cart|warenkorb|checkout)(\/|$)/i.test(window.location.pathname);
+      setIsCartRoute(onCart);
+    };
+    checkCartRoute();
+    window.addEventListener('popstate', checkCartRoute);
+    return () => window.removeEventListener('popstate', checkCartRoute);
+  }, [currentView]);
+
+  useEffect(() => {
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const wrapper = fabWrapperRef.current;
+      if (!wrapper) return;
+      const f = wrapper.getBoundingClientRect();
+      if (f.width === 0 && f.height === 0) return;
+      const overlaps = Array.from(document.querySelectorAll('[data-keep-clear-of-chat]')).some((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 && r.height === 0) return false;
+        return r.left < f.right && r.right > f.left && r.top < f.bottom && r.bottom > f.top;
+      });
+      setFabOverlapsContent(overlaps);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    const scrollContainer = document.getElementById('main-scroll-container');
+    scrollContainer?.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    const interval = window.setInterval(schedule, 1000); // changements de page SPA
+    schedule();
+    return () => {
+      scrollContainer?.removeEventListener('scroll', schedule);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      window.clearInterval(interval);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [currentView]);
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+    const visibleCtas = new Set<Element>();
+    const observed = new Set<Element>();
+    const scrollContainer = document.getElementById('main-scroll-container');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            visibleCtas.add(entry.target);
+          } else {
+            visibleCtas.delete(entry.target);
+          }
+        }
+        setPrimaryCtaVisible(visibleCtas.size > 0);
+      },
+      { root: scrollContainer || null, threshold: 0.05 }
+    );
+
+    const syncTargets = () => {
+      const currentTargets = new Set(document.querySelectorAll('[data-primary-cta]'));
+      for (const el of Array.from(observed)) {
+        if (!currentTargets.has(el)) {
+          observer.unobserve(el);
+          observed.delete(el);
+          visibleCtas.delete(el);
+        }
+      }
+      for (const el of Array.from(currentTargets)) {
+        if (!observed.has(el)) {
+          observer.observe(el);
+          observed.add(el);
+        }
+      }
+      setPrimaryCtaVisible(visibleCtas.size > 0);
+    };
+
+    syncTargets();
+    const interval = window.setInterval(syncTargets, 1000);
+    return () => {
+      window.clearInterval(interval);
+      observer.disconnect();
+    };
+  }, [currentView]);
+
+  const hideFab = !isOpen && (isCartRoute || fabOverlapsContent || primaryCtaVisible);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -106,14 +223,20 @@ export const FloatingChat = ({ user, lang }: { user?: FirebaseUser | null, lang:
   };
 
   return (
-    <div className={`fixed bottom-24 lg:bottom-6 right-6 ${isOpen ? 'z-[100]' : 'z-[60]'} flex flex-col items-end gap-4`}>
+    <div
+      ref={fabWrapperRef}
+      aria-hidden={hideFab || undefined}
+      className={`fixed bottom-28 right-4 lg:bottom-6 lg:right-6 ${isOpen ? 'z-[100]' : 'z-[60]'} flex flex-col items-end gap-4 pointer-events-none transition-opacity duration-200 ${
+        hideFab ? 'opacity-0 invisible' : 'opacity-100'
+      }`}
+    >
       <AnimatePresence>
         {isOpen && (
           <motion.div
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="w-[90vw] md:w-[400px] h-[600px] max-h-[80vh] bg-white rounded-[32px] shadow-2xl flex flex-col overflow-hidden border border-botanik-green/10"
+            className="w-[90vw] md:w-[400px] h-[600px] max-h-[80vh] bg-white rounded-[32px] shadow-2xl flex flex-col overflow-hidden border border-botanik-green/10 pointer-events-auto"
           >
             {/* Header */}
             <div className="bg-botanik-green p-6 text-white flex items-center justify-between">
@@ -203,7 +326,9 @@ export const FloatingChat = ({ user, lang }: { user?: FirebaseUser | null, lang:
         whileTap={{ scale: 0.95 }}
         onClick={() => setIsOpen(!isOpen)}
         aria-label={isOpen ? "Fermer le chat avec ALMA" : "Ouvrir le chat avec ALMA"}
-        className="w-16 h-16 !bg-[#0F261E] !text-white rounded-full flex items-center justify-center shadow-[0_10px_30px_rgba(62, 74, 61,0.4)] border-2 border-[#FAF7F2]/20 hover:!bg-[#C8AB8A] transition-all relative group cursor-pointer"
+        className={`w-12 h-12 lg:w-16 lg:h-16 !bg-[#0F261E] !text-white rounded-full flex items-center justify-center shadow-[0_10px_30px_rgba(62,74,61,0.4)] border-2 border-[#FAF7F2]/20 hover:!bg-[#C8AB8A] transition-all relative group cursor-pointer ${
+          hideFab ? 'pointer-events-none' : 'pointer-events-auto'
+        }`}
         style={{ backgroundColor: '#0F261E', color: '#ffffff' }}
       >
         <AnimatePresence mode="wait">
@@ -215,7 +340,7 @@ export const FloatingChat = ({ user, lang }: { user?: FirebaseUser | null, lang:
               exit={{ rotate: 90, opacity: 0 }}
               className="text-white"
             >
-              <X className="w-8 h-8 text-white stroke-[2.5]" />
+              <X className="w-6 h-6 lg:w-8 lg:h-8 text-white stroke-[2.5]" />
             </motion.div>
           ) : (
             <motion.div
@@ -225,7 +350,7 @@ export const FloatingChat = ({ user, lang }: { user?: FirebaseUser | null, lang:
               exit={{ rotate: -90, opacity: 0 }}
               className="text-white"
             >
-              <MessageCircle className="w-8 h-8 text-white stroke-[2.5]" />
+              <MessageCircle className="w-6 h-6 lg:w-8 lg:h-8 text-white stroke-[2.5]" />
             </motion.div>
           )}
         </AnimatePresence>

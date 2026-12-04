@@ -1334,7 +1334,7 @@ export default function IndexBisContent({ onNavigate, lang = 'fr', scrollToId }:
                   </li>
                   <li className="flex items-center gap-3 text-sm font-medium text-slate-700">
                     <Check className="w-5 h-5 text-emerald-600 shrink-0" />
-                    <span>{isFR ? "Paiement en 3x sans frais disponible" : "3x fee-free installment payment"}</span>
+                    <span>{isFR ? "Paiement sécurisé Stripe" : "Secure Stripe payment"}</span>
                   </li>
                 </ul>
               </div>
@@ -1428,7 +1428,7 @@ export default function IndexBisContent({ onNavigate, lang = 'fr', scrollToId }:
               </div>
               <div className="flex items-center justify-center gap-2">
                 <Sparkles className="w-4 h-4 text-[#D97706]" />
-                <span>{isFR ? "Paiement en 3x sans frais" : "3x fee-free Klarna"}</span>
+                <span>{isFR ? "Paiement sécurisé Stripe" : "Secure Stripe payment"}</span>
               </div>
             </div>
 

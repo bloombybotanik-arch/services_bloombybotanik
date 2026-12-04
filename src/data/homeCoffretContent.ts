@@ -481,7 +481,7 @@ export const HOME_PRODUCT_SCHEMA: Record<string, any> = {
       '@type': 'OfferShippingDetails',
       shippingRate: {
         '@type': 'MonetaryAmount',
-        value: '15.99',
+        value: '7.90',
         currency: 'EUR',
       },
       shippingDestination: {

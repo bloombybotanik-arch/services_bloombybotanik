@@ -28,33 +28,6 @@ export const PageIntroHeader: React.FC<PageIntroHeaderProps> = ({
 }) => {
   return (
     <header className={`w-full bg-[#0F261E] text-white relative overflow-hidden border-b border-white/15 ${className}`}>
-      {/* 1. Barre de fil d'Ariane tout en haut : Vert Profond #0F261E */}
-      {breadcrumb && (
-        <div className="w-full bg-[#0F261E] border-b border-white/15 px-3 sm:px-4 md:px-8 py-2.5 sm:py-3 text-left">
-          <nav aria-label="Fil d'Ariane" className="max-w-7xl mx-auto">
-            <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] sm:text-xs">
-              {breadcrumb.split(/\s*\/\s*/).map((part, index, arr) => {
-                const isLast = index === arr.length - 1;
-                return (
-                  <React.Fragment key={index}>
-                    {index > 0 && <span className="text-white/40">/</span>}
-                    {isLast ? (
-                      <li className="text-white font-bold" aria-current="page">
-                        {part}
-                      </li>
-                    ) : (
-                      <li className="text-white/80">
-                        {part}
-                      </li>
-                    )}
-                  </React.Fragment>
-                );
-              })}
-            </ol>
-          </nav>
-        </div>
-      )}
-
       {/* Lueur subtile en arrière-plan */}
       <div 
         className="absolute top-0 left-1/2 -translate-x-1/2 w-80 sm:w-96 md:w-[600px] h-64 sm:h-80 bg-[#E8772E]/10 rounded-full blur-3xl pointer-events-none" 

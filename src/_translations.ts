@@ -457,8 +457,8 @@ export const translations = {
         },
         trio: {
           name: "Achetez par 3",
-          subtitle: "LIVRAISON OFFERTE",
-          description: "Sélectionnez vos 3 mélanges préférés et profitez de la livraison offerte. Idéal pour un protocole complet."
+          subtitle: "LIVRAISON DÈS 7,90 €",
+          description: "Sélectionnez vos 3 mélanges préférés pour un protocole complet. Livraison dès 7,90 €."
         }
       }
     },
@@ -595,9 +595,9 @@ export const translations = {
       },
       shipping: {
         title: "Mode de livraison",
-        free: "Gratuit",
-        more_for_free: "Plus que {amount} € pour bénéficier de la livraison offerte !",
-        remedies_note: "Note : Les remèdes botaniques nécessitent une expédition spécifique non éligible à la gratuité standard.",
+        free: "Dès 7,90 €",
+        more_for_free: "Livraison dès 7,90 € en Point Relais ou à domicile.",
+        remedies_note: "Livraison dès 7,90 € (Mondial Relay 7,90 € · Colissimo 12,90 € · Express 21,90 €).",
         methods: {
           mondialrelay: "Mondial Relay (4-5j)",
           mondialrelay_desc: "Point Relais de votre choix",
@@ -1575,8 +1575,8 @@ export const translations = {
         },
         trio: {
           name: "Buy 3",
-          subtitle: "FREE SHIPPING",
-          description: "Select your 3 favorite blends and enjoy free shipping. Ideal for a complete protocol."
+          subtitle: "SHIPPING FROM €7.90",
+          description: "Select your 3 favorite blends for a complete protocol. Shipping from €7.90."
         }
       }
     },
@@ -1713,9 +1713,9 @@ export const translations = {
       },
       shipping: {
         title: "Shipping method",
-        free: "Free",
-        more_for_free: "Only {amount} € more to benefit from free shipping!",
-        remedies_note: "Note: Botanical remedies require specific shipping not eligible for standard free shipping.",
+        free: "From €7.90",
+        more_for_free: "Shipping from €7.90 to pick-up point or home.",
+        remedies_note: "Shipping from €7.90 (Mondial Relay €7.90 · Colissimo €12.90 · Express €21.90).",
         methods: {
           mondialrelay: "Mondial Relay (4-5d)",
           mondialrelay_desc: "Pick-up point of your choice",
@@ -2693,8 +2693,8 @@ export const translations = {
         },
         trio: {
           name: "3er-Pack kaufen",
-          subtitle: "KOSTENLOSER VERSAND",
-          description: "Wählen Sie Ihre 3 Lieblingsmischungen und genießen Sie den kostenlosen Versand. Ideal für ein vollständiges Protokoll."
+          subtitle: "VERSAND AB 7,90 €",
+          description: "Wählen Sie Ihre 3 Lieblingsmischungen für ein vollständiges Protokoll. Versand ab 7,90 €."
         }
       }
     },
@@ -2831,9 +2831,9 @@ export const translations = {
       },
       shipping: {
         title: "Versandart",
-        free: "Kostenlos",
-        more_for_free: "Nur noch {amount} €, um von kostenlosem Versand zu profitieren!",
-        remedies_note: "Hinweis: Botanische Heilmittel erfordern einen spezifischen Versand, der nicht für den Standard-Kostenlosversand berechtigt ist.",
+        free: "Ab 7,90 €",
+        more_for_free: "Versand ab 7,90 € im Paketshop oder nach Hause.",
+        remedies_note: "Versand ab 7,90 € (Mondial Relay 7,90 € · Colissimo 12,90 € · Express 21,90 €).",
         methods: {
           mondialrelay: "Mondial Relay (4-5 Tage)",
           mondialrelay_desc: "Abholstation Ihrer Wahl",

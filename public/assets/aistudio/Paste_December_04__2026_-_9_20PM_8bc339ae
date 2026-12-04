@@ -1,0 +1,682 @@
+AVERTISSEMENT AVANT D'APPLIQUER CE QUI SUIT : ces diffs ont été préparés le 3 décembre, AVANT les corrections du 4 décembre (livraison payante, panier, cartes d'offre, bouton e-mail du Pack Signature, estimation de livraison). Le code a donc changé. Règles :
+- N'annule AUCUNE correction du 4 décembre. En particulier : aucune mention « Inclus », « Offerte », « Gratuit », « Free », « Kostenlos » pour la livraison ; le récapitulatif garde « À partir de 7,90 € (choix au paiement) » ou « Estimation : à partir de X € (confirmée par e-mail) » ; les paniers non Stripe gardent le bouton « Nous écrire pour commander » ; openStripePaymentLink() et paymentLinks.ts ne changent pas ; les lignes de contexte des diffs qui contiennent « Incluse (Offerte) » sont périmées, ignore-les.
+- Une fonction formatPrice existe déjà dans src/config/christmasOffer.ts : ne crée pas de doublon. Crée src/lib/formatPrice.ts comme indiqué et fais en sorte que christmasOffer.ts la réexporte (ou l'inverse), une seule implémentation.
+- Cartes d'offre de l'accueil : elles ont déjà été retouchées le 4 décembre pour qu'aucun prix ni texte ne soit coupé. Applique l'intention du point 2 (container query offer-card.css, prix sous le titre sur mobile, titre face au prix ≥ 1024 px, Omnibus 13 px) sans réintroduire de texte coupé.
+- Si un bloc ne s'applique plus, applique son intention et signale-le dans le compte rendu.
+Vérifie ensuite l'aperçu à 360 et 390 px (accueil, cartes d'offre, panier).
+
+----------------------------------------------------------------
+Applique EXACTEMENT les modifications de code ci-dessous, sans rien changer d'autre (ni prix, ni textes, ni liens). Elles ont été testées : la compilation TypeScript passe et les cartes ont été contrôlées à 360, 390, 768, 1024, 1280 et 1440 px.
+
+Contenu :
+1. Vidéo de l'accueil : suppression des commandes natives (`controls`), qui affichaient un voile noir à l'ouverture, et ajout d'un petit bouton pause discret.
+2. Cartes d'offre (Coffret 269 € / Extracteur seul 209 €) :
+   - sur mobile, le prix passe sous le titre ;
+   - sur ordinateur (≥ 1024 px), le hero passe en 5/7 et le titre se place en face du prix, avec la description sur toute la largeur en dessous ;
+   - la mention Omnibus est en 13 px, sur 2 lignes ;
+   - le pied de carte Klarna est le même sur les deux cartes.
+3. Nouvel utilitaire `formatPrice` (« 269 € » sans « ,00 », centimes conservés), utilisé dans les cartes, la barre collante et le panier.
+4. La bulle de discussion s'efface quand elle passe au-dessus d'une carte d'offre.
+5. Checkout : un panier qui mélange un abonnement mensuel et un abonnement annuel est refusé avec un message clair. Sinon, Stripe renvoie une erreur générique.
+
+Les 2 fichiers NOUVEAUX sont donnés en entier. Les fichiers MODIFIÉS sont donnés sous forme de diff unifié : les lignes « - » sont à retirer, les lignes « + » à ajouter, et les autres lignes servent de repère. Si le code a légèrement changé depuis, applique l'intention de chaque bloc.
+
+Ensuite :
+- lance la compilation (`tsc --noEmit`) et `npx tsx tests/paymentAndShipping.test.ts`, qui doit afficher 7/7 ;
+- montre-moi l'aperçu de la page d'accueil.
+
+Ne publie rien sans ma validation.
+
+========== NOUVEAU FICHIER : src/lib/formatPrice.ts ==========
+/**
+ * Formatage unique des prix TTC affichés (cartes d'offre, barre collante, panier).
+ * - Supprime les « ,00 » : 269 → « 269 € »
+ * - Garde les centimes quand il y en a : 89.67 → « 89,67 € »
+ * - Espace insécable entre le montant et « € » (jamais coupé en fin de ligne).
+ */
+export function formatPrice(amount: number, lang: 'fr' | 'en' | 'de' = 'fr'): string {
+  const cents = Math.round(Number(amount || 0) * 100);
+  const value = cents % 100 === 0 ? String(cents / 100) : (cents / 100).toFixed(2);
+  if (lang === 'en') return `€${value}`;
+  return `${value.replace('.', ',')} €`;
+}
+
+========== NOUVEAU FICHIER : src/styles/offer-card.css ==========
+/* Cartes d'offre de l'accueil (Coffret Découverte / Extracteur BloomLab® seul).
+   La mise en page dépend de la largeur réelle de la carte (container query),
+   pas de celle de l'écran : à 1024 px le menu latéral rend la carte étroite.
+
+   Carte étroite : [radio 24px][contenu], prix sous le titre.
+   Carte large (≥ 600 px) ou écran ≥ 1024 px : titre en face du prix. */
+
+.offer-group {
+  container-type: inline-size;
+}
+
+.offer-card {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  column-gap: 12px;
+  row-gap: 8px;
+  padding: 16px;
+}
+
+.offer-card > * {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.offer-card > .offer-radio {
+  grid-column: 1;
+  grid-row: 1;
+  margin-top: 2px;
+}
+
+.offer-card > .offer-title {
+  grid-row: 1;
+}
+
+.offer-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  white-space: nowrap;
+}
+
+.offer-badge {
+  justify-self: start;
+  align-self: start;
+  width: fit-content;
+  white-space: nowrap;
+}
+
+/* Mention Omnibus : sur toute la largeur intérieure de la carte pour tenir
+   en 2 lignes à 360 px (chaque phrase mesure ~290 px en 13 px). */
+.offer-card > .offer-legal {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: #5c6e5c;
+}
+
+.offer-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-size: 0.875rem;
+}
+
+/* Titre en face du prix, puis description / mention / pied sur toute la largeur.
+   Actif quand la carte est large (tablette) OU sur ordinateur (≥ 1024 px, hero en 5/7). */
+@container (min-width: 600px) {
+  .offer-card {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    padding: 20px;
+  }
+  .offer-card > .offer-price {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  .offer-card > .offer-desc,
+  .offer-card > .offer-footer {
+    grid-column: 2 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .offer-card {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    padding: 20px;
+  }
+  .offer-card > .offer-price {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  /* Colonne prix étroite : prix barré au-dessus du prix actuel */
+  .offer-card > .offer-price .offer-price-main {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  .offer-card > .offer-desc,
+  .offer-card > .offer-footer {
+    grid-column: 2 / -1;
+  }
+}
+
+/* ≥ 1280 px : assez de place pour garder prix barré et prix actuel sur la même ligne */
+@media (min-width: 1280px) {
+  .offer-card > .offer-price .offer-price-main {
+    flex-direction: row;
+    align-items: baseline;
+  }
+}
+
+========== MODIFICATIONS (diff unifié) ==========
+diff --git a/src/CartContent.tsx b/src/CartContent.tsx
+index e8018fe..1e5deef 100644
+--- a/src/CartContent.tsx
++++ b/src/CartContent.tsx
+@@ -41,6 +41,7 @@ import { startStripeCheckout } from './services/checkoutApi';
+ import { AmazonRatingBadge } from './components/AmazonSocialProof';
+ import { PaymentBadges } from './components/PaymentBadges';
+ import { trackBeginCheckout } from './utils/analytics';
++import { formatPrice } from "./lib/formatPrice";
+ 
+ interface CartItem {
+   id: string;
+@@ -120,7 +121,7 @@ export default function CartContent({
+     const price = getShippingPrice(method, items);
+     return price === 0 ? t.summary.free : (
+       <span className="whitespace-nowrap">
+-        {price.toFixed(2).replace('.', ',')} €
++        {formatPrice(price)}
+       </span>
+     );
+   };
+@@ -279,10 +280,10 @@ export default function CartContent({
+                       </div>
+                     )}
+                     <div className="text-lg sm:text-xl font-bold text-[#1B3022] whitespace-nowrap flex items-baseline gap-2 justify-center sm:justify-start flex-wrap">
+-                      <span>{displayUnitPrice.toFixed(2).replace('.', ',')} €</span>
++                      <span>{formatPrice(displayUnitPrice)}</span>
+                       {isSolo && christmasActive && (
+                         <span className="text-sm line-through text-[#1B3022]/45 font-semibold">
+-                          {CHRISTMAS_OFFER.regularPrice.toFixed(2).replace('.', ',')} €
++                          {formatPrice(CHRISTMAS_OFFER.regularPrice)}
+                         </span>
+                       )}
+                       {isComplet && <span className="text-xs font-normal text-[#1B3022]/60 ml-1">{tr("/mois", "/mo", "/Monat")}</span>}
+@@ -560,7 +561,7 @@ export default function CartContent({
+             <div className="space-y-4 mb-6">
+               <div className="flex justify-between text-white/80 whitespace-nowrap">
+                 <span>{hasBloomComplet ? tr("Abonnement mensuel", "Monthly plan", "Monatsabo") : t.summary.subtotal}</span>
+-                <span className="font-bold text-white">{subtotal.toFixed(2).replace('.', ',')} €</span>
++                <span className="font-bold text-white">{formatPrice(subtotal)}</span>
+               </div>
+               {!allDigital && (
+                 <div className="flex justify-between text-white/80 whitespace-nowrap text-sm">
+@@ -576,7 +577,7 @@ export default function CartContent({
+                       ? (hasBloomComplet
+                           ? tr("Incluse (Offerte)", "Included (Free)", "Inklusive (Kostenlos)")
+                           : (allDigital ? tr('Inclus / Gratuit', t.summary.free, t.summary.free) : t.summary.free))
+-                      : `${shipping.toFixed(2).replace('.', ',')} €`}
++                      : formatPrice(shipping)}
+                   </span>
+                 </div>
+                 {activePickupForMethod && (
+@@ -588,7 +589,7 @@ export default function CartContent({
+               <div className="pt-4 border-t border-white/10 flex justify-between items-center whitespace-nowrap">
+                 <span className="text-lg font-bold !text-white">{t.summary.total}</span>
+                 <span className="text-3xl font-bold text-[#C8AB8A]">
+-                  {total.toFixed(2).replace('.', ',')} €
++                  {formatPrice(total)}
+                   {hasBloomComplet && <span className="text-xs font-normal text-white/70 ml-1">{tr("/mois", "/mo", "/Monat")}</span>}
+                 </span>
+               </div>
+diff --git a/src/IndexBisContent.tsx b/src/IndexBisContent.tsx
+index 1b9d434..5bb6547 100644
+--- a/src/IndexBisContent.tsx
++++ b/src/IndexBisContent.tsx
+@@ -1,10 +1,11 @@
+-import React, { useEffect, useMemo, useState } from 'react';
++import React, { useEffect, useMemo, useRef, useState } from 'react';
+ import {
+   ArrowRight,
+   BookOpen,
+   Check,
+   ChevronDown,
+   Minus,
++  Pause,
+   Play,
+   Plus,
+   ShieldCheck,
+@@ -17,6 +18,8 @@ import {
+ import SeoHead from './components/SeoHead';
+ import { PaymentBadges } from './components/PaymentBadges';
+ import { translations } from './translations';
++import { formatPrice } from './lib/formatPrice';
++import './styles/offer-card.css';
+ import {
+   formatChristmasTemplate,
+   isChristmasOfferActive,
+@@ -70,9 +73,10 @@ const BODY_FONT: React.CSSProperties = {
+   fontFamily: "'Plus Jakarta Sans', 'Manrope', system-ui, sans-serif",
+ };
+ 
+-function formatEuro(amount: number): string {
+-  return `${amount.toFixed(2).replace('.', ',')} €`;
+-}
++const formatEuro = (amount: number): string => formatPrice(amount);
++/** Espaces insécables : « : 229 € » et « 2026 inclus » ne se retrouvent jamais seuls en début de ligne. */
++const keepTogether = (text: string): string =>
++  text.replace(/ ([:;!?])/g, '\u00A0$1').replace(/(\d) €/g, '$1\u00A0€').replace(/(\d) %/g, '$1\u00A0%').replace(/ (\d{4}) inclus/g, '\u00A0$1\u00A0inclus');
+ 
+ export default function IndexBisContent({
+   onNavigate,
+@@ -84,6 +88,17 @@ export default function IndexBisContent({
+   onRemoveFromCart,
+ }: IndexBisContentProps) {
+   const [selectedImageIdx, setSelectedImageIdx] = useState(0);
++  const heroVideoRef = useRef<HTMLVideoElement>(null);
++  const [heroVideoPaused, setHeroVideoPaused] = useState(false);
++  const toggleHeroVideo = () => {
++    const video = heroVideoRef.current;
++    if (!video) return;
++    if (video.paused) {
++      void video.play();
++    } else {
++      video.pause();
++    }
++  };
+   const [selectedOfferId, setSelectedOfferId] = useState<HomeOfferOption['id']>(
+     'coffret-decouverte-bloomlab'
+   );
+@@ -373,23 +388,41 @@ export default function IndexBisContent({
+       <section className="py-10 sm:py-14 lg:py-16 px-4 sm:px-6 lg:px-8 border-b border-[#E5DDD0]">
+         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+           {/* Colonne gauche : Galerie interactive + Preuve vérifiée */}
+-          <div className="lg:col-span-6 space-y-4">
+-            <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#0F261E] border border-[#E5DDD0]">
++          <div className="lg:col-span-5 space-y-4">
++            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#0F261E] border border-[#E5DDD0]">
+               {activeGalleryMedia.type === 'video' ? (
+-                <video
+-                  key={activeGalleryMedia.src}
+-                  className="w-full h-full object-cover"
+-                  autoPlay
+-                  loop
+-                  muted
+-                  playsInline
+-                  controls
+-                  preload="metadata"
+-                  poster={activeGalleryMedia.poster}
+-                  aria-label={activeGalleryMedia.alt}
+-                >
+-                  <source src={activeGalleryMedia.src} type="video/mp4" />
+-                </video>
++                <>
++                  {/* Sans `controls` natifs : ils ajoutaient un voile sombre sur la vidéo à l'ouverture */}
++                  <video
++                    key={activeGalleryMedia.src}
++                    ref={heroVideoRef}
++                    className="w-full h-full object-cover"
++                    autoPlay
++                    loop
++                    muted
++                    playsInline
++                    preload="metadata"
++                    poster={activeGalleryMedia.poster}
++                    aria-label={activeGalleryMedia.alt}
++                    onPlay={() => setHeroVideoPaused(false)}
++                    onPause={() => setHeroVideoPaused(true)}
++                  >
++                    <source src={activeGalleryMedia.src} type="video/mp4" />
++                  </video>
++                  {/* Pause discrète (WCAG 2.2.2 : vidéo en lecture automatique > 5 s) */}
++                  <button
++                    type="button"
++                    onClick={toggleHeroVideo}
++                    aria-label={heroVideoPaused ? 'Lire la vidéo' : 'Mettre la vidéo en pause'}
++                    className="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-white/80 text-[#1B3B2B] flex items-center justify-center shadow-sm opacity-70 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white transition-opacity"
++                  >
++                    {heroVideoPaused ? (
++                      <Play className="w-4 h-4 fill-current ml-0.5" />
++                    ) : (
++                      <Pause className="w-4 h-4 fill-current" />
++                    )}
++                  </button>
++                </>
+               ) : (
+                 <img
+                   src={activeGalleryMedia.src}
+@@ -464,7 +497,7 @@ export default function IndexBisContent({
+           </div>
+ 
+           {/* Colonne droite : Proposition de valeur + Sélecteur Coffret vs Appareil seul */}
+-          <div id="offre-coffret" className="lg:col-span-6 space-y-6">
++          <div id="offre-coffret" className="lg:col-span-7 space-y-6">
+             <div className="space-y-3">
+               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5E806A]">
+                 Atelier de Précision Botanique
+@@ -485,7 +518,7 @@ export default function IndexBisContent({
+             </div>
+ 
+             {/* Sélecteur interactif de l'offre */}
+-            <div className="space-y-3" role="radiogroup" aria-label="Choisir votre formule BloomLab">
++            <div className="offer-group space-y-3" role="radiogroup" aria-label="Choisir votre formule BloomLab">
+               {homeOffers.map((offer) => {
+                 const isSelected = offer.id === selectedOfferId;
+                 const showChristmasSolo = offer.id === 'bloomlab' && Boolean(offer.isChristmasOffer);
+@@ -496,77 +529,79 @@ export default function IndexBisContent({
+                     role="radio"
+                     aria-checked={isSelected}
+                     onClick={() => setSelectedOfferId(offer.id)}
+-                    className={`w-full text-left p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer ${
++                    data-offer-card={offer.id}
++                    data-keep-clear-of-chat
++                    /* Mise en page : src/styles/offer-card.css (selon la largeur de la carte) */
++                    className={`offer-card w-full text-left rounded-2xl border-2 transition-colors cursor-pointer ${
+                       isSelected
+-                        ? 'bg-white border-[#1B3B2B] ring-2 ring-[#1B3B2B]/15 shadow-sm'
++                        ? 'bg-white border-[#1B3B2B] shadow-sm'
+                         : 'bg-[#F0EAE0]/70 border-[#E5DDD0] hover:border-[#5E806A]'
+                     }`}
+                   >
+-                    <div className="flex items-start justify-between gap-4">
+-                      <div className="flex items-start gap-3">
+-                        <span
+-                          className={`mt-1 w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${
+-                            isSelected
+-                              ? 'border-[#1B3B2B] bg-[#1B3B2B] text-white'
+-                              : 'border-[#8D8477] bg-white'
+-                          }`}
+-                        >
+-                          {isSelected && <Check className="w-3 h-3" aria-hidden="true" />}
+-                        </span>
+-                        <div className="space-y-1">
+-                          <div className="flex flex-wrap items-center gap-2">
+-                            <span className="font-bold text-base text-[#1B3B2B]">
+-                              {offer.title}
+-                            </span>
+-                            {showChristmasSolo ? (
+-                              <span className="inline-flex items-center px-2 py-0.5 rounded bg-[#F5E6D8] border border-[#D4956A]/50 text-xs font-bold uppercase tracking-wider text-[#4A5D4A]">
+-                                {christmasT.badge}
+-                              </span>
+-                            ) : (
+-                              offer.badgeText && (
+-                                <span className="inline-flex items-center px-2 py-0.5 rounded bg-[#F5E6D8] text-xs font-semibold uppercase tracking-wider text-[#4A5D4A]">
+-                                  {offer.badgeText}
+-                                </span>
+-                              )
+-                            )}
+-                          </div>
+-                          <p className="text-xs sm:text-sm text-[#1E2420]/80 leading-relaxed">
+-                            {offer.description}
+-                          </p>
+-                          {showChristmasSolo && (
+-                            <div className="pt-1 space-y-0.5 text-[13px] text-[#1E2420] leading-snug">
+-                              <p>{formatChristmasTemplate(christmasT.lowestPrice30d, resolvedLang)}</p>
+-                              <p className="font-medium text-[#1B3B2B]">{christmasT.validity}</p>
+-                            </div>
+-                          )}
+-                        </div>
+-                      </div>
++                    {/* Bouton radio */}
++                    <span
++                      aria-hidden="true"
++                      className={`offer-radio w-6 h-6 rounded-full border-2 flex items-center justify-center ${
++                        isSelected
++                          ? 'border-[#1B3B2B] bg-[#1B3B2B] text-white'
++                          : 'border-[#8D8477] bg-white'
++                      }`}
++                    >
++                      {isSelected && <Check className="w-3.5 h-3.5" strokeWidth={3} />}
++                    </span>
+ 
+-                      <div className="text-right shrink-0 tabular-nums">
+-                        <div className="flex items-baseline justify-end gap-2">
+-                          {showChristmasSolo && offer.regularPriceTTC && (
+-                            <span className="text-sm line-through text-[#1E2420]/60 font-medium">
+-                              {formatEuro(offer.regularPriceTTC)}
+-                            </span>
+-                          )}
+-                          <span className="text-xl sm:text-2xl font-bold text-[#1B3B2B]">
+-                            {formatEuro(offer.priceTTC)}
+-                          </span>
+-                        </div>
+-                        <div className="text-[13px] font-medium text-[#1E2420]/75">
+-                          TTC
+-                        </div>
+-                      </div>
+-                    </div>
++                    {/* 1. Titre */}
++                    <span className="offer-title font-bold text-base sm:text-lg leading-snug text-[#1B3B2B]">
++                      {offer.title}
++                    </span>
++
++                    {/* 2. Prix : barré + actuel + TTC sur une même ligne de base */}
++                    <span className="offer-price tabular-nums">
++                      <span className="offer-price-main flex items-baseline gap-x-2">
++                        {showChristmasSolo && offer.regularPriceTTC && (
++                          <s className="text-base font-medium text-[#6B6B6B]">
++                            <span className="sr-only">Prix normal : </span>
++                            {formatEuro(offer.regularPriceTTC)}
++                          </s>
++                        )}
++                        <strong className="text-[1.75rem] font-extrabold leading-[1.1] text-[#1B3B2B]">
++                          {formatEuro(offer.priceTTC)}
++                        </strong>
++                      </span>
++                      <span className="text-[13px] font-medium text-[#1E2420]/75">TTC</span>
++                    </span>
++
++                    {/* 3. Badge, sur une seule ligne */}
++                    {(showChristmasSolo || offer.badgeText) && (
++                      <span
++                        className={`offer-badge inline-flex items-center px-2 py-0.5 rounded bg-[#F5E6D8] text-xs uppercase tracking-wider text-[#4A5D4A] ${
++                          showChristmasSolo ? 'border border-[#D4956A]/50 font-bold' : 'font-semibold'
++                        }`}
++                      >
++                        {showChristmasSolo ? christmasT.badge : offer.badgeText}
++                      </span>
++                    )}
++
++                    {/* 4. Description, toute la largeur */}
++                    <span className="offer-desc block text-sm text-[#1E2420]/80 leading-relaxed">
++                      {keepTogether(offer.description)}
++                    </span>
+ 
+-                    <div className="mt-3 pt-2.5 border-t border-[#E5DDD0] flex flex-wrap items-center justify-between gap-2 text-xs text-[#5E806A] font-medium tabular-nums">
+-                      <span>
+-                        {showChristmasSolo
+-                          ? `${formatChristmasTemplate(christmasT.installment3x, resolvedLang)} (Klarna)`
+-                          : `Ou 3 × ${formatEuro(offer.alma3x)} TTC sans frais avec Klarna`}
++                    {/* 5. Mention Omnibus (obligation légale) */}
++                    {showChristmasSolo && (
++                      <span className="offer-legal block">
++                        <span className="block">
++                          {keepTogether(formatChristmasTemplate(christmasT.lowestPrice30d, resolvedLang))}
++                        </span>
++                        <span className="block">{keepTogether(christmasT.validity)}</span>
+                       </span>
++                    )}
++
++                    {/* 6. Pied de carte identique pour les deux offres */}
++                    <span className="offer-footer mt-1 pt-2.5 border-t border-[#E5DDD0] text-[#4A6B55] font-medium tabular-nums">
++                      <span>3 × {formatEuro(offer.alma3x)} sans frais avec Klarna</span>
+                       <span>En stock · France</span>
+-                    </div>
++                    </span>
+                   </button>
+                 );
+               })}
+diff --git a/src/components/CartDrawer.tsx b/src/components/CartDrawer.tsx
+index e4aceb8..9d35118 100644
+--- a/src/components/CartDrawer.tsx
++++ b/src/components/CartDrawer.tsx
+@@ -1,4 +1,5 @@
+ import React from 'react';
++import { formatPrice } from "../lib/formatPrice";
+ import { X, Check, ShoppingBag, Lock } from 'lucide-react';
+ import { PaymentBadges } from './PaymentBadges';
+ import { AmazonRatingBadge } from './AmazonSocialProof';
+@@ -69,7 +70,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
+                 {isFR ? "Extracteur de Précision BloomLab®" : isDE ? "BloomLab® Präzisionsextraktor" : "BloomLab® Precision Extractor"}
+               </div>
+             </div>
+-            <div className="font-black text-2xl text-[#C8AB8A] shrink-0">{cartItem.price}€</div>
++            <div className="font-black text-2xl text-[#C8AB8A] shrink-0">{formatPrice(cartItem.price)}</div>
+           </div>
+ 
+           <div className="p-4 bg-emerald-50 rounded-2xl border border-emerald-100 text-xs text-emerald-800 space-y-1">
+diff --git a/src/components/FloatingChat.tsx b/src/components/FloatingChat.tsx
+index bee7192..3cf7907 100644
+--- a/src/components/FloatingChat.tsx
++++ b/src/components/FloatingChat.tsx
+@@ -21,6 +21,39 @@ export const FloatingChat = ({ user, lang }: { user?: FirebaseUser | null, lang:
+   const messagesEndRef = useRef<HTMLDivElement>(null);
+   const t = translations[lang];
+ 
++  // La bulle ne doit jamais masquer un prix ni le texte d'une offre :
++  // elle s'efface tant qu'elle chevauche un élément marqué [data-keep-clear-of-chat].
++  const fabWrapperRef = useRef<HTMLDivElement>(null);
++  const [fabOverlapsContent, setFabOverlapsContent] = useState(false);
++  useEffect(() => {
++    let frame = 0;
++    const check = () => {
++      frame = 0;
++      const wrapper = fabWrapperRef.current;
++      if (!wrapper) return;
++      const f = wrapper.getBoundingClientRect();
++      const overlaps = Array.from(document.querySelectorAll('[data-keep-clear-of-chat]')).some((el) => {
++        const r = el.getBoundingClientRect();
++        return r.left < f.right && r.right > f.left && r.top < f.bottom && r.bottom > f.top;
++      });
++      setFabOverlapsContent(overlaps);
++    };
++    const schedule = () => {
++      if (!frame) frame = requestAnimationFrame(check);
++    };
++    window.addEventListener('scroll', schedule, { passive: true });
++    window.addEventListener('resize', schedule);
++    const interval = window.setInterval(schedule, 1000); // changements de page SPA
++    schedule();
++    return () => {
++      window.removeEventListener('scroll', schedule);
++      window.removeEventListener('resize', schedule);
++      window.clearInterval(interval);
++      if (frame) cancelAnimationFrame(frame);
++    };
++  }, []);
++  const hideFab = fabOverlapsContent && !isOpen;
++
+   const scrollToBottom = () => {
+     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+   };
+@@ -106,7 +139,13 @@ export const FloatingChat = ({ user, lang }: { user?: FirebaseUser | null, lang:
+   };
+ 
+   return (
+-    <div className={`fixed bottom-24 lg:bottom-6 right-6 ${isOpen ? 'z-[100]' : 'z-[60]'} flex flex-col items-end gap-4`}>
++    <div
++      ref={fabWrapperRef}
++      aria-hidden={hideFab || undefined}
++      className={`fixed bottom-24 lg:bottom-6 right-6 ${isOpen ? 'z-[100]' : 'z-[60]'} flex flex-col items-end gap-4 transition-opacity duration-200 ${
++        hideFab ? 'opacity-0 invisible pointer-events-none' : 'opacity-100'
++      }`}
++    >
+       <AnimatePresence>
+         {isOpen && (
+           <motion.div
+diff --git a/src/components/StickyCTA.tsx b/src/components/StickyCTA.tsx
+index 591b85a..6280ce4 100644
+--- a/src/components/StickyCTA.tsx
++++ b/src/components/StickyCTA.tsx
+@@ -1,4 +1,5 @@
+ import React, { useState, useEffect } from 'react';
++import { formatPrice } from "../lib/formatPrice";
+ import { ShoppingBag } from 'lucide-react';
+ import {
+   CHRISTMAS_OFFER,
+@@ -98,10 +99,10 @@ export const StickyCTA: React.FC<StickyCTAProps> = ({
+ 
+   const text = {
+     desktopTitle: "BloomLab®",
+-    desktopPrice: isFR ? `${soloPrice} € • En stock 24/48h` : isDE ? `${soloPrice} € • Auf Lager 24/48h` : `€${soloPrice} • In Stock 24/48h`,
++    desktopPrice: isFR ? `${formatPrice(soloPrice)} • En stock 24/48h` : isDE ? `${formatPrice(soloPrice, "de")} • Auf Lager 24/48h` : `${formatPrice(soloPrice, "en")} • In Stock 24/48h`,
+     cta: isFR ? "Commander" : isDE ? "Bestellen" : "Order Now",
+     mobileTitle: "BloomLab®",
+-    mobileStarting: isFR ? `${soloPrice} €` : isDE ? `${soloPrice} €` : `€${soloPrice}`,
++    mobileStarting: formatPrice(soloPrice, isFR ? "fr" : isDE ? "de" : "en"),
+     stock: isFR ? "• Expédition 24/48h" : isDE ? "• Versand 24/48h" : "• 24/48h Shipping"
+   };
+ 
+@@ -122,7 +123,7 @@ export const StickyCTA: React.FC<StickyCTAProps> = ({
+             <span className={styles.pillTitle}>{text.desktopTitle}</span>
+             <span className={styles.pillMeta}>
+               {text.desktopPrice}
+-              {christmasActive && ` · ex ${CHRISTMAS_OFFER.regularPrice} €`}
++              {christmasActive && ` · ex ${formatPrice(CHRISTMAS_OFFER.regularPrice, isFR ? "fr" : isDE ? "de" : "en")}`}
+             </span>
+             {christmasActive && (
+               <span className="text-[13px] text-[#FAF7F2] font-normal">
+@@ -144,7 +145,7 @@ export const StickyCTA: React.FC<StickyCTAProps> = ({
+             <span className={styles.mobilePrice}>{text.mobileStarting}</span>
+             {christmasActive && (
+               <span className="text-[13px] line-through text-white/75">
+-                {CHRISTMAS_OFFER.regularPrice} €
++                {formatPrice(CHRISTMAS_OFFER.regularPrice, isFR ? "fr" : isDE ? "de" : "en")}
+               </span>
+             )}
+             <span className={styles.mobileStock}>{text.stock}</span>
+diff --git a/src/server/catalog.ts b/src/server/catalog.ts
+index 359e3f0..71b28f3 100644
+--- a/src/server/catalog.ts
++++ b/src/server/catalog.ts
+@@ -446,6 +446,17 @@ export function calculateCheckoutOrder(params: {
+     });
+   }
+ 
++  // Stripe refuse une session d'abonnement mêlant des périodicités différentes
++  // (ex. Bloom Complet mensuel + Abonnement Intégral annuel) : on bloque avec un message clair.
++  const subscriptionIntervals = new Set(
++    items.filter((item) => item.isSubscription).map((item) => item.subscriptionInterval || 'month')
++  );
++  if (subscriptionIntervals.size > 1) {
++    throw new CheckoutValidationError(
++      'Un abonnement mensuel et un abonnement annuel ne peuvent pas être réglés dans la même commande. Merci de les commander séparément.'
++    );
++  }
++
+   const physicalItems = items.filter((item) => !item.isDigital);
+   const allDigital = physicalItems.length === 0;
+   const requiresPhysicalShipping = !allDigital;
+diff --git a/tests/paymentAndShipping.test.ts b/tests/paymentAndShipping.test.ts
+index 00353e4..ab55ae1 100644
+--- a/tests/paymentAndShipping.test.ts
++++ b/tests/paymentAndShipping.test.ts
+@@ -375,7 +375,30 @@ async function runTests() {
+     assert.equal(emailTriggers[0].order.total, 284.99);
+   }
+ 
+-  console.log('✓ Tous les tests Phase 1 Checkout, Catalogue, Livraison, Merchant & Webhook ont réussi (6/6 blocs vérifiés).');
++  // 7. Abonnements de périodicités différentes → refus explicite (Stripe les rejette)
++  {
++    assert.throws(
++      () =>
++        calculateCheckoutOrder({
++          items: [
++            { id: 'bloom-complet', quantity: 1 },
++            { id: 'abonnement-integral', quantity: 1 },
++          ],
++          shippingMethod: 'colissimo',
++        }),
++      CheckoutValidationError
++    );
++    const sameInterval = calculateCheckoutOrder({
++      items: [
++        { id: 'bloom-complet', quantity: 1 },
++        { id: 'premium-access', quantity: 1 },
++      ],
++      shippingMethod: 'colissimo',
++    });
++    assert.equal(sameInterval.mode, 'subscription');
++  }
++
++  console.log('✓ Tous les tests Phase 1 Checkout, Catalogue, Livraison, Merchant & Webhook ont réussi (7/7 blocs vérifiés).');
+ }
+ 
+ runTests().catch((err) => {
+
+========== AJOUTS CONSTATÉS EN MOBILE (aperçu 4 décembre, après correctif livraison) ==========
+A. En-tête en double sur mobile : la barre principale (logo, drapeau, compte, panier, menu) est suivie d'une 2e barre (logo + « (1) » panier + « Commander le Coffret ») sous le bandeau Offre de Noël. Sur mobile (< 1024 px), garde UNE seule barre d'en-tête : supprime la 2e barre (ou n'affiche que le bouton « Commander le Coffret » en barre collante basse existante). Ne touche pas à l'en-tête ordinateur.
+B. Bulle de discussion (FloatingChat.tsx) : sur mobile elle recouvre les vignettes de la galerie, le texte des cartes d'offre et le bouton « Nous écrire pour commander » du panier. En plus du point 4 : sur mobile, taille 48 px, décalée au-dessus de la barre collante, et masquée sur /panier/ et quand un bouton d'achat principal est visible à l'écran (IntersectionObserver).
+C. Ne modifie pas le calcul de livraison fait aujourd'hui (poids 4,5 kg, SHIPPING_CUSTOMER_SHARE, « Estimation : à partir de X € »).

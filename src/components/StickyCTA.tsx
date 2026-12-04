@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { formatPrice } from '../lib/formatPrice';
 import { ShoppingBag } from 'lucide-react';
 import {
   CHRISTMAS_OFFER,
@@ -98,10 +99,14 @@ export const StickyCTA: React.FC<StickyCTAProps> = ({
 
   const text = {
     desktopTitle: "BloomLab®",
-    desktopPrice: isFR ? `${soloPrice} € • En stock 24/48h` : isDE ? `${soloPrice} € • Auf Lager 24/48h` : `€${soloPrice} • In Stock 24/48h`,
+    desktopPrice: isFR
+      ? `${formatPrice(soloPrice)} • En stock 24/48h`
+      : isDE
+      ? `${formatPrice(soloPrice, "de")} • Auf Lager 24/48h`
+      : `${formatPrice(soloPrice, "en")} • In Stock 24/48h`,
     cta: isFR ? "Commander" : isDE ? "Bestellen" : "Order Now",
     mobileTitle: "BloomLab®",
-    mobileStarting: isFR ? `${soloPrice} €` : isDE ? `${soloPrice} €` : `€${soloPrice}`,
+    mobileStarting: formatPrice(soloPrice, isFR ? "fr" : isDE ? "de" : "en"),
     stock: isFR ? "• Expédition 24/48h" : isDE ? "• Versand 24/48h" : "• 24/48h Shipping"
   };
 
@@ -122,7 +127,7 @@ export const StickyCTA: React.FC<StickyCTAProps> = ({
             <span className={styles.pillTitle}>{text.desktopTitle}</span>
             <span className={styles.pillMeta}>
               {text.desktopPrice}
-              {christmasActive && ` · ex ${CHRISTMAS_OFFER.regularPrice} €`}
+              {christmasActive && ` · ex ${formatPrice(CHRISTMAS_OFFER.regularPrice, isFR ? "fr" : isDE ? "de" : "en")}`}
             </span>
             {christmasActive && (
               <span className="text-[13px] text-[#FAF7F2] font-normal">
@@ -144,7 +149,7 @@ export const StickyCTA: React.FC<StickyCTAProps> = ({
             <span className={styles.mobilePrice}>{text.mobileStarting}</span>
             {christmasActive && (
               <span className="text-[13px] line-through text-white/75">
-                {CHRISTMAS_OFFER.regularPrice} €
+                {formatPrice(CHRISTMAS_OFFER.regularPrice, isFR ? "fr" : isDE ? "de" : "en")}
               </span>
             )}
             <span className={styles.mobileStock}>{text.stock}</span>

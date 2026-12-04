@@ -251,10 +251,10 @@ export default function FaqContent({ onNavigate, lang = 'fr' }: FaqContentProps)
         ? "Welche Zahlungsmethoden werden angeboten?" 
         : "What payment methods are accepted?",
       a: isFR 
-        ? "Le règlement est traité de manière sécurisée via Stripe (carte bancaire, PayPal, Klarna 3x sans frais selon éligibilité)." 
+        ? "Le règlement est traité de manière sécurisée via Stripe (carte bancaire, PayPal)." 
         : isDE 
-        ? "Die Zahlung wird sicher über Stripe abgewickelt (Karte, PayPal, Klarna)." 
-        : "Payment is securely processed via Stripe (card, PayPal, Klarna)."
+        ? "Die Zahlung wird sicher über Stripe abgewickelt (Karte, PayPal)." 
+        : "Payment is securely processed via Stripe (card, PayPal)."
     },
     {
       id: 'q12',

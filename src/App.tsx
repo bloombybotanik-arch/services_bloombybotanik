@@ -27,6 +27,8 @@ import { NavigationSidebar } from './components/NavigationSidebar';
 import { NavigationMenuTree } from './components/NavigationMenuTree';
 import { ShippingMethod } from './lib/shippingUtils';
 import { getBloomLabSoloPrice, isBloomLabSoloItemId } from './config/christmasOffer';
+import { observeColonTypography } from './utils/typographyGuard';
+import { formatPrice } from './lib/formatPrice';
 
 import HomeContent from './HomeContent';
 import HerbariumContent from './HerbariumContent';
@@ -448,6 +450,8 @@ export default function App() {
   const [user, setUser] = useState<FirebaseUser | null>(null);
   const [isSubscribed, setIsSubscribed] = useState<boolean>(false);
   const [savedAssessment, setSavedAssessment] = useState<any>(null);
+  const [cartToast, setCartToast] = useState<{ name: string; price: number; image?: string } | null>(null);
+  const cartToastTimerRef = React.useRef<number | null>(null);
 
   // Cart state
   const [cart, setCart] = useState<any[]>(() => {
@@ -482,6 +486,12 @@ export default function App() {
       return updated;
     });
   }, [currentView]);
+
+  // Global French colon typography guard: keep ":" bound to preceding noun phrase via NBSP
+  useEffect(() => {
+    const cleanup = observeColonTypography(mainScrollRef.current);
+    return cleanup;
+  }, [currentView, selectedLanguage]);
 
   // Auth and Subscription observer
   useEffect(() => {
@@ -658,6 +668,17 @@ export default function App() {
       }
       return updated;
     });
+    setCartToast({
+      name: effectiveProduct.name,
+      price: Number(effectiveProduct.price || 0),
+      image: effectiveProduct.image,
+    });
+    if (cartToastTimerRef.current) {
+      window.clearTimeout(cartToastTimerRef.current);
+    }
+    cartToastTimerRef.current = window.setTimeout(() => {
+      setCartToast(null);
+    }, 4500);
   };
 
   const updateCartQuantity = (id: string, delta: number) => {
@@ -1302,7 +1323,47 @@ export default function App() {
       </div>
 
       {/* 5. Floating Interactive Elements & Modals */}
-      <FloatingChat user={user} lang={selectedLanguage} />
+      {cartToast && currentView !== 'cart' && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed top-20 right-4 z-[95] max-w-sm w-[calc(100vw-2rem)] bg-[#0F261E] text-white border border-white/15 rounded-2xl shadow-2xl p-3.5 flex items-center gap-3 animate-in fade-in slide-in-from-top-3 duration-300"
+        >
+          <div className="w-12 h-12 rounded-xl overflow-hidden bg-[#F9F6F0] p-0.5 shrink-0">
+            <img
+              src={cartToast.image || '/products/bloomlab.jpg'}
+              alt={cartToast.name}
+              className="w-full h-full object-cover rounded-lg"
+            />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[#F29B56]">
+              {selectedLanguage === 'de' ? 'In den Warenkorb gelegt' : selectedLanguage === 'en' ? 'Added to cart' : 'Ajouté au panier'}
+            </div>
+            <div className="text-xs font-bold text-white truncate">{cartToast.name}</div>
+            <div className="text-xs text-white/75 tabular-nums">{formatPrice(cartToast.price, selectedLanguage)}</div>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setCartToast(null);
+              navigateTo('cart');
+            }}
+            className="px-3 py-2 rounded-xl bg-[#F29B56] hover:bg-[#F6B077] text-[#1E2E25] text-xs font-black shrink-0 cursor-pointer transition-colors"
+          >
+            {selectedLanguage === 'de' ? 'Warenkorb' : selectedLanguage === 'en' ? 'View cart' : 'Voir le panier'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setCartToast(null)}
+            aria-label="Fermer"
+            className="p-1 text-white/60 hover:text-white cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+      <FloatingChat user={user} lang={selectedLanguage} currentView={currentView} />
       <CookieBanner lang={selectedLanguage} />
 
       <AuthModal

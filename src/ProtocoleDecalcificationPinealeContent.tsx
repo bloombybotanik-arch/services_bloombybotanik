@@ -158,27 +158,6 @@ export default function ProtocoleDecalcificationPinealeContent({
       <div className="bg-gradient-to-b from-[#0F261E] via-[#16352B] to-[#0F261E] border-b border-white/10 pt-12 pb-14 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto">
           
-          {/* Breadcrumb pills */}
-          <div className="flex flex-wrap items-center gap-2 mb-6 text-xs">
-            <button
-              onClick={() => onNavigate('academie')}
-              className="px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/10 text-[#FAF7F2]/75 hover:text-[#FAF7F2] transition-colors"
-            >
-              Bloom Academy
-            </button>
-            <span className="text-[#FAF7F2]/30">/</span>
-            <button
-              onClick={() => onNavigate('phytotherapie-reset')}
-              className="px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/10 text-[#FAF7F2]/75 hover:text-[#FAF7F2] transition-colors"
-            >
-              {cur.navSection}
-            </button>
-            <span className="text-[#FAF7F2]/30">/</span>
-            <span className="px-2.5 py-1 rounded-md bg-[#c9a84c]/15 text-[#c9a84c] border border-[#c9a84c]/30 font-bold">
-              {cur.navTitle}
-            </span>
-          </div>
-
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#16352B] border border-[#c9a84c]/30 text-[#c9a84c] text-[11px] font-bold uppercase tracking-widest mb-4">
             <Sparkles className="w-3.5 h-3.5 text-[#c9a84c]" />
             <span>{cur.badge}</span>

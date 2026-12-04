@@ -398,10 +398,14 @@ export default function CheckoutFlow({
                     : `${cartT.summary.shipping} (${shippingMethod})`}
                 </span>
                 <span className="font-bold text-[#1B3022]">
-                  {shipping === 0
-                    ? hasBloomComplet
-                      ? tr('Incluse', 'Included', 'Inklusive')
-                      : t.summary.shipping_free
+                  {isAllDigital
+                    ? tr('Inclus', 'Included', 'Inklusive')
+                    : shipping === 0
+                    ? tr(
+                        'À partir de 7,90 € (choix au paiement)',
+                        'From €7.90 (chosen at checkout)',
+                        'Ab 7,90 € (Auswahl bei der Zahlung)'
+                      )
                     : `${shipping.toFixed(2).replace('.', ',')} €`}
                 </span>
               </div>
@@ -411,12 +415,25 @@ export default function CheckoutFlow({
                 </p>
               )}
               <div className="flex justify-between items-center pt-2">
-                <span className="text-lg font-bold text-[#1E2E25]">{t.summary.total}</span>
+                <span className="text-lg font-bold text-[#1E2E25]">
+                  {shipping === 0 && !isAllDigital
+                    ? tr('Total hors livraison', 'Total excl. shipping', 'Gesamt ohne Versand')
+                    : t.summary.total}
+                </span>
                 <span className="text-2xl font-bold text-[#1E2E25]">
-                  {finalTotal.toFixed(2).replace('.', ',')} €
+                  {(shipping === 0 && !isAllDigital ? adjustedTotal : finalTotal).toFixed(2).replace('.', ',')} €
                   {hasBloomComplet && <span className="text-xs font-normal text-[#1B3022]/75 ml-1">/mois</span>}
                 </span>
               </div>
+              {!isAllDigital && (
+                <p className="text-[11px] text-[#1B3022]/70 text-right">
+                  {tr(
+                    'Mondial Relay 7,90 € · Colissimo 12,90 € · Express 21,90 €',
+                    'Mondial Relay €7.90 · Colissimo €12.90 · Express €21.90',
+                    'Mondial Relay 7,90 € · Colissimo 12,90 € · Express 21,90 €'
+                  )}
+                </p>
+              )}
               {hasBloomLabSolo && isChristmasOfferActive() && (
                 <p className="text-xs text-[#1B3022]/80 font-medium pt-2">
                   {translations[lang].christmasOffer.deliveryBeforeChristmas}

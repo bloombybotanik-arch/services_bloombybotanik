@@ -159,7 +159,7 @@ export default function MachineLanding({ onNavigate, onAddToCart, lang }: Machin
         '@type': 'OfferShippingDetails',
         shippingRate: {
           '@type': 'MonetaryAmount',
-          value: '15.99',
+          value: '7.90',
           currency: 'EUR',
         },
         shippingDestination: {
@@ -512,7 +512,7 @@ export default function MachineLanding({ onNavigate, onAddToCart, lang }: Machin
                       </div>
                       {christmasActive && (
                         <div className="text-[13px] text-white/90 mt-1.5 space-y-0.5 leading-snug">
-                          <div>{formatChristmasTemplate(christmasT.lowestPrice30d, lang)} · {formatChristmasTemplate(christmasT.installment3x, lang)}</div>
+                          <div>{formatChristmasTemplate(christmasT.lowestPrice30d, lang)}</div>
                           <div className="text-[#C8AB8A] font-semibold">{christmasT.validity}</div>
                         </div>
                       )}
@@ -1431,7 +1431,6 @@ export default function MachineLanding({ onNavigate, onAddToCart, lang }: Machin
                   {christmasActive && (
                     <div className="space-y-0.5 text-[13px] text-[#0F261E] leading-snug">
                       <p>{formatChristmasTemplate(christmasT.lowestPrice30d, lang)}</p>
-                      <p className="font-semibold text-[#0F261E]">{formatChristmasTemplate(christmasT.installment3x, lang)}</p>
                       <p className="text-[#4A5D4A] font-medium">{christmasT.validity}</p>
                     </div>
                   )}

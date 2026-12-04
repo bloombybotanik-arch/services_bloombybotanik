@@ -5,7 +5,6 @@ import { translations } from '../translations';
 import {
   CHRISTMAS_OFFER,
   formatChristmasTemplate,
-  getBloomLabSoloInstallment,
   getBloomLabSoloPrice,
   isChristmasOfferActive,
 } from '../config/christmasOffer';
@@ -34,7 +33,6 @@ export const OfferSection: React.FC<OfferSectionProps> = ({
   const christmasActive = isChristmasOfferActive();
   const christmasT = translations[resolvedLang].christmasOffer;
   const soloPrice = getBloomLabSoloPrice();
-  const soloInstallment = getBloomLabSoloInstallment().toFixed(2).replace('.', ',');
 
   const [selectedPlantOption, setSelectedPlantOption] = useState<string>(
     isFR ? "Infusion Douceur du Soir (Valériane & Passiflore)" : isDE ? "Sanfter Abendaufguss (Baldrian & Passionsblume)" : "Evening Calm Infusion (Valerian & Passionflower)"
@@ -59,10 +57,10 @@ export const OfferSection: React.FC<OfferSectionProps> = ({
   ];
 
   const microCopyText = isFR
-    ? "Paiement 3x sans frais • Essai 30 jours satisfait ou remboursé • Expédition sous 24/48h"
+    ? "Essai 30 jours satisfait ou remboursé • Expédition sous 24/48h"
     : isDE
-    ? "3x zinsfreie Raten • 30 Tage Zufriedenheits-Test • Versand in 24/48h"
-    : "3x fee-free installments • 30-day satisfaction trial • 24/48h shipping";
+    ? "30 Tage Zufriedenheits-Test • Versand in 24/48h"
+    : "30-day satisfaction trial • 24/48h shipping";
 
   return (
     <section id="offres" className={styles.offerSection} aria-label="Configurations et offres BloomLab">
@@ -125,15 +123,6 @@ export const OfferSection: React.FC<OfferSectionProps> = ({
                 <span className={styles.discountBadge}>
                   {isFR ? "5 accessoires & bibliothèque inclus" : isDE ? "Inkl. 5 Zubehör & Bibliothek" : "5 accessories & library incl."}
                 </span>
-              </div>
-              <div className={styles.installment}>
-                {christmasActive
-                  ? formatChristmasTemplate(christmasT.installment3x, resolvedLang)
-                  : isFR
-                  ? `ou 3x ${soloInstallment}€ sans frais`
-                  : isDE
-                  ? `oder 3x ${soloInstallment}€ zinsfrei`
-                  : `or 3x €${getBloomLabSoloInstallment().toFixed(2)} fee-free`}
               </div>
               {christmasActive && (
                 <div className="text-[13px] leading-snug space-y-0.5 mt-1.5 mb-2">
@@ -232,9 +221,6 @@ export const OfferSection: React.FC<OfferSectionProps> = ({
                   {isFR ? "Pack complet + Plantes Bio" : isDE ? "Komplettset + Bio-Kräuter" : "Full Kit + Organic Herbs"}
                 </span>
               </div>
-              <div className={`${styles.installment} ${styles.installmentFeatured}`}>
-                {isFR ? "ou 3x 89,67€ sans frais" : isDE ? "oder 3x 89,67€ zinsfrei" : "or 3x 89.67€ fee-free"}
-              </div>
 
               {/* Plant selection interactive chips */}
               <div className={styles.plantSelector}>
@@ -330,9 +316,6 @@ export const OfferSection: React.FC<OfferSectionProps> = ({
                   {isFR ? "Machine + Duo Argiles + Guide" : isDE ? "Gerät + Erden-Duo + Guide" : "Machine + Clay Duo + Guide"}
                 </span>
               </div>
-              <div className={styles.installment}>
-                {isFR ? "ou 3x 89,67€ sans frais" : isDE ? "oder 3x 89,67€ zinsfrei" : "or 3x 89.67€ fee-free"}
-              </div>
 
               <ul className={styles.featureList}>
                 <li className={styles.featureItem}>
@@ -390,10 +373,6 @@ export const OfferSection: React.FC<OfferSectionProps> = ({
             <div className={styles.guaranteeItem}>
               <ShieldCheck className="w-5 h-5 text-[#C8AB8A]" />
               <span>{isFR ? "Essai 30 jours satisfait ou remboursé" : isDE ? "30 Tage Zufriedenheits-Test" : "30-day satisfaction trial"}</span>
-            </div>
-            <div className={styles.guaranteeItem}>
-              <Sparkles className="w-5 h-5 text-[#C8AB8A]" />
-              <span>{isFR ? "Facilité de paiement en 3x sans frais" : isDE ? "Bequeme 3x zinsfreie Ratenzahlung" : "3x fee-free installment payment"}</span>
             </div>
           </div>
 

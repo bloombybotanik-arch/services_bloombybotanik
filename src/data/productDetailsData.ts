@@ -989,8 +989,8 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
           </div>
 
           <div class="bg-[#1B3022]/5 p-6 rounded-2xl mb-8">
-            <div class="text-[#F97316] font-bold text-sm mb-2 uppercase tracking-widest">Offre Privilège</div>
-            <p class="text-sm font-bold text-botanik-green">AUTONOMIE BOTANIQUE : L'achat de 3 mélanges séquentiels (au choix) active la LIVRAISON OFFERTE.</p>
+            <div class="text-[#F97316] font-bold text-sm mb-2 uppercase tracking-widest">Expédition Suivie</div>
+            <p class="text-sm font-bold text-botanik-green">AUTONOMIE BOTANIQUE : Livraison dès 7,90 € pour vos mélanges séquentiels (au choix).</p>
           </div>
 
           <div class="bg-red-50 p-6 rounded-2xl mt-8 text-xs text-red-900 italic">

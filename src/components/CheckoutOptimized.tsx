@@ -326,17 +326,34 @@ export const CheckoutOptimized: React.FC<CheckoutOptimizedProps> = ({
               <div className="flex justify-between">
                 <span>{tr("Frais de livraison", "Shipping", "Versandkosten")}</span>
                 <span className="font-semibold text-slate-800">
-                  {shippingPrice === 0 ? tr("Offerts", "Free", "Kostenlos") : `${shippingPrice.toFixed(2).replace('.', ',')} €`}
+                  {allDigital
+                    ? tr("Inclus", "Included", "Inklusive")
+                    : shippingPrice === 0
+                    ? tr("À partir de 7,90 € (choix au paiement)", "From €7.90 (chosen at checkout)", "Ab 7,90 € (Auswahl bei der Zahlung)")
+                    : `${shippingPrice.toFixed(2).replace('.', ',')} €`}
                 </span>
               </div>
             </div>
 
             <div className={styles.totalRow}>
-              <span>{tr("Total à régler", "Total", "Gesamtbetrag")}</span>
+              <span>
+                {shippingPrice === 0 && !allDigital
+                  ? tr("Total hors livraison", "Total excl. shipping", "Gesamt ohne Versand")
+                  : tr("Total à régler", "Total", "Gesamtbetrag")}
+              </span>
               <span className="text-2xl font-black text-[#C8AB8A]">
-                {finalTotal.toFixed(2).replace('.', ',')} €
+                {(shippingPrice === 0 && !allDigital ? rawSubtotal : finalTotal).toFixed(2).replace('.', ',')} €
               </span>
             </div>
+            {!allDigital && (
+              <p className="text-[11px] text-slate-500 text-right -mt-2 mb-3">
+                {tr(
+                  "Mondial Relay 7,90 € · Colissimo 12,90 € · Express 21,90 €",
+                  "Mondial Relay €7.90 · Colissimo €12.90 · Express €21.90",
+                  "Mondial Relay 7,90 € · Colissimo 12,90 € · Express 21,90 €"
+                )}
+              </p>
+            )}
 
             {validationError && (
               <div className="mb-3 text-xs font-semibold text-rose-700 bg-rose-50 p-3 rounded-xl border border-rose-200">

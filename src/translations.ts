@@ -297,7 +297,7 @@ export const translations = {
           desc: "Machine BloomLab® + Kit apothicaire + L'Herbier Complet + Duo Argiles + 3 mois Premium Académie",
           cta: "Commander le Pack"
         },
-        mention: "Paiement en 3x sans frais. Expédition sous 24/48h."
+        mention: "Expédition sous 24/48h."
       },
       guarantee_faq: {
         title: "Rétractation légale 14 j + essai commercial 30 jours.",
@@ -974,9 +974,9 @@ export const translations = {
       },
       shipping: {
         title: "Mode de livraison",
-        free: "Gratuit",
-        more_for_free: "Ajoutez {amount} sachet(s) de plus pour bénéficier de la livraison offerte !",
-        remedies_note: "Note : La livraison est offerte à partir de 3 sachets (kits thés).",
+        free: "Dès 7,90 €",
+        more_for_free: "Livraison dès 7,90 € en Point Relais ou à domicile.",
+        remedies_note: "Livraison dès 7,90 € (Mondial Relay 7,90 € · Colissimo 12,90 € · Express 21,90 €).",
         methods: {
           mondialrelay: "Mondial Relay (4-5j)",
           mondialrelay_desc: "Point Relais de votre choix",
@@ -992,8 +992,8 @@ export const translations = {
         title: "Récapitulatif",
         subtotal: "Sous-total",
         shipping: "Livraison",
-        free: "Gratuite",
-        total: "Total",
+        free: "Dès 7,90 €",
+        total: "Total hors livraison",
         checkout: "Procéder au paiement",
         secure: "Paiement 100% sécurisé",
         guarantee: "Garantie légale de conformité 2 ans",
@@ -1044,8 +1044,8 @@ export const translations = {
       summary: {
         title: "Votre commande",
         quantity: "Quantité :",
-        shipping_free: "Offerte",
-        total: "Total",
+        shipping_free: "Dès 7,90 €",
+        total: "Total hors livraison",
         premium_logistics: "Logistique Premium",
         premium_logistics_desc: "Expédition prioritaire sous 24h. Emballage éco-conçu et sécurisé. Suivi temps réel par SMS et Email."
       },
@@ -1688,7 +1688,7 @@ export const translations = {
       badge: "Offre de Noël",
       lowestPrice30d: "Prix le plus bas des 30 derniers jours : {regularPrice} €",
       validity: "Offre valable du 3 au 18 décembre 2026 inclus",
-      installment3x: "3 × {installment} € sans frais",
+      installment3x: "",
       orderCta: "Je commande ma BloomLab — {offerPrice} €",
       deliveryBeforeChristmas: "Commandez avant le 19 décembre pour une livraison avant Noël (France métropolitaine)."
     }
@@ -1939,7 +1939,7 @@ export const translations = {
           desc: "BloomLab® + Apothecary kit + Complete Herbarium + Clay Duo + 3 months Premium Academy",
           cta: "Order the Pack"
         },
-        mention: "Payment in 3 installments without fees. Shipping within 24/48h."
+        mention: "Shipping within 24/48h."
       },
       guarantee_faq: {
         title: "14-day legal withdrawal + 30-day commercial trial.",
@@ -2612,9 +2612,9 @@ export const translations = {
       },
       shipping: {
         title: "Shipping method",
-        free: "Free",
-        more_for_free: "Add {amount} more sachet(s) to benefit from free shipping!",
-        remedies_note: "Note: Free shipping for orders of 3 sachets or more.",
+        free: "From €7.90",
+        more_for_free: "Shipping from €7.90 to pick-up point or home.",
+        remedies_note: "Shipping from €7.90 (Mondial Relay €7.90 · Colissimo €12.90 · Express €21.90).",
         methods: {
           mondialrelay: "Mondial Relay (4-5d)",
           mondialrelay_desc: "Pick-up point of your choice",
@@ -2630,8 +2630,8 @@ export const translations = {
         title: "Summary",
         subtotal: "Subtotal",
         shipping: "Shipping",
-        free: "Free",
-        total: "Total",
+        free: "From €7.90",
+        total: "Total excl. shipping",
         checkout: "Proceed to checkout",
         secure: "100% secure payment",
         guarantee: "2-Year Legal Conformity Warranty",
@@ -2682,8 +2682,8 @@ export const translations = {
       summary: {
         title: "Your Order",
         quantity: "Quantity:",
-        shipping_free: "Free",
-        total: "Total",
+        shipping_free: "From €7.90",
+        total: "Total excl. shipping",
         premium_logistics: "Premium Logistics",
         premium_logistics_desc: "Priority shipping within 24h. Eco-designed and secure packaging. Real-time tracking via SMS and Email."
       },
@@ -3212,7 +3212,7 @@ export const translations = {
       badge: "Christmas Offer",
       lowestPrice30d: "Lowest price in the last 30 days: €{regularPrice}",
       validity: "Offer valid from December 3 to 18, 2026",
-      installment3x: "3 × €{installment} fee-free",
+      installment3x: "",
       orderCta: "Order BloomLab Solo — €{offerPrice}",
       deliveryBeforeChristmas: "Order by December 19 for delivery before Christmas (mainland France)."
     }
@@ -3463,7 +3463,7 @@ export const translations = {
           desc: "BloomLab® + Apotheker-Set + Vollständiges Herbarium + Tonerde-Duo + 3 Monate Premium",
           cta: "Paket bestellen"
         },
-        mention: "Zahlung in 3 Raten ohne Gebühren. Versand innerhalb von 24/48 Std."
+        mention: "Versand innerhalb von 24/48 Std."
       },
       guarantee_faq: {
         title: "14 Tage gesetzlicher Widerruf + 30 Tage Testphase.",
@@ -4136,9 +4136,9 @@ export const translations = {
       },
       shipping: {
         title: "Versandart",
-        free: "Kostenlos",
-        more_for_free: "Fügen Sie noch {amount} Beutel hinzu, um von kostenlosem Versand zu profitieren!",
-        remedies_note: "Hinweis: Kostenloser Versand ab 3 Beuteln (Tee-Kits).",
+        free: "Ab 7,90 €",
+        more_for_free: "Versand ab 7,90 € im Paketshop oder nach Hause.",
+        remedies_note: "Versand ab 7,90 € (Mondial Relay 7,90 € · Colissimo 12,90 € · Express 21,90 €).",
         methods: {
           mondialrelay: "Mondial Relay (4-5 Tage)",
           mondialrelay_desc: "Abholstation Ihrer Wahl",
@@ -4154,8 +4154,8 @@ export const translations = {
         title: "Zusammenfassung",
         subtotal: "Zwischensumme",
         shipping: "Versand",
-        free: "Kostenlos",
-        total: "Gesamt",
+        free: "Ab 7,90 €",
+        total: "Gesamt ohne Versand",
         checkout: "Zur Kasse gehen",
         secure: "100% sichere Zahlung",
         guarantee: "2 Jahre gesetzliche Gewährleistung",
@@ -4206,8 +4206,8 @@ export const translations = {
       summary: {
         title: "Ihre Bestellung",
         quantity: "Menge:",
-        shipping_free: "Kostenlos",
-        total: "Gesamt",
+        shipping_free: "Ab 7,90 €",
+        total: "Gesamt ohne Versand",
         premium_logistics: "Premium-Logistik",
         premium_logistics_desc: "Priorisierter Versand innerhalb von 24 Stunden. Umweltfreundliche und sichere Verpackung. Echtzeit-Verfolgung per SMS und E-Mail."
       },
@@ -4736,7 +4736,7 @@ export const translations = {
       badge: "Weihnachtsangebot",
       lowestPrice30d: "Niedrigster Preis der letzten 30 Tage: {regularPrice} €",
       validity: "Angebot gültig vom 3. bis 18. Dezember 2026",
-      installment3x: "3 × {installment} € zinsfrei",
+      installment3x: "",
       orderCta: "BloomLab Solo bestellen — {offerPrice} €",
       deliveryBeforeChristmas: "Bestellen Sie bis zum 19. Dezember für eine Lieferung vor Weihnachten (Frankreich, Festland)."
     }

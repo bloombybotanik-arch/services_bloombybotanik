@@ -39,27 +39,9 @@ export default function BlogVieillissementMyelineContent({
       className="min-h-screen bg-[#0d1117] text-[#f5f0e8] selection:bg-[#c9a84c]/20 selection:text-[#f5f0e8]"
       data-bloom-academie="true"
     >
-      {/* 1. Fil d'Ariane & Actions */}
+      {/* 1. Actions */}
       <div className="border-b border-[#30363d] bg-[#0d1117]/90 backdrop-blur-md sticky top-0 z-30">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#b8b8b8] overflow-hidden text-ellipsis whitespace-nowrap">
-            <button 
-              onClick={() => onNavigate('home')} 
-              className="hover:text-[#c9a84c] transition-colors cursor-pointer"
-            >
-              Accueil
-            </button>
-            <ChevronRight className="w-3.5 h-3.5 text-[#484f58] shrink-0" />
-            <button 
-              onClick={() => onNavigate('blog')} 
-              className="hover:text-[#c9a84c] transition-colors cursor-pointer"
-            >
-              Blog
-            </button>
-            <ChevronRight className="w-3.5 h-3.5 text-[#484f58] shrink-0" />
-            <span className="text-[#c9a84c] truncate">Le Vieillissement N'est Pas une Fatalité</span>
-          </div>
-
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-end gap-4">
           <button
             onClick={handleShare}
             className="p-2 rounded-lg bg-[#161b22] hover:bg-[#21262d] text-[#b8b8b8] hover:text-[#f5f0e8] border border-[#30363d] transition-colors cursor-pointer flex items-center gap-1.5 text-xs"

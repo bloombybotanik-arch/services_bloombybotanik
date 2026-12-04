@@ -21,7 +21,7 @@ export const MarqueeBanner: React.FC<MarqueeBannerProps> = ({ lang = 'fr', items
         "🚚 Expédition Prioritaire sous 24/48h",
         "🛡️ Essai Satisfait ou Remboursé 30 Jours",
         "⚡ Garantie Légale de Conformité 2 Ans",
-        "🔒 Paiement 3x Sans Frais Sécurisé"
+        "🔒 Paiement Sécurisé Stripe"
       ]
     : isDE
     ? [
@@ -29,14 +29,14 @@ export const MarqueeBanner: React.FC<MarqueeBannerProps> = ({ lang = 'fr', items
         "🚚 Prioritärer Versand in 24/48h",
         "🛡️ 30-Tage-Zufriedenheits-Test",
         "⚡ 2 Jahre gesetzliche Gewährleistung",
-        "🔒 Sichere 3x Ratenzahlung"
+        "🔒 Sichere Zahlung mit Stripe"
       ]
     : [
         "🇫🇷 French Botanical Brand",
         "🚚 Priority Shipping in 24/48h",
         "🛡️ 30-Day Satisfaction Trial",
         "⚡ 2-Year Legal Conformity Warranty",
-        "🔒 Secure 3x Fee-Free Payment"
+        "🔒 Secure Stripe Payment"
       ];
 
   const defaultItems = items || (christmasBannerItem ? [christmasBannerItem, ...baseItems] : baseItems);

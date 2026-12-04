@@ -88,12 +88,12 @@ export const SHIPPING_CARRIERS: ShippingCarrierMeta[] = [
  * Poids unitaires TTC (emballage inclus, en grammes) pour calcul transporteur.
  */
 export const PRODUCT_WEIGHT_GRAMS: Record<string, number> = {
-  bloomlab: 3200,
-  'bloomlab-solo': 3200,
-  'coffret-decouverte-bloomlab': 3500,
-  'kit-souverainete': 3500,
-  'kit-demarrage': 3500,
-  'pack-signature': 3500,
+  bloomlab: 4500,
+  'bloomlab-solo': 4500,
+  'coffret-decouverte-bloomlab': 4800,
+  'kit-souverainete': 4580,
+  'kit-demarrage': 4580,
+  'pack-signature': 5200,
   'bundle-apothicaire': 250,
   'herbier-complet-rentree-2026': 250,
   'kits-botaniques-reassort': 250,
@@ -141,16 +141,24 @@ export const isSubscriptionProduct = (item: any): boolean => {
 
 export const isDigitalProduct = (item: any): boolean => {
   if (!item) return false;
-  // bloom-complet & kits-botaniques-reassort-abo include physical monthly delivery
   const id = String(item.id || '').trim().toLowerCase();
-  if (id === 'bloom-complet' || id === 'kits-botaniques-reassort-abo') return false;
+  if (
+    id === 'bloom-complet' ||
+    id === 'kits-botaniques-reassort-abo' ||
+    id === 'pack-signature' ||
+    id === 'bloomlab' ||
+    id === 'coffret-decouverte-bloomlab' ||
+    id === 'kit-souverainete'
+  ) {
+    return false;
+  }
   if (item.isDigital === true) return true;
   if (item.type === 'digital' || item.category === 'digital') return true;
   const name = String(item.name || '').toLowerCase();
   if (
-    id.includes('digital') ||
-    id.includes('abonnement') ||
-    id.includes('premium') ||
+    id.includes('abonnement-precision') ||
+    id.includes('abonnement-decouverte') ||
+    id.includes('abonnement-integral') ||
     id === 'bloom-digital' ||
     id === 'essentiel' ||
     id === 'freemium-access'
@@ -158,8 +166,6 @@ export const isDigitalProduct = (item: any): boolean => {
     return true;
   }
   if (
-    name.includes('digital') ||
-    name.includes('numérique') ||
     name.includes('e-book') ||
     name.includes('guide pdf')
   ) {
@@ -258,6 +264,14 @@ export const getCarrierRateByWeight = (
   }
 };
 
+export const SHIPPING_CUSTOMER_SHARE = 0.5;
+
+export const applyShippingCustomerShare = (publicRate: number): number => {
+  if (publicRate <= 0) return 0;
+  const publicCents = Math.round(publicRate * 100);
+  return Math.ceil(Number((publicCents * SHIPPING_CUSTOMER_SHARE).toFixed(6))) / 100;
+};
+
 export const getShippingPrice = (
   method: ShippingMethod,
   cart: any[]
@@ -275,9 +289,11 @@ export const getShippingPrice = (
 
   if (onlyBloomComplet) {
     if (method === 'express') {
-      return getCarrierRateByWeight('express', getCartTotalWeightGrams(physicalItems));
+      return applyShippingCustomerShare(
+        getCarrierRateByWeight('express', getCartTotalWeightGrams(physicalItems))
+      );
     }
-    // Standard monthly shipping included with Bloom Complet (59 €/mois)
+    // Standard monthly preparation shipping for Bloom Complet (59 €/mois)
     return 0;
   }
 
@@ -289,5 +305,5 @@ export const getShippingPrice = (
       : physicalItems.filter((item) => normalizedId(item) !== 'bloom-complet');
 
   const billableWeightGrams = getCartTotalWeightGrams(billableItems);
-  return getCarrierRateByWeight(method, billableWeightGrams);
+  return applyShippingCustomerShare(getCarrierRateByWeight(method, billableWeightGrams));
 };

@@ -3,6 +3,7 @@ import { X, Check, ShoppingBag, Lock } from 'lucide-react';
 import { PaymentBadges } from './PaymentBadges';
 import { AmazonRatingBadge } from './AmazonSocialProof';
 import { getPaymentTrustBadgeText } from '../config/paymentLinks';
+import { formatPrice } from '../lib/formatPrice';
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -12,6 +13,7 @@ interface CartDrawerProps {
     title: string;
     price: number;
     id?: string;
+    image?: string;
   };
   lang?: string;
 }
@@ -24,6 +26,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     id: 'kit-demarrage',
     title: "Kit Démarrage Autonomie Botanique — BloomLab® + 1 Kit Plantes",
     price: 269,
+    image: '/img/produit/bloomlab-face-1200x1200.jpg',
   },
   lang = 'fr',
 }) => {
@@ -62,14 +65,23 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             </button>
           </div>
 
-          <div className="bg-[#FAF7F2] p-6 rounded-3xl border border-[#E7DFD3] flex justify-between items-center">
-            <div className="space-y-1 pr-4">
+          <div className="bg-[#FAF7F2] p-4 rounded-3xl border border-[#E7DFD3] flex justify-between items-center gap-3">
+            <div className="w-16 h-16 rounded-2xl overflow-hidden bg-white border border-[#1B3022]/10 p-1 shrink-0">
+              <img
+                src={cartItem.image || '/img/produit/bloomlab-face-1200x1200.jpg'}
+                alt={cartItem.title}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover rounded-xl"
+              />
+            </div>
+            <div className="space-y-1 flex-1 min-w-0">
               <div className="font-bold text-sm text-[#0F261E]">{cartItem.title}</div>
               <div className="text-xs text-slate-500">
                 {isFR ? "Extracteur de Précision BloomLab®" : isDE ? "BloomLab® Präzisionsextraktor" : "BloomLab® Precision Extractor"}
               </div>
             </div>
-            <div className="font-black text-2xl text-[#C8AB8A] shrink-0">{cartItem.price}€</div>
+            <div className="font-black text-xl text-[#C8AB8A] shrink-0">{formatPrice(cartItem.price, lang)}</div>
           </div>
 
           <div className="p-4 bg-emerald-50 rounded-2xl border border-emerald-100 text-xs text-emerald-800 space-y-1">
@@ -77,10 +89,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               <Check className="w-4 h-4 text-emerald-600" />
               <span>
                 {isFR
-                  ? "Expédition prioritaire sous 24/48h"
+                  ? "Expédition prioritaire sous 24/48h dès 7,90 €"
                   : isDE
-                  ? "Bevorzugter Versand innerhalb von 24/48h"
-                  : "Priority 24/48h dispatch"}
+                  ? "Bevorzugter Versand in 24/48 Std. ab 7,90 €"
+                  : "Priority 24/48h dispatch from €7.90"}
               </span>
             </div>
             <div className="text-emerald-700/80">
@@ -98,10 +110,40 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         </div>
 
         <div className="space-y-4 pt-6 border-t border-slate-100">
+          <div className="space-y-2 text-sm text-[#0F261E]/80 pb-2">
+            <div className="flex justify-between items-center text-xs text-slate-500">
+              <span>{isFR ? "Livraison" : isDE ? "Versand" : "Shipping"}</span>
+              <span className="font-semibold text-[#0F261E]">
+                {isFR
+                  ? "À partir de 7,90 € (choix au paiement)"
+                  : isDE
+                  ? "Ab 7,90 € (Auswahl bei der Zahlung)"
+                  : "From €7.90 (chosen at checkout)"}
+              </span>
+            </div>
+            <div className="flex justify-between items-baseline pt-1 border-t border-slate-100">
+              <span className="font-bold text-base text-[#0F261E]">
+                {isFR
+                  ? "Total hors livraison"
+                  : isDE
+                  ? "Gesamt ohne Versand"
+                  : "Total excl. shipping"}
+              </span>
+              <span className="font-black text-2xl text-[#C8AB8A]">
+                {formatPrice(cartItem.price, lang)}
+              </span>
+            </div>
+            <p className="text-[11px] text-slate-500 text-right">
+              {isFR || isDE
+                ? "Mondial Relay 7,90 € · Colissimo 12,90 € · Express 21,90 €"
+                : "Mondial Relay €7.90 · Colissimo €12.90 · Express €21.90"}
+            </p>
+          </div>
+
           <button 
             type="button"
             onClick={handleDrawerCheckout} 
-            className="w-full bg-[#E8772E] hover:bg-[#EE8A48] active:bg-[#EE8A48] text-[#1E2E25] py-4 sm:py-5 rounded-full font-black text-base sm:text-lg transition-all cursor-pointer shadow-lg shadow-orange-900/15 flex items-center justify-center gap-3"
+            className="w-full bg-[#F29B56] hover:bg-[#F6B077] active:bg-[#F6B077] text-[#1E2E25] py-4 sm:py-5 rounded-full font-black text-base sm:text-lg transition-all cursor-pointer shadow-lg shadow-orange-900/15 flex items-center justify-center gap-3"
           >
             <ShoppingBag className="w-5 h-5" />
             <span>{isFR ? "Commander maintenant" : isDE ? "Jetzt bestellen" : "Proceed to Checkout"}</span>

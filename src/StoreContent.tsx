@@ -193,6 +193,14 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
   };
 
   const [searchQuery, setSearchQuery] = React.useState('');
+  const [addedId, setAddedId] = React.useState<string | null>(null);
+  const handleQuickAdd = (product: any) => {
+    onAddToCart(product);
+    setAddedId(product.id);
+    window.setTimeout(() => {
+      setAddedId((prev) => (prev === product.id ? null : prev));
+    }, 1800);
+  };
   const t = translations[lang].store;
   const isFR = lang === 'fr';
   const isDE = lang === 'de';
@@ -284,13 +292,6 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
       {/* Search & Filter Header (App Style) */}
       <div className="bg-white pt-6 md:pt-8 pb-4 border-b border-botanik-green/5">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-2 text-[10px] uppercase tracking-widest text-botanik-green/40 mb-4">
-          <button onClick={() => window.location.href='/'} className="hover:text-botanik-orange transition-colors">
-            {isFR ? "Accueil" : isDE ? "Startseite" : "Home"}
-          </button>
-          <span>/</span>
-          <span className="text-botanik-green/60">{isFR ? "Boutique" : "Shop"}</span>
-        </div>
 
         <h1 className="text-2xl md:text-4xl font-bold text-botanik-green mb-2">
           {(currentView === 'boutique-kits' || currentView === 'kits-botaniques')
@@ -357,7 +358,7 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
                         <span className="text-sm line-through text-botanik-green/45 font-semibold">{CHRISTMAS_OFFER.regularPrice} €</span>
                       </div>
                       <p className="text-[13px] text-botanik-green">
-                        {formatChristmasTemplate(translations[lang].christmasOffer.lowestPrice30d, lang)} · {formatChristmasTemplate(translations[lang].christmasOffer.installment3x, lang)}
+                        {formatChristmasTemplate(translations[lang].christmasOffer.lowestPrice30d, lang)}
                       </p>
                       <p className="text-[13px] font-semibold text-[#0F261E]">
                         {translations[lang].christmasOffer.validity}
@@ -453,11 +454,11 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
                 <div className="absolute top-4 left-4 z-10 bg-botanik-orange text-[#0F261E] px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg">
                   Bundle
                 </div>
-                <div className="relative w-full aspect-square bg-[#F9F6F0] flex items-center justify-center overflow-hidden rounded-t-2xl">
+                <div className="relative w-full aspect-square bg-[#F9F6F0] p-1.5 flex items-center justify-center overflow-hidden rounded-t-2xl">
                   <OptimizedImage 
                     src={product.image} 
                     alt={`${product.name} - ${product.subtitle} - Bloom by BotaniK - Extracteur botanique et soins végétaux`} 
-                    className="w-full h-full object-contain p-4 transform group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover rounded-xl transform group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
                 <div className="p-5 flex flex-col flex-1 justify-between">
@@ -478,11 +479,11 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
                     </div>
                     <button 
                       type="button"
-                      onClick={(e) => { e.preventDefault(); e.stopPropagation(); onAddToCart(product); }}
-                      className="w-12 h-12 bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] rounded-2xl flex items-center justify-center shadow-lg shadow-orange-900/15 transition-all cursor-pointer shrink-0"
+                      onClick={(e) => { e.preventDefault(); e.stopPropagation(); handleQuickAdd(product); }}
+                      className="w-12 h-12 bg-[#F29B56] hover:bg-[#F6B077] text-[#1E2E25] rounded-2xl flex items-center justify-center shadow-lg shadow-orange-900/15 transition-all cursor-pointer shrink-0"
                       aria-label={`${isFR ? 'Ajouter au panier' : isDE ? 'In den Warenkorb' : 'Add to cart'} ${product.name}`}
                     >
-                      <ShoppingBag className="w-5 h-5" />
+                      {addedId === product.id ? <Check className="w-5 h-5" /> : <ShoppingBag className="w-5 h-5" />}
                     </button>
                   </div>
                 </div>
@@ -710,23 +711,23 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
                 }}
                 className="bg-white rounded-2xl border border-[#E7DFD3] shadow-sm flex flex-col justify-between overflow-hidden cursor-pointer hover:shadow-xl transition-all group"
               >
-                <div className="relative w-full aspect-square bg-[#F9F6F0] flex items-center justify-center overflow-hidden rounded-t-2xl">
+                <div className="relative w-full aspect-square bg-[#F9F6F0] p-1.5 flex items-center justify-center overflow-hidden rounded-t-2xl">
                   <OptimizedImage 
                     src={product.image} 
                     alt={`${product.name} - ${product.subtitle} - Bloom by BotaniK - Extracteur botanique et soins végétaux`} 
-                    className="w-full h-full object-contain p-4 transform group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover rounded-xl transform group-hover:scale-105 transition-transform duration-500"
                   />
                   <button 
                     type="button"
                     onClick={(e) => { 
                       e.preventDefault(); 
                       e.stopPropagation(); 
-                      onAddToCart(product); 
+                      handleQuickAdd(product); 
                     }}
-                    className="absolute bottom-3 right-3 w-10 h-10 sm:w-11 sm:h-11 bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] rounded-xl flex items-center justify-center shadow-lg shadow-orange-900/15 transition-all cursor-pointer"
+                    className="absolute bottom-3 right-3 w-10 h-10 sm:w-11 sm:h-11 bg-[#F29B56] hover:bg-[#F6B077] text-[#1E2E25] rounded-xl flex items-center justify-center shadow-lg shadow-orange-900/15 transition-all cursor-pointer"
                     aria-label={`${isFR ? 'Ajouter au panier' : isDE ? 'In den Warenkorb' : 'Add to cart'} ${product.name}`}
                   >
-                    <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
+                    {addedId === product.id ? <Check className="w-4 h-4 sm:w-5 sm:h-5" /> : <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />}
                   </button>
                 </div>
                 <div className="p-5 flex flex-col flex-1 justify-between">

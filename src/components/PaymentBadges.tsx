@@ -70,16 +70,6 @@ export const PaymentBadges: React.FC<{ className?: string }> = ({ className = ""
           CB
         </span>
       </div>
-
-      {/* Klarna */}
-      <div 
-        className="h-7 px-2.5 bg-[#FFB3C7] rounded-[5px] flex items-center justify-center shadow-xs"
-        title="Klarna"
-      >
-        <span className="text-[10px] font-black tracking-tight text-[#0A0A0A] font-sans">
-          Klarna.
-        </span>
-      </div>
     </div>
   );
 };

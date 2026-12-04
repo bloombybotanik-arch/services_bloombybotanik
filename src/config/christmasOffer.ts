@@ -37,6 +37,8 @@ export function formatSoloDecimal(value: number, lang: 'fr' | 'en' | 'de' = 'fr'
   return lang === 'en' ? fixed : fixed.replace('.', ',');
 }
 
+export { formatPrice } from '../lib/formatPrice';
+
 export function formatChristmasTemplate(
   template: string,
   lang: 'fr' | 'en' | 'de' = 'fr',

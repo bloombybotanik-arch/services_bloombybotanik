@@ -333,44 +333,50 @@ export const StoreSequencingSection: React.FC<StoreSequencingSectionProps> = ({ 
         </div>
 
         <div className="md:overflow-x-auto md:rounded-3xl md:border md:border-[#2D5A27]/15 md:bg-white md:shadow-sm">
-          <table className="totum-table block md:table w-full text-left border-collapse text-sm">
+          <table className="totum-table block md:table md:table-fixed w-full text-left border-collapse text-sm">
+            <colgroup className="hidden md:table-column-group">
+              <col className="w-[16%]" />
+              <col className="w-[29%]" />
+              <col className="w-[26%]" />
+              <col className="w-[29%]" />
+            </colgroup>
             <thead className="hidden md:table-header-group bg-[#2D5A27] text-white uppercase text-xs tracking-wider">
               <tr>
-                <th className="p-4 sm:p-5 font-bold">{t.th1}</th>
-                <th className="p-4 sm:p-5 font-bold">{t.th2}</th>
-                <th className="p-4 sm:p-5 font-bold">{t.th3}</th>
-                <th className="p-4 sm:p-5 font-bold">{t.th4}</th>
+                <th className="p-4 sm:p-5 font-bold text-left">{t.th1}</th>
+                <th className="p-4 sm:p-5 font-bold text-left">{t.th2}</th>
+                <th className="p-4 sm:p-5 font-bold text-left">{t.th3}</th>
+                <th className="p-4 sm:p-5 font-bold text-left">{t.th4}</th>
               </tr>
             </thead>
             <tbody className="block md:table-row-group md:divide-y md:divide-[#E8DFD1]/60">
               {t.rows.map((row) => (
                 <tr
                   key={row.fn}
-                  className="block md:table-row mb-4 last:mb-0 md:mb-0 border border-[#E0E0E0] md:border-0 rounded-lg md:rounded-none p-3 md:p-0 bg-[#FAFAFA] md:bg-transparent hover:bg-[#FAF7F2]/50 transition-colors"
+                  className="block md:table-row mb-4 last:mb-0 md:mb-0 border border-[#E0E0E0] md:border-0 rounded-lg md:rounded-none p-3.5 md:p-0 bg-[#FAFAFA] md:bg-transparent hover:bg-[#FAF7F2]/50 transition-colors"
                 >
                   <td
                     data-label={t.th1}
-                    className="flex md:table-cell justify-between items-center gap-3 py-2 md:p-5 border-b border-[#EEEEEE] md:border-b-0 text-sm font-black text-[#2D5A27] text-left whitespace-nowrap break-keep before:content-[attr(data-label)] before:font-semibold before:text-[#666666] before:mr-3 before:shrink-0 md:before:content-none"
+                    className="flex flex-col items-start md:table-cell md:align-top gap-1 py-2 md:p-5 border-b border-[#EEEEEE] md:border-b-0 text-sm font-black text-[#2D5A27] text-left before:content-[attr(data-label)] before:text-[11px] before:uppercase before:tracking-wider before:font-semibold before:text-[#666666] md:before:content-none"
                   >
-                    <span className="whitespace-nowrap break-keep">{row.fn}</span>
+                    <span className="text-left break-normal">{row.fn}</span>
                   </td>
                   <td
                     data-label={t.th2}
-                    className="flex md:table-cell justify-between items-start gap-3 py-2 md:p-5 border-b border-[#EEEEEE] md:border-b-0 text-sm text-[#0F261E]/80 text-left before:content-[attr(data-label)] before:font-semibold before:text-[#666666] before:mr-3 before:shrink-0 md:before:content-none"
+                    className="flex flex-col items-start md:table-cell md:align-top gap-1 py-2 md:p-5 border-b border-[#EEEEEE] md:border-b-0 text-sm text-[#0F261E]/80 text-left before:content-[attr(data-label)] before:text-[11px] before:uppercase before:tracking-wider before:font-semibold before:text-[#666666] md:before:content-none"
                   >
-                    <span className="text-right md:text-left break-normal">{row.role}</span>
+                    <span className="text-left break-normal">{row.role}</span>
                   </td>
                   <td
                     data-label={t.th3}
-                    className="flex md:table-cell justify-between items-start gap-3 py-2 md:p-5 border-b border-[#EEEEEE] md:border-b-0 text-sm font-medium text-[#0F261E] text-left before:content-[attr(data-label)] before:font-semibold before:text-[#666666] before:mr-3 before:shrink-0 md:before:content-none"
+                    className="flex flex-col items-start md:table-cell md:align-top gap-1 py-2 md:p-5 border-b border-[#EEEEEE] md:border-b-0 text-sm font-medium text-[#0F261E] text-left before:content-[attr(data-label)] before:text-[11px] before:uppercase before:tracking-wider before:font-semibold before:text-[#666666] md:before:content-none"
                   >
-                    <span className="text-right md:text-left break-normal">{row.plants}</span>
+                    <span className="text-left break-normal">{row.plants}</span>
                   </td>
                   <td
                     data-label={t.th4}
-                    className="flex md:table-cell justify-between items-start gap-3 pt-2 pb-0 md:p-5 text-sm text-[#0F261E]/80 font-medium text-left before:content-[attr(data-label)] before:font-semibold before:text-[#666666] before:mr-3 before:shrink-0 md:before:content-none"
+                    className="flex flex-col items-start md:table-cell md:align-top gap-1 pt-2 pb-0 md:p-5 text-sm text-[#0F261E]/80 font-medium text-left before:content-[attr(data-label)] before:text-[11px] before:uppercase before:tracking-wider before:font-semibold before:text-[#666666] md:before:content-none"
                   >
-                    <span className="text-right md:text-left break-normal">{row.benefit}</span>
+                    <span className="text-left break-normal">{row.benefit}</span>
                   </td>
                 </tr>
               ))}

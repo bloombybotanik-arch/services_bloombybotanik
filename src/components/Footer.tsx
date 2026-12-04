@@ -251,24 +251,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, lang = 'fr' }) => {
 
         </div>
 
-        {/* Encadré d'avertissement réglementaire obligatoire */}
-        <div className="mb-8 p-4 sm:p-5 rounded-2xl bg-white/5 border border-white/15 text-xs text-white leading-relaxed">
-          <p className="font-bold uppercase tracking-wider text-[11px] text-white !text-white mb-1.5">
-            {isFR ? "Avertissement réglementaire et sécurité d'usage" : isDE ? "Rechtlicher Hinweis & Sicherheit" : "Regulatory & Safety Notice"}
-          </p>
-          <p className="text-white !text-white">
-            {isFR
-              ? "La BloomLab® est un appareil domestique destiné à l'extraction botanique, culinaire et cosmétique. Ce n'est pas un dispositif médical. Les informations, recettes et contenus présentés sur ce site ont une vocation strictement éducative et culinaire ; ils ne constituent ni un avis médical, ni une prescription, et ne se substituent en aucun cas à une consultation ou un traitement médical. Par sécurité, ne laissez jamais l'appareil sans surveillance en fonctionnement ni lorsqu'il est branché. Pour toute préparation cosmétique maison, réalisez systématiquement un test cutané au pli du coude 24 à 48 h avant utilisation."
-              : isDE
-              ? "Die BloomLab® ist ein Haushaltsgerät für botanische, kulinarische und kosmetische Extraktionen. Es ist kein Medizinprodukt. Die Inhalte dieser Website dienen ausschließlich Bildungs- und kulinarischen Zwecken und ersetzen keine ärztliche Beratung oder Behandlung. Lassen Sie das Gerät im Betrieb oder am Stromnetz niemals unbeaufsichtigt. Führen Sie bei selbst hergestellter Kosmetik stets 24–48 Std. vorab einen Verträglichkeitstest in der Ellenbeuge durch."
-              : "BloomLab® is a household appliance designed for botanical, culinary, and cosmetic extraction. It is not a medical device. Information and recipes on this site are strictly educational and culinary and never replace medical advice or treatment. For safety, never leave the appliance unattended during operation or while plugged in. For any homemade cosmetic preparation, always perform a 24–48 h elbow-crease patch test before use."}
-          </p>
-        </div>
-
         {/* Coordonnées légales */}
         <div className="pt-4 flex flex-col md:flex-row justify-between items-center gap-3 text-[11px] text-white">
           <p className="text-center md:text-left font-medium text-white !text-white">
-            © {new Date().getFullYear()} Bloom by BotaniK — 58 rue Monceau, 75008 Paris · Marque enregistrée
+            © {new Date().getFullYear()} Bloom by BotaniK
           </p>
           <p className="text-center md:text-right font-medium text-white !text-white">
             {isFR ? "Tous droits réservés · SAV France" : isDE ? "Alle Rechte vorbehalten · Kundenservice Frankreich" : "All rights reserved · Support France"}

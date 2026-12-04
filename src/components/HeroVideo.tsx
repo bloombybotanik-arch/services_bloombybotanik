@@ -71,7 +71,7 @@ export const HeroVideo: React.FC<HeroVideoProps> = ({
     ctaSecondary: isFR ? "Découvrir la machine" : isDE ? "Das Gerät entdecken" : "Discover the Machine",
     trust1: isFR ? "⭐️ 4.9/5 (340+ avis vérifiés)" : isDE ? "⭐️ 4.9/5 (340+ verifizierte Bewertungen)" : "⭐️ 4.9/5 (340+ verified reviews)",
     trust2: isFR ? "🚚 Expédition sous 24/48h" : isDE ? "🚚 Versand innerhalb 24/48h" : "🚚 24/48h express shipping",
-    trust3: isFR ? "🔒 Paiement 3x sans frais sécurisé" : isDE ? "🔒 3x zinsfreie Ratenzahlung" : "🔒 3x fee-free installment payment",
+    trust3: isFR ? "🔒 Paiement sécurisé Stripe" : isDE ? "🔒 Sichere Zahlung mit Stripe" : "🔒 Secure Stripe payment",
   };
 
   return (
