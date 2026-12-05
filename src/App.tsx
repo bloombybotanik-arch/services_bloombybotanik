@@ -1329,11 +1329,11 @@ export default function App() {
           aria-live="polite"
           className="fixed top-20 right-4 z-[95] max-w-sm w-[calc(100vw-2rem)] bg-[#0F261E] text-white border border-white/15 rounded-2xl shadow-2xl p-3.5 flex items-center gap-3 animate-in fade-in slide-in-from-top-3 duration-300"
         >
-          <div className="w-12 h-12 rounded-xl overflow-hidden bg-[#F9F6F0] p-0.5 shrink-0">
+          <div className="w-12 h-12 rounded-xl overflow-hidden bg-[#F9F6F0] p-0 sm:p-0.5 shrink-0">
             <img
-              src={cartToast.image || '/products/bloomlab.jpg'}
+              src={cartToast.image || '/img/produit/bloomlab-1200x1200.jpg'}
               alt={cartToast.name}
-              className="w-full h-full object-cover rounded-lg"
+              className="w-full h-full object-cover rounded-xl sm:rounded-lg"
             />
           </div>
           <div className="flex-1 min-w-0">

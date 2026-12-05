@@ -111,7 +111,13 @@ export default function CosmeticsContent({
       {/* En-tête contextuel PageIntroHeader harmonisé Vert Profond */}
       <PageIntroHeader
         breadcrumb="Accueil / Préparations / Cosmétique maison"
-        badge={`SOINS TOPIQUES • ${herbierCount} RECETTES HERBIER + ${cosmeticsRecipes.length - herbierCount} ATELIERS`}
+        badge={
+          <>
+            <span>SOINS TOPIQUES</span>
+            <span className="text-[#E8772E]" aria-hidden="true">•</span>
+            <span>{herbierCount} RECETTES HERBIER</span>
+          </>
+        }
         title={
           lang === 'fr'
             ? "Cosmétique Botanique Maison : Macérâts, Sérums & Baumes"
@@ -161,11 +167,6 @@ export default function CosmeticsContent({
         
         {/* Header */}
         <header className="mb-16">
-        <div className="flex gap-4 text-sm font-medium text-[#0F261E]/60 mb-6 uppercase tracking-widest flex-wrap">
-          <span>{t.header.badge}</span>
-          <span>•</span>
-          <span>{t.header.badge_alt}</span>
-        </div>
         <h2 className="leading-[1.1] tracking-tight mb-8 font-black" style={{ color: '#0F261E' }}>
           <span className="block text-3xl md:text-6xl font-black mb-2" style={{ color: '#0F261E' }}>
             {lang === 'fr' 

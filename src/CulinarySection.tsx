@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useRef } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Search, ChevronDown, ChevronUp, ChefHat, Droplets, Flame, Hexagon, Beaker, Sprout, Star, ChevronRight, Lock, ArrowRight } from 'lucide-react';
 import { wrapTitle } from './lib/textUtils';
 import { getCulinaryDatabase, CulinaryPlantData, ExtractionParams } from "./data/culinaryData";
@@ -243,7 +243,6 @@ export default function CulinarySection({
   const culinaryDatabase = useMemo(() => getCulinaryDatabase(lang), [lang]);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeSearch, setActiveSearch] = useState("");
-  const headerGalleryRef = useRef<HTMLDivElement>(null);
 
   const elixirGalleryImages = [
     {
@@ -267,17 +266,6 @@ export default function CulinarySection({
       step: lang === 'de' ? 'Schritt 4 · Ergebnis' : lang === 'en' ? 'Step 4 · Extraction' : 'Étape 4 · Extraction',
     },
   ];
-
-  const handleScrollHeaderGallery = () => {
-    const el = headerGalleryRef.current;
-    if (!el) return;
-    const step = Math.round(el.clientWidth * 0.78);
-    if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 16) {
-      el.scrollTo({ left: 0, behavior: 'smooth' });
-    } else {
-      el.scrollBy({ left: step, behavior: 'smooth' });
-    }
-  };
 
   // Handle initial plant selection
   useEffect(() => {
@@ -317,61 +305,12 @@ export default function CulinarySection({
         title={lang === 'fr' ? "Gastronomie Botanique : Huiles Parfumées & Infusions Culinaires" : lang === 'de' ? "Botanische Gastronomie: Aromatisierte Öle & Kulinarische Auszüge" : "Botanical Gastronomy: Aromatic Oils & Culinary Infusions"}
         subtitle="Révéler les arômes et les bienfaits par le Totum culinaire"
         context="Vous êtes dans l'espace culinaire de Bloom by BotaniK. De la simple infusion d'herbes aux bouillons médicinaux complexes, apprenez à utiliser la BloomLab pour extraire le meilleur des plantes, en respectant la progression logique de nos protocoles : du plus accessible au plus technique."
-        belowContext={
-          <div className="relative w-full">
-            <div
-              ref={headerGalleryRef}
-              className="flex md:grid md:grid-cols-4 gap-3 sm:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-2 md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            >
-              {elixirGalleryImages.map((img, idx) => (
-                <div
-                  key={img.src}
-                  className="w-[62vw] sm:w-[40vw] md:w-auto shrink-0 snap-center rounded-2xl overflow-hidden border border-white/15 bg-white/5 shadow-md"
-                >
-                  <img
-                    src={img.src}
-                    alt={img.alt}
-                    loading={idx === 0 ? 'eager' : 'lazy'}
-                    decoding="async"
-                    className="w-full h-28 sm:h-32 md:h-36 object-cover object-center block"
-                  />
-                </div>
-              ))}
-            </div>
-
-            <div className="md:hidden mt-2.5 flex items-center justify-end">
-              <button
-                type="button"
-                onClick={handleScrollHeaderGallery}
-                aria-label={lang === 'de' ? 'Bilder horizontal scrollen' : lang === 'en' ? 'Scroll images horizontally' : 'Faire défiler les images'}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-semibold transition-colors cursor-pointer"
-              >
-                <span>{lang === 'de' ? 'Weiter wischen' : lang === 'en' ? 'Swipe' : 'Faire défiler'}</span>
-                <ArrowRight className="w-4 h-4 text-[#E8772E]" aria-hidden="true" />
-              </button>
-            </div>
-
-            <button
-              type="button"
-              onClick={handleScrollHeaderGallery}
-              aria-label={lang === 'de' ? 'Nächstes Bild' : lang === 'en' ? 'Next image' : 'Image suivante'}
-              className="md:hidden absolute right-2 top-1/2 -translate-y-8 z-20 w-9 h-9 rounded-full bg-[#0F261E]/85 border border-white/30 text-white flex items-center justify-center shadow-lg backdrop-blur-xs cursor-pointer"
-            >
-              <ChevronRight className="w-4 h-4" aria-hidden="true" />
-            </button>
-          </div>
-        }
       />
 
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 lg:py-16 animate-in fade-in duration-700">
       
       {/* Header */}
       <header className="mb-16">
-        <div className="flex gap-4 text-sm font-semibold text-[#0F261E] mb-6 uppercase tracking-widest flex-wrap">
-          <span>{t.header.badge}</span>
-          <span>•</span>
-          <span>{t.header.badge_alt}</span>
-        </div>
         <h2 className="leading-[1.1] tracking-tight text-[#0F261E] mb-8">
           <span className="block text-3xl md:text-5xl font-extrabold mb-2 text-[#0F261E]">
             {lang === 'fr'

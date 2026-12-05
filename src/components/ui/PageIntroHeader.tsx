@@ -1,7 +1,7 @@
 import React from 'react';
 
 export interface PageIntroHeaderProps {
-  badge: string;       // ex: "PROTOCOLES SYSTÉMIQUES" ou "ACADÉMIE BLOOM"
+  badge: React.ReactNode; // ex: "PROTOCOLES SYSTÉMIQUES" ou "ACADÉMIE BLOOM"
   title: string;       // ex: "Le Reset Homéostasique"
   subtitle: string;    // ex: "Relancer la pharmacie intérieure"
   context?: string;    // ex: "Vous êtes ici dans l'espace dédié au rééquilibrage du terrain..."

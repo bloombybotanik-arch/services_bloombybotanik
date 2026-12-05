@@ -121,12 +121,12 @@ export function AmazonRatingBadge({
         className={`group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FAF7F2] border border-[#E7DFD3] hover:border-[#C8AB8A]/40 hover:bg-[#F5EFE6] transition-all text-[#0F261E] ${className}`}
         title={s.microCopy}
       >
-        <span className="font-bold text-xs text-[#1E2E25]">{rating.toFixed(1).replace('.', ',')}/5</span>
+        <span className="font-bold text-xs text-[#1E2E25] whitespace-nowrap shrink-0">{rating.toFixed(1).replace('.', ',')}/5</span>
         <CompactStars value={rating} size="sm" />
         <span className="text-xs font-medium text-[#4A5D4A] group-hover:text-[#1E2E25] transition-colors">
           · {count} {s.reviews} {s.badgeLabel}
         </span>
-        <ExternalLink className="w-3 h-3 text-[#4A5D4A] group-hover:text-[#1E2E25] transition-colors" />
+        <ExternalLink className="w-3 h-3 text-[#4A5D4A] group-hover:text-[#1E2E25] transition-colors shrink-0" />
       </a>
     );
   }
@@ -140,12 +140,12 @@ export function AmazonRatingBadge({
         className={`group inline-flex items-center gap-2 text-xs text-[#4A5D4A] hover:text-[#1E2E25] transition-colors ${className}`}
         title={s.microCopy}
       >
-        <span className="font-bold text-[#1E2E25]">{rating.toFixed(1).replace('.', ',')}/5</span>
+        <span className="font-bold text-[#1E2E25] whitespace-nowrap shrink-0">{rating.toFixed(1).replace('.', ',')}/5</span>
         <CompactStars value={rating} size="sm" />
         <span className="underline underline-offset-2 decoration-[#4A5D4A]/40 group-hover:decoration-[#1E2E25]">
           · {count} {s.reviews} {s.badgeLabel}
         </span>
-        <ExternalLink className="w-3 h-3 text-[#4A5D4A] group-hover:text-[#1E2E25]" />
+        <ExternalLink className="w-3 h-3 text-[#4A5D4A] group-hover:text-[#1E2E25] shrink-0" />
       </a>
     );
   }
@@ -159,12 +159,12 @@ export function AmazonRatingBadge({
         rel="noopener noreferrer"
         className="group inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#FAF7F2] border border-[#E7DFD3] hover:border-[#4A5D4A] hover:bg-white transition-all text-[#1E2E25]"
       >
-        <span className="text-sm font-black text-[#1E2E25]">{rating.toFixed(1).replace('.', ',')}/5</span>
+        <span className="text-sm font-black text-[#1E2E25] whitespace-nowrap shrink-0">{rating.toFixed(1).replace('.', ',')}/5</span>
         <CompactStars value={rating} size="sm" />
         <span className="text-xs font-semibold text-[#4A5D4A] group-hover:text-[#1E2E25] transition-colors">
           · {count} {s.reviews} {s.badgeLabel}
         </span>
-        <ExternalLink className="w-3.5 h-3.5 text-[#4A5D4A] group-hover:text-[#1E2E25] transition-colors" />
+        <ExternalLink className="w-3.5 h-3.5 text-[#4A5D4A] group-hover:text-[#1E2E25] transition-colors shrink-0" />
       </a>
       <a
         href={url}
@@ -242,7 +242,7 @@ export default function AmazonSocialProof({
               {s.title}
             </div>
             <div className="flex items-end justify-center md:justify-start gap-3">
-              <span className="text-5xl font-black text-[#0F261E] leading-none">{rating.toFixed(1)}</span>
+              <span className="text-5xl font-black text-[#0F261E] leading-none whitespace-nowrap shrink-0">{rating.toFixed(1)}</span>
               <div className="pb-1 space-y-1">
                 <Stars value={rating} />
                 <span className="block text-xs font-bold text-slate-500">

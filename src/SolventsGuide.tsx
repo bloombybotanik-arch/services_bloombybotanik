@@ -406,38 +406,8 @@ export default function SolventsGuide({ lang = 'fr', onNavigate }: SolventsGuide
   return (
     <GlossaryProvider pageKey="guide-solvants">
       <div className="flex-1 bg-[#FAF7F2] text-[#0F261E] min-h-screen w-full">
-        {/* SECTION 0 — HERO SECTION VERT FORÊT AVEC FIL D'ARIANE */}
+        {/* SECTION 0 — HERO SECTION VERT FORÊT */}
         <header className="w-full bg-[#1E2E25] text-white border-b border-white/10 relative overflow-hidden">
-          <div className="w-full bg-[#0F261E] border-b border-white/10 px-3 sm:px-4 md:px-8 py-2.5 sm:py-3 relative z-20">
-            <nav aria-label="Fil d'Ariane" className="max-w-7xl mx-auto">
-              <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] sm:text-xs text-white">
-                <li>
-                  <a
-                    href="/"
-                    onClick={(e) => handleNavClick(e, 'indexbis')}
-                    className="text-white/80 hover:text-[#F5F0E6] transition-colors"
-                  >
-                    {isDE ? 'Startseite' : isEN ? 'Home' : 'Accueil'}
-                  </a>
-                </li>
-                <li><span className="text-white/40">/</span></li>
-                <li>
-                  <a
-                    href="/extraction-botanique/"
-                    onClick={(e) => handleNavClick(e, 'guide-complet')}
-                    className="text-white/80 hover:text-[#F5F0E6] transition-colors"
-                  >
-                    {isDE ? 'Die A/B Methode' : isEN ? 'The A/B Method' : 'La Méthode A/B'}
-                  </a>
-                </li>
-                <li><span className="text-white/40">/</span></li>
-                <li className="text-white font-bold" aria-current="page">
-                  {tr('Guide des Solvants', 'Solvents Guide', 'Lösungsmittel-Leitfaden')}
-                </li>
-              </ol>
-            </nav>
-          </div>
-
           <div className="max-w-7xl mx-auto px-4 md:px-8 py-14 md:py-20 relative z-10">
             <div className="max-w-4xl space-y-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-white text-xs font-bold tracking-wider uppercase border border-white/20">

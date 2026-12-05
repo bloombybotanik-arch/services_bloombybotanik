@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import {
   Activity,
   AlertTriangle,
-  ArrowLeft,
   ArrowRight,
   Check,
   Clock,
@@ -91,48 +90,6 @@ export default function PhycocyanineResetRecipe({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(recipeJsonLd) }}
       />
-
-      {/* Top Editorial Breadcrumb Strip */}
-      <div className="border-b border-[#E7DFD3] bg-[#FAF7F2]">
-        <div className="max-w-5xl mx-auto px-6 md:px-10 py-4 flex flex-wrap items-center justify-between gap-4 text-xs font-semibold text-[#0F261E]">
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2">
-            <a
-              href="/"
-              onClick={(e) => handleLinkClick(e, 'indexbis')}
-              className="hover:text-[#E8772E] transition-colors"
-            >
-              {copy.breadcrumbHome}
-            </a>
-            <span className="text-[#C8AB8A]">/</span>
-            <a
-              href="/academie/"
-              onClick={(e) => handleLinkClick(e, 'academie')}
-              className="hover:text-[#E8772E] transition-colors"
-            >
-              {copy.breadcrumbAcademy}
-            </a>
-            <span className="text-[#C8AB8A]">/</span>
-            <a
-              href="/academie/reset-homeostasique/"
-              onClick={(e) => handleLinkClick(e, 'phytotherapie-reset')}
-              className="hover:text-[#E8772E] transition-colors"
-            >
-              {copy.breadcrumbReset}
-            </a>
-            <span className="text-[#C8AB8A]">/</span>
-            <span className="text-[#1E2E25] font-bold">{copy.breadcrumbCurrent}</span>
-          </nav>
-
-          <button
-            type="button"
-            onClick={() => onNavigate('phytotherapie-reset')}
-            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0F261E] hover:text-[#E8772E] transition-colors cursor-pointer"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            {copy.backButton}
-          </button>
-        </div>
-      </div>
 
       {/* 1. SECTION HÉRO */}
       <header className="max-w-5xl mx-auto px-6 md:px-10 pt-10 md:pt-14 pb-10">

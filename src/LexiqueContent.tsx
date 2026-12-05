@@ -99,34 +99,8 @@ export const LexiqueContent: React.FC<LexiqueContentProps> = ({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(definedTermSetSchema) }}
       />
 
-      {/* SECTION HERO VERT SAUGE FONCÉ #1E2E25 AVEC FIL D'ARIANE VERT PROFOND #0F261E */}
+      {/* SECTION HERO VERT SAUGE FONCÉ #1E2E25 */}
       <header className="w-full bg-[#1E2E25] text-white border-b border-white/10 mb-12">
-        {/* Barre de fil d'Ariane tout en haut : Vert Profond du Menu #0F261E */}
-        <div className="w-full bg-[#0F261E] border-b border-white/10 px-3 sm:px-4 md:px-8 py-2.5 sm:py-3">
-          <nav aria-label={tr("Fil d'Ariane", "Breadcrumb", "Brotkrumennavigation")} className="max-w-7xl mx-auto">
-            <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] sm:text-xs text-white">
-              <li>
-                <button 
-                  onClick={() => { onNavigate?.('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                  className="text-white/80 hover:text-[#F5F0E6] transition-colors cursor-pointer"
-                >
-                  {tr("Accueil", "Home", "Startseite")}
-                </button>
-              </li>
-              <li><span className="text-white/40">/</span></li>
-              <li>
-                <span className="text-white/80">
-                  {tr("Ressources", "Resources", "Ressourcen")}
-                </span>
-              </li>
-              <li><span className="text-white/40">/</span></li>
-              <li className="text-white font-bold" aria-current="page">
-                {tr("Lexique Botanik", "Botanical Glossary", "Botanisches Lexikon")}
-              </li>
-            </ol>
-          </nav>
-        </div>
-
         <div className="max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-20 flex flex-col items-center text-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-white text-xs font-bold tracking-wider uppercase border border-white/20 mb-6 shadow-xs">
             <BookOpen className="w-3.5 h-3.5 text-[#E8772E]" />

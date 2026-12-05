@@ -297,42 +297,6 @@ export default function MachineLanding({ onNavigate, onAddToCart, lang }: Machin
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(200, 171, 138,0.15),rgba(255,255,255,0))] pointer-events-none" />
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <nav aria-label="Fil d'Ariane" className="flex flex-wrap items-center justify-between gap-3 mb-6 text-[11px] sm:text-xs text-white/80">
-            <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
-              <li>
-                <a
-                  href="/"
-                  onClick={(e) => {
-                    if (!e.ctrlKey && !e.metaKey && !e.shiftKey) {
-                      e.preventDefault();
-                      onNavigate('home');
-                    }
-                  }}
-                  className="hover:text-white underline-offset-4 hover:underline transition-colors"
-                >
-                  {lang === 'fr' ? 'Accueil Bloom by BotaniK' : lang === 'de' ? 'Startseite Bloom by BotaniK' : 'Bloom by BotaniK Home'}
-                </a>
-              </li>
-              <li className="text-white/40">/</li>
-              <li>
-                <a
-                  href="/boutique/"
-                  onClick={(e) => {
-                    if (!e.ctrlKey && !e.metaKey && !e.shiftKey) {
-                      e.preventDefault();
-                      onNavigate('boutique');
-                    }
-                  }}
-                  className="hover:text-white underline-offset-4 hover:underline transition-colors"
-                >
-                  {lang === 'fr' ? 'Boutique' : lang === 'de' ? 'Shop' : 'Shop'}
-                </a>
-              </li>
-              <li className="text-white/40">/</li>
-              <li className="text-white font-semibold" aria-current="page">BloomLab®</li>
-            </ol>
-          </nav>
-
           {/* Hero E-Commerce 2 Colonnes : Galerie Produit (Gauche) + Fiche & Buy-Box (Droite) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start mb-12">
             {/* Colonne Gauche : Galerie interactive */}
@@ -893,48 +857,50 @@ export default function MachineLanding({ onNavigate, onAddToCart, lang }: Machin
             </p>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse bg-white rounded-3xl overflow-hidden shadow-xs border border-[#0F261E]/10">
-              <thead>
-                <tr className="bg-[#0F261E] text-white text-xs sm:text-sm">
-                  <th className="p-5 font-bold">{lang === 'fr' ? "Critère d'Extraction" : lang === 'de' ? "Extraktionskriterium" : "Extraction Criterion"}</th>
-                  <th className="p-5 font-bold text-center text-white/70">{lang === 'fr' ? "Casserole / Bain-Marie / Mixeur" : lang === 'de' ? "Kochtopf / Wasserbad / Mixer" : "Saucepan / Double Boiler / Blender"}</th>
-                  <th className="p-5 font-bold text-center text-[#C8AB8A]">{lang === 'fr' ? "BloomLab® Officiel" : lang === 'de' ? "Offizielles BloomLab®" : "Official BloomLab®"}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 text-xs sm:text-sm">
-                <tr>
-                  <td className="p-5 font-semibold text-[#0F261E]">{lang === 'fr' ? "Régulation de la température" : lang === 'de' ? "Temperaturregelung" : "Temperature regulation"}</td>
-                  <td className="p-5 text-center text-rose-700 font-medium">{lang === 'fr' ? "± 5°C à 15°C (pics incontrôlés, actifs brûlés)" : lang === 'de' ? "± 5°C bis 15°C (unkontrollierte Spitzen)" : "± 5°C to 15°C (uncontrolled spikes)"}</td>
-                  <td className="p-5 text-center font-bold text-emerald-700 bg-emerald-50/50">{lang === 'fr' ? "± 0,5°C nominale fabricant (chambre fermée, limitation de l'évaporation)" : lang === 'de' ? "± 0,5°C Hersteller-Nennwert (geschlossene Kammer)" : "± 0.5°C nominal mfr. spec (closed chamber)"}</td>
-                </tr>
-                <tr>
-                  <td className="p-5 font-semibold text-[#0F261E]">{lang === 'fr' ? "Préservation des plantes & arômes" : lang === 'de' ? "Schutz von Pflanzen & Aromen" : "Herb & aroma preservation"}</td>
-                  <td className="p-5 text-center text-rose-700 font-medium">{lang === 'fr' ? "Lames de mixeur qui broient (chlorophylle amère) ou dégradation > 80°C" : lang === 'de' ? "Mixmesser zerkleinern (bitteres Chlorophyll) oder Abbau > 80°C" : "Blender blades shred herbs (bitter chlorophyll) or degrade > 80°C"}</td>
-                  <td className="p-5 text-center font-bold text-emerald-700 bg-emerald-50/50">{lang === 'fr' ? "Brassage doux sans broyer la plante — Totum intact" : lang === 'de' ? "Sanftes Rühren ohne Zerkleinern — Totum intakt" : "Gentle stirring without shredding — intact Totum"}</td>
-                </tr>
-                <tr>
-                  <td className="p-5 font-semibold text-[#0F261E]">{lang === 'fr' ? "Matériau en contact avec les solvants" : lang === 'de' ? "Material im Kontakt mit Lösungsmitteln" : "Solvent-contact material"}</td>
-                  <td className="p-5 text-center text-slate-500">{lang === 'fr' ? "Revêtements antiadhésifs chimiques / Aluminium / Plastique" : lang === 'de' ? "Chemische Beschichtungen / Aluminium / Kunststoff" : "Chemical non-stick coatings / Aluminum / Plastic"}</td>
-                  <td className="p-5 text-center font-bold text-emerald-700 bg-emerald-50/50">{lang === 'fr' ? "Cuve 100 % Inox 304 sans revêtement chimique" : lang === 'de' ? "100 % Edelstahl 304 ohne chemische Beschichtung" : "100% 304 Steel tank with zero chemical coating"}</td>
-                </tr>
-                <tr>
-                  <td className="p-5 font-semibold text-[#0F261E]">{lang === 'fr' ? "Extraction cinétique vortex" : lang === 'de' ? "Kinetische Vortex-Extraktion" : "Kinetic vortex extraction"}</td>
-                  <td className="p-5 text-center text-slate-500">{lang === 'fr' ? "Néant (stagnation passive ou émulsion forcée)" : lang === 'de' ? "Keine (passive Stagnation)" : "None (passive stagnation or harsh blending)"}</td>
-                  <td className="p-5 text-center font-bold text-emerald-700 bg-emerald-50/50">{lang === 'fr' ? "Vortex laminaire continu sans écraser les fibres" : lang === 'de' ? "Kontinuierlicher laminarer Vortex" : "Continuous laminar vortex"}</td>
-                </tr>
-                <tr>
-                  <td className="p-5 font-semibold text-[#0F261E]">{lang === 'fr' ? "Temps d'obtention d'un macérât huileux" : lang === 'de' ? "Dauer für einen Ölauszug" : "Oil maceration duration"}</td>
-                  <td className="p-5 text-center text-slate-500">{lang === 'fr' ? "6 semaines au soleil (risque d'oxydation et de rancissement)" : lang === 'de' ? "6 Wochen in der Sonne (Oxidationsrisiko)" : "6 weeks in sunlight (rancidity & oxidation risk)"}</td>
-                  <td className="p-5 text-center font-bold text-emerald-700 bg-emerald-50/50">{lang === 'fr' ? "2h à 4h à l'abri de la lumière, limite l'oxydation" : lang === 'de' ? "2 bis 4 Std. lichtgeschützt, reduziert Oxidation" : "2h to 4h protected from light, limits oxidation"}</td>
-                </tr>
-                <tr>
-                  <td className="p-5 font-semibold text-[#0F261E]">{lang === 'fr' ? "Garanties" : lang === 'de' ? "Garantien" : "Warranties"}</td>
-                  <td className="p-5 text-center text-slate-500">{lang === 'fr' ? "Variable" : lang === 'de' ? "Variabel" : "Variable"}</td>
-                  <td className="p-5 text-center font-bold text-emerald-700 bg-emerald-50/50">{lang === 'fr' ? "Garantie légale de conformité 2 ans" : lang === 'de' ? "2 Jahre gesetzliche Gewährleistung" : "2-Year Legal Conformity Warranty"}</td>
-                </tr>
-              </tbody>
-            </table>
+          <div className="bg-white rounded-3xl border border-[#E7DFD3] shadow-sm overflow-hidden">
+            <div className="w-full overflow-x-auto">
+              <table className="w-full min-w-[860px] table-fixed text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr className="bg-[#1E2E25] !text-white uppercase tracking-wider text-[11px]">
+                    <th className="p-4 font-bold !text-white w-[26%]">{lang === 'fr' ? "Critère d'Extraction" : lang === 'de' ? "Extraktionskriterium" : "Extraction Criterion"}</th>
+                    <th className="p-4 font-bold !text-white text-center w-[37%]">{lang === 'fr' ? "Casserole / Bain-Marie / Mixeur" : lang === 'de' ? "Kochtopf / Wasserbad / Mixer" : "Saucepan / Double Boiler / Blender"}</th>
+                    <th className="p-4 font-bold !text-[#C8AB8A] text-center w-[37%]">{lang === 'fr' ? "BloomLab® Officiel" : lang === 'de' ? "Offizielles BloomLab®" : "Official BloomLab®"}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E7DFD3]">
+                  <tr className="hover:bg-[#FAF7F2]/70 transition-colors">
+                    <td className="p-4 align-top break-words font-semibold text-[#1E2E25]">{lang === 'fr' ? "Régulation de la température" : lang === 'de' ? "Temperaturregelung" : "Temperature regulation"}</td>
+                    <td className="p-4 align-top break-words text-center text-rose-700 font-medium leading-relaxed">{lang === 'fr' ? "± 5°C à 15°C (pics incontrôlés, actifs brûlés)" : lang === 'de' ? "± 5°C bis 15°C (unkontrollierte Spitzen)" : "± 5°C to 15°C (uncontrolled spikes)"}</td>
+                    <td className="p-4 align-top break-words text-center font-bold text-emerald-700 bg-emerald-50/50 leading-relaxed">{lang === 'fr' ? "± 0,5°C nominale fabricant (chambre fermée, limitation de l'évaporation)" : lang === 'de' ? "± 0,5°C Hersteller-Nennwert (geschlossene Kammer)" : "± 0.5°C nominal mfr. spec (closed chamber)"}</td>
+                  </tr>
+                  <tr className="hover:bg-[#FAF7F2]/70 transition-colors">
+                    <td className="p-4 align-top break-words font-semibold text-[#1E2E25]">{lang === 'fr' ? "Préservation des plantes & arômes" : lang === 'de' ? "Schutz von Pflanzen & Aromen" : "Herb & aroma preservation"}</td>
+                    <td className="p-4 align-top break-words text-center text-rose-700 font-medium leading-relaxed">{lang === 'fr' ? "Lames de mixeur qui broient (chlorophylle amère) ou dégradation > 80°C" : lang === 'de' ? "Mixmesser zerkleinern (bitteres Chlorophyll) oder Abbau > 80°C" : "Blender blades shred herbs (bitter chlorophyll) or degrade > 80°C"}</td>
+                    <td className="p-4 align-top break-words text-center font-bold text-emerald-700 bg-emerald-50/50 leading-relaxed">{lang === 'fr' ? "Brassage doux sans broyer la plante — Totum intact" : lang === 'de' ? "Sanftes Rühren ohne Zerkleinern — Totum intakt" : "Gentle stirring without shredding — intact Totum"}</td>
+                  </tr>
+                  <tr className="hover:bg-[#FAF7F2]/70 transition-colors">
+                    <td className="p-4 align-top break-words font-semibold text-[#1E2E25]">{lang === 'fr' ? "Matériau en contact avec les solvants" : lang === 'de' ? "Material im Kontakt mit Lösungsmitteln" : "Solvent-contact material"}</td>
+                    <td className="p-4 align-top break-words text-center text-slate-500 leading-relaxed">{lang === 'fr' ? "Revêtements antiadhésifs chimiques / Aluminium / Plastique" : lang === 'de' ? "Chemische Beschichtungen / Aluminium / Kunststoff" : "Chemical non-stick coatings / Aluminum / Plastic"}</td>
+                    <td className="p-4 align-top break-words text-center font-bold text-emerald-700 bg-emerald-50/50 leading-relaxed">{lang === 'fr' ? "Cuve 100 % Inox 304 sans revêtement chimique" : lang === 'de' ? "100 % Edelstahl 304 ohne chemische Beschichtung" : "100% 304 Steel tank with zero chemical coating"}</td>
+                  </tr>
+                  <tr className="hover:bg-[#FAF7F2]/70 transition-colors">
+                    <td className="p-4 align-top break-words font-semibold text-[#1E2E25]">{lang === 'fr' ? "Extraction cinétique vortex" : lang === 'de' ? "Kinetische Vortex-Extraktion" : "Kinetic vortex extraction"}</td>
+                    <td className="p-4 align-top break-words text-center text-slate-500 leading-relaxed">{lang === 'fr' ? "Néant (stagnation passive ou émulsion forcée)" : lang === 'de' ? "Keine (passive Stagnation)" : "None (passive stagnation or harsh blending)"}</td>
+                    <td className="p-4 align-top break-words text-center font-bold text-emerald-700 bg-emerald-50/50 leading-relaxed">{lang === 'fr' ? "Vortex laminaire continu sans écraser les fibres" : lang === 'de' ? "Kontinuierlicher laminarer Vortex" : "Continuous laminar vortex"}</td>
+                  </tr>
+                  <tr className="hover:bg-[#FAF7F2]/70 transition-colors">
+                    <td className="p-4 align-top break-words font-semibold text-[#1E2E25]">{lang === 'fr' ? "Temps d'obtention d'un macérât huileux" : lang === 'de' ? "Dauer für einen Ölauszug" : "Oil maceration duration"}</td>
+                    <td className="p-4 align-top break-words text-center text-slate-500 leading-relaxed">{lang === 'fr' ? "6 semaines au soleil (risque d'oxydation et de rancissement)" : lang === 'de' ? "6 Wochen in der Sonne (Oxidationsrisiko)" : "6 weeks in sunlight (rancidity & oxidation risk)"}</td>
+                    <td className="p-4 align-top break-words text-center font-bold text-emerald-700 bg-emerald-50/50 leading-relaxed">{lang === 'fr' ? "2h à 4h à l'abri de la lumière, limite l'oxydation" : lang === 'de' ? "2 bis 4 Std. lichtgeschützt, reduziert Oxidation" : "2h to 4h protected from light, limits oxidation"}</td>
+                  </tr>
+                  <tr className="hover:bg-[#FAF7F2]/70 transition-colors">
+                    <td className="p-4 align-top break-words font-semibold text-[#1E2E25]">{lang === 'fr' ? "Garanties" : lang === 'de' ? "Garantien" : "Warranties"}</td>
+                    <td className="p-4 align-top break-words text-center text-slate-500 leading-relaxed">{lang === 'fr' ? "Variable" : lang === 'de' ? "Variabel" : "Variable"}</td>
+                    <td className="p-4 align-top break-words text-center font-bold text-emerald-700 bg-emerald-50/50 leading-relaxed">{lang === 'fr' ? "Garantie légale de conformité 2 ans" : lang === 'de' ? "2 Jahre gesetzliche Gewährleistung" : "2-Year Legal Conformity Warranty"}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>

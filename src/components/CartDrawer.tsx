@@ -66,13 +66,13 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           </div>
 
           <div className="bg-[#FAF7F2] p-4 rounded-3xl border border-[#E7DFD3] flex justify-between items-center gap-3">
-            <div className="w-16 h-16 rounded-2xl overflow-hidden bg-white border border-[#1B3022]/10 p-1 shrink-0">
+            <div className="w-16 h-16 rounded-2xl overflow-hidden bg-white border border-[#1B3022]/10 p-0 sm:p-1 shrink-0">
               <img
                 src={cartItem.image || '/img/produit/bloomlab-face-1200x1200.jpg'}
                 alt={cartItem.title}
                 loading="lazy"
                 decoding="async"
-                className="w-full h-full object-cover rounded-xl"
+                className="w-full h-full object-cover rounded-2xl sm:rounded-xl"
               />
             </div>
             <div className="space-y-1 flex-1 min-w-0">

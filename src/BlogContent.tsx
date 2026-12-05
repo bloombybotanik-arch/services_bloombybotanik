@@ -235,7 +235,7 @@ export default function BlogContent({ lang, onNavigate, initialSlug }: { lang: L
           >
             {post.image && (
               <div className="aspect-[4/3] overflow-hidden">
-                <img src={post.image} alt={post.title[lang]} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <img src={post.image} alt={post.title[lang]} width={960} height={960} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               </div>
             )}
             <div className="p-8 flex flex-col flex-1">

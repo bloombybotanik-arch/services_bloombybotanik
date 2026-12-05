@@ -66,10 +66,10 @@ export default function ContactContent({ onNavigate, lang = 'fr' }: ContactConte
         }
       />
 
-      <section className="py-12 md:py-20 max-w-6xl mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <section className="py-12 md:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-white rounded-3xl p-8 border border-[#D8CBB7]/50 shadow-sm">
+            <div className="bg-white rounded-3xl p-5 sm:p-8 border border-[#D8CBB7]/50 shadow-sm">
               <div className="flex items-center gap-3 text-[#A8B8A0] font-bold text-lg mb-6">
                 <div className="w-10 h-10 rounded-2xl bg-[#E8F1EE] text-[#A8B8A0] flex items-center justify-center">
                   <Clock className="w-5 h-5" />
@@ -123,7 +123,7 @@ export default function ContactContent({ onNavigate, lang = 'fr' }: ContactConte
               </div>
             </div>
 
-            <div className="bg-white rounded-3xl p-8 border border-[#D8CBB7]/50 shadow-sm space-y-6">
+            <div className="bg-white rounded-3xl p-5 sm:p-8 border border-[#D8CBB7]/50 shadow-sm space-y-6">
               <h3 className="text-lg font-bold text-[#0F261E] mb-4">
                 {isFR ? "Coordonnées Directes" : isDE ? "Direktkontakt" : "Direct Contacts"}
               </h3>
@@ -131,16 +131,16 @@ export default function ContactContent({ onNavigate, lang = 'fr' }: ContactConte
               <div className="space-y-4">
                 <a
                   href="mailto:contact@bloombybotanik.com"
-                  className="flex items-start gap-4 p-4 rounded-2xl bg-[#FAF7F2] hover:bg-[#E8F1EE] border border-[#D8CBB7]/40 transition-colors group"
+                  className="flex items-start gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-2xl bg-[#FAF7F2] hover:bg-[#E8F1EE] border border-[#D8CBB7]/40 transition-colors group"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-white text-[#A8B8A0] flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform">
-                    <Mail className="w-5 h-5 text-[#C8AB8A]" />
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white text-[#A8B8A0] flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform">
+                    <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-[#C8AB8A]" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <span className="text-xs text-slate-500 block font-medium">
                       {isFR ? "Email officiel principal" : isDE ? "Offizielle Haupt-E-Mail" : "Primary Official Email"}
                     </span>
-                    <span className="text-sm font-bold text-[#0F261E] group-hover:text-[#A8B8A0]">
+                    <span className="text-[12px] sm:text-sm font-bold text-[#0F261E] group-hover:text-[#A8B8A0] whitespace-nowrap block">
                       contact@bloombybotanik.com
                     </span>
                   </div>
@@ -148,16 +148,16 @@ export default function ContactContent({ onNavigate, lang = 'fr' }: ContactConte
 
                 <a
                   href="mailto:contact@bloombybotanik.com"
-                  className="flex items-start gap-4 p-4 rounded-2xl bg-[#FAF7F2] hover:bg-[#E8F1EE] border border-[#D8CBB7]/40 transition-colors group"
+                  className="flex items-start gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-2xl bg-[#FAF7F2] hover:bg-[#E8F1EE] border border-[#D8CBB7]/40 transition-colors group"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-white text-[#A8B8A0] flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform">
-                    <Mail className="w-5 h-5 text-[#A8B8A0]" />
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white text-[#A8B8A0] flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform">
+                    <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-[#A8B8A0]" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <span className="text-xs text-slate-500 block font-medium">
                       {isFR ? "Assistance & Commandes" : isDE ? "Support & Bestellungen" : "Support & Orders"}
                     </span>
-                    <span className="text-sm font-bold text-[#0F261E] group-hover:text-[#A8B8A0]">
+                    <span className="text-[12px] sm:text-sm font-bold text-[#0F261E] group-hover:text-[#A8B8A0] whitespace-nowrap block">
                       contact@bloombybotanik.com
                     </span>
                   </div>
@@ -222,11 +222,13 @@ export default function ContactContent({ onNavigate, lang = 'fr' }: ContactConte
                   {isFR ? "E-mail prêt dans votre messagerie" : isDE ? "E-Mail-Entwurf vorbereitet" : "Email draft prepared"}
                 </h3>
                 <p className="text-slate-600 max-w-md mx-auto text-sm md:text-base leading-relaxed">
-                  {isFR
-                    ? "Ce formulaire ne transmet pas encore automatiquement via un serveur : votre client e-mail a été sollicité pour envoyer votre message directement à contact@bloombybotanik.com."
-                    : isDE
-                    ? "Dieses Formular sendet noch nicht automatisch über einen Server: Ihr E-Mail-Programm wurde vorbereitet, um Ihre Nachricht direkt an contact@bloombybotanik.com zu senden."
-                    : "This form does not send automatically via a server yet: your email client has been prepared to send your message directly to contact@bloombybotanik.com."}
+                  {isFR ? (
+                    <>Ce formulaire ne transmet pas encore automatiquement via un serveur : votre client e-mail a été sollicité pour envoyer votre message directement à <span className="whitespace-nowrap">contact@bloombybotanik.com</span>.</>
+                  ) : isDE ? (
+                    <>Dieses Formular sendet noch nicht automatisch über einen Server: Ihr E-Mail-Programm wurde vorbereitet, um Ihre Nachricht direkt an <span className="whitespace-nowrap">contact@bloombybotanik.com</span> zu senden.</>
+                  ) : (
+                    <>This form does not send automatically via a server yet: your email client has been prepared to send your message directly to <span className="whitespace-nowrap">contact@bloombybotanik.com</span>.</>
+                  )}
                 </p>
                 {mailtoHref && (
                   <div>
@@ -263,12 +265,14 @@ export default function ContactContent({ onNavigate, lang = 'fr' }: ContactConte
                   <h3 className="text-2xl font-bold text-[#0F261E] mb-2">
                     {isFR ? "Envoyez-nous un message" : isDE ? "Senden Sie uns eine Nachricht" : "Send us a message"}
                   </h3>
-                  <p className="text-sm text-slate-500">
-                    {isFR
-                      ? "Remplissez ces champs pour préparer un e-mail pré-rempli vers contact@bloombybotanik.com via votre messagerie."
-                      : isDE
-                      ? "Füllen Sie diese Felder aus, um eine vorausgefüllte E-Mail an contact@bloombybotanik.com vorzubereiten."
-                      : "Fill in these fields to prepare a pre-filled email to contact@bloombybotanik.com in your mail app."}
+                  <p className="text-xs sm:text-sm text-slate-500">
+                    {isFR ? (
+                      <>Remplissez ces champs pour préparer un e-mail pré-rempli vers <span className="whitespace-nowrap">contact@bloombybotanik.com</span> via votre messagerie.</>
+                    ) : isDE ? (
+                      <>Füllen Sie diese Felder aus, um eine vorausgefüllte E-Mail an <span className="whitespace-nowrap">contact@bloombybotanik.com</span> vorzubereiten.</>
+                    ) : (
+                      <>Fill in these fields to prepare a pre-filled email to <span className="whitespace-nowrap">contact@bloombybotanik.com</span> in your mail app.</>
+                    )}
                   </p>
                 </div>
 

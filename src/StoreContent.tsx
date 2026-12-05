@@ -296,10 +296,10 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
         <h1 className="text-2xl md:text-4xl font-bold text-botanik-green mb-2">
           {(currentView === 'boutique-kits' || currentView === 'kits-botaniques')
             ? (isFR
-                ? 'Plantes Médicinales Bio & Soins Botaniques Maison'
+                ? 'Plantes Bio & Soins Botaniques Maison'
                 : isDE
-                ? 'Bio-Heilpflanzen & Botanische Hauspflege'
-                : 'Organic Medicinal Plants & Home Botanical Care')
+                ? 'Bio-Pflanzen & Botanische Hauspflege'
+                : 'Organic Plants & Home Botanical Care')
             : t.header.title}
         </h1>
         <div className="max-w-2xl mb-6">
@@ -348,7 +348,14 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
                     {t.hero.title.split(' ')[0]} <span className="text-botanik-orange">{t.hero.title.split(' ').slice(1).join(' ')}</span>
                   </h2>
                   <p className="text-sm sm:text-base md:text-xl text-botanik-green/60 mb-6 leading-relaxed max-w-md font-medium">
-                    {t.hero.description}
+                    <span className="md:hidden">
+                      {isFR
+                        ? "Le maillon manquant, une technologie brevetée pour extraire au mieux les principes actifs des plantes à domicile."
+                        : isDE
+                        ? "Das fehlende Glied: eine patentierte Technologie zur optimalen Extraktion pflanzlicher Wirkstoffe zu Hause."
+                        : "The missing link: patented technology to extract active botanical compounds at home."}
+                    </span>
+                    <span className="hidden md:inline">{t.hero.description}</span>
                   </p>
                   {isChristmasOfferActive() && (
                     <div className="mb-6 p-4 rounded-2xl bg-[#FAF7F2] border border-[#E5DDD0] space-y-1">
@@ -493,6 +500,164 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
         </div>
       )}
 
+      {/* Product Grid — Placed directly after Pack Signature / Bundles */}
+      <div id="nos-kits" className="mb-12 scroll-mt-24">
+        {(currentView === 'boutique-kits' || currentView === 'kits-botaniques') && (
+          <div className="mb-8 p-6 sm:p-8 bg-[#0F261E] rounded-3xl text-white border border-[#C8AB8A]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-xl">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C8AB8A]/20 text-[#C8AB8A] text-xs font-bold uppercase tracking-wider mb-3">
+                <Package className="w-4 h-4" />
+                {isFR ? 'Herboristerie & Totum' : isDE ? 'Bio-Kräuter & Totum' : 'Herbalism & Botanical Totum'}
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-black text-white mb-2">
+                {isFR
+                  ? 'Plantes Bio & Synergies Botaniques'
+                  : isDE
+                  ? 'Bio-Pflanzen & Botanische Synergien'
+                  : 'Organic Plants & Botanical Synergies'}
+              </h2>
+              <p className="text-sm text-white/70 max-w-2xl leading-relaxed">
+                {isFR 
+                  ? 'Mélanges certifiés de plantes bio entières, coupées et calibrées pour l’extraction séquentielle A/B. Qualité herboristerie, principes actifs préservés.' 
+                  : isDE
+                  ? 'Zertifizierte Mischungen aus ganzen Bio-Pflanzen, speziell kalibriert für die sequentielle A/B-Extraktion. Kräuterfachqualität mit erhaltenem Wirkstoffspektrum.'
+                  : 'Certified organic plant blends cut and calibrated for A/B sequential extraction. Herbalist grade with active compounds preserved.'}
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* Produits d'appel — Démarrer dès 9,90 € */}
+        {!searchQuery && (
+          <div className="mb-10 bg-[#FAF8F5] border border-[#E7DFD3] rounded-3xl p-5 sm:p-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <div className="text-[10px] font-black uppercase tracking-widest text-botanik-orange">
+                  {isFR ? "Produits d'appel" : isDE ? "Einstiegsprodukte" : "Starter Essentials"}
+                </div>
+                <h3 className="text-base sm:text-lg font-bold text-botanik-green">
+                  {isFR ? "Commencez l'expérience Bloom dès 9,90 €" : isDE ? "Starten Sie mit Bloom ab 9,90 €" : "Start your Bloom experience from 9.90 €"}
+                </h3>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <button
+                type="button"
+                onClick={() => handleNavigateDetail('kit-starter')}
+                className="p-4 rounded-2xl bg-white border border-[#E7DFD3] hover:border-botanik-orange text-left transition-all cursor-pointer space-y-1 shadow-2xs"
+              >
+                <div className="text-xs font-black text-botanik-orange">9,90 € / 12,90 €</div>
+                <div className="font-bold text-sm text-botanik-green">{isFR ? "Kits Plantes Bio" : isDE ? "Bio-Pflanzen-Kits" : "Organic Plant Kits"}</div>
+                <div className="text-[11px] text-botanik-green/60">{isFR ? "Sève, Douceur du Soir, Fraîcheur, Souplesse, Hiver" : isDE ? "Saft, Sanfter Abend, Frische, Geschmeidigkeit, Winter" : "Sap, Evening Smoothness, Freshness, Suppleness, Winter"}</div>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNavigateDetail('duo-argiles')}
+                className="p-4 rounded-2xl bg-white border border-[#E7DFD3] hover:border-botanik-orange text-left transition-all cursor-pointer space-y-1 shadow-2xs"
+              >
+                <div className="text-xs font-black text-botanik-orange">34,00 €</div>
+                <div className="font-bold text-sm text-botanik-green">{isFR ? "Duo Argiles" : isDE ? "Tonerde-Duo" : "Clay Duo"}</div>
+                <div className="text-[11px] text-botanik-green/60">{isFR ? "Zéolithe-Bentonite micronisée 6µm" : isDE ? "Mikronisiertes Zeolith-Bentonit 6µm" : "Micronized Zeolite-Bentonite 6µm"}</div>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNavigateDetail('bundle-apothicaire')}
+                className="p-4 rounded-2xl bg-white border border-[#E7DFD3] hover:border-botanik-orange text-left transition-all cursor-pointer space-y-1 shadow-2xs"
+              >
+                <div className="text-xs font-black text-botanik-orange">49,00 €</div>
+                <div className="font-bold text-sm text-botanik-green">{isFR ? "Pack Herbier Complet" : isDE ? "Vollständiges Herbarium" : "Complete Herbarium Pack"}</div>
+                <div className="text-[11px] text-botanik-green/60">{isFR ? "4 mélanges + Duo Argiles" : isDE ? "4 Mischungen + Tonerde-Duo" : "4 blends + Clay Duo"}</div>
+              </button>
+              <button
+                type="button"
+                onClick={() => { if (onNavigate) onNavigate('machine'); }}
+                className="p-4 rounded-2xl bg-white border border-[#E7DFD3] hover:border-botanik-orange text-left transition-all cursor-pointer space-y-1 shadow-2xs"
+              >
+                <div className="text-xs font-black text-emerald-700">{isFR ? "Inclus avec BloomLab®" : isDE ? "Mit BloomLab® inklusive" : "Included with BloomLab®"}</div>
+                <div className="font-bold text-sm text-botanik-green">{isFR ? "Bibliothèque numérique & 100 recettes" : isDE ? "Digitale Bibliothek & 100 Rezepte" : "Digital Library & 100 Recipes"}</div>
+                <div className="text-[11px] text-botanik-green/60">{isFR ? "Accès complet inclus sans abonnement payant" : isDE ? "Vollzugang inklusive ohne Bezahl-Abo" : "Full access included with no paid subscription"}</div>
+              </button>
+            </div>
+          </div>
+        )}
+
+        <h3 className="text-xs md:text-sm font-bold uppercase tracking-widest text-botanik-green/40 mb-4 md:mb-6">
+          {searchQuery
+            ? `${t.grid.results_for} "${searchQuery}"`
+            : (currentView === 'boutique-kits' || currentView === 'kits-botaniques')
+            ? (isFR ? 'Toutes nos plantes bio' : isDE ? 'Alle Bio-Pflanzen-Kits' : 'All organic plant kits')
+            : t.grid.title}
+        </h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 w-full">
+          {filteredProducts.filter(p => (!p.featured && !(p as any).isBundle && !(p as any).isSpecial) || searchQuery).map((product) => {
+            return (
+              <a 
+                key={product.id} 
+                href={`/boutique/${product.id}/`}
+                onClick={(e) => {
+                  if (!e.ctrlKey && !e.metaKey && !e.shiftKey) {
+                    e.preventDefault();
+                    handleNavigateDetail(product.id);
+                  }
+                }}
+                className="bg-white rounded-2xl border border-[#E7DFD3] shadow-sm flex flex-col justify-between overflow-hidden cursor-pointer hover:shadow-xl transition-all group"
+              >
+                <div className="relative w-full aspect-square bg-[#F9F6F0] p-1.5 flex items-center justify-center overflow-hidden rounded-t-2xl">
+                  <OptimizedImage 
+                    src={product.image} 
+                    alt={`${product.name} - ${product.subtitle} - Bloom by BotaniK - Extracteur botanique et soins végétaux`} 
+                    className="w-full h-full object-cover rounded-xl transform group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <button 
+                    type="button"
+                    onClick={(e) => { 
+                      e.preventDefault(); 
+                      e.stopPropagation(); 
+                      handleQuickAdd(product); 
+                    }}
+                    className="absolute bottom-3 right-3 w-10 h-10 sm:w-11 sm:h-11 bg-[#F29B56] hover:bg-[#F6B077] text-[#1E2E25] rounded-xl flex items-center justify-center shadow-lg shadow-orange-900/15 transition-all cursor-pointer"
+                    aria-label={`${isFR ? 'Ajouter au panier' : isDE ? 'In den Warenkorb' : 'Add to cart'} ${product.name}`}
+                  >
+                    {addedId === product.id ? <Check className="w-4 h-4 sm:w-5 sm:h-5" /> : <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />}
+                  </button>
+                </div>
+                <div className="p-5 flex flex-col flex-1 justify-between">
+                  <div>
+                    <div className="text-[10px] font-bold text-botanik-orange uppercase tracking-widest mb-1.5">
+                      {product.subtitle}
+                    </div>
+                    <h4 className="text-sm sm:text-base font-bold text-botanik-green mb-3 leading-snug line-clamp-2">
+                      {product.name}
+                    </h4>
+                  </div>
+                  <div className="mt-auto pt-2 space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-baseline gap-2 flex-wrap">
+                        <span className="text-base sm:text-lg font-bold text-botanik-green">{formatPrice(product.price)}</span>
+                        {product.id === 'bloomlab' && isChristmasOfferActive() && (
+                          <>
+                            <span className="text-[13px] line-through text-[#1E2E25]/60">{formatPrice(CHRISTMAS_OFFER.regularPrice)}</span>
+                            <span className="text-xs font-bold px-2 py-0.5 rounded bg-[#F5E6D8] text-[#4A5D4A]">
+                              {translations[lang].christmasOffer.badge}
+                            </span>
+                          </>
+                        )}
+                      </div>
+                      <ArrowRight className="w-4 h-4 md:w-5 md:h-5 text-botanik-green/40 group-hover:text-botanik-green transition-colors" />
+                    </div>
+                    {product.id === 'bloomlab' && isChristmasOfferActive() && (
+                      <p className="text-[13px] text-[#4A5D4A] leading-snug">
+                        {formatChristmasTemplate(translations[lang].christmasOffer.lowestPrice30d, lang)}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
       {/* Digital Universe Section */}
       {!searchQuery && (
         <div className="mb-12 sm:mb-16">
@@ -608,164 +773,6 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
           <StoreSequencingSection onNavigate={onNavigate} lang={lang} />
         </div>
       )}
-
-      {/* Product Grid */}
-      <div id="nos-kits" className="mb-12 scroll-mt-24">
-        {(currentView === 'boutique-kits' || currentView === 'kits-botaniques') && (
-          <div className="mb-8 p-6 sm:p-8 bg-[#0F261E] rounded-3xl text-white border border-[#C8AB8A]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-xl">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C8AB8A]/20 text-[#C8AB8A] text-xs font-bold uppercase tracking-wider mb-3">
-                <Package className="w-4 h-4" />
-                {isFR ? 'Herboristerie & Totum' : isDE ? 'Bio-Kräuter & Totum' : 'Herbalism & Botanical Totum'}
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-white mb-2">
-                {isFR
-                  ? 'Plantes Médicinales Bio & Synergies Botaniques'
-                  : isDE
-                  ? 'Bio-Heilpflanzen & Botanische Synergien'
-                  : 'Organic Medicinal Plants & Botanical Synergies'}
-              </h2>
-              <p className="text-sm text-white/70 max-w-2xl leading-relaxed">
-                {isFR 
-                  ? 'Mélanges certifiés de plantes médicinales bio entières, coupées et calibrées pour l’extraction séquentielle A/B. Qualité herboristerie, principes actifs préservés.' 
-                  : isDE
-                  ? 'Zertifizierte Mischungen aus ganzen Bio-Heilpflanzen, speziell kalibriert für die sequentielle A/B-Extraktion. Kräuterfachqualität mit erhaltenem Wirkstoffspektrum.'
-                  : 'Certified organic medicinal plant blends cut and calibrated for A/B sequential extraction. Herbalist grade with active compounds preserved.'}
-              </p>
-            </div>
-          </div>
-        )}
-
-        {/* Produits d'appel — Démarrer dès 9,90 € */}
-        {!searchQuery && (
-          <div className="mb-10 bg-[#FAF8F5] border border-[#E7DFD3] rounded-3xl p-5 sm:p-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-              <div>
-                <div className="text-[10px] font-black uppercase tracking-widest text-botanik-orange">
-                  {isFR ? "Produits d'appel" : isDE ? "Einstiegsprodukte" : "Starter Essentials"}
-                </div>
-                <h3 className="text-base sm:text-lg font-bold text-botanik-green">
-                  {isFR ? "Commencez l'expérience Bloom dès 9,90 €" : isDE ? "Starten Sie mit Bloom ab 9,90 €" : "Start your Bloom experience from 9.90 €"}
-                </h3>
-              </div>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              <button
-                type="button"
-                onClick={() => handleNavigateDetail('kit-starter')}
-                className="p-4 rounded-2xl bg-white border border-[#E7DFD3] hover:border-botanik-orange text-left transition-all cursor-pointer space-y-1 shadow-2xs"
-              >
-                <div className="text-xs font-black text-botanik-orange">9,90 € / 12,90 €</div>
-                <div className="font-bold text-sm text-botanik-green">{isFR ? "Kits Plantes Bio" : isDE ? "Bio-Pflanzen-Kits" : "Organic Plant Kits"}</div>
-                <div className="text-[11px] text-botanik-green/60">{isFR ? "Sève, Douceur du Soir, Fraîcheur, Souplesse, Hiver" : isDE ? "Saft, Sanfter Abend, Frische, Geschmeidigkeit, Winter" : "Sap, Evening Smoothness, Freshness, Suppleness, Winter"}</div>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNavigateDetail('duo-argiles')}
-                className="p-4 rounded-2xl bg-white border border-[#E7DFD3] hover:border-botanik-orange text-left transition-all cursor-pointer space-y-1 shadow-2xs"
-              >
-                <div className="text-xs font-black text-botanik-orange">34,00 €</div>
-                <div className="font-bold text-sm text-botanik-green">{isFR ? "Duo Argiles" : isDE ? "Tonerde-Duo" : "Clay Duo"}</div>
-                <div className="text-[11px] text-botanik-green/60">{isFR ? "Zéolithe-Bentonite micronisée 6µm" : isDE ? "Mikronisiertes Zeolith-Bentonit 6µm" : "Micronized Zeolite-Bentonite 6µm"}</div>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNavigateDetail('bundle-apothicaire')}
-                className="p-4 rounded-2xl bg-white border border-[#E7DFD3] hover:border-botanik-orange text-left transition-all cursor-pointer space-y-1 shadow-2xs"
-              >
-                <div className="text-xs font-black text-botanik-orange">49,00 €</div>
-                <div className="font-bold text-sm text-botanik-green">{isFR ? "Pack Herbier Complet" : isDE ? "Vollständiges Herbarium" : "Complete Herbarium Pack"}</div>
-                <div className="text-[11px] text-botanik-green/60">{isFR ? "4 mélanges + Duo Argiles" : isDE ? "4 Mischungen + Tonerde-Duo" : "4 blends + Clay Duo"}</div>
-              </button>
-              <button
-                type="button"
-                onClick={() => { if (onNavigate) onNavigate('machine'); }}
-                className="p-4 rounded-2xl bg-white border border-[#E7DFD3] hover:border-botanik-orange text-left transition-all cursor-pointer space-y-1 shadow-2xs"
-              >
-                <div className="text-xs font-black text-emerald-700">{isFR ? "Inclus avec BloomLab®" : isDE ? "Mit BloomLab® inklusive" : "Included with BloomLab®"}</div>
-                <div className="font-bold text-sm text-botanik-green">{isFR ? "Bibliothèque numérique & 100 recettes" : isDE ? "Digitale Bibliothek & 100 Rezepte" : "Digital Library & 100 Recipes"}</div>
-                <div className="text-[11px] text-botanik-green/60">{isFR ? "Accès complet inclus sans abonnement payant" : isDE ? "Vollzugang inklusive ohne Bezahl-Abo" : "Full access included with no paid subscription"}</div>
-              </button>
-            </div>
-          </div>
-        )}
-
-        <h3 className="text-xs md:text-sm font-bold uppercase tracking-widest text-botanik-green/40 mb-4 md:mb-6">
-          {searchQuery
-            ? `${t.grid.results_for} "${searchQuery}"`
-            : (currentView === 'boutique-kits' || currentView === 'kits-botaniques')
-            ? (isFR ? 'Toutes nos plantes médicinales bio' : isDE ? 'Alle Bio-Heilpflanzen-Kits' : 'All organic medicinal plant kits')
-            : t.grid.title}
-        </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 w-full">
-          {filteredProducts.filter(p => (!p.featured && !(p as any).isBundle && !(p as any).isSpecial) || searchQuery).map((product) => {
-            return (
-              <a 
-                key={product.id} 
-                href={`/boutique/${product.id}/`}
-                onClick={(e) => {
-                  if (!e.ctrlKey && !e.metaKey && !e.shiftKey) {
-                    e.preventDefault();
-                    handleNavigateDetail(product.id);
-                  }
-                }}
-                className="bg-white rounded-2xl border border-[#E7DFD3] shadow-sm flex flex-col justify-between overflow-hidden cursor-pointer hover:shadow-xl transition-all group"
-              >
-                <div className="relative w-full aspect-square bg-[#F9F6F0] p-1.5 flex items-center justify-center overflow-hidden rounded-t-2xl">
-                  <OptimizedImage 
-                    src={product.image} 
-                    alt={`${product.name} - ${product.subtitle} - Bloom by BotaniK - Extracteur botanique et soins végétaux`} 
-                    className="w-full h-full object-cover rounded-xl transform group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <button 
-                    type="button"
-                    onClick={(e) => { 
-                      e.preventDefault(); 
-                      e.stopPropagation(); 
-                      handleQuickAdd(product); 
-                    }}
-                    className="absolute bottom-3 right-3 w-10 h-10 sm:w-11 sm:h-11 bg-[#F29B56] hover:bg-[#F6B077] text-[#1E2E25] rounded-xl flex items-center justify-center shadow-lg shadow-orange-900/15 transition-all cursor-pointer"
-                    aria-label={`${isFR ? 'Ajouter au panier' : isDE ? 'In den Warenkorb' : 'Add to cart'} ${product.name}`}
-                  >
-                    {addedId === product.id ? <Check className="w-4 h-4 sm:w-5 sm:h-5" /> : <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />}
-                  </button>
-                </div>
-                <div className="p-5 flex flex-col flex-1 justify-between">
-                  <div>
-                    <div className="text-[10px] font-bold text-botanik-orange uppercase tracking-widest mb-1.5">
-                      {product.subtitle}
-                    </div>
-                    <h4 className="text-sm sm:text-base font-bold text-botanik-green mb-3 leading-snug line-clamp-2">
-                      {product.name}
-                    </h4>
-                  </div>
-                  <div className="mt-auto pt-2 space-y-1.5">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-baseline gap-2 flex-wrap">
-                        <span className="text-base sm:text-lg font-bold text-botanik-green">{formatPrice(product.price)}</span>
-                        {product.id === 'bloomlab' && isChristmasOfferActive() && (
-                          <>
-                            <span className="text-[13px] line-through text-[#1E2E25]/60">{formatPrice(CHRISTMAS_OFFER.regularPrice)}</span>
-                            <span className="text-xs font-bold px-2 py-0.5 rounded bg-[#F5E6D8] text-[#4A5D4A]">
-                              {translations[lang].christmasOffer.badge}
-                            </span>
-                          </>
-                        )}
-                      </div>
-                      <ArrowRight className="w-4 h-4 md:w-5 md:h-5 text-botanik-green/40 group-hover:text-botanik-green transition-colors" />
-                    </div>
-                    {product.id === 'bloomlab' && isChristmasOfferActive() && (
-                      <p className="text-[13px] text-[#4A5D4A] leading-snug">
-                        {formatChristmasTemplate(translations[lang].christmasOffer.lowestPrice30d, lang)}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              </a>
-            );
-          })}
-        </div>
-      </div>
 
       {/* Trust Section */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4 mb-12">

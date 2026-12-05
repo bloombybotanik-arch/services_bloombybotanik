@@ -344,10 +344,12 @@ export default function ArticlesContent({ lang, onNavigate, initialSlug }: Artic
               className="bg-white rounded-3xl overflow-hidden border border-[#E7DFD3] shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col group"
             >
               {post.image && (
-                <div className="aspect-[16/10] overflow-hidden bg-slate-100">
+                <div className="aspect-[4/3] overflow-hidden bg-slate-100">
                   <img 
                     src={post.image} 
                     alt={post.title[lang]} 
+                    width={960}
+                    height={960}
                     loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"
@@ -384,10 +386,12 @@ export default function ArticlesContent({ lang, onNavigate, initialSlug }: Artic
             rel="noopener noreferrer"
             className="bg-gradient-to-br from-[#0F261E] via-[#A8B8A0] to-[#0F261E] text-white rounded-3xl overflow-hidden border border-[#C8AB8A]/40 shadow-sm hover:shadow-2xl hover:border-[#C8AB8A] transition-all duration-300 cursor-pointer flex flex-col justify-between group"
           >
-            <div className="aspect-[16/10] overflow-hidden relative bg-[#0F261E]">
+            <div className="aspect-[4/3] overflow-hidden relative bg-[#0F261E]">
               <img 
-                src="/images/articles/article-herboristerie-macerats.jpg" 
+                src="/images/articles/8-extraction-froid-vs-chaud-totum-vegetal.webp" 
                 alt="Blog Officiel Bloom by BotaniK - Tous les sujets traités" 
+                width={960}
+                height={960}
                 loading="lazy"
                 decoding="async"
                 referrerPolicy="no-referrer"

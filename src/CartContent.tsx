@@ -219,7 +219,16 @@ export default function CartContent({
       </div>
       
       <div className="mb-8 sm:mb-12">
-        <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold text-[#1B3022] mb-3 sm:mb-4">{t.header.title}</h1>
+        <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold text-[#1B3022] mb-3 sm:mb-4">
+          <span className="md:hidden">
+            {tr(
+              "BloomLab pour Réaliser des soins à base de plantes sans effort",
+              "BloomLab to craft effortless plant-based care",
+              "BloomLab für mühelose Pflanzenpflege"
+            )}
+          </span>
+          <span className="hidden md:inline">{t.header.title}</span>
+        </h1>
         <p className="text-sm sm:text-base md:text-xl text-[#1B3022]/60 max-w-2xl font-light">
           {t.header.subtitle}
         </p>
@@ -239,10 +248,10 @@ export default function CartContent({
                   key={item.id} 
                   className={`bg-white p-4 sm:p-6 rounded-2xl sm:rounded-[32px] border ${isComplet ? 'border-2 border-[#C8AB8A] shadow-lg' : 'border-[#1B3022]/10'} flex flex-col sm:flex-row gap-4 sm:gap-6 items-start sm:items-center group hover:shadow-xl transition-all duration-500`}
                 >
-                  <div className="w-24 sm:w-36 h-24 sm:h-36 aspect-square rounded-2xl overflow-hidden bg-[#F9F9F7] shrink-0 relative border border-[#1B3022]/5">
-                    <div className="absolute inset-2 overflow-hidden rounded-xl">
+                  <div className="w-full aspect-square sm:w-36 sm:h-36 sm:p-2 rounded-2xl overflow-hidden bg-[#F9F9F7] shrink-0 relative border border-[#1B3022]/5">
+                    <div className="w-full h-full overflow-hidden rounded-2xl sm:rounded-xl">
                       <img 
-                        src={item.image || `/products/${item.id}.jpg`} 
+                        src={item.image || `/img/produit/${item.id}-1200x1200.jpg`} 
                         alt={item.name} 
                         loading="lazy"
                         decoding="async"
@@ -250,13 +259,13 @@ export default function CartContent({
                           const target = e.currentTarget;
                           if (!target.dataset.triedFallback) {
                             target.dataset.triedFallback = "1";
-                            target.src = `/products/${item.id}.jpg`;
+                            target.src = `/img/produit/${item.id}-1200x1200.jpg`;
                           } else if (target.dataset.triedFallback === "1") {
                             target.dataset.triedFallback = "2";
-                            target.src = `/img/produit/${item.id}-1200x1200.jpg`;
+                            target.src = `/products/${item.id}.webp`;
                           } else if (target.dataset.triedFallback === "2") {
                             target.dataset.triedFallback = "3";
-                            target.src = '/products/bloomlab.jpg';
+                            target.src = '/img/produit/bloomlab-1200x1200.jpg';
                           }
                         }}
                         className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 

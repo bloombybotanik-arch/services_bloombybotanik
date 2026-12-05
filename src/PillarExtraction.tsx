@@ -110,37 +110,6 @@ export default function PillarExtraction({ lang, onNavigate }: { lang: Language,
         className={heroStyles.heroContainer}
         aria-label={tr("Guide de l'Extraction Botanique", "Botanical Extraction Guide", "Leitfaden der botanischen Extraktion")}
       >
-        {/* Barre de fil d'Ariane tout en haut : Vert Profond du Menu #0F261E */}
-        <div className="w-full bg-[#0F261E] border-b border-white/10 px-3 sm:px-4 md:px-8 py-2.5 sm:py-3 relative z-20">
-          <nav aria-label={tr("Fil d'Ariane", "Breadcrumb", "Brotkrumennavigation")} className="max-w-7xl mx-auto">
-            <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] sm:text-xs text-white">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => { onNavigate('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                  className="text-white/80 hover:text-[#F5F0E6] transition-colors cursor-pointer"
-                >
-                  {tr("Accueil", "Home", "Startseite")}
-                </button>
-              </li>
-              <li><span className="text-white/40">/</span></li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => { onNavigate('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                  className="text-white/80 hover:text-[#F5F0E6] transition-colors cursor-pointer"
-                >
-                  {tr("La Méthode A/B", "The A/B Method", "Die A/B-Methode")}
-                </button>
-              </li>
-              <li><span className="text-white/40">/</span></li>
-              <li className="text-white font-bold" aria-current="page">
-                {tr("Guide de l'extraction", "Extraction Guide", "Extraktions-Leitfaden")}
-              </li>
-            </ol>
-          </nav>
-        </div>
-
         <div className={heroStyles.videoWrapper}>
           {!hasVideoError ? (
             <video
@@ -175,8 +144,14 @@ export default function PillarExtraction({ lang, onNavigate }: { lang: Language,
           {/* Hero Card overlay (présentation page d'accueil historique) */}
           <div className={heroStyles.contentWrapper}>
             <div className="max-w-7xl mx-auto w-full">
+              <div className="md:hidden mb-3">
+                <div className={`${heroStyles.badge} !text-[10px] !tracking-wider whitespace-nowrap max-w-full`}>
+                  <Leaf className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  <span>{tr("Guide Pilier • Autonomie Botanique", "Pillar Guide • Botanical Autonomy", "Pfeiler-Leitfaden • Botanische Autonomie")}</span>
+                </div>
+              </div>
               <div className={heroStyles.heroCard}>
-                <div className={heroStyles.badge}>
+                <div className={`${heroStyles.badge} !hidden md:!inline-flex !text-xs !tracking-wider whitespace-nowrap max-w-full`}>
                   <Leaf className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                   <span>{tr("Guide Pilier • Autonomie Botanique", "Pillar Guide • Botanical Autonomy", "Pfeiler-Leitfaden • Botanische Autonomie")}</span>
                 </div>
@@ -592,43 +567,45 @@ export default function PillarExtraction({ lang, onNavigate }: { lang: Language,
             {tr("Chaque méthode historique possède des atouts et des limites qu'il convient de distinguer :", "Each traditional method has strengths and constraints:", "Jede traditionelle Methode besitzt eigene Stärken und Grenzen:")}
           </p>
 
-          <div className="overflow-x-auto rounded-2xl border" style={{ borderColor: '#E7DFD3' }}>
-            <table className="w-full text-left text-sm border-collapse">
-              <thead>
-                <tr className="border-b" style={{ backgroundColor: '#FAF7F2', borderColor: '#E7DFD3', color: '#1E2E25' }}>
-                  <th className="py-3.5 px-4 font-bold">{tr("Méthode", "Method", "Methode")}</th>
-                  <th className="py-3.5 px-4 font-bold">{tr("Solvant", "Solvent", "Lösungsmittel")}</th>
-                  <th className="py-3.5 px-4 font-bold">{tr("Température", "Temperature", "Temperatur")}</th>
-                  <th className="py-3.5 px-4 font-bold">{tr("Forces & Limites", "Strengths & Limits", "Stärken & Grenzen")}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y" style={{ borderColor: '#E7DFD3' }}>
-                <tr className="hover:bg-[#FAF7F2]/50 transition-colors">
-                  <td className="py-3.5 px-4 font-semibold" style={{ color: '#1E2E25' }}>{tr("Infusion", "Infusion", "Infusion")}</td>
-                  <td className="py-3.5 px-4" style={{ color: '#1E2E25' }}>{tr("Eau", "Water", "Wasser")}</td>
-                  <td className="py-3.5 px-4" style={{ color: '#1E2E25' }}>70°C - 90°C</td>
-                  <td className="py-3.5 px-4 leading-relaxed" style={{ color: '#1E2E25', opacity: 0.85 }}>{tr("Rapide, mais perte des composés volatils. Pour aller plus loin : ", "Fast, but loses volatile compounds. Learn more: ", "Schnell, aber Verlust flüchtiger Verbindungen. Mehr: ")}<button onClick={() => onNavigate('infusion-botanique')} className="font-bold underline hover:text-[#E8772E] cursor-pointer" style={{ color: '#1E2E25' }}>{tr("comprendre l'infusion botanique et ses limites", "understanding botanical infusion and its limits", "Botanische Infusion und Grenzen verstehen")}</button>.</td>
-                </tr>
-                <tr className="hover:bg-[#FAF7F2]/50 transition-colors">
-                  <td className="py-3.5 px-4 font-semibold" style={{ color: '#1E2E25' }}>{tr("Décoction", "Decoction", "Dekoktion")}</td>
-                  <td className="py-3.5 px-4" style={{ color: '#1E2E25' }}>{tr("Eau", "Water", "Wasser")}</td>
-                  <td className="py-3.5 px-4" style={{ color: '#1E2E25' }}>{tr("100°C ébullition", "100°C boiling", "100 °C kochend")}</td>
-                  <td className="py-3.5 px-4 leading-relaxed" style={{ color: '#1E2E25', opacity: 0.85 }}>{tr("Efficace pour les racines dures, mais dénature les molécules thermolabiles.", "Effective for hard roots, but denatures heat-sensitive molecules.", "Wirksam für harte Wurzeln, denaturiert jedoch empfindliche Moleküle.")}</td>
-                </tr>
-                <tr className="hover:bg-[#FAF7F2]/50 transition-colors">
-                  <td className="py-3.5 px-4 font-semibold" style={{ color: '#1E2E25' }}>{tr("Macération", "Maceration", "Mazeration")}</td>
-                  <td className="py-3.5 px-4" style={{ color: '#1E2E25' }}>{tr("Huile, Alcool, Eau", "Oil, Alcohol, Water", "Öl, Alkohol, Wasser")}</td>
-                  <td className="py-3.5 px-4" style={{ color: '#1E2E25' }}>{tr("Ambiante (semaines)", "Ambient (weeks)", "Raumtemperatur (Wochen)")}</td>
-                  <td className="py-3.5 px-4 leading-relaxed" style={{ color: '#1E2E25', opacity: 0.85 }}>{tr("Respectueuse mais très lente avec risques d'oxydation. Découvrez comment ", "Gentle yet very slow with oxidation risks. Learn how to ", "Schonend, aber langsam mit Oxidationsrisiko. So lernen Sie, ")}<button onClick={() => onNavigate('maceration-plantes')} className="font-bold underline hover:text-[#E8772E] cursor-pointer" style={{ color: '#1E2E25' }}>{tr("maîtriser la macération de plantes", "master plant maceration", "Pflanzenmazeration zu meistern")}</button>.</td>
-                </tr>
-                <tr className="font-medium" style={{ backgroundColor: '#E2EFE7' }}>
-                  <td className="py-3.5 px-4 font-black" style={{ color: '#1E2E25' }}>{tr("Méthode A/B de précision", "Precision A/B Method", "Präzisions-A/B-Methode")}</td>
-                  <td className="py-3.5 px-4 font-semibold" style={{ color: '#1E2E25' }}>{tr("Multi-solvants", "Multi-solvent", "Multi-Lösungsmittel")}</td>
-                  <td className="py-3.5 px-4 font-semibold" style={{ color: '#1E2E25' }}>{tr("40°C - 60°C régulée", "40°C - 60°C regulated", "40 °C - 60 °C geregelt")}</td>
-                  <td className="py-3.5 px-4 font-medium leading-relaxed" style={{ color: '#1E2E25' }}>{tr("Extraction séquentielle rapide en milieu clos avec agitation vortex, respectant le Totum.", "Fast sequential extraction in closed chamber with vortex agitation, respecting the Totum.", "Schnelle sequenzielle Extraktion in geschlossener Kammer mit Vortex unter Erhalt des Totums.")}</td>
-                </tr>
-              </tbody>
-            </table>
+          <div className="bg-white rounded-3xl border border-[#E7DFD3] shadow-sm overflow-hidden">
+            <div className="w-full overflow-x-auto">
+              <table className="w-full min-w-[860px] table-fixed text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr className="bg-[#1E2E25] !text-white uppercase tracking-wider text-[11px]">
+                    <th className="p-4 font-bold !text-white w-[18%]">{tr("Méthode", "Method", "Methode")}</th>
+                    <th className="p-4 font-bold !text-white w-[18%]">{tr("Solvant", "Solvent", "Lösungsmittel")}</th>
+                    <th className="p-4 font-bold !text-white w-[20%]">{tr("Température", "Temperature", "Temperatur")}</th>
+                    <th className="p-4 font-bold !text-white w-[44%]">{tr("Forces & Limites", "Strengths & Limits", "Stärken & Grenzen")}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E7DFD3]">
+                  <tr className="hover:bg-[#FAF7F2]/70 transition-colors">
+                    <td className="p-4 align-top break-words font-black text-[#1E2E25]">{tr("Infusion", "Infusion", "Infusion")}</td>
+                    <td className="p-4 align-top break-words text-[#0F261E]/85 leading-relaxed">{tr("Eau", "Water", "Wasser")}</td>
+                    <td className="p-4 align-top break-words font-mono tabular-nums text-xs text-[#1E2E25] leading-relaxed">70°C - 90°C</td>
+                    <td className="p-4 align-top break-words text-[#0F261E]/85 leading-relaxed">{tr("Rapide, mais perte des composés volatils. Pour aller plus loin : ", "Fast, but loses volatile compounds. Learn more: ", "Schnell, aber Verlust flüchtiger Verbindungen. Mehr: ")}<button onClick={() => onNavigate('infusion-botanique')} className="font-bold underline hover:text-[#E8772E] cursor-pointer text-[#1E2E25]">{tr("comprendre l'infusion botanique et ses limites", "understanding botanical infusion and its limits", "Botanische Infusion und Grenzen verstehen")}</button>.</td>
+                  </tr>
+                  <tr className="hover:bg-[#FAF7F2]/70 transition-colors">
+                    <td className="p-4 align-top break-words font-black text-[#1E2E25]">{tr("Décoction", "Decoction", "Dekoktion")}</td>
+                    <td className="p-4 align-top break-words text-[#0F261E]/85 leading-relaxed">{tr("Eau", "Water", "Wasser")}</td>
+                    <td className="p-4 align-top break-words font-mono tabular-nums text-xs text-[#1E2E25] leading-relaxed">{tr("100°C ébullition", "100°C boiling", "100 °C kochend")}</td>
+                    <td className="p-4 align-top break-words text-[#0F261E]/85 leading-relaxed">{tr("Efficace pour les racines dures, mais dénature les molécules thermolabiles.", "Effective for hard roots, but denatures heat-sensitive molecules.", "Wirksam für harte Wurzeln, denaturiert jedoch empfindliche Moleküle.")}</td>
+                  </tr>
+                  <tr className="hover:bg-[#FAF7F2]/70 transition-colors">
+                    <td className="p-4 align-top break-words font-black text-[#1E2E25]">{tr("Macération", "Maceration", "Mazeration")}</td>
+                    <td className="p-4 align-top break-words text-[#0F261E]/85 leading-relaxed">{tr("Huile, Alcool, Eau", "Oil, Alcohol, Water", "Öl, Alkohol, Wasser")}</td>
+                    <td className="p-4 align-top break-words font-mono tabular-nums text-xs text-[#1E2E25] leading-relaxed">{tr("Ambiante (semaines)", "Ambient (weeks)", "Raumtemperatur (Wochen)")}</td>
+                    <td className="p-4 align-top break-words text-[#0F261E]/85 leading-relaxed">{tr("Respectueuse mais très lente avec risques d'oxydation. Découvrez comment ", "Gentle yet very slow with oxidation risks. Learn how to ", "Schonend, aber langsam mit Oxidationsrisiko. So lernen Sie, ")}<button onClick={() => onNavigate('maceration-plantes')} className="font-bold underline hover:text-[#E8772E] cursor-pointer text-[#1E2E25]">{tr("maîtriser la macération de plantes", "master plant maceration", "Pflanzenmazeration zu meistern")}</button>.</td>
+                  </tr>
+                  <tr className="font-medium bg-[#E2EFE7]/80 hover:bg-[#E2EFE7] transition-colors">
+                    <td className="p-4 align-top break-words font-black text-[#1E2E25]">{tr("Méthode A/B de précision", "Precision A/B Method", "Präzisions-A/B-Methode")}</td>
+                    <td className="p-4 align-top break-words font-semibold text-[#1E2E25] leading-relaxed">{tr("Multi-solvants", "Multi-solvent", "Multi-Lösungsmittel")}</td>
+                    <td className="p-4 align-top break-words font-mono tabular-nums text-xs font-semibold text-[#1E2E25] leading-relaxed">{tr("40°C - 60°C régulée", "40°C - 60°C regulated", "40 °C - 60 °C geregelt")}</td>
+                    <td className="p-4 align-top break-words font-medium text-[#1E2E25] leading-relaxed">{tr("Extraction séquentielle rapide en milieu clos avec agitation vortex, respectant le Totum.", "Fast sequential extraction in closed chamber with vortex agitation, respecting the Totum.", "Schnelle sequenzielle Extraktion in geschlossener Kammer mit Vortex unter Erhalt des Totums.")}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <div className="pt-4 border-t" style={{ borderColor: '#E7DFD3' }}>

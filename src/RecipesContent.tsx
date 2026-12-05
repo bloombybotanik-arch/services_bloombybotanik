@@ -197,13 +197,13 @@ export default function RecipesContent({
 
         {/* Tri et options secondaires */}
         <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-botanik-green/10">
-          <div className="flex items-center gap-2">
-            <ArrowUpDown className="w-4 h-4 text-botanik-green/50" />
-            <span className="text-xs font-bold text-botanik-green/60 uppercase tracking-wider">Trier par :</span>
+          <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap min-w-0">
+            <ArrowUpDown className="w-4 h-4 text-botanik-green/50 shrink-0" />
+            <span className="text-xs font-bold text-botanik-green/60 uppercase tracking-wider whitespace-nowrap shrink-0">Trier par :</span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="bg-white border border-botanik-green/15 text-xs font-semibold text-botanik-green rounded-xl px-3 py-1.5 outline-none cursor-pointer focus:ring-2 focus:ring-[#C8AB8A]"
+              className="bg-white border border-botanik-green/15 text-xs font-semibold text-botanik-green rounded-xl px-3 py-1.5 outline-none cursor-pointer focus:ring-2 focus:ring-[#C8AB8A] max-w-full"
             >
               <option value="default">Ordre recommandé</option>
               <option value="difficulty-asc">Difficulté croissante (Très facile → Expert)</option>

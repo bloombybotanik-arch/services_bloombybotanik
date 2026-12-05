@@ -163,19 +163,6 @@ export const NAVIGATION_SECTIONS: NavSection[] = [
         icon: 'leaf',
         activeViews: ['totum-vegetal', 'totum-definition', 'totum-vegetal-comprendre'],
       },
-      {
-        id: 'nav-bloomlab-presentation',
-        kind: 'link',
-        label: {
-          fr: 'BloomLab : présentation de l’appareil',
-          en: 'BloomLab: device overview',
-          de: 'BloomLab: Geräteübersicht',
-        },
-        view: 'machine',
-        href: VIEW_PATHS['bloomlab'],
-        icon: 'sparkles',
-        activeViews: ['machine', 'bloomlab'],
-      },
     ],
   },
 

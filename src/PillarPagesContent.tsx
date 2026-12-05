@@ -525,14 +525,6 @@ function PillarRemedesNaturels({ onNavigate, lang }: { onNavigate: (v: View, p?:
 
       <header className="relative bg-[#0F261E] text-white py-20 px-6 overflow-hidden">
         <div className="max-w-4xl mx-auto relative z-10">
-          <nav aria-label={tr("Fil d'Ariane", "Breadcrumb", "Brotkrümel")} className="flex items-center gap-2 text-xs text-[#E5D7B7] mb-6">
-            <button onClick={() => onNavigate('home')} className="hover:underline">{tr("Accueil", "Home", "Startseite")}</button>
-            <span>/</span>
-            <button onClick={() => onNavigate('guides')} className="hover:underline">{tr("Guides", "Guides", "Leitfäden")}</button>
-            <span>/</span>
-            <span className="text-[#C8AB8A] font-medium">{tr("Préparations & Infusions Botaniques Maison", "Home Botanical Infusions & Preparations", "Botanische Hauszubereitungen & Aufgüsse")}</span>
-          </nav>
-
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#C8AB8A]/20 border border-[#C8AB8A]/40 text-[#C8AB8A] text-xs font-bold uppercase tracking-widest mb-6">
             <Leaf className="w-4 h-4" />
             <span>{tr("Guide Pratique Débutants • Herboristerie Domestique", "Beginner's Practical Guide • Home Herbalism", "Praxisleitfaden für Einsteiger • Hauskräuterkunde")}</span>

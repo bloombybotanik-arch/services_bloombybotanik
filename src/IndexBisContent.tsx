@@ -490,7 +490,7 @@ export default function IndexBisContent({
                 className="inline-flex items-center gap-1.5 font-semibold text-[#1B3B2B] hover:underline underline-offset-2"
               >
                 <Star className="w-4 h-4 fill-[#E8772E] text-[#E8772E]" aria-hidden="true" />
-                <span>4,3/5 · 7 avis sur Amazon.fr</span>
+                <span><span className="whitespace-nowrap shrink-0">4,3/5</span> · 7 avis sur Amazon.fr</span>
               </a>
               <span className="text-[#5E806A] font-medium">
                 Cuve Inox 304 sans PTFE/PFAS · Garantie légale 2 ans
@@ -1298,9 +1298,9 @@ export default function IndexBisContent({
                       key={item.id}
                       className="p-3.5 rounded-2xl bg-white border border-[#E5DDD0] flex items-start justify-between gap-3"
                     >
-                      <div className="w-16 h-16 rounded-xl overflow-hidden bg-[#F9F6F0] border border-[#1B3022]/10 p-1 shrink-0">
+                      <div className="w-16 h-16 rounded-xl overflow-hidden bg-[#F9F6F0] border border-[#1B3022]/10 p-0 sm:p-1 shrink-0">
                         <img
-                          src={item.image || `/products/${item.id}.jpg`}
+                          src={item.image || `/img/produit/${item.id}-1200x1200.jpg`}
                           alt={item.name}
                           loading="lazy"
                           decoding="async"
@@ -1311,10 +1311,10 @@ export default function IndexBisContent({
                               target.src = `/img/produit/${item.id}-1200x1200.jpg`;
                             } else if (target.dataset.triedFallback === '1') {
                               target.dataset.triedFallback = '2';
-                              target.src = '/products/bloomlab.jpg';
+                              target.src = '/img/produit/bloomlab-1200x1200.jpg';
                             }
                           }}
-                          className="w-full h-full object-cover rounded-lg"
+                          className="w-full h-full object-cover rounded-xl sm:rounded-lg"
                         />
                       </div>
                       <div className="space-y-1.5 flex-1 min-w-0">
