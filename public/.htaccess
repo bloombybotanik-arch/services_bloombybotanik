@@ -1,12 +1,62 @@
-<IfModule mod_rewrite.c>
-  RewriteEngine On
-  RewriteBase /
-  
-  # Si le fichier ou répertoire existe physiquement, on le sert directement
-  RewriteCond %{REQUEST_FILENAME} -f [OR]
-  RewriteCond %{REQUEST_FILENAME} -d
-  RewriteRule ^ - [L]
+# =============================================================================
+# Bloom by BotaniK — .htaccess PHASE 1 (sûr : conserve le repli SPA existant)
+# Contient uniquement les redirections validées le 6 déc. 2026.
+# Ne corrige PAS encore les soft 404 (URL inconnue = 200) : cela demande les pages
+# prérendues (phase 2, voir docs/htaccess-phase2-strict.htaccess).
+# HTTPS : activer « Forcer HTTPS » dans hPanel (aucune règle ici, risque de boucle derrière le CDN).
+# =============================================================================
 
-  # Sinon, on renvoie vers index.html pour laisser le SPA React gérer le routage
-  RewriteRule ^ index.html [L]
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# --- 1. Blog : la racine part vers le sous-domaine (validé). L'article React reste ici. -----
+RewriteRule ^blog/?$ https://blog.bloombybotanik.com/ [R=301,L]
+
+# --- 2. Redirections validées, en un seul saut ---------------------------------------------
+RewriteRule ^legal/?$                 https://bloombybotanik.com/mentions-legales/ [R=301,L]
+RewriteRule ^shop/?$                  https://bloombybotanik.com/boutique/ [R=301,L]
+RewriteRule ^produit/bloomlab/?$      https://bloombybotanik.com/bloomlab/ [R=301,L]
+RewriteRule ^recettes-gratuites/?$    https://bloombybotanik.com/recettes/ [R=301,L]
+RewriteRule ^phytotherapie-reset/?$   https://bloombybotanik.com/academie/reset-homeostasique/ [R=301,L]
+RewriteRule ^herbier/?$               https://bloombybotanik.com/academie/herbier/ [R=301,L]
+RewriteRule ^phytotherapie-reset/protocole-myeline/?$ https://bloombybotanik.com/academie/protocoles/clarte-mentale/ [R=301,L]
+
+# Anciens fichiers .html du blog et des protocoles
+RewriteRule ^blog/vieillissement-myeline-fgf17(-clarte-mentale)?(/index)?\.html$ https://bloombybotanik.com/blog/vieillissement-myeline-fgf17-clarte-mentale/ [R=301,L]
+RewriteRule ^blog/vieillissement-myeline-fgf17/?$ https://bloombybotanik.com/blog/vieillissement-myeline-fgf17-clarte-mentale/ [R=301,L]
+RewriteRule ^protocoles/(clarte-mentale|myeline)(/index)?\.html$ https://bloombybotanik.com/academie/protocoles/clarte-mentale/ [R=301,L]
+
+# Pages psoriasis retirées : 410 Gone (validé)
+RewriteRule ^(phytotherapie-reset/protocole-psoriasis|academie/protocoles/psoriasis)/?$ - [G,L]
+
+# --- 3. www -> apex, en un seul saut (avec slash final pour les URL de page) ---------------
+RewriteCond %{HTTP_HOST} ^www\.bloombybotanik\.com$ [NC]
+RewriteCond %{REQUEST_URI} !/$
+RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{1,6}$
+RewriteRule ^(.+)$ https://bloombybotanik.com/$1/ [R=301,L]
+
+RewriteCond %{HTTP_HOST} ^www\.bloombybotanik\.com$ [NC]
+RewriteRule ^(.*)$ https://bloombybotanik.com/$1 [R=301,L]
+
+# --- 4. Slash final : toutes les routes du site sont canoniques avec « / » -----------------
+RewriteCond %{REQUEST_URI} !/$
+RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{1,6}$
+RewriteRule ^(.+)$ https://bloombybotanik.com/$1/ [R=301,L]
+
+# --- 5. Repli SPA existant, inchangé : un fichier ou dossier réel est servi tel quel ---------
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Panier, paiement, compte : jamais indexés (en plus du noindex posé côté client)
+RewriteCond %{REQUEST_URI} ^/(panier|checkout|compte|commande|merci|activation|admin|chat)(/|$)
+RewriteRule ^ index.html [E=BLOOM_NOINDEX:1,L]
+
+RewriteRule ^ index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header set X-Robots-Tag "noindex, nofollow" env=BLOOM_NOINDEX
+Header set X-Robots-Tag "noindex, nofollow" env=REDIRECT_BLOOM_NOINDEX
 </IfModule>
