@@ -43,33 +43,6 @@ export default function PillarInfusion({ lang, onNavigate }: PillarInfusionProps
     <main className="bg-[#FAF7F2] text-[#0F261E] min-h-screen w-full">
       {/* SECTION 0 — EN-TÊTE & INTRODUCTION VERT SAUGE FONCÉ #1E2E25 */}
       <header className="w-full bg-[#1E2E25] text-white border-b border-white/10">
-        {/* Barre de fil d'Ariane tout en haut : Vert Profond du Menu #0F261E */}
-        <div className="w-full bg-[#0F261E] border-b border-white/10 px-3 sm:px-4 md:px-8 py-2.5 sm:py-3">
-          <nav aria-label="Fil d'Ariane" className="max-w-7xl mx-auto">
-            <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] sm:text-xs text-white">
-              <li>
-                <a 
-                  href={lang === 'fr' ? '/' : `/${lang}/`} 
-                  onClick={(e) => handleLinkClick(e, 'home')}
-                  className="text-white/80 hover:text-[#F5F0E6] transition-colors"
-                >
-                  {t.meta.breadcrumbHome}
-                </a>
-              </li>
-              <li><span className="text-white/40">/</span></li>
-              <li>
-                <span className="text-white/80 hover:text-[#F5F0E6] transition-colors cursor-pointer" onClick={(e) => handleLinkClick(e, 'home')}>
-                  {lang === 'fr' ? 'La Méthode A/B' : lang === 'de' ? 'Die A/B-Methode' : 'The A/B Method'}
-                </span>
-              </li>
-              <li><span className="text-white/40">/</span></li>
-              <li className="text-white font-bold" aria-current="page">
-                {t.meta.breadcrumbCurrent}
-              </li>
-            </ol>
-          </nav>
-        </div>
-
         <div className="max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-20">
 
           <div className="grid lg:grid-cols-12 gap-8 items-center">
