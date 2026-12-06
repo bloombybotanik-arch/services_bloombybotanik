@@ -305,13 +305,13 @@ const VIEW_SEO_MAP: Record<string, SEOEntry> = {
     path: "/bloomlab/"
   },
   manifeste: {
-    title: "Manifeste Bloom | Autonomie Botanique & Exigence",
-    description: "Manifeste Bloom by BotaniK : autonomie botanique, ingénierie domestique et alliance entre rigueur scientifique et savoirs végétaux.",
+    title: "Manifeste Bloom by BotaniK | Plantes, précision, savoir",
+    description: "Le manifeste Bloom by BotaniK : remettre les plantes au cœur des foyers, avec la précision de BloomLab® et plus de 100 recettes documentées.",
     path: "/manifeste/"
   },
   'la-marque': {
-    title: "La Marque Bloom by BotaniK | Terroirs & Exigence",
-    description: "Découvrez l'histoire de Bloom by BotaniK : sélection rigoureuse des plantes brutes, conception française des protocoles et transparence scientifique.",
+    title: "Manifeste Bloom : le protocole de préparation botanique",
+    description: "Temps, température, agitation : le protocole qui libère les principes actifs des plantes, désormais possible chez vous avec BloomLab®.",
     path: "/la-marque/"
   },
   'questions-frequentes': {
