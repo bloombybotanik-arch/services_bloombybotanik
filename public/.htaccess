@@ -73,6 +73,8 @@ RewriteRule ^boutique/bouclier-hiver/?$ https://bloombybotanik.com/boutique/kit-
 RewriteRule ^boutique/confort-digestif/?$ https://bloombybotanik.com/boutique/kit-digestion/ [R=301,L]
 RewriteRule ^boutique/digestion/?$ https://bloombybotanik.com/boutique/kit-digestion/ [R=301,L]
 RewriteRule ^boutique/feu-articulaire/?$ https://bloombybotanik.com/boutique/kit-articulaire/ [R=301,L]
+RewriteRule ^feu-articulaire/?$ https://bloombybotanik.com/boutique/kit-articulaire/ [R=301,L]
+RewriteRule ^faq/?$ https://bloombybotanik.com/questions-frequentes/ [R=301,L]
 RewriteRule ^boutique/herbier-complet-rentree-2026/?$ https://bloombybotanik.com/boutique/bundle-apothicaire/ [R=301,L]
 RewriteRule ^boutique/kit-bouclier-hiver/?$ https://bloombybotanik.com/boutique/kit-hiver/ [R=301,L]
 RewriteRule ^boutique/kit-reset/?$ https://bloombybotanik.com/boutique/duo-argiles/ [R=301,L]
