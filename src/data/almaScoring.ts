@@ -12,59 +12,74 @@ export interface AlmaAssessment {
   axes: AlmaAxisResult[]; // axes retenus, du plus marqué au moins marqué (2 maximum)
   balanced: boolean; // aucun axe ne ressort
   healthNote: boolean; // réponses qui justifient un avis professionnel
+  minor: boolean; // moins de 18 ans : pas d'orientation produit
 }
 
 type Answers = Record<number, string>;
 
 // Pondérations par question (id de almaQuestions.ts) et valeur de réponse.
+// Poids renforcés (décision du 6 déc. 2026) : transit (16), fatigue (1), âge (17), surcharge mentale (5, 11)
+// et sédentarité (18). Hypothèses de départ, à réviser avec les retours des utilisatrices.
 const WEIGHTS: Record<AlmaAxisId, Record<number, Record<string, number>>> = {
   digestion: {
     2: { often: 2, sometimes: 1 },
     13: { cravings: 1, snacking: 0.5 },
+    16: { irregular: 3, variable: 1.5 },
+    18: { sedentary: 1 },
   },
   nuit: {
+    1: { low: 1, unstable: 1 },
     3: { yes: 2, rarely: 0.5 },
-    5: { overwhelmed: 2, coping: 1 },
+    5: { overwhelmed: 3, coping: 1.5 },
     9: { stress: 1 },
-    11: { foggy: 1, sometimes: 0.5 },
+    11: { foggy: 2, sometimes: 1 },
   },
   articulaire: {
     6: { chronic: 2, transient: 1 },
     14: { stiff: 2, limited: 1 },
+    17: { a51: 1, o65: 1.5 },
+    18: { sedentary: 1.5, some: 0.5 },
   },
   hiver: {
     4: { weak: 2, normal: 0.5 },
     9: { short: 1.5 },
+    17: { o65: 1 },
   },
   vitalite: {
-    1: { low: 2, unstable: 1.5, medium: 0.5 },
+    1: { low: 3, unstable: 2, medium: 0.75 },
     8: { sensitive: 1, mild: 0.5 },
     10: { yes: 0.5 },
     12: { marked: 1, mild: 0.5 },
     15: { fragile: 1.5, dull: 0.5 },
+    17: { a51: 1, o65: 1.5 },
+    18: { sedentary: 2, some: 0.75 },
   },
 };
 
 export const AXIS_ORDER: AlmaAxisId[] = ['digestion', 'nuit', 'articulaire', 'hiver', 'vitalite'];
-export const AXIS_THRESHOLD = 0.4;
+export const AXIS_THRESHOLD = 0.35;
+// Un signal fort à lui seul (fatigue marquée, transit irrégulier, surcharge mentale) suffit à retenir un axe.
+export const AXIS_STRONG_POINTS = 3;
 
 const maxOf = (axis: AlmaAxisId) =>
   Object.values(WEIGHTS[axis]).reduce((sum, byValue) => sum + Math.max(...Object.values(byValue)), 0);
 
 export function scoreAssessment(answers: Answers): AlmaAssessment {
-  const all: AlmaAxisResult[] = AXIS_ORDER.map((id) => {
+  const all: (AlmaAxisResult & { points: number })[] = AXIS_ORDER.map((id) => {
     let total = 0;
     for (const [qid, byValue] of Object.entries(WEIGHTS[id])) {
       total += byValue[answers[Number(qid)]] ?? 0;
     }
-    return { id, ratio: total / maxOf(id) };
+    return { id, ratio: total / maxOf(id), points: total };
   });
   const axes = all
-    .filter((a) => a.ratio >= AXIS_THRESHOLD)
+    .filter((a) => a.ratio >= AXIS_THRESHOLD || a.points >= AXIS_STRONG_POINTS)
     .sort((a, b) => b.ratio - a.ratio || AXIS_ORDER.indexOf(a.id) - AXIS_ORDER.indexOf(b.id))
-    .slice(0, 2);
+    .slice(0, 2)
+    .map(({ id, ratio }) => ({ id, ratio }));
   const healthNote = answers[9] === 'short' || answers[1] === 'low' || answers[6] === 'chronic';
-  return { version: 2, axes, balanced: axes.length === 0, healthNote };
+  const minor = answers[17] === 'minor';
+  return { version: 2, axes: minor ? [] : axes, balanced: !minor && axes.length === 0, healthNote, minor };
 }
 
 // Produit de la boutique associé à chaque axe (identifiants de productDetailsData.ts).
@@ -85,6 +100,7 @@ interface ResultTexts {
   balancedTitle: string;
   balancedDesc: string;
   healthNote: string;
+  minorNote: string;
   productsTitle: string;
   seeProduct: string;
   labName: string;
@@ -117,6 +133,7 @@ export const ALMA_RESULT_TEXTS: Record<Language, ResultTexts> = {
     balancedDesc: 'Vos réponses ne font ressortir aucun axe prioritaire. Vous pouvez explorer les recettes gratuites et préparer vous-même vos extractions avec BloomLab.',
     healthNote:
       'Certaines de vos réponses (fatigue marquée, douleurs chroniques ou oppression respiratoire) méritent d’être discutées avec un professionnel de santé. Les produits Bloom ne sont pas des médicaments.',
+    minorNote: 'Les produits Bloom s’adressent aux adultes. Pour un enfant ou un adolescent, parlez-en à un médecin ou à un pharmacien avant toute démarche.',
     productsTitle: 'Pour aller plus loin',
     seeProduct: 'Voir le produit',
     labName: 'BloomLab, l’atelier de précision botanique',
@@ -147,6 +164,7 @@ export const ALMA_RESULT_TEXTS: Record<Language, ResultTexts> = {
     balancedDesc: 'Your answers show no priority area. You can explore the free recipes and prepare your own extractions with BloomLab.',
     healthNote:
       'Some of your answers (marked fatigue, chronic pain or breathing tightness) deserve a discussion with a healthcare professional. Bloom products are not medicines.',
+    minorNote: 'Bloom products are for adults. For a child or teenager, please talk to a doctor or pharmacist first.',
     productsTitle: 'Going further',
     seeProduct: 'See the product',
     labName: 'BloomLab, the botanical precision workshop',
@@ -177,6 +195,7 @@ export const ALMA_RESULT_TEXTS: Record<Language, ResultTexts> = {
     balancedDesc: 'Ihre Antworten zeigen keinen vorrangigen Bereich. Sie können die kostenlosen Rezepte erkunden und mit BloomLab eigene Extrakte zubereiten.',
     healthNote:
       'Einige Ihrer Antworten (ausgeprägte Müdigkeit, chronische Schmerzen oder Atemenge) sollten Sie mit einer Fachperson besprechen. Bloom-Produkte sind keine Arzneimittel.',
+    minorNote: 'Bloom-Produkte richten sich an Erwachsene. Bei Kindern und Jugendlichen sprechen Sie bitte zuerst mit einer Ärztin, einem Arzt oder einer Apotheke.',
     productsTitle: 'Weiter erkunden',
     seeProduct: 'Produkt ansehen',
     labName: 'BloomLab, die Werkstatt für botanische Präzision',

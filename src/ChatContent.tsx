@@ -215,7 +215,11 @@ export default function ChatContent({
             </div>
           )}
 
-          {axes.length === 0 ? (
+          {assessment?.minor ? (
+            <div role="note" className="bg-white p-8 rounded-[32px] border border-botanik-green/5 shadow-sm">
+              <p className="text-botanik-green/80 leading-relaxed">{rt.minorNote}</p>
+            </div>
+          ) : axes.length === 0 ? (
             <div className="bg-white p-8 rounded-[32px] border border-botanik-green/5 shadow-sm">
               <h2 className="text-2xl font-extrabold text-botanik-green mb-3">{rt.balancedTitle}</h2>
               <p className="text-botanik-green/70 leading-relaxed">{rt.balancedDesc}</p>
@@ -238,6 +242,7 @@ export default function ChatContent({
             </div>
           )}
 
+          {!assessment?.minor && (
           <div className="bg-botanik-green text-white p-8 rounded-[32px] flex flex-col md:flex-row items-center gap-6">
             <FlaskConical className="w-10 h-10 text-botanik-orange shrink-0" />
             <div className="flex-1 text-center md:text-left">
@@ -253,6 +258,8 @@ export default function ChatContent({
               </div>
             </div>
           </div>
+
+          )}
 
           <p className="text-xs text-botanik-green/50 leading-relaxed px-2">{rt.precaution}</p>
 

@@ -159,13 +159,45 @@ export const getAlmaQuestions = (lang: Language): Question[] => {
         },
         {
           id: 15,
-          question: "Enfin, vos cheveux et ongles sont-ils fragiles ou cassants ?",
+          question: "Vos cheveux et ongles sont-ils fragiles ou cassants ?",
           options: [
             { label: "Chute de cheveux / Ongles mous", value: "fragile" },
             { label: "Assez ternes", value: "dull" },
             { label: "Forts et brillants", value: "healthy" }
           ],
-          validation: "Merci. Ces derniers indices complètent votre cartographie systémique."
+          validation: "Merci pour ces précisions."
+        },
+        {
+          id: 16,
+          question: "Merci. Quelques repères de plus. Comment est votre transit (selles) en ce moment ?",
+          options: [
+            { label: "Irrégulier (constipation ou selles molles fréquentes)", value: "irregular" },
+            { label: "Variable selon les jours", value: "variable" },
+            { label: "Régulier, sans gêne", value: "regular" }
+          ],
+          validation: "Merci, c'est un repère important pour le confort digestif."
+        },
+        {
+          id: 17,
+          question: "Quelle est votre tranche d'âge ?",
+          options: [
+            { label: "Moins de 18 ans", value: "minor" },
+            { label: "18 à 35 ans", value: "u35" },
+            { label: "36 à 50 ans", value: "a36" },
+            { label: "51 à 65 ans", value: "a51" },
+            { label: "Plus de 65 ans", value: "o65" }
+          ],
+          validation: "Merci, l'âge aide à situer le terrain."
+        },
+        {
+          id: 18,
+          question: "À quelle fréquence bougez-vous (marche, sport, ménage actif) ?",
+          options: [
+            { label: "Presque jamais, journées surtout assise", value: "sedentary" },
+            { label: "1 à 2 fois par semaine", value: "some" },
+            { label: "3 fois par semaine ou plus", value: "active" }
+          ],
+          validation: "Merci. Ces derniers indices complètent votre cartographie."
         }
       ]
     },
@@ -314,13 +346,45 @@ export const getAlmaQuestions = (lang: Language): Question[] => {
         },
         {
           id: 15,
-          question: "Finally, are your hair and nails fragile or brittle?",
+          question: "Are your hair and nails fragile or brittle?",
           options: [
             { label: "Hair loss / Soft nails", value: "fragile" },
             { label: "Quite dull", value: "dull" },
             { label: "Strong and shiny", value: "healthy" }
           ],
-          validation: "Thank you. These final clues complete your systemic mapping."
+          validation: "Thank you for these details."
+        },
+        {
+          id: 16,
+          question: "Thank you. A few more markers. How is your bowel movement (stools) at the moment?",
+          options: [
+            { label: "Irregular (constipation or frequent loose stools)", value: "irregular" },
+            { label: "Varies from day to day", value: "variable" },
+            { label: "Regular, no discomfort", value: "regular" }
+          ],
+          validation: "Thank you, this is an important marker for digestive comfort."
+        },
+        {
+          id: 17,
+          question: "What is your age range?",
+          options: [
+            { label: "Under 18", value: "minor" },
+            { label: "18 to 35", value: "u35" },
+            { label: "36 to 50", value: "a36" },
+            { label: "51 to 65", value: "a51" },
+            { label: "Over 65", value: "o65" }
+          ],
+          validation: "Thank you, age helps place the terrain."
+        },
+        {
+          id: 18,
+          question: "How often do you move (walking, sport, active housework)?",
+          options: [
+            { label: "Almost never, mostly seated days", value: "sedentary" },
+            { label: "1 to 2 times a week", value: "some" },
+            { label: "3 times a week or more", value: "active" }
+          ],
+          validation: "Thank you. These final clues complete your mapping."
         }
       ]
     },
@@ -469,13 +533,45 @@ export const getAlmaQuestions = (lang: Language): Question[] => {
         },
         {
           id: 15,
-          question: "Und schließlich: Sind Ihre Haare und Nägel brüchig oder empfindlich?",
+          question: "Sind Ihre Haare und Nägel brüchig oder empfindlich?",
           options: [
             { label: "Haarausfall / Weiche Nägel", value: "fragile" },
             { label: "Ziemlich stumpf", value: "dull" },
             { label: "Stark und glänzend", value: "healthy" }
           ],
-          validation: "Vielen Dank. Diese letzten Hinweise vervollständigen Ihre systemische Kartierung."
+          validation: "Vielen Dank für diese Angaben."
+        },
+        {
+          id: 16,
+          question: "Vielen Dank. Noch ein paar Anhaltspunkte. Wie ist Ihr Stuhlgang im Moment?",
+          options: [
+            { label: "Unregelmäßig (Verstopfung oder häufig weicher Stuhl)", value: "irregular" },
+            { label: "Wechselt von Tag zu Tag", value: "variable" },
+            { label: "Regelmäßig, ohne Beschwerden", value: "regular" }
+          ],
+          validation: "Danke, das ist ein wichtiger Anhaltspunkt für den Verdauungskomfort."
+        },
+        {
+          id: 17,
+          question: "In welcher Altersgruppe sind Sie?",
+          options: [
+            { label: "Unter 18", value: "minor" },
+            { label: "18 bis 35", value: "u35" },
+            { label: "36 bis 50", value: "a36" },
+            { label: "51 bis 65", value: "a51" },
+            { label: "Über 65", value: "o65" }
+          ],
+          validation: "Danke, das Alter hilft, das Terrain einzuordnen."
+        },
+        {
+          id: 18,
+          question: "Wie oft bewegen Sie sich (Gehen, Sport, aktive Hausarbeit)?",
+          options: [
+            { label: "Fast nie, überwiegend sitzende Tage", value: "sedentary" },
+            { label: "1 bis 2 Mal pro Woche", value: "some" },
+            { label: "3 Mal pro Woche oder öfter", value: "active" }
+          ],
+          validation: "Danke. Diese letzten Hinweise vervollständigen Ihre Kartierung."
         }
       ]
     }
