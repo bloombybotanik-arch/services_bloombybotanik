@@ -660,8 +660,8 @@ export const ROUTES_META: Record<string, RouteMeta> = {
   '/manifeste/': {
     path: '/manifeste/',
     canonical: '/manifeste/',
-    title: 'Manifeste Bloom | Autonomie Botanique & Exigence',
-    description: 'Manifeste Bloom by BotaniK : ingénierie botanique domestique, traçabilité des plantes et alliance entre rigueur moderne et savoirs végétaux.',
+    title: 'Manifeste Bloom by BotaniK | Plantes, précision, savoir',
+    description: 'Le manifeste Bloom by BotaniK : remettre les plantes au cœur des foyers, avec la précision de BloomLab® et plus de 100 recettes documentées.',
     image1200: '/images/og/manifeste-souverainete-sanitaire-botanique-1200x630.jpg',
     image1080: '/images/og/manifeste-souverainete-sanitaire-botanique-1080x1080.jpg',
     alt: 'Manifeste Bloom by BotaniK pour l’autonomie botanique',
@@ -1296,8 +1296,8 @@ export const ROUTES_META: Record<string, RouteMeta> = {
   '/la-marque/': {
     path: '/la-marque/',
     canonical: '/la-marque/',
-    title: 'La Marque Bloom by BotaniK | Terroirs & Exigence',
-    description: 'Découvrez l’histoire de Bloom by BotaniK : sélection rigoureuse des plantes brutes, conception française des protocoles et transparence scientifique.',
+    title: 'Manifeste Bloom : le protocole de préparation botanique',
+    description: 'Temps, température, agitation : le protocole qui libère les principes actifs des plantes, désormais possible chez vous avec BloomLab®.',
     image1200: '/images/og/manifeste-souverainete-sanitaire-botanique-1200x630.jpg',
     image1080: '/images/og/manifeste-souverainete-sanitaire-botanique-1080x1080.jpg',
     alt: 'La marque Bloom by BotaniK et sa mission botanique',

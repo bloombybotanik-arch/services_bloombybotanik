@@ -737,6 +737,173 @@ export default function PhytotherapyResetPage({
           </section>
 
           {/* ========================================================================= */}
+          {/* 1.3. SECTION "ÉCOUTER LE SIGNAL" + CHARGE ALLOSTATIQUE (déplacée depuis /la-marque/) */}
+          {/* ========================================================================= */}
+          <section id="signal-et-charge" className="space-y-8 py-4 scroll-mt-24">
+            <div className="text-center max-w-4xl mx-auto space-y-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-[#0F261E] border border-[#E7DFD3] text-[11px] font-bold uppercase tracking-wider shadow-sm">
+                <Compass className="w-3.5 h-3.5 text-[#C8AB8A]" />
+                <span>{tr('Le Postulat Fondateur', 'The Founding Postulate', 'Das Grundpostulat')}</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-[#0F261E] tracking-tight">
+                {tr(
+                  'Écouter le signal, comprendre la charge allostatique',
+                  'Listening to the signal, understanding allostatic load',
+                  'Dem Signal lauschen, die allostatische Last verstehen'
+                )}
+              </h2>
+            </div>
+
+            <div className="max-w-3xl mx-auto space-y-4 text-sm sm:text-base text-[#0F261E] leading-relaxed">
+              <p>
+                {tr(
+                  "Dans notre société hyper-accélérée, chaque signal envoyé par l'organisme (fatigue persistante, lourdeur digestive, brouillard mental, tensions) est vite perçu comme une panne à faire taire. Chez Bloom by BotaniK, nous refusons cette vision mécanique.",
+                  'In our hyper-accelerated society, every signal the body sends (persistent fatigue, digestive heaviness, mental fog, tension) is quickly seen as a breakdown to be silenced. At Bloom by BotaniK, we reject this mechanical view.',
+                  'In unserer hyperbeschleunigten Gesellschaft wird jedes Signal des Körpers (anhaltende Müdigkeit, Völlegefühl, Gedankennebel, Verspannungen) schnell als Defekt gesehen, der zum Schweigen gebracht werden muss. Bei Bloom by BotaniK lehnen wir diese mechanische Sicht ab.'
+                )}
+              </p>
+              <div className="p-5 rounded-2xl bg-white border-l-4 border-[#C8AB8A] font-medium shadow-xs">
+                {tr(
+                  '« Le corps ne vous trahit jamais. Il vous informe. »',
+                  '“Your body never betrays you. It informs you.”',
+                  '„Ihr Körper verrät Sie nie. Er informiert Sie.“'
+                )}
+              </div>
+              <p>
+                {tr(
+                  "Ce que l'on nomme hâtivement un « inconfort » peut être une réponse adaptative de l'organisme face à une charge allostatique devenue trop lourde. Nous ne cherchons pas à faire taire le signal, mais à comprendre le terrain qui l'émet : ce profil unique de vulnérabilités génétiques, épigénétiques et allostatiques propre à chaque personne.",
+                  'What is hastily called “discomfort” can be an adaptive response of the body to an allostatic load that has become too heavy. We do not try to silence the signal, but to understand the terrain that emits it: the unique profile of genetic, epigenetic and allostatic vulnerabilities specific to each person.',
+                  'Was vorschnell als „Unwohlsein“ bezeichnet wird, kann eine Anpassungsreaktion des Körpers auf eine zu schwer gewordene allostatische Last sein. Wir wollen das Signal nicht zum Schweigen bringen, sondern das Terrain verstehen, das es aussendet: das einzigartige Profil genetischer, epigenetischer und allostatischer Verletzlichkeiten jedes Menschen.'
+                )}
+              </p>
+            </div>
+
+            <div className="max-w-3xl mx-auto p-6 rounded-2xl bg-white border border-[#E7DFD3] shadow-xs space-y-3">
+              <div className="text-xs font-black uppercase tracking-widest text-[#C8AB8A]">
+                {tr('En langage simple', 'In plain language', 'Einfach erklärt')}
+              </div>
+              <p className="text-sm sm:text-base text-[#0F261E] leading-relaxed">
+                {tr(
+                  "La charge allostatique est l'usure accumulée par le corps lorsqu'il doit s'adapter trop souvent, trop longtemps, à de nombreux stress à la fois (émotionnels, hormonaux, inflammatoires, environnementaux, métaboliques). Quand cette charge dépasse sa capacité de récupération, le corps a plus de mal à revenir à l'équilibre.",
+                  'Allostatic load is the wear accumulated by the body when it has to adapt too often, for too long, to many stresses at once (emotional, hormonal, inflammatory, environmental, metabolic). When this load exceeds its capacity to recover, the body finds it harder to return to balance.',
+                  'Die allostatische Last ist die Abnutzung, die der Körper ansammelt, wenn er sich zu oft und zu lange an viele Belastungen gleichzeitig anpassen muss (emotionale, hormonelle, entzündliche, umweltbedingte, stoffwechselbezogene). Übersteigt sie seine Erholungsfähigkeit, fällt es ihm schwerer, ins Gleichgewicht zurückzufinden.'
+                )}
+              </p>
+              <p className="text-sm italic text-[#8A8177]">
+                {tr(
+                  "Le problème n'est pas la paille qui a fait plier le dos de l'âne, mais le fardeau déjà présent sur son dos.",
+                  'The problem is not the straw that bent the donkey’s back, but the burden already on it.',
+                  'Das Problem ist nicht der Strohhalm, der dem Esel den Rücken beugte, sondern die Last, die schon auf ihm lag.'
+                )}
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              <div className="text-center space-y-1">
+                <div className="text-xs font-black uppercase tracking-wider text-[#0F261E]">
+                  {tr('Les 6 familles de stress qui sollicitent votre adaptabilité', 'The 6 families of stress that tax your adaptability', 'Die 6 Stressfamilien, die Ihre Anpassungsfähigkeit beanspruchen')}
+                </div>
+                <p className="text-xs sm:text-sm text-[#8A8177] max-w-2xl mx-auto">
+                  {tr(
+                    "La charge allostatique n'est pas qu'une question psychologique : elle s'accumule sur plusieurs plans physiologiques.",
+                    'Allostatic load is not only a psychological matter: it builds up across several physiological levels.',
+                    'Die allostatische Last ist nicht nur eine psychologische Frage: Sie baut sich auf mehreren physiologischen Ebenen auf.'
+                  )}
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {[
+                  {
+                    icon: <Brain className="w-5 h-5 text-[#C8AB8A]" />,
+                    title: tr('Psycho-émotionnel', 'Psycho-emotional', 'Psycho-emotional'),
+                    text: tr(
+                      'Pressions mentales, deuils, hypervigilance et tensions affectives qui sollicitent le système de stress en continu.',
+                      'Mental pressure, grief, hypervigilance and emotional tension that keep the stress system constantly engaged.',
+                      'Mentaler Druck, Trauer, Übervigilanz und emotionale Spannungen, die das Stresssystem dauerhaft fordern.'
+                    ),
+                  },
+                  {
+                    icon: <Moon className="w-5 h-5 text-indigo-600" />,
+                    title: tr('Neuroendocrinien', 'Neuroendocrine', 'Neuroendokrin'),
+                    text: tr(
+                      'Rythme veille-sommeil perturbé, cortisol irrégulier et sollicitation prolongée de l’axe du stress.',
+                      'Disrupted sleep-wake rhythm, irregular cortisol and prolonged demand on the stress axis.',
+                      'Gestörter Schlaf-Wach-Rhythmus, unregelmäßiges Cortisol und anhaltende Beanspruchung der Stressachse.'
+                    ),
+                  },
+                  {
+                    icon: <Zap className="w-5 h-5 text-amber-600" />,
+                    title: tr('Inflammatoire & infectieux', 'Inflammatory & infectious', 'Entzündlich & infektiös'),
+                    text: tr(
+                      'Activations immunitaires silencieuses, infections latentes et signaux inflammatoires persistants.',
+                      'Silent immune activation, latent infections and persistent inflammatory signals.',
+                      'Stille Immunaktivierung, latente Infektionen und anhaltende Entzündungssignale.'
+                    ),
+                  },
+                  {
+                    icon: <Shield className="w-5 h-5 text-emerald-700" />,
+                    title: tr('Toxique & exposomique', 'Toxic & exposomic', 'Toxisch & exposomisch'),
+                    text: tr(
+                      'Exposition chronique à des polluants, des métaux ou des perturbateurs endocriniens, qui sollicitent les capacités d’élimination de l’organisme.',
+                      'Chronic exposure to pollutants, metals or endocrine disruptors, which tax the body’s elimination capacity.',
+                      'Chronische Belastung durch Schadstoffe, Metalle oder endokrine Disruptoren, die die Ausscheidungskapazität des Körpers beanspruchen.'
+                    ),
+                  },
+                  {
+                    icon: <Activity className="w-5 h-5 text-rose-600" />,
+                    title: tr('Métabolique', 'Metabolic', 'Metabolisch'),
+                    text: tr(
+                      'Pics glycémiques répétés, résistance à l’insuline et surcharge du foie.',
+                      'Repeated blood-sugar spikes, insulin resistance and liver overload.',
+                      'Wiederholte Blutzuckerspitzen, Insulinresistenz und Überlastung der Leber.'
+                    ),
+                  },
+                  {
+                    icon: <Wind className="w-5 h-5 text-teal-600" />,
+                    title: tr('Physico-bioénergétique', 'Physical & bioenergetic', 'Physisch-bioenergetisch'),
+                    text: tr(
+                      'Manque d’oxygénation, sédentarité ou surentraînement, qui pèsent sur la production d’énergie des cellules.',
+                      'Lack of oxygenation, sedentary habits or overtraining, which weigh on cellular energy production.',
+                      'Sauerstoffmangel, Bewegungsmangel oder Übertraining, die die Energieproduktion der Zellen belasten.'
+                    ),
+                  },
+                ].map((f) => (
+                  <div key={f.title} className="p-4 sm:p-5 rounded-2xl bg-white border border-[#E7DFD3] space-y-2 shadow-xs">
+                    <div className="flex items-center gap-2.5 font-bold text-[#0F261E] text-sm sm:text-base">
+                      {f.icon}
+                      <h3 className="text-sm sm:text-base font-bold">{f.title}</h3>
+                    </div>
+                    <p className="text-xs sm:text-[13px] text-[#8A8177] leading-relaxed">{f.text}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="max-w-3xl mx-auto p-6 rounded-2xl bg-[#0F261E] text-white space-y-3">
+              <div className="text-xs font-black uppercase tracking-widest text-[#C8AB8A]">
+                {tr('Transparence épistémique', 'Epistemic transparency', 'Erkenntnistheoretische Transparenz')}
+              </div>
+              <p className="text-white/80 text-xs sm:text-sm leading-relaxed">
+                {tr(
+                  "Le concept de charge allostatique a été formulé par Bruce McEwen et Eliot Stellar en 1993, puis consolidé par des décennies de publications (McEwen 1998, Juster et al. 2010). Chez Bloom by BotaniK, tout paradigme scientifique est daté, sourcé et révisable. Nous ne promettons pas d'effacer la charge allostatique : nous proposons des préparations botaniques précises pour accompagner le terrain.",
+                  'The concept of allostatic load was formulated by Bruce McEwen and Eliot Stellar in 1993, then consolidated by decades of publications (McEwen 1998, Juster et al. 2010). At Bloom by BotaniK, every scientific paradigm is dated, sourced and open to revision. We do not promise to erase allostatic load: we offer precise botanical preparations to accompany the terrain.',
+                  'Das Konzept der allostatischen Last wurde 1993 von Bruce McEwen und Eliot Stellar formuliert und durch Jahrzehnte von Publikationen gefestigt (McEwen 1998, Juster et al. 2010). Bei Bloom by BotaniK ist jedes wissenschaftliche Paradigma datiert, belegt und revidierbar. Wir versprechen nicht, die allostatische Last zu beseitigen: Wir bieten präzise botanische Zubereitungen an, um das Terrain zu begleiten.'
+                )}
+              </p>
+            </div>
+
+            <div className="text-center">
+              <button
+                onClick={() => onNavigate('charge-allostatique')}
+                className="inline-flex items-center gap-2 px-6 py-3 bg-white hover:bg-[#F9F6F0] text-[#0F261E] border border-[#E7DFD3] rounded-full font-bold text-sm shadow-xs transition-all cursor-pointer"
+              >
+                <span>{tr('Approfondir : homéostasie, allostasie et charge allostatique', 'Go deeper: homeostasis, allostasis and allostatic load', 'Vertiefen: Homöostase, Allostase und allostatische Last')}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </section>
+
+          {/* ========================================================================= */}
           {/* 1.5. SECTION "HÉRITAGE SCIENTIFIQUE" (CRÉDIBILITÉ - REMONTÉE ICI)          */}
           {/* ========================================================================= */}
           <section className="space-y-8 scroll-mt-24">
