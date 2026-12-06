@@ -3,6 +3,8 @@ import { MessageCircle, X, Send, Sparkles, User as UserIcon } from 'lucide-react
 import { motion, AnimatePresence } from 'motion/react';
 import { User as FirebaseUser } from 'firebase/auth';
 import { translations, Language } from '../translations';
+import { ALMA_FREE_CHAT_ENABLED } from '../config/almaConfig';
+import { ALMA_RESULT_TEXTS } from '../data/almaScoring';
 
 interface Message {
   id: string;
@@ -14,10 +16,12 @@ export const FloatingChat = ({
   user,
   lang,
   currentView,
+  onNavigate,
 }: {
   user?: FirebaseUser | null;
   lang: Language;
   currentView?: string;
+  onNavigate?: (view: any, param?: string) => void;
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -147,11 +151,18 @@ export const FloatingChat = ({
       scrollToBottom();
       if (messages.length === 0) {
         // Initial greeting
-        const greeting = lang === 'fr' 
-          ? "Bonjour ! Je suis ALMA. Comment puis-je vous aider aujourd'hui ?" 
-          : lang === 'en' 
-          ? "Hello! I am ALMA. How can I help you today?" 
-          : "Hallo! Ich bin ALMA. Wie kann ich Ihnen heute helfen?";
+        const rt = ALMA_RESULT_TEXTS[lang] || ALMA_RESULT_TEXTS.fr;
+        const greeting = ALMA_FREE_CHAT_ENABLED
+          ? (lang === 'fr'
+            ? "Bonjour ! Je suis ALMA. Comment puis-je vous aider aujourd'hui ?"
+            : lang === 'en'
+            ? "Hello! I am ALMA. How can I help you today?"
+            : "Hallo! Ich bin ALMA. Wie kann ich Ihnen heute helfen?")
+          : (lang === 'fr'
+            ? "Bonjour, je suis ALMA. " + rt.freeChatOff
+            : lang === 'en'
+            ? "Hello, I am ALMA. " + rt.freeChatOff
+            : "Hallo, ich bin ALMA. " + rt.freeChatOff);
         setMessages([{ id: 'welcome', text: greeting, sender: 'alma' }]);
       }
     }
@@ -299,7 +310,8 @@ export const FloatingChat = ({
               <div ref={messagesEndRef} />
             </div>
 
-            {/* Input */}
+            {/* Saisie libre seulement si /api/chat répond ; sinon bilan guidé, FAQ et contact */}
+            {ALMA_FREE_CHAT_ENABLED ? (
             <form onSubmit={handleSendMessage} className="p-4 bg-white border-t border-botanik-green/5 flex gap-3">
               <input
                 type="text"
@@ -317,6 +329,29 @@ export const FloatingChat = ({
                 <Send className="w-5 h-5" />
               </button>
             </form>
+            ) : (
+              <div className="p-4 bg-white border-t border-botanik-green/5 flex flex-col gap-2">
+                {(() => {
+                  const rt = ALMA_RESULT_TEXTS[lang] || ALMA_RESULT_TEXTS.fr;
+                  const go = (view: string) => { setIsOpen(false); onNavigate?.(view); };
+                  return (
+                    <>
+                      <button onClick={() => go('chat')} className="w-full bg-botanik-green text-white rounded-xl px-4 py-3 text-sm font-bold hover:bg-[#D4AF37] transition-all">
+                        {rt.guided}
+                      </button>
+                      <div className="flex gap-2">
+                        <button onClick={() => go('faq')} className="flex-1 bg-botanik-bg border border-botanik-green/10 rounded-xl px-3 py-2 text-xs font-bold text-botanik-green hover:border-[#D4AF37] transition-all">
+                          {rt.faq}
+                        </button>
+                        <button onClick={() => go('contact')} className="flex-1 bg-botanik-bg border border-botanik-green/10 rounded-xl px-3 py-2 text-xs font-bold text-botanik-green hover:border-[#D4AF37] transition-all">
+                          {rt.contact}
+                        </button>
+                      </div>
+                    </>
+                  );
+                })()}
+              </div>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

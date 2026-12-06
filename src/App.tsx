@@ -1385,7 +1385,7 @@ export default function App({ initialPath, initialSearch }: AppProps = {}) {
           </button>
         </div>
       )}
-      <FloatingChat user={user} lang={selectedLanguage} currentView={currentView} />
+      <FloatingChat user={user} lang={selectedLanguage} currentView={currentView} onNavigate={navigateTo} />
       <CookieBanner lang={selectedLanguage} />
 
       <AuthModal
