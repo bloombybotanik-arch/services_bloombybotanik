@@ -1,10 +1,16 @@
 # =============================================================================
-# Bloom by BotaniK — .htaccess PHASE 1 (sûr : conserve le repli SPA existant)
-# Contient les redirections validées le 6 déc. 2026 + les anciennes URL vers leur meilleure page.
-# Ne corrige PAS encore les soft 404 (URL inconnue = 200) : cela demande les pages
-# prérendues (phase 2, voir docs/htaccess-phase2-strict.htaccess).
-# HTTPS : activer « Forcer HTTPS » dans hPanel (aucune règle ici, risque de boucle derrière le CDN).
+# Bloom by BotaniK — .htaccess PHASE 2 (strict : vraies 404, plus de repli SPA)
+# Contient les redirections validées + les 295 anciennes URL (identiques à la phase 1).
+# Principe : chaque page indexable est un fichier réel dist/<route>/index.html (prérendu Vite SSR).
+# Une URL qui ne correspond à aucun fichier renvoie une vraie 404 (/404.html, noindex).
+# Les routes applicatives (panier, compte, /en, /de...) restent servies par index.html, en noindex.
+# Retour arrière : restaurer la phase 1 (git revert de ce commit).
+# HTTPS : « Forcer HTTPS » est actif dans hPanel (aucune règle ici, risque de boucle derrière le CDN).
 # =============================================================================
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
@@ -330,31 +336,33 @@ RewriteRule ^teintures-solvants/?$ https://bloombybotanik.com/guide-solvants/ [R
 RewriteRule ^tisane-bain-marie-bloomlab-quelle-methode-pour-extraire-vraiment-les-bienfaits-de-vos-plantes-spoiler-la-difference-est-de-1-a-98/?$ https://bloombybotanik.com/infusion-botanique-maison-comment-ca-marche/ [R=301,L]
 RewriteRule ^chroniques/?$ https://blog.bloombybotanik.com/ [R=301,L]
 
-# --- 3. www -> apex, en un seul saut (avec slash final pour les URL de page) ---------------
+# --- 3. www -> apex, en un seul saut (slash final inclus quand la page existe) ---------------
 RewriteCond %{HTTP_HOST} ^www\.bloombybotanik\.com$ [NC]
 RewriteCond %{REQUEST_URI} !/$
 RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{1,6}$
+RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}/index.html -f
 RewriteRule ^(.+)$ https://bloombybotanik.com/$1/ [R=301,L]
 
 RewriteCond %{HTTP_HOST} ^www\.bloombybotanik\.com$ [NC]
 RewriteRule ^(.*)$ https://bloombybotanik.com/$1 [R=301,L]
 
-# --- 4. Slash final : toutes les routes du site sont canoniques avec « / » -----------------
+# --- 4. Slash final : /page -> /page/ seulement quand le dossier prérendu existe -------------
 RewriteCond %{REQUEST_URI} !/$
 RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{1,6}$
+RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}/index.html -f
 RewriteRule ^(.+)$ https://bloombybotanik.com/$1/ [R=301,L]
 
-# --- 5. Repli SPA existant, inchangé : un fichier ou dossier réel est servi tel quel ---------
-RewriteCond %{REQUEST_FILENAME} -f [OR]
-RewriteCond %{REQUEST_FILENAME} -d
-RewriteRule ^ - [L]
-
-# Panier, paiement, compte : jamais indexés (en plus du noindex posé côté client)
-# /en/ et /de/ : versions de langue côté client, non prérendues, hors sitemap -> noindex
+# --- 5. Routes réservées à l'application : shell index.html (200), jamais indexées ----------
+# Panier, paiement, compte : ne pas casser le parcours d'achat.
+# /en/ et /de/ : versions de langue côté client, non prérendues, hors sitemap -> noindex.
 RewriteCond %{REQUEST_URI} ^/(panier|checkout|compte|commande|merci|activation|admin|chat|en|de)(/|$)
-RewriteRule ^ index.html [E=BLOOM_NOINDEX:1,L]
+RewriteRule ^ /index.html [E=BLOOM_NOINDEX:1,L]
 
-RewriteRule ^ index.html [L]
+# Pages applicatives non prérendues : shell 200, sans noindex.
+RewriteCond %{REQUEST_URI} ^/(abonnement|abonnements-numeriques)(/|$)
+RewriteRule ^ /index.html [L]
+
+# --- 6. Tout le reste : fichier réel (servi tel quel) ou vraie 404, aucun repli vers index.html
 </IfModule>
 
 <IfModule mod_headers.c>
