@@ -1,0 +1,1684 @@
+{
+ "date": "2026-12-06T15:04:00.060Z",
+ "total": 318,
+ "ok": 311,
+ "ko": 7,
+ "notFoundOk": true,
+ "pagesValidesHorsSitemap": [
+  "/boutique/algue-sea-moss/",
+  "/boutique/freemium-access/",
+  "/infusion-precision/",
+  "/recettes/cosmetiques/",
+  "/recettes/gastronomie/badiane-anis-etoile-huile/",
+  "/recettes/gastronomie/badiane-anis-etoile-miel/",
+  "/recettes/gastronomie/bardane-huile/",
+  "/recettes/gastronomie/bardane-vinaigre/",
+  "/recettes/gastronomie/basilic-grand-vert-huile/",
+  "/recettes/gastronomie/basilic-grand-vert-vinaigre/",
+  "/recettes/gastronomie/cannelle-de-ceylan-huile/",
+  "/recettes/gastronomie/cannelle-de-ceylan-miel/",
+  "/recettes/gastronomie/cardamome-verte-huile/",
+  "/recettes/gastronomie/cardamome-verte-miel/",
+  "/recettes/gastronomie/citronnelle-huile/",
+  "/recettes/gastronomie/citronnelle-miel/",
+  "/recettes/gastronomie/clou-de-girofle-huile/",
+  "/recettes/gastronomie/clou-de-girofle-miel/",
+  "/recettes/gastronomie/curcuma-beurre-ghee/",
+  "/recettes/gastronomie/curcuma-huile/",
+  "/recettes/gastronomie/estragon-huile/",
+  "/recettes/gastronomie/estragon-vinaigre/",
+  "/recettes/gastronomie/gingembre-huile/",
+  "/recettes/gastronomie/gingembre-miel/",
+  "/recettes/gastronomie/goji-huile/",
+  "/recettes/gastronomie/goji-miel/",
+  "/recettes/gastronomie/haricot-adzuki-huile/",
+  "/recettes/gastronomie/haricot-adzuki-sucre/",
+  "/recettes/gastronomie/jujube-datte-rouge-miel/",
+  "/recettes/gastronomie/jujube-datte-rouge-vinaigre/",
+  "/recettes/gastronomie/laurier-sauce-beurre-ghee/",
+  "/recettes/gastronomie/laurier-sauce-huile/",
+  "/recettes/gastronomie/lavande-angustifolia-miel/",
+  "/recettes/gastronomie/lavande-angustifolia-sucre/",
+  "/recettes/gastronomie/menthe-poivree-huile/",
+  "/recettes/gastronomie/menthe-poivree-miel/",
+  "/recettes/gastronomie/origan-compact-beurre-ghee/",
+  "/recettes/gastronomie/origan-compact-huile/",
+  "/recettes/gastronomie/page/2/",
+  "/recettes/gastronomie/page/3/",
+  "/recettes/gastronomie/romarin-a-cineole-beurre-ghee/",
+  "/recettes/gastronomie/romarin-a-cineole-huile/",
+  "/recettes/gastronomie/romarin-a-cineole-miel/",
+  "/recettes/gastronomie/sauge-officinale-beurre-ghee/",
+  "/recettes/gastronomie/sauge-officinale-huile/",
+  "/recettes/gastronomie/thym-commun-beurre-ghee/",
+  "/recettes/gastronomie/thym-commun-huile/",
+  "/recettes/gastronomie/thym-commun-vinaigre/",
+  "/recettes/parcours-botaniques/atelier-botanique-guide-bardane-pensee-sauvage-mahonia/",
+  "/recettes/phytotherapie/arctium-lappa-la-bardane-grand-depuratif/",
+  "/recettes/phytotherapie/artichaut-base-quotidienne-24-h/",
+  "/recettes/phytotherapie/artichaut-citron-750-ml/",
+  "/recettes/phytotherapie/artichaut-classique-750-ml/",
+  "/recettes/phytotherapie/artichaut-intense-750-ml/",
+  "/recettes/phytotherapie/artichaut-reparateur-hepatique-biliaire/",
+  "/recettes/phytotherapie/astragalus-membranaceus-l-astragale-protecteur-du-qi/",
+  "/recettes/phytotherapie/baume-a-levres-au-calendula/",
+  "/recettes/phytotherapie/baume-apaisant-contour-oreille-lavande-calendula/",
+  "/recettes/phytotherapie/baume-douceur-gorge-reglisse-mauve/",
+  "/recettes/phytotherapie/chaga/",
+  "/recettes/phytotherapie/cordyceps/",
+  "/recettes/phytotherapie/elixir-confort-vocal-plantain-reglisse/",
+  "/recettes/phytotherapie/elixir-coup-de-fouet-energie-rhodiola-eleutherocoque/",
+  "/recettes/phytotherapie/elixir-respiration-fluide-plantain-nigelle/",
+  "/recettes/phytotherapie/elixir-vitalite-recuperation-echinacee-astragale/",
+  "/recettes/phytotherapie/ganoderma-lucidum-le-reishi-champignon-de-longevite/",
+  "/recettes/phytotherapie/glycyrrhiza-glabra-la-reglisse-catalyseur-et-protecteur/",
+  "/recettes/phytotherapie/huile-de-massage-articulaire/",
+  "/recettes/phytotherapie/infusion-sommeil-profond/",
+  "/recettes/phytotherapie/lion-s-mane-hydne-herisson/",
+  "/recettes/phytotherapie/lycium-barbarum-le-goji-nourrissant-du-sang/",
+  "/recettes/phytotherapie/page/2/",
+  "/recettes/phytotherapie/page/3/",
+  "/recettes/phytotherapie/page/4/",
+  "/recettes/phytotherapie/page/5/",
+  "/recettes/phytotherapie/page/6/",
+  "/recettes/phytotherapie/reishi/",
+  "/recettes/phytotherapie/rituel-fraicheur-chaleur-echinacee-ortie/",
+  "/recettes/phytotherapie/rituel-tete-legere-sinus-nigelle-gingembre/",
+  "/recettes/phytotherapie/run-fei-tang-formule-nourrissant-le-poumon/",
+  "/recettes/phytotherapie/saule-blanc-gachette-anti-douleur/",
+  "/recettes/phytotherapie/schisandra-chinensis-la-baie-des-cinq-saveurs/",
+  "/recettes/phytotherapie/serum-apaisant-toux-seche-mauve-plantain/",
+  "/recettes/phytotherapie/serum-visage-eclat-botanique/",
+  "/recettes/phytotherapie/shi-quan-da-bu-tang-la-grande-formule-de-reconstruction/",
+  "/recettes/phytotherapie/sirop-de-sureau-immunite/",
+  "/recettes/phytotherapie/teinture-de-propolis-maison/",
+  "/recettes/phytotherapie/teinture-nez-libre-echinacee-gingembre/",
+  "/recettes/phytotherapie/valeriane-verrou-sommeil-anxiete/",
+  "/recettes/phytotherapie/vigna-angularis-l-adzuki-drainant-nourrissant/",
+  "/recettes/phytotherapie/ziziphus-jujuba-le-jujube-harmonisateur-des-muqueuses/"
+ ],
+ "liensCassesInternes": [
+  {
+   "route": "/bibliotheque/",
+   "liensEntrants": 4,
+   "detail": "h1=\"Page introuvable\""
+  },
+  {
+   "route": "/herbier/",
+   "liensEntrants": 17,
+   "detail": "h1=\"Page introuvable\""
+  },
+  {
+   "route": "/machine/",
+   "liensEntrants": 2,
+   "detail": "h1=\"Page introuvable\""
+  },
+  {
+   "route": "/phytotherapie-reset/",
+   "liensEntrants": 31,
+   "detail": "h1=\"Page introuvable\""
+  }
+ ],
+ "routesApplicationSeulement": [
+  {
+   "route": "/chat/",
+   "liensEntrants": 2,
+   "detail": "pas de h1 rendu (route applicative ?)"
+  }
+ ],
+ "aliasNoindex": [
+  {
+   "route": "/recettes-gratuites/",
+   "liensEntrants": 6,
+   "detail": "noindex, canonique=https://bloombybotanik.com/recettes/"
+  }
+ ],
+ "pagesNoindexServies": [
+  "/recettes/phytotherapie/artichaut-base-quotidienne-24-h/",
+  "/recettes/phytotherapie/artichaut-citron-750-ml/",
+  "/recettes/phytotherapie/artichaut-classique-750-ml/",
+  "/recettes/phytotherapie/artichaut-intense-750-ml/"
+ ],
+ "canoniqueAilleurs": [
+  {
+   "route": "/produit/bloomlab/",
+   "liensEntrants": 14,
+   "detail": "canonique=https://bloombybotanik.com/bloomlab/"
+  }
+ ],
+ "titreAccueil": [],
+ "exceptions": [],
+ "flagged": [
+  {
+   "route": "/academie/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/academie/comprendre-le-corps/charge-allostatique/",
+   "flags": [
+    "guérit/guérir/guérison"
+   ]
+  },
+  {
+   "route": "/academie/comprendre-le-modele-bloom/",
+   "flags": [
+    "guérit/guérir/guérison",
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/academie/herbier/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/academie/nutrition-et-micronutrition/",
+   "flags": [
+    "guérit/guérir/guérison"
+   ]
+  },
+  {
+   "route": "/academie/nutrition-et-micronutrition/guide-achat/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/academie/nutrition-et-micronutrition/precautions-et-interactions/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/academie/protocoles/clarte-mentale/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/academie/reset-homeostasique/",
+   "flags": [
+    "guérit/guérir/guérison"
+   ]
+  },
+  {
+   "route": "/articles/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/articles/extraction-a-froid-vs-extraction-a-chaud-guide-totum-vegetal/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/articles/infuseur-botanique-vs-theiere-classique-pourquoi-votre-tisane-ne-marche-pas/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/articles/melisse-valeriane-synergie/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/articles/plantes-adaptogenes-guide-complet-reequilibrer-systeme-nerveux/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/articles/remedes-de-grand-mere-revisites-par-la-science-5-plantes-a-redecouvrir/",
+   "flags": [
+    "guérit/guérir/guérison"
+   ]
+  },
+  {
+   "route": "/blog/vieillissement-myeline-fgf17-clarte-mentale/",
+   "flags": [
+    "guérit/guérir/guérison"
+   ]
+  },
+  {
+   "route": "/boutique/bundle-apothicaire/",
+   "flags": [
+    "guérit/guérir/guérison"
+   ]
+  },
+  {
+   "route": "/boutique/duo-argiles/",
+   "flags": [
+    "guérit/guérir/guérison"
+   ]
+  },
+  {
+   "route": "/boutique/freemium-access/",
+   "flags": [
+    "guérit/guérir/guérison"
+   ]
+  },
+  {
+   "route": "/boutique/kit-articulaire/",
+   "flags": [
+    "guérit/guérir/guérison"
+   ]
+  },
+  {
+   "route": "/boutique/kit-digestion/",
+   "flags": [
+    "guérit/guérir/guérison"
+   ]
+  },
+  {
+   "route": "/boutique/kit-hiver/",
+   "flags": [
+    "guérit/guérir/guérison"
+   ]
+  },
+  {
+   "route": "/boutique/kit-nuit/",
+   "flags": [
+    "guérit/guérir/guérison"
+   ]
+  },
+  {
+   "route": "/boutique/kit-starter/",
+   "flags": [
+    "guérit/guérir/guérison"
+   ]
+  },
+  {
+   "route": "/boutique/pack-signature/",
+   "flags": [
+    "guérit/guérir/guérison"
+   ]
+  },
+  {
+   "route": "/cosmetiques-naturels-diy/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/gastronomie-botanique/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/huile-infusee/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/infusion-precision/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/lexique/",
+   "flags": [
+    "Lancet/NEJM"
+   ]
+  },
+  {
+   "route": "/maceration-plantes/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/cosmetiques/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/cosmetiques/baume-levres-calendula/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/cosmetiques/baume-levres-nourrissant-calendula-miel/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/cosmetiques/baume-mains-protecteur-karite-glycerine/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/cosmetiques/baume-pieds-relaxant-menthe-camphre/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/cosmetiques/dentifrice-remineralisant-pubbling-coco-hygiene-buccale/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/cosmetiques/elixir-de-croissance-cuir-chevelu-follicule-actif/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/cosmetiques/elixir-de-nuit-apaisant-melisse-valeriane/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/cosmetiques/elixir-regard-frais-contour-des-yeux/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/cosmetiques/gommage-corps-botanique-sel-algues/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/cosmetiques/huile-corps-drainante-fermete-silhouette/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/cosmetiques/huile-de-barbe-visage-cedre-jojoba/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/cosmetiques/huile-de-massage-recuperation-sport-muscle/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/cosmetiques/huile-demaquillante-yeux-bleuet-amande/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/cosmetiques/huile-jambes-legeres-vigne-rouge-marron/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/cosmetiques/huile-massage-articulaire/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/cosmetiques/huile-nettoyante-botanique-purete-douce/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/cosmetiques/huile-precieuse-regenerante-rose-musquee-argan/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/cosmetiques/lotion-capillaire-palmier-nain-ortie-ginkgo/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/cosmetiques/lotion-tonique-apaisante-camomille-lavande/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/cosmetiques/lotion-tonique-capillaire-ortie-romarin/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/cosmetiques/masque-capillaire-nutrition-avocat-karite/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/cosmetiques/masque-detox-argile-charbon/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/cosmetiques/masque-eclat-jeunesse-hibiscus-rose/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/cosmetiques/serum-anti-imperfections-bardane-purifie/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/cosmetiques/serum-hydratation-aloe-hyaluronique/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/cosmetiques/serum-liftant-encens-myrrhe-fermete-elastase/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/cosmetiques/serum-reparateur-nuit-barriere-cutanee/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/cosmetiques/serum-visage-eclat-botanique/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/badiane-anis-etoile-huile-de-finition/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/badiane-anis-etoile-miel-infuse/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/bardane-huile-de-finition/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/bardane-vinaigre-aromatique/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/basilic-grand-vert-huile-de-finition/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/basilic-grand-vert-vinaigre-aromatique/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/cannelle-de-ceylan-huile-de-finition/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/cannelle-de-ceylan-miel-infuse/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/cardamome-verte-huile-de-finition/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/cardamome-verte-miel-infuse/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/citronnelle-huile-de-finition/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/citronnelle-miel-infuse/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/clou-de-girofle-huile-de-finition/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/clou-de-girofle-miel-infuse/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/curcuma-beurre-clarifie-ghee/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/curcuma-huile-de-finition/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/estragon-huile-de-finition/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/estragon-vinaigre-aromatique/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/gingembre-huile-de-finition/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/gingembre-miel-infuse/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/goji-huile-de-finition/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/goji-miel-infuse/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/haricot-adzuki-huile-de-finition/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/haricot-adzuki-preparation-culinaire/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/infusion-sommeil-profond/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/jujube-datte-rouge-miel-infuse/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/jujube-datte-rouge-vinaigre-aromatique/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/laurier-sauce-beurre-clarifie-ghee/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/laurier-sauce-huile-de-finition/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/lavande-angustifolia-miel-infuse/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/lavande-angustifolia-preparation-culinaire/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/menthe-poivree-huile-de-finition/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/menthe-poivree-miel-infuse/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/origan-compact-beurre-clarifie-ghee/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/origan-compact-huile-de-finition/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/romarin-a-cineole-beurre-clarifie-ghee/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/romarin-a-cineole-huile-de-finition/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/romarin-a-cineole-miel-infuse/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/sauge-officinale-beurre-clarifie-ghee/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/sauge-officinale-huile-de-finition/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/sirop-sureau-immunite/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/thym-commun-beurre-clarifie-ghee/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/thym-commun-huile-de-finition/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/culinaires/thym-commun-vinaigre-aromatique/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/badiane-anis-etoile-huile/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/badiane-anis-etoile-miel/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/bardane-huile/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/bardane-vinaigre/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/basilic-grand-vert-huile/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/basilic-grand-vert-vinaigre/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/cannelle-de-ceylan-huile/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/cannelle-de-ceylan-miel/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/cardamome-verte-huile/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/cardamome-verte-miel/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/citronnelle-huile/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/citronnelle-miel/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/clou-de-girofle-huile/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/clou-de-girofle-miel/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/curcuma-beurre-ghee/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/curcuma-huile/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/estragon-huile/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/estragon-vinaigre/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/gingembre-huile/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/gingembre-miel/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/goji-huile/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/goji-miel/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/haricot-adzuki-huile/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/haricot-adzuki-sucre/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/jujube-datte-rouge-miel/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/jujube-datte-rouge-vinaigre/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/laurier-sauce-beurre-ghee/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/laurier-sauce-huile/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/lavande-angustifolia-miel/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/lavande-angustifolia-sucre/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/menthe-poivree-huile/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/menthe-poivree-miel/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/origan-compact-beurre-ghee/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/origan-compact-huile/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/romarin-a-cineole-beurre-ghee/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/romarin-a-cineole-huile/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/romarin-a-cineole-miel/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/sauge-officinale-beurre-ghee/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/sauge-officinale-huile/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/thym-commun-beurre-ghee/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/thym-commun-huile/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/gastronomie/thym-commun-vinaigre/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/parcours-botaniques/atelier-botanique-guide-bardane-pensee-sauvage-mahonia/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/parcours-botaniques/atelier-botanique-guide-palmier-nain-ortie-ginkgo/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/parcours-botaniques/atelier-botanique-guide-plantain-camomille-fumeterre/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/parcours-botaniques/formule-apaisante-plantain-camomille-fumeterre/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/parcours-botaniques/formule-botanique-bardane-pensee-mahonia/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/parcours-botaniques/teinture-propolis-maison/",
+   "flags": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/ail-vieilli-ou-noir/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/alchemille/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/arctium-lappa-la-bardane-grand-depuratif/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/armoise-annuelle/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/artichaut-base-quotidienne-24-h/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/artichaut-citron-750-ml/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/artichaut-classique-750-ml/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/artichaut-intense-750-ml/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/artichaut-reparateur-hepatique-biliaire/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/artichaut/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/astragale/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/astragalus-membranaceus-l-astragale-protecteur-du-qi/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/aubepine/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/bacopa/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/bardane/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/baume-a-levres-au-calendula/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/baume-apaisant-contour-oreille-lavande-calendula/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/baume-douceur-gorge-reglisse-mauve/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/boswellia-encens/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/cassis/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/chaga-diamant-de-la-foret/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/chaga/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/chanvre-industriel-fleurs/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/chrysanthellum/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/cordyceps-l-or-de-l-himalaya/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/cordyceps/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/curcuma-et-poivre-noir/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/decoction-detox-soutien-hepatique/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/desmodium/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/eleutherocoque/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/elixir-confort-vocal-plantain-reglisse/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/elixir-coup-de-fouet-energie-rhodiola-eleutherocoque/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/elixir-regulateur-metabolique/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/elixir-respiration-fluide-plantain-nigelle/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/elixir-vitalite-recuperation-echinacee-astragale/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/epine-vinette/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/eschscholtzia/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/euphraise/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/extrait-capillaire-palmier-nain-ortie-ginkgo/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/extrait-doux-plantain-camomille-fumeterre/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/extrait-sequentiel-bardane-pensee-mahonia/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/fenugrec/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/ganoderma-lucidum-le-reishi-champignon-de-longevite/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/gattilier-vitex/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/gentiane-jaune/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/gingembre/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/ginkgo/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/glycyrrhiza-glabra-la-reglisse-catalyseur-et-protecteur/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/griffonia/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/hamamelis/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/hericium-criniere-de-lion/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/huile-de-massage-articulaire/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/infusion-drainage-elimination/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/infusion-sommeil-profond/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/lavande/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/lion-s-mane-hydne-herisson/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/lycium-barbarum-le-goji-nourrissant-du-sang/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/maca/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/mauve/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/melisse/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/millepertuis/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/moringa/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/myrtille/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/nigelle/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/ortie-feuille-et-racine/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/page/2/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/page/3/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/page/4/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/page/5/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/passiflore/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/piloselle/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/pissenlit/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/plantain-majeur/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/prele-des-champs/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/quassia-amer/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/quinquina-rouge/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/radis-noir/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/reishi-champignon-de-l-immortalite/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/reishi/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/renouee-du-japon-racine/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/rhodiola-rosea/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/rituel-fraicheur-chaleur-echinacee-ortie/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/rituel-tete-legere-sinus-nigelle-gingembre/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/romarin/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/run-fei-tang-formule-nourrissant-le-poumon/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/safran/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/saule-blanc-gachette-anti-douleur/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/saule-blanc/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/schisandra-chinensis-la-baie-des-cinq-saveurs/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/scutellaire-de-baikal/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/serum-apaisant-toux-seche-mauve-plantain/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/serum-visage-eclat-botanique/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/shatavari/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/shi-quan-da-bu-tang-la-grande-formule-de-reconstruction/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/sirop-de-sureau-immunite/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/teinture-de-propolis-maison/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/teinture-nez-libre-echinacee-gingembre/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/valeriane-verrou-sommeil-anxiete/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/valeriane/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/vigna-angularis-l-adzuki-drainant-nourrissant/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/recettes/phytotherapie/ziziphus-jujuba-le-jujube-harmonisateur-des-muqueuses/",
+   "flags": [
+    "thérapeutique"
+   ]
+  },
+  {
+   "route": "/totum-vegetal/",
+   "flags": [
+    "guérit/guérir/guérison"
+   ]
+  }
+ ]
+}
