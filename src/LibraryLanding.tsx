@@ -128,6 +128,8 @@ export default function LibraryLanding({ onNavigate, lang }: { onNavigate: (view
                 <img 
                   src={rosemaryImg} 
                   alt={lang === 'fr' ? "BloomLab - Infusion de romarin" : lang === 'de' ? "BloomLab - Rosmarin-Infusion" : "BloomLab - Rosemary Infusion"} 
+                  width={800}
+                  height={800}
                   loading="eager"
                   decoding="async"
                   fetchPriority="high"

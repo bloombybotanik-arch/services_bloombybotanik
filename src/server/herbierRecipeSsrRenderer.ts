@@ -22,7 +22,7 @@ import {
 
 const DOMAIN = 'https://bloombybotanik.com';
 const LOGO_URL = `${DOMAIN}/assets/img/logo-bloom-square-512.png`;
-const LEGAL_DISCLAIMER = `Les contenus Bloom sont éducatifs et destinés à l'accompagnement du terrain physiologique. Ils ne constituent pas un avis médical, dermatologique, pharmaceutique ou thérapeutique, et ne remplacent en aucun cas une consultation médicale. En cas de grossesse, allaitement, allergie, traitement médicamenteux en cours ou maladie chronique, consultez impérativement un professionnel de santé qualifié.`;
+const LEGAL_DISCLAIMER = `Les contenus Bloom sont éducatifs et destinés à l'accompagnement du terrain physiologique. Ils ne constituent pas un avis médical ou dermatologique, et ne remplacent en aucun cas une consultation médicale. En cas de grossesse, allaitement, allergie ou suivi médical en cours, consultez impérativement un professionnel de santé qualifié.`;
 
 export function renderHerbierRecipePageHtml(recipe: HerbierRecipe): {
   title: string;
@@ -36,73 +36,34 @@ export function renderHerbierRecipePageHtml(recipe: HerbierRecipe): {
   const canonical = `${DOMAIN}${recipe.canonicalUrl}`;
   const fullImage = recipe.image.startsWith('http') ? recipe.image : `${DOMAIN}${recipe.image}`;
 
-  // 1. JSON-LD Structured Data
-  let mainSchema: any;
-  if (recipe.schemaType === 'Recipe') {
-    mainSchema = {
-      '@context': 'https://schema.org',
-      '@type': 'Recipe',
-      'name': recipe.title,
-      'description': recipe.subtitle,
-      'image': [fullImage],
-      'author': {
-        '@type': 'Organization',
-        'name': 'Bloom by BotaniK',
-        'url': DOMAIN
-      },
-      'publisher': {
-        '@type': 'Organization',
-        'name': 'Bloom by BotaniK',
-        'logo': {
-          '@type': 'ImageObject',
-          'url': LOGO_URL
-        }
-      },
-      'datePublished': recipe.datePublished,
-      'dateModified': recipe.dateModified,
-      'recipeCategory': recipe.categoryLabel,
-      'recipeCuisine': 'Phytothérapie & Herboristerie Moderne',
-      'prepTime': `PT${recipe.prepTimeMinutes}M`,
-      'cookTime': `PT${recipe.machineTimeMinutes}M`,
-      'totalTime': `PT${recipe.totalTimeMinutes}M`,
-      'recipeYield': `${recipe.yieldMl} ml d'extrait botanique standardisé`,
-      'recipeIngredient': recipe.ingredients,
-      'recipeInstructions': recipe.instructions.map((step, idx) => ({
-        '@type': 'HowToStep',
-        'position': idx + 1,
-        'text': step
-      }))
-    };
-  } else {
-    // Strictly Article for cosmetic recipes (Recipe is illegal for non-food recipes in Google Search guidelines)
-    mainSchema = {
-      '@context': 'https://schema.org',
-      '@type': 'Article',
-      'headline': recipe.title,
-      'description': recipe.subtitle,
-      'image': [fullImage],
-      'author': {
-        '@type': 'Organization',
-        'name': 'Bloom by BotaniK',
-        'url': DOMAIN
-      },
-      'publisher': {
-        '@type': 'Organization',
-        'name': 'Bloom by BotaniK',
-        'logo': {
-          '@type': 'ImageObject',
-          'url': LOGO_URL
-        }
-      },
-      'datePublished': recipe.datePublished,
-      'dateModified': recipe.dateModified,
-      'mainEntityOfPage': {
-        '@type': 'WebPage',
-        '@id': canonical
-      },
-      'articleSection': recipe.categoryLabel
-    };
-  }
+  // 1. JSON-LD Structured Data (strictly Article + BreadcrumbList)
+  const mainSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    'headline': recipe.title,
+    'description': recipe.subtitle,
+    'image': [fullImage],
+    'author': {
+      '@type': 'Organization',
+      'name': 'Bloom by BotaniK',
+      'url': DOMAIN
+    },
+    'publisher': {
+      '@type': 'Organization',
+      'name': 'Bloom by BotaniK',
+      'logo': {
+        '@type': 'ImageObject',
+        'url': LOGO_URL
+      }
+    },
+    'datePublished': recipe.datePublished,
+    'dateModified': recipe.dateModified,
+    'mainEntityOfPage': {
+      '@type': 'WebPage',
+      '@id': canonical
+    },
+    'articleSection': recipe.categoryLabel
+  };
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -210,7 +171,7 @@ export function renderHerbierRecipePageHtml(recipe: HerbierRecipe): {
         src="${recipe.image}" 
         alt="${recipe.imageAlt}" 
         class="w-full h-72 sm:h-96 object-cover object-center" 
-        loading="lazy" 
+        loading="eager" 
         width="1200" 
         height="630"
       />
@@ -358,7 +319,7 @@ export function renderHerbierRecipePageHtml(recipe: HerbierRecipe): {
         ${recipe.traditionalWisdom}
       </p>
       <p class="text-xs text-[#0F261E]/60 italic">
-        Bloom réconcilie l'intuition pluriséculaire des maîtres herboristes et la validation biophysique contemporaine, sans confondre allégations thérapeutiques et confort physiologique.
+        Bloom réconcilie l'intuition pluriséculaire des maîtres herboristes et la validation biophysique contemporaine, dans une approche documentaire dédiée au confort physiologique.
       </p>
     </section>
 
@@ -425,7 +386,7 @@ export function renderHerbierRecipePageHtml(recipe: HerbierRecipe): {
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
         ${related.map(r => `
           <a href="${r.canonicalUrl}" class="group block p-4 rounded-2xl bg-white border border-[#EAE5D9] hover:shadow-md transition-all">
-            <img src="${r.image}" alt="${r.title}" class="w-full h-36 object-cover rounded-xl mb-3" loading="lazy" />
+            <img src="${r.image}" alt="${r.title}" width="400" height="250" class="w-full h-36 object-cover rounded-xl mb-3" loading="lazy" />
             <span class="text-[10px] uppercase font-bold text-emerald-800 tracking-wider block mb-1">Terrain ${r.terrains[0]}</span>
             <h4 class="font-bold text-sm text-[#0F261E] group-hover:text-emerald-800 transition-colors line-clamp-1">${r.title}</h4>
             <p class="text-xs text-[#0F261E]/70 line-clamp-2 mt-1">${r.subtitle}</p>
@@ -482,29 +443,17 @@ export function renderHerbierCategoryPageHtml(
     ? `${DOMAIN}/recettes/${categorySlug}/`
     : `${DOMAIN}/recettes/${categorySlug}/page/${currentPage}/`;
 
-  const jsonLd = `
-  <script type="application/ld+json" id="category-jsonld">
-  {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "${categoryLabel}",
-    "description": "${metaDescription}",
-    "url": "${canonical}",
-    "mainEntity": {
-      "@type": "ItemList",
-      "numberOfItems": ${recipes.length},
-      "itemListElement": [
-        ${pagedRecipes.map((r, i) => `{
-          "@type": "ListItem",
-          "position": ${(currentPage - 1) * pageSize + i + 1},
-          "url": "${DOMAIN}${r.canonicalUrl}",
-          "name": "${r.title.replace(/"/g, '\\"')}"
-        }`).join(',\n        ')}
-      ]
-    }
-  }
-  </script>
-  `;
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [
+      { '@type': 'ListItem', 'position': 1, 'name': 'Accueil', 'item': `${DOMAIN}/` },
+      { '@type': 'ListItem', 'position': 2, 'name': 'Recettes', 'item': `${DOMAIN}/recettes/` },
+      { '@type': 'ListItem', 'position': 3, 'name': categoryLabel, 'item': canonical }
+    ]
+  };
+
+  const jsonLd = `<script type="application/ld+json" id="category-breadcrumb-jsonld">\n${JSON.stringify(breadcrumbSchema, null, 2)}\n</script>`;
 
   const bodyHtml = `
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 text-[#0F261E]">
@@ -527,7 +476,7 @@ export function renderHerbierCategoryPageHtml(
       ${pagedRecipes.map(r => `
         <article class="p-5 rounded-2xl bg-white border border-[#EAE5D9] hover:shadow-md transition-all flex flex-col justify-between">
           <div>
-            <img src="${r.image}" alt="${r.title}" class="w-full h-44 object-cover rounded-xl mb-4" loading="lazy" />
+            <img src="${r.image}" alt="${r.title}" width="400" height="250" class="w-full h-44 object-cover rounded-xl mb-4" loading="lazy" />
             <div class="flex items-center gap-2 mb-2">
               <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">
                 Terrain ${r.terrains[0]}

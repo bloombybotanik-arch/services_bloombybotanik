@@ -31,7 +31,6 @@ import {
   HOME_COMPARISON_ROWS,
   HOME_ENGINEERING_BLOCKS,
   HOME_FAQ_ITEMS,
-  HOME_FAQ_SCHEMA,
   HOME_OFFERS,
   HOME_PILLARS,
   HOME_PRODUCT_SCHEMA,
@@ -282,7 +281,7 @@ export default function IndexBisContent({
         ogType="website"
         ogImage="https://bloombybotanik.com/images/og/bloom-extracteur-infuseur-botanique-1200x630.jpg"
         lang={resolvedLang}
-        schemas={[HOME_PRODUCT_SCHEMA, HOME_FAQ_SCHEMA]}
+        schemas={[HOME_PRODUCT_SCHEMA]}
       />
 
       {/* Bandeau d'annonce supérieur vert profond (#0F261E) */}
@@ -429,6 +428,10 @@ export default function IndexBisContent({
                 <img
                   src={activeGalleryMedia.src}
                   alt={activeGalleryMedia.alt}
+                  width={1200}
+                  height={1200}
+                  loading="eager"
+                  decoding="async"
                   className="w-full h-full object-cover object-center transition-opacity duration-300"
                 />
               )}
@@ -473,6 +476,10 @@ export default function IndexBisContent({
                         <img
                           src={media.src}
                           alt={media.alt}
+                          width={320}
+                          height={240}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
                         />
                       )}
@@ -863,6 +870,10 @@ export default function IndexBisContent({
                 <img
                   src={activeUniverse.image}
                   alt={activeUniverse.imageAlt}
+                  width={1200}
+                  height={900}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-center"
                 />
               </div>
@@ -1025,6 +1036,10 @@ export default function IndexBisContent({
                         <img
                           src={resolveRefillImage(card)}
                           alt={card.imageAlt}
+                          width={800}
+                          height={600}
+                          loading="lazy"
+                          decoding="async"
                           referrerPolicy="no-referrer"
                           className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300"
                         />
@@ -1302,6 +1317,8 @@ export default function IndexBisContent({
                         <img
                           src={item.image || `/img/produit/${item.id}-1200x1200.jpg`}
                           alt={item.name}
+                          width={120}
+                          height={120}
                           loading="lazy"
                           decoding="async"
                           onError={(e) => {

@@ -50,7 +50,7 @@ export const blogPosts: BlogPost[] = [
     },
     content: {
       fr: `
-<p>Chaque soir, des millions de personnes accomplissent le même rituel : faire bouillir de l’eau à 100°C, la verser sur un sachet ou une poignée de plantes sèches dans une théière en faïence, attendre cinq minutes et espérer calmer une digestion difficile ou trouver le sommeil. Pourtant, dans l'immense majorité des cas, le résultat se limite à un goût agréable et une légère hydratation. Pourquoi une telle déception thérapeutique ?</p>
+<p>Chaque soir, des millions de personnes accomplissent le même rituel : faire bouillir de l’eau à 100°C, la verser sur un sachet ou une poignée de plantes sèches dans une théière en faïence, attendre cinq minutes et espérer profiter pleinement de leurs notes aromatiques et de leur richesse végétale. Pourtant, dans l'immense majorité des cas, le résultat se limite à une boisson tiède très peu concentrée. Pourquoi un tel écart de richesse phytochimique ?</p>
 
 <h3>1. Le choc thermique de l'eau bouillante à 100°C</h3>
 <p>Le premier paradoxe de la tisane classique réside dans sa température. En versant de l'eau à ébullition (100°C), vous provoquez une <strong>dégradation thermique immédiate</strong> des principes actifs les plus précieux :</p>
@@ -71,7 +71,7 @@ export const blogPosts: BlogPost[] = [
   <li><strong>Chambre close en acier inoxydable 304 alimentaire :</strong> Les vapeurs aromatiques condensent sur le couvercle étanche et retombent dans la préparation. Zéro perte de principes volatils, zéro oxydation.</li>
 </ul>
 
-<h3>4. Bilan comparatif : rendement thérapeutique</h3>
+<h3>4. Bilan comparatif : rendement d'extraction</h3>
 <p>Les analyses phytochimiques comparatives sont sans appel : là où une infusion en théière libère entre 5% et 12% des polyphénols totaux d'une plante médicinale, l'extraction assistée par infuseur végétal en libère plus de 90% dans un temps réduit de moitié. Le résultat n'est plus une simple eau aromatisée, mais une véritable <em>infusion végétale concentrée</em> capable de soutenir le terrain et de mobiliser la pharmacie intérieure de l'organisme.</p>
 
 <p>Pour explorer les détails techniques des solvants et des courbes de chauffe, consultez notre <a href="/bloomlab/">page dédiée à l'infuseur botanique</a> et notre <a href="/extraction-botanique/">guide complet de l'extraction botanique</a>.</p>
@@ -121,7 +121,7 @@ export const blogPosts: BlogPost[] = [
 <p>Dans l'univers de la phytothérapie et des remèdes naturels, un débat constant oppose les adeptes du "tout cru / extraction à froid" et les partisans de la décoction traditionnelle portée à ébullition. La réalité biochimique est bien plus subtile : chaque famille de molécules végétales répond à une thermodynamique précise. Pour capter le <strong>Totum végétal</strong> dans toute sa richesse, il ne faut ni geler le processus, ni brûler la matrice.</p>
 
 <h3>1. Qu'est-ce que le Totum végétal et pourquoi est-il irremplaçable ?</h3>
-<p>Le concept de <strong>Totum végétal</strong>, théorisé par les pères fondateurs de la phytothérapie intégrative, postule que l'activité thérapeutique d'une plante médicinale ne réside pas dans une molécule isolée (comme l'acide salicylique ou la curcumine), mais dans l'interaction synergique de plusieurs centaines de composés secondaires :</p>
+<p>Le concept de <strong>Totum végétal</strong>, théorisé par les pères fondateurs de la phytothérapie intégrative, postule que l'intérêt botanique d'une plante ne réside pas dans une molécule isolée (comme l'acide salicylique ou la curcumine), mais dans l'interaction synergique de plusieurs centaines de composés secondaires :</p>
 <ul>
   <li><strong>Les principes actifs majeurs :</strong> Alcaloïdes, hétérosides, tanins, acides phénoliques.</li>
   <li><strong>Les co-facteurs de biodisponibilité :</strong> Flavonoïdes et saponines qui facilitent le passage des membranes cellulaires intestinales.</li>
@@ -145,7 +145,7 @@ export const blogPosts: BlogPost[] = [
   <li><strong>Sous agitation cinétique :</strong> Le brassage régulier renouvelle le solvant au contact de la plante sans devoir monter à ébullition.</li>
   <li><strong>En cuve fermée :</strong> Les fractions aromatiques restent mieux confinées pendant la préparation.</li>
 </ol>
-<p>Cette approche séquentielle et contrôlée aide à obtenir des préparations botaniques maison constantes et fidèles au Totum de la plante (contenu à vocation éducative, sans promesse thérapeutique).</p>
+<p>Cette approche séquentielle et contrôlée aide à obtenir des préparations botaniques maison constantes et fidèles au Totum de la plante (contenu à vocation éducative, sans allégation médicale).</p>
 
 <p>Découvrez notre protocole complet dans notre <a href="/extraction-botanique/">guide de l'extraction botanique</a> et notre dossier sur les <a href="/academie/reset-homeostasique/">approches botaniques documentaires</a>.</p>
       `,
@@ -199,7 +199,7 @@ export const blogPosts: BlogPost[] = [
 <p>Utilisé en fumigation et en gargarisme par nos aïeux, le thym doit son efficacité au <em>thymol</em> et au <em>carvacrol</em>. Ces phénols volatils possèdent un pouvoir bactéricide et spasmolytique puissant sur l'arbre respiratoire. En infusion fermée à 55°C, on capture l'intégralité de ces vapeurs antiseptiques sans les disperser dans l'air ambiant.</p>
 
 <h3>3. La Camomille Matricaire (Matricaria chamomilla) : le maître de la détente neuro-digestive</h3>
-<p>Le remède de grand-mère par excellence pour les maux de ventre et le sommeil agité des enfants. La science a identifié l'<em>apigénine</em>, un flavonoïde qui se lie aux mêmes récepteurs GABA que les anxiolytiques, ainsi que le <em>chamazulène</em> anti-inflammatoire. Pour préserver ces composés fragiles, l'extraction ne doit jamais dépasser 45°C.</p>
+<p>La camomille matricaire occupe une place centrale dans les tisanes du soir et d'après-repas. La phytochimie a identifié l'<em>apigénine</em>, un flavonoïde d'intérêt étudié en laboratoire, ainsi que le <em>chamazulène</em> bleu caractéristique. Pour préserver ces composés fragiles, l'extraction ne doit jamais dépasser 45°C.</p>
 
 <h3>4. Le Romarin (Salvia rosmarinus) : le protecteur hépatique et cérébral</h3>
 <p>L'usage traditionnel ancien du romarin sur la sphère hépatobiliaire est aujourd'hui éclairé par l'étude de l'<em>acide rosmarinique</em> et du <em>carnosol</em> (sans valoir promesse de guérison hépatique). Ces composés sont étudiés pour leur rôle dans le soutien des hépatocytes, activent la sécrétion biliaire et protègent les neurones contre le stress oxydatif. C'est le pilier d'une cure de soutien saisonnier.</p>
@@ -326,12 +326,12 @@ export const blogPosts: BlogPost[] = [
     },
     content: {
       fr: `
-<p>Dans un quotidien marqué par la surstimulation sensorielle, le stress professionnel continu et la dette chronique de sommeil, notre système nerveux central se retrouve souvent en état de "verrouillage". Chez Bloom, nous rappelons constamment cette phrase fondatrice : <em>"Votre corps n'est pas cassé. Il est verrouillé."</em> Face à ce verrouillage neuro-endocrinien, les <strong>plantes adaptogènes</strong> constituent l'une des réponses thérapeutiques les plus élégantes de la phytothérapie moderne.</p>
+<p>Dans un quotidien marqué par la surstimulation sensorielle, le rythme professionnel continu et la fatigue, notre système nerveux se retrouve souvent en état de "verrouillage". Chez Bloom, nous rappelons constamment cette phrase fondatrice : <em>"Votre corps n'est pas cassé. Il est verrouillé."</em> Dans la littérature ethnobotanique, les <strong>plantes adaptogènes</strong> occupent une place singulière au sein de l'herboristerie moderne.</p>
 
 <h3>1. Qu'est-ce qu'une plante adaptogène ? La définition scientifique</h3>
-<p>Le concept a été forgé en 1947 par le toxicologue soviétique Nicolaï Lazarev, puis affiné par le Dr Israël Brekhman. Pour être qualifiée d'adaptogène, une plante médicinale doit répondre à trois critères stricts :</p>
+<p>Le concept a été forgé en 1947 par le toxicologue soviétique Nicolaï Lazarev, puis affiné par le Dr Israël Brekhman. Pour être décrite comme adaptogène dans les monographies botaniques, une plante doit répondre à trois critères stricts :</p>
 <ol>
-  <li><strong>Non-toxicité :</strong> Elle est parfaitement inoffensive pour l'organisme et ne perturbe pas les fonctions physiologiques normales à doses thérapeutiques.</li>
+  <li><strong>Profil de tolérance :</strong> Elle est bien tolérée dans les usages traditionnels décrits et respecte l'équilibre physiologique général aux repères d'usage documentés.</li>
   <li><strong>Action non spécifique :</strong> Elle augmente la résistance globale de l'organisme face à un large éventail d'agresseurs physiques, chimiques ou biologiques.</li>
   <li><strong>Effet régulateur ou normalisateur :</strong> Elle ramène le système vers l'équilibre (homéostasie), quel que soit le sens du dérèglement initial. Si le cortisol est trop élevé, elle l'abaisse ; s'il est effondré par épuisement surrénalien, elle soutient sa remontée harmonieuse.</li>
 </ol>
@@ -582,7 +582,7 @@ export const blogPosts: BlogPost[] = [
     },
     content: {
       fr: `
-<p>L'association de la <strong>Mélisse</strong> et de la <strong>Valériane</strong> figure parmi les mélanges les plus anciens des herboristeries européennes. La valériane apporte ses acides valéréniques terreux tandis que la mélisse tempère son profil aromatique par ses notes citronnées et son acide rosmarinique (contenu documentaire, sans allégation thérapeutique).</p>
+<p>L'association de la <strong>Mélisse</strong> et de la <strong>Valériane</strong> figure parmi les mélanges les plus anciens des herboristeries européennes. La valériane apporte ses acides valéréniques terreux tandis que la mélisse tempère son profil aromatique par ses notes citronnées et son acide rosmarinique (contenu documentaire, sans allégation médicale).</p>
 <p>Apprenez à calibrer la température de cette infusion dans notre <a href="/extraction-botanique/">guide d'extraction à domicile</a>.</p>
       `,
       en: `<p>Lemon balm and valerian represent a classic European botanical pairing suited to moderate infusion temperatures.</p>`,
@@ -615,7 +615,7 @@ export const blogPosts: BlogPost[] = [
       de: "Kurkuma, Boswellia & Ingwer: Botanische Extraktion verstehen"
     },
     excerpt: {
-      fr: "Curcuminoïdes, gingérols et acides boswelliques présentent des profils de solubilité distincts étudiés en phytochimie, hors toute promesse thérapeutique.",
+      fr: "Curcuminoïdes, gingérols et acides boswelliques présentent des profils de solubilité distincts étudiés en phytochimie, hors toute allégation médicale.",
       en: "Curcuminoids, gingerols, and boswellic acids have distinct solubility profiles studied in phytochemistry, with no medical claims.",
       de: "Curcuminoide, Gingerole und Boswelliasäuren zeigen unterschiedliche Löslichkeitsprofile in der Phytochemie."
     },
@@ -666,7 +666,7 @@ export const blogPosts: BlogPost[] = [
       fr: `
 <p>La curcumine présente une très faible solubilité aqueuse et subit un métabolisme intestinal et hépatique rapide (glucuronidation). Dans la littérature pharmacocinétique (Shoba et al., 1998, menée sur curcumine pure isolée, non transposée directement aux tisanes maison), la co-administration avec de la pipérine a été étudiée sur le plan de l'absorption :</p>
 <ul>
-  <li><strong>Association Culinaire au Poivre Noir :</strong> La pipérine interagit avec certaines voies enzymatiques ; par prudence, demander un avis médical en cas de traitement médicamenteux ou de sensibilité gastrique.</li>
+  <li><strong>Association Culinaire au Poivre Noir :</strong> La pipérine interagit avec certaines voies enzymatiques ; par prudence, demander un avis médical en cas de suivi médical ou de sensibilité gastrique.</li>
   <li><strong>Un Solvant Lipidique Alimentaire :</strong> Les curcuminoïdes étant lipophiles, une macération dans une huile vierge culinaire assure une meilleure dispersion physique que l'eau seule.</li>
 </ul>
 <p>Pour maîtriser ces paramètres, consultez notre <a href="/extraction-botanique/">guide complet de l'extraction botanique à domicile</a>.</p>

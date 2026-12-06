@@ -136,6 +136,8 @@ export default function WomenAcademy({
                 <img
                   src={heroManuscriptImg}
                   alt={copy.heroCaption}
+                  width={1200}
+                  height={675}
                   loading="eager"
                   decoding="async"
                   fetchPriority="high"
@@ -525,6 +527,8 @@ export default function WomenAcademy({
                     <img
                       src={botanicalsStillLifeImg}
                       alt={copy.m3BotanicalCaption}
+                      width={800}
+                      height={600}
                       loading="lazy"
                       decoding="async"
                       referrerPolicy="no-referrer"

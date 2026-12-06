@@ -247,31 +247,10 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
     ]
   };
 
-  const collectionSchema = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": t.header.title,
-    "description": t.header.subtitle,
-    "url": "https://bloombybotanik.com/boutique/",
-    "mainEntity": {
-      "@type": "ItemList",
-      "numberOfItems": filteredProducts.length,
-      "itemListElement": filteredProducts.map((p, i) => ({
-        "@type": "ListItem",
-        "position": i + 1,
-        "url": `https://bloombybotanik.com/boutique/${p.id}/`,
-        "name": p.name
-      }))
-    }
-  };
-
   return (
     <div data-product-page="true" className="product-detail pb-20">
       <script type="application/ld+json">
         {JSON.stringify(breadcrumbSchema)}
-      </script>
-      <script type="application/ld+json">
-        {JSON.stringify(collectionSchema)}
       </script>
 
       {/* Promotional Banner */}
@@ -422,6 +401,10 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
                 <div className="lg:w-1/2 relative order-1 lg:order-2 h-56 sm:h-72 lg:h-auto min-h-[220px] sm:min-h-[340px]">
                   <img 
                     src={bloomLabImg} 
+                    width={800}
+                    height={600}
+                    loading="eager"
+                    decoding="async"
                     className="absolute inset-0 w-full h-full object-cover" 
                     alt="BloomLab - Votre Laboratoire Botanique Maison - Infusion Végétale, Tisanes et Soins Naturels" 
                   />
@@ -464,6 +447,8 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
                 <div className="relative w-full aspect-square bg-[#F9F6F0] p-1.5 flex items-center justify-center overflow-hidden rounded-t-2xl">
                   <OptimizedImage 
                     src={product.image} 
+                    width={600}
+                    height={600}
                     alt={`${product.name} - ${product.subtitle} - Bloom by BotaniK - Extracteur botanique et soins végétaux`} 
                     className="w-full h-full object-cover rounded-xl transform group-hover:scale-105 transition-transform duration-500"
                   />
@@ -605,6 +590,8 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
                 <div className="relative w-full aspect-square bg-[#F9F6F0] p-1.5 flex items-center justify-center overflow-hidden rounded-t-2xl">
                   <OptimizedImage 
                     src={product.image} 
+                    width={600}
+                    height={600}
                     alt={`${product.name} - ${product.subtitle} - Bloom by BotaniK - Extracteur botanique et soins végétaux`} 
                     className="w-full h-full object-cover rounded-xl transform group-hover:scale-105 transition-transform duration-500"
                   />
@@ -699,6 +686,8 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
                     <div className="relative w-full aspect-video overflow-hidden bg-[#F9F9F7] sm:shrink-0">
                       <OptimizedImage 
                         src={product.image} 
+                        width={800}
+                        height={450}
                         alt={`${product.name} - ${product.subtitle} - Bloom by BotaniK - Extracteur botanique et soins végétaux`} 
                         className="absolute inset-0 w-full h-full object-cover transform scale-105 group-hover:scale-110 transition-transform duration-700"
                       />
@@ -735,6 +724,8 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
                   <div className="relative w-full aspect-video overflow-hidden bg-[#F9F9F7] sm:shrink-0">
                     <OptimizedImage
                       src={modernShelvesImg}
+                      width={800}
+                      height={450}
                       alt={isFR ? "Bibliothèque numérique et 100 recettes incluses avec BloomLab®" : isDE ? "Digitale Bibliothek & 100 Rezepte inklusive mit BloomLab®" : "Digital Library & 100 recipes included with BloomLab®"}
                       className="absolute inset-0 w-full h-full object-cover transform scale-105 group-hover:scale-110 transition-transform duration-700"
                     />

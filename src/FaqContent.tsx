@@ -289,36 +289,6 @@ export default function FaqContent({ onNavigate, lang = 'fr' }: FaqContentProps)
     });
   }, [faqList, activeCategory, searchQuery]);
 
-  const faqSchema = useMemo(() => ({
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    '@id': 'https://bloombybotanik.com/questions-frequentes/#faq',
-    mainEntity: faqList.map(item => ({
-      '@type': 'Question',
-      name: item.q,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.a,
-      },
-    })),
-  }), [faqList]);
-
-  useEffect(() => {
-    if (typeof document === 'undefined') return;
-    document.getElementById('bloom-ssr-schema')?.remove();
-    const existing = document.getElementById('bloom-faq-schema');
-    const script = (existing as HTMLScriptElement | null) || document.createElement('script');
-    script.id = 'bloom-faq-schema';
-    script.type = 'application/ld+json';
-    script.textContent = JSON.stringify(faqSchema);
-    if (!existing) {
-      document.head.appendChild(script);
-    }
-    return () => {
-      document.getElementById('bloom-faq-schema')?.remove();
-    };
-  }, [faqSchema]);
-
   return (
     <div className="animate-in fade-in duration-500 bg-[#F9F9F7] min-h-screen">
       {/* Hero Header */}

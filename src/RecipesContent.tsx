@@ -245,6 +245,8 @@ export default function RecipesContent({
               <img 
                 src={recipe.image} 
                 alt={recipe.title} 
+                width={640}
+                height={480}
                 loading="lazy"
                 decoding="async"
                 onError={(e) => {
@@ -540,6 +542,8 @@ export default function RecipesContent({
                       <img 
                         src={selectedRecipe.image} 
                         alt={selectedRecipe.title} 
+                        width={640}
+                        height={640}
                         loading="lazy"
                         decoding="async"
                         onError={(e) => {

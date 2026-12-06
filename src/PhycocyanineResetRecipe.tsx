@@ -18,6 +18,7 @@ import {
 import { Language } from './translations';
 import { View } from './types';
 import { PHYCOCYANINE_RECIPE_COPY } from './data/phycocyanineRecipeData';
+import { buildArticleSchema } from './seo/schemaBuilders';
 import phycocyanineImg from './assets/images/phycocyanine_spiruline_extract_1795020366000.jpg';
 
 interface PhycocyanineResetRecipeProps {
@@ -32,39 +33,16 @@ export default function PhycocyanineResetRecipe({
   const [imgError, setImgError] = useState(false);
   const copy = PHYCOCYANINE_RECIPE_COPY[lang] || PHYCOCYANINE_RECIPE_COPY.fr;
 
-  const recipeJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Recipe',
-    name: copy.jsonLd.name,
-    alternateName: copy.jsonLd.alternateName,
+  const articleJsonLd = buildArticleSchema({
+    headline: copy.jsonLd.name,
     description: copy.metaDescription,
-    image: [
-      'https://bloombybotanik.com/images/og/recette-phycocyanine-reset.jpg',
-    ],
-    author: {
-      '@type': 'Organization',
-      name: 'Bloom by BotaniK',
-      url: 'https://bloombybotanik.com',
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: 'Bloom by BotaniK',
-      url: 'https://bloombybotanik.com',
-    },
+    url: '/recettes/phycocyanine-spiruline/',
+    images: ['/images/og/recette-phycocyanine-reset.jpg'],
     datePublished: '2026-11-18',
-    prepTime: 'PT10M',
-    cookTime: 'PT1H',
-    totalTime: 'PT1H10M',
-    recipeYield: copy.jsonLd.recipeYield,
-    recipeCategory: copy.jsonLd.recipeCategory,
+    dateModified: '2026-11-18',
+    articleSection: copy.jsonLd.recipeCategory,
     keywords: copy.jsonLd.keywords,
-    recipeIngredient: copy.jsonLd.recipeIngredient,
-    recipeInstructions: copy.jsonLd.recipeInstructions.map((step) => ({
-      '@type': 'HowToStep',
-      name: step.name,
-      text: step.text,
-    })),
-  };
+  });
 
   const handleLinkClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -85,10 +63,10 @@ export default function PhycocyanineResetRecipe({
 
   return (
     <article className="w-full min-h-screen bg-[#F9F6F0] text-[#1E2E25] pb-24 animate-in fade-in duration-700">
-      {/* Schema.org Recipe JSON-LD */}
+      {/* Schema.org Article JSON-LD */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(recipeJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
 
       {/* 1. SECTION HÉRO */}

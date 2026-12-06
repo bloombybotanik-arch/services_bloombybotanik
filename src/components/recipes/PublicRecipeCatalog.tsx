@@ -221,6 +221,8 @@ function CanonicalRecipeDetailView({
           alt={recipe.imageAlt}
           width={1200}
           height={630}
+          loading="eager"
+          decoding="async"
           onError={(e) => {
             e.currentTarget.onerror = null;
             e.currentTarget.src = '/images/illustrations/planche-botanique-default.jpg';
@@ -505,6 +507,8 @@ function HerbierRecipeDetailView({
           alt={recipe.imageAlt}
           width={1200}
           height={630}
+          loading="eager"
+          decoding="async"
           onError={(e) => {
             e.currentTarget.onerror = null;
             e.currentTarget.src = '/images/illustrations/planche-botanique-default.jpg';
@@ -662,8 +666,11 @@ function HerbierRecipeDetailView({
                 <img
                   src={r.image}
                   alt={r.title}
+                  width={400}
+                  height={250}
                   className="w-full h-36 object-cover rounded-xl mb-3"
                   loading="lazy"
+                  decoding="async"
                 />
                 <span className="text-[10px] uppercase font-bold text-emerald-800 tracking-wider block mb-1">
                   Terrain {r.terrains[0]}
@@ -755,8 +762,11 @@ function HerbierCategoryCatalogView({
                 <img
                   src={r.image}
                   alt={r.title}
+                  width={400}
+                  height={250}
                   className="w-full h-44 object-cover rounded-xl mb-4"
                   loading="lazy"
+                  decoding="async"
                 />
               </a>
               <div className="flex items-center gap-2 mb-2">

@@ -2,6 +2,8 @@ import React, { useEffect, useState, useMemo } from 'react';
 import { Star, ArrowRight, BookOpen, Sparkles, ShieldCheck, Bookmark, Layers, Search, Filter } from 'lucide-react';
 import { lexiqueEntriesList, LexiqueEntry, CATEGORIES_LABELS } from './data/lexique';
 import { LexiqueCategory, TermLevel, lexiqueDefinitionsById } from './data/lexiqueDefinitions';
+import { SeoHead } from './components/SeoHead';
+import { buildArticleSchema } from './seo/schemaBuilders';
 
 interface LexiqueContentProps {
   onNavigate?: (view: any, param?: string) => void;
@@ -71,32 +73,22 @@ export const LexiqueContent: React.FC<LexiqueContentProps> = ({
     });
   }, [searchTerm, selectedCategory, selectedLevel]);
 
-  // Schema.org DefinedTermSet JSON-LD
-  const definedTermSetSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'DefinedTermSet',
-    '@id': 'https://bloombybotanik.com/lexique#DefinedTermSet',
-    name: 'Lexique Canonique Bloom by BotaniK — Vocabulaire Biologique, Phytochimique et Systémique',
-    description: "Le lexique scientifique et botanique officiel de Bloom by BotaniK : définitions canoniques de la charge allostatique, du reset homéostatique, de la phytochimie et du Totum végétal.",
-    url: 'https://bloombybotanik.com/lexique',
-    inLanguage: lang === 'en' ? 'en' : lang === 'de' ? 'de' : 'fr',
-    hasDefinedTerm: lexiqueEntriesList.map((entry) => ({
-      '@type': 'DefinedTerm',
-      '@id': `https://bloombybotanik.com/lexique#${entry.slug}`,
-      name: entry.terme,
-      termCode: entry.slug,
-      description: entry.definitionSimple || entry.definitionNovice,
-      inDefinedTermSet: 'https://bloombybotanik.com/lexique#DefinedTermSet',
-      url: `https://bloombybotanik.com/lexique#${entry.slug}`
-    }))
-  };
+  const lexiqueArticleSchema = buildArticleSchema({
+    headline: 'Lexique Fondateur Bloom — Le Vocabulaire du Vivant',
+    description:
+      "Le lexique scientifique et botanique officiel de Bloom by BotaniK : définitions canoniques de la charge allostatique, du reset homéostatique, de la phytochimie et du Totum végétal.",
+    url: '/lexique/',
+    articleSection: 'Lexique Botanique',
+  });
 
   return (
     <div className="min-h-screen bg-[#FAF7F2] text-[#0F261E] pb-20">
-      {/* Inject Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(definedTermSetSchema) }}
+      <SeoHead
+        title="Lexique Fondateur Bloom — Le Vocabulaire du Vivant | Bloom by BotaniK"
+        description="Définitions canoniques de la charge allostatique, du reset homéostatique, de la phytochimie et du Totum végétal."
+        canonical="/lexique/"
+        ogType="article"
+        schemas={[lexiqueArticleSchema]}
       />
 
       {/* SECTION HERO VERT SAUGE FONCÉ #1E2E25 */}

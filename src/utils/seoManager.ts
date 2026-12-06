@@ -166,7 +166,7 @@ const VIEW_SEO_MAP: Record<string, SEOEntry> = {
   },
   academie: {
     title: "Académie Bloom — Méthode A/B, Totum & Protocoles",
-    description: "Guides pédagogiques sur le totum végétal, la méthode A/B et les protocoles botaniques. Contenu éducatif, sans promesse thérapeutique.",
+    description: "Guides pédagogiques sur le totum végétal, la méthode A/B et les protocoles botaniques. Contenu éducatif et documentaire, sans allégation médicale.",
     path: "/academie/"
   },
   'comment-lire-modele-bloom': {
@@ -1202,9 +1202,9 @@ export function updateDocumentSEO(config?: any, _lang?: any, productId?: string,
       document.getElementById('bloom-ssr-schema')?.remove();
     }
 
-    // Sur toute navigation client hors accueil, préserver Organization + WebSite tout en retirant Product/FAQ/HowTo de la home
+    // Sur toute navigation client hors accueil, préserver Organization + WebSite tout en retirant les autres nœuds de la home
     const rootSchemaEl = document.getElementById('bloom-root-schema');
-    if (rootSchemaEl && rootSchemaEl.textContent?.includes('FAQPage')) {
+    if (rootSchemaEl && (rootSchemaEl.textContent?.includes('Product') || rootSchemaEl.textContent?.includes('FAQPage'))) {
       rootSchemaEl.textContent = JSON.stringify({
         '@context': 'https://schema.org',
         '@graph': [

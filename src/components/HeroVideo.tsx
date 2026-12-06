@@ -95,6 +95,10 @@ export const HeroVideo: React.FC<HeroVideoProps> = ({
             <img
               src="/images/bloomlab_main_1784887530345.png"
               alt="Extracteur Botanique BloomLab"
+              width={1200}
+              height={900}
+              loading="eager"
+              decoding="async"
               className={styles.videoElement}
             />
           </video>
@@ -102,6 +106,10 @@ export const HeroVideo: React.FC<HeroVideoProps> = ({
           <img
             src="/images/bloomlab_main_1784887530345.png"
             alt="Extracteur Botanique BloomLab"
+            width={1200}
+            height={900}
+            loading="eager"
+            decoding="async"
             className={styles.videoElement}
           />
         )}

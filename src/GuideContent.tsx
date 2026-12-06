@@ -127,6 +127,10 @@ export default function GuideContent({ onNavigate, lang }: GuideContentProps) {
               <img 
                 src={bloomLabImg} 
                 alt={t.seo.alt.bloomlab} 
+                width={800}
+                height={600}
+                loading="eager"
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-cover mix-blend-multiply opacity-90" 
               />
             </div>

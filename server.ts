@@ -23,11 +23,13 @@ import type Stripe from "stripe";
 import type { Firestore } from "firebase-admin/firestore";
 import { createRequire } from "module";
 import dotenv from "dotenv";
-import { ROUTES_META, getRouteMeta, type RouteMeta } from "./src/seo/routesMeta";
+import { getRouteMeta, ROUTES_META, type RouteMeta } from "./src/seo/routesMeta";
+import { resolveServerSeo } from "./src/seo/serverSeoResolver";
 import {
-  getBloomLabSoloPrice,
-  isChristmasOfferActive,
-} from "./src/config/christmasOffer";
+  buildOrganizationSchema,
+  buildWebSiteSchema,
+  buildBreadcrumbSchema,
+} from "./src/seo/schemaBuilders";
 import { CheckoutValidationError } from "./src/server/catalog";
 import {
   createCheckoutSession,
@@ -1680,43 +1682,26 @@ function buildBreadcrumbItems(normalizedPath: string, canonical: string, title: 
 }
 
 function stripHomepageSpecificSchemas(html: string, canonical: string, title: string, normalizedPath: string = "/"): string {
+  const breadcrumb = buildBreadcrumbSchema(
+    buildBreadcrumbItems(normalizedPath, canonical, title).map((item) => ({
+      name: item.name,
+      item: item.item,
+    }))
+  );
   const minimalGraph = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://bloombybotanik.com/#organization",
-        "name": "Bloom by BotaniK",
-        "url": "https://bloombybotanik.com",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://bloombybotanik.com/assets/img/logo-bloom-square-512.png",
-          "width": 512,
-          "height": 512
-        },
-        "sameAs": [
-          "https://www.instagram.com/bloombybotanik/",
-          "https://www.tiktok.com/@bloombybotanik",
-          "https://www.youtube.com/@BloomByBotanik",
-          "https://fr.pinterest.com/bloombybotanik",
-          "https://www.facebook.com/profile.php?id=61577892110122",
-          "https://www.amazon.fr/dp/B0F7GGTMNR"
-        ]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://bloombybotanik.com/#website",
-        "url": "https://bloombybotanik.com",
-        "name": "Bloom by BotaniK",
-        "publisher": { "@id": "https://bloombybotanik.com/#organization" }
-      },
+      buildOrganizationSchema(),
+      buildWebSiteSchema(),
       {
         "@type": "BreadcrumbList",
-        "itemListElement": buildBreadcrumbItems(normalizedPath, canonical, title)
-      }
-    ]
+        "itemListElement": breadcrumb.itemListElement,
+      },
+    ],
   };
-  return html.replace(
+  let cleaned = html.replace(/<script\b[^>]*id=["']seo-head-jsonld-\d+["'][^>]*>[\s\S]*?<\/script>\s*/gi, "");
+  cleaned = cleaned.replace(/<script\b[^>]*id=["']bloom-ssr-schema["'][^>]*>[\s\S]*?<\/script>\s*/gi, "");
+  return cleaned.replace(
     /<script\b[^>]*id=["']bloom-root-schema["'][^>]*>[\s\S]*?<\/script>/i,
     `<script type="application/ld+json" id="bloom-root-schema">${JSON.stringify(minimalGraph)}</script>`
   );
@@ -2073,146 +2058,44 @@ function injectServerSEO(html: string, reqPath: string): { html: string; statusC
       };
     }
 
-    const localeMatch = normalized.match(/^\/(en|de)(\/.*)?$/);
-    const localePrefix = localeMatch ? localeMatch[1] : null;
-    const baseNormalized = localeMatch ? (localeMatch[2] || "/") : normalized;
-
-    let route: ServerSEORoute | undefined =
-      getRouteMeta(normalized) ||
-      SERVER_SEO_ROUTES[normalized] ||
-      SERVER_SEO_ROUTES[pathOnly];
-    if (!route && localePrefix) {
-      const baseRoute = getRouteMeta(baseNormalized) || SERVER_SEO_ROUTES[baseNormalized];
-      if (baseRoute) {
-        route = {
-          ...baseRoute,
-          path: normalized,
-          canonical: normalized,
-          title:
-            baseNormalized === "/bloomlab/" && localePrefix === "en"
-              ? "BloomLab® — Precision Botanical Extractor & 100 Recipes | Bloom by BotaniK"
-              : `${baseRoute.title} (${localePrefix.toUpperCase()})`,
-        };
-      }
-    }
-    let matchedPostSlug: string | null = null;
-
-    // Résolution dynamique des articles & billets de blog depuis blogPosts.ts
-    if (ssrMods && !route && (baseNormalized.startsWith("/articles/") || baseNormalized.startsWith("/blog/"))) {
-      const slug = baseNormalized.replace(/^\/(?:articles|blog)\//, "").replace(/\/$/, "");
-      const matchedPost = ssrMods.blogPosts.find((p: any) => p.slug === slug);
-      if (matchedPost) {
-        matchedPostSlug = matchedPost.slug;
-        const postTitle = matchedPost.metaTitle?.fr || `${matchedPost.title?.fr || "Article Botanique"} | Bloom by BotaniK`;
-        const postDesc = (matchedPost.metaDescription?.fr || matchedPost.excerpt?.fr || postTitle).slice(0, 158);
-        const postImg = matchedPost.image?.startsWith("http")
-          ? matchedPost.image.replace("https://bloombybotanik.com", "")
-          : matchedPost.image?.startsWith("/")
-            ? matchedPost.image
-            : "/images/og/articles-savoirs-herboristerie-botanique-1200x630.jpg";
-        const postImgSq = matchedPost.imageSquare?.startsWith("http")
-          ? matchedPost.imageSquare.replace("https://bloombybotanik.com", "")
-          : matchedPost.imageSquare?.startsWith("/")
-            ? matchedPost.imageSquare
-            : postImg;
-        const postAlt = matchedPost.imageAlt || matchedPost.title?.fr || "Article Botanique Bloom";
-        route = {
-          path: normalized,
-          canonical: `/articles/${matchedPost.slug}/`,
-          title: postTitle,
-          description: postDesc,
-          image1200: postImg,
-          image1080: postImgSq,
-          alt: postAlt,
-          type: "article",
-          datePublished: matchedPost.date ? `${matchedPost.date}T08:00:00+01:00` : "2026-10-01T08:00:00+01:00",
-          dateModified: matchedPost.date ? `${matchedPost.date}T08:00:00+01:00` : "2026-11-18T10:00:00+01:00",
-          images: [{ url: postImg, alt: postAlt }],
-        };
-      }
+    const seo = resolveServerSeo(reqPath);
+    if (seo.isNotFound) {
+      return buildNotFoundSsrHtml(html, seo.normalizedPath);
     }
 
-    // Résolution dynamique des fiches produits & herbiers valides
-    if (ssrMods && !route && (baseNormalized.startsWith("/boutique/") || baseNormalized.startsWith("/produit/")) && baseNormalized !== "/boutique/") {
-      const prodId = baseNormalized.replace(/^\/(?:boutique|produit)\//, "").replace(/\/$/, "");
-      if (ssrMods.validProductIds.has(prodId)) {
-        const sheetKey = prodId === "duo-argiles" ? "kit-reset" : prodId === "kit-hiver" ? "kit-bouclier-hiver" : prodId;
-        const sheet = ssrMods.productSheets[sheetKey];
-        if (sheet) {
-          route = {
-            path: normalized,
-            canonical: `/boutique/${prodId}/`,
-            title: `${sheet.name} | Bloom by BotaniK`,
-            description: (sheet.tagline || sheet.description || sheet.name).slice(0, 158),
-            image1200: "/images/og/bloomlab-extracteur-botanique-1200x630.jpg",
-            image1080: "/images/og/bloomlab-extracteur-botanique-1080x1080.jpg",
-            alt: sheet.name,
-            type: "website",
-            images: [{ url: sheet.image || "/images/og/bloomlab-extracteur-botanique-1200x630.jpg", alt: sheet.name }],
-          };
-        }
-      }
-    }
-
-    if (ssrMods && !route && baseNormalized.startsWith("/academie/herbier/") && baseNormalized !== "/academie/herbier/") {
-      const herbierSlug = baseNormalized.replace(/^\/academie\/herbier\//, "").replace(/\/$/, "");
-      if (ssrMods.validHerbierSlugs.has(herbierSlug)) {
-        route = buildFallbackRoute(normalized);
-      }
-    }
-
-    if (!route) {
-      return buildNotFoundSsrHtml(html, normalized);
-    }
-
-    const full1200 = `https://bloombybotanik.com${route.image1200}`;
-    const full1080 = `https://bloombybotanik.com${route.image1080}`;
-    const canonicalPath = resolveCanonicalPath(normalized, matchedPostSlug, localePrefix);
-    const canonical = `https://bloombybotanik.com${canonicalPath}`;
+    const full1200 = seo.image1200.startsWith("http") ? seo.image1200 : `https://bloombybotanik.com${seo.image1200}`;
+    const full1080 = seo.image1080.startsWith("http") ? seo.image1080 : `https://bloombybotanik.com${seo.image1080}`;
+    const canonicalPath = seo.canonicalPath;
+    const canonical = seo.canonicalUrl;
+    const route = getRouteMeta(seo.normalizedPath) || getRouteMeta(canonicalPath);
 
     let updated = html;
-    if (normalized !== "/") {
-      updated = stripHomepageSpecificSchemas(updated, canonical, route.title, normalized);
-    }
+    updated = updated.replace(/<html\s+lang=["'][^"']*["']/i, `<html lang="${seo.lang}"`);
 
-    // 1. Update Title
-    updated = updated.replace(/<title>.*?<\/title>/i, `<title>${route.title}</title>`);
+    // 1. Update Title & Meta Description
+    updated = updated.replace(/<title>.*?<\/title>/is, `<title>${seo.title}</title>`);
+    updated = updated.replace(/<meta\s+name=["']description["']\s+content=["'][\s\S]*?["']\s*\/?>/i, `<meta name="description" content="${seo.description}" />`);
 
-    // 2. Update Meta Description
-    updated = updated.replace(/<meta\s+name=["']description["']\s+content=["'].*?["']\s*\/?>/i, `<meta name="description" content="${route.description}" />`);
+    // 2. Update OG Title, Description, URL, Type
+    updated = updated.replace(/<meta\s+property=["']og:title["']\s+content=["'][\s\S]*?["']\s*\/?>/i, `<meta property="og:title" content="${seo.title}">`);
+    updated = updated.replace(/<meta\s+property=["']og:description["']\s+content=["'][\s\S]*?["']\s*\/?>/i, `<meta property="og:description" content="${seo.description}">`);
+    updated = updated.replace(/<meta\s+property=["']og:url["']\s+content=["'][\s\S]*?["']\s*\/?>/i, `<meta property="og:url" content="${canonical}">`);
+    updated = updated.replace(/<meta\s+property=["']og:type["']\s+content=["'][\s\S]*?["']\s*\/?>/i, `<meta property="og:type" content="${seo.ogType}">`);
 
-    // 3. Update OG Title, Description, URL, Type
-    updated = updated.replace(/<meta\s+property=["']og:title["']\s+content=["'].*?["']\s*\/?>/i, `<meta property="og:title" content="${route.title}">`);
-    updated = updated.replace(/<meta\s+property=["']og:description["']\s+content=["'].*?["']\s*\/?>/i, `<meta property="og:description" content="${route.description}">`);
-    updated = updated.replace(/<meta\s+property=["']og:url["']\s+content=["'].*?["']\s*\/?>/i, `<meta property="og:url" content="${canonical}">`);
-    updated = updated.replace(/<meta\s+property=["']og:type["']\s+content=["'].*?["']\s*\/?>/i, `<meta property="og:type" content="${canonicalPath === "/bloomlab/" ? route.type : (route.type === "article" ? "article" : "website")}">`);
-
-    // 4. Update OG Images Block cleanly
+    // 3. Update OG Images Block cleanly
     const ogBlockRegex = /<!-- Primary OG Image[\s\S]*?<!-- Twitter Card -->/i;
     if (ogBlockRegex.test(updated)) {
       updated = updated.replace(
         ogBlockRegex,
-        `<!-- Primary OG Image (1200x630) -->\n    <meta property="og:image" content="${full1200}">\n    <meta property="og:image:secure_url" content="${full1200}">\n    <meta property="og:image:type" content="image/jpeg">\n    <meta property="og:image:width" content="1200">\n    <meta property="og:image:height" content="630">\n    <meta property="og:image:alt" content="${route.alt}">\n    <!-- Secondary OG Image (1080x1080 Square Fallback) -->\n    <meta property="og:image" content="${full1080}">\n    <meta property="og:image:secure_url" content="${full1080}">\n    <meta property="og:image:type" content="image/jpeg">\n    <meta property="og:image:width" content="1080">\n    <meta property="og:image:height" content="1080">\n    <meta property="og:image:alt" content="${route.alt}">\n\n    <!-- Twitter Card -->`
+        `<!-- Primary OG Image (1200x630) -->\n    <meta property="og:image" content="${full1200}">\n    <meta property="og:image:secure_url" content="${full1200}">\n    <meta property="og:image:type" content="image/jpeg">\n    <meta property="og:image:width" content="1200">\n    <meta property="og:image:height" content="630">\n    <meta property="og:image:alt" content="${seo.alt}">\n    <!-- Secondary OG Image (1080x1080 Square Fallback) -->\n    <meta property="og:image" content="${full1080}">\n    <meta property="og:image:secure_url" content="${full1080}">\n    <meta property="og:image:type" content="image/jpeg">\n    <meta property="og:image:width" content="1080">\n    <meta property="og:image:height" content="1080">\n    <meta property="og:image:alt" content="${seo.alt}">\n\n    <!-- Twitter Card -->`
       );
     }
 
-    // 5. Update Canonical link, Robots & Self-Referencing Hreflang
-    const isPrivateNoindex = [
-      "/admin/", "/panier/", "/checkout/", "/commande/", "/compte/", "/activation/", "/en-attente/", "/merci/", "/en/merci/", "/de/merci/"
-    ].some((prefix) => normalized.startsWith(prefix)) || normalized.startsWith("/newsletter/");
-    const isPathologyNoindex = isPathologyNoindexPath(normalized) || Boolean(route.noindex);
-    const isEnRoute = isEnLocalePath(normalized);
-    const isNoindexRoute = isPrivateNoindex || isPathologyNoindex;
-
-    const robotsValue = isNoindexRoute
-      ? "noindex, nofollow"
-      : isEnRoute
-        ? "noindex, follow"
-        : "index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1";
+    // 4. Update Canonical link, Robots & Self-Referencing Hreflang
     if (/<meta\s+name=["']robots["'][^>]*>/i.test(updated)) {
-      updated = updated.replace(/<meta\s+name=["']robots["'][^>]*>/i, `<meta name="robots" content="${robotsValue}" />`);
+      updated = updated.replace(/<meta\s+name=["']robots["'][^>]*>/i, `<meta name="robots" content="${seo.robots}" />`);
     } else {
-      updated = updated.replace("</head>", `  <meta name="robots" content="${robotsValue}" />\n  </head>`);
+      updated = updated.replace("</head>", `  <meta name="robots" content="${seo.robots}" />\n  </head>`);
     }
 
     if (/<link\s+rel=["']canonical["']\s+href=["'].*?["']\s*\/?>/i.test(updated)) {
@@ -2225,365 +2108,54 @@ function injectServerSEO(html: string, reqPath: string): { html: string; statusC
     const selfHreflang = `<link rel="alternate" hreflang="fr" href="${canonical}" />\n    <link rel="alternate" hreflang="x-default" href="${canonical}" />`;
     updated = updated.replace("</head>", `  ${selfHreflang}\n  </head>`);
 
-    // 6. Update Twitter Cards
-    updated = updated.replace(/<meta\s+name=["']twitter:title["']\s+content=["'].*?["']\s*\/?>/i, `<meta name="twitter:title" content="${route.title}">`);
-    updated = updated.replace(/<meta\s+name=["']twitter:description["']\s+content=["'].*?["']\s*\/?>/i, `<meta name="twitter:description" content="${route.description}">`);
-    updated = updated.replace(/<meta\s+name=["']twitter:image["']\s+content=["'].*?["']\s*\/?>/i, `<meta name="twitter:image" content="${full1200}">`);
-    updated = updated.replace(/<meta\s+name=["']twitter:image:alt["']\s+content=["'].*?["']\s*\/?>/i, `<meta name="twitter:image:alt" content="${route.alt}">`);
+    // 5. Update Twitter Cards
+    updated = updated.replace(/<meta\s+name=["']twitter:title["']\s+content=["'][\s\S]*?["']\s*\/?>/i, `<meta name="twitter:title" content="${seo.title}">`);
+    updated = updated.replace(/<meta\s+name=["']twitter:description["']\s+content=["'][\s\S]*?["']\s*\/?>/i, `<meta name="twitter:description" content="${seo.description}">`);
+    updated = updated.replace(/<meta\s+name=["']twitter:image["']\s+content=["'][\s\S]*?["']\s*\/?>/i, `<meta name="twitter:image" content="${full1200}">`);
+    updated = updated.replace(/<meta\s+name=["']twitter:image:alt["']\s+content=["'][\s\S]*?["']\s*\/?>/i, `<meta name="twitter:image:alt" content="${seo.alt}">`);
 
-    // 7. Dynamic JSON-LD injection
-    let schemaJson = "";
-    if (normalized === "/recettes/culinaires/soupe-beaute-tremella/") {
-      const recipeData = {
-        "@context": "https://schema.org",
-        "@type": "Recipe",
-        "name": "L'Élixir de Beauté : La Soupe au Champignon des Neiges (Tremella) à la BloomLab",
-        "description": route.description,
-        "image": [full1200],
-        "datePublished": "2026-11-18",
-        "prepTime": "PT4H15M",
-        "cookTime": "PT1H",
-        "totalTime": "PT5H15M",
-        "recipeYield": "800 ml (3 à 4 tasses)",
-        "recipeCategory": "Atelier Culinaire · Recette MTC",
-        "recipeCuisine": "Médecine Traditionnelle Chinoise",
-        "keywords": "soupe tremella beauté, recette soupe champignon blanc MTC, bienfaits longan MTC, soupe tremella sommeil, poire ou pomme tisane, graines de lotus bienfaits, recette yin beauté, recette BloomLab, collagène végétal",
-        "author": {
-          "@type": "Organization",
-          "name": "Bloom by BotaniK",
-          "url": "https://bloombybotanik.com"
-        }
-      };
-      schemaJson = JSON.stringify(recipeData);
-    } else if (normalized === "/academie/reset-homeostasique/phycocyanine/") {
-      const phycoRecipeData = {
-        "@context": "https://schema.org",
-        "@type": "Recipe",
-        "name": "Phycocyanine & Reset Homéostasique : Le Bleu qui Réinitialise votre Biologie",
-        "description": route.description,
-        "image": [full1200],
-        "datePublished": "2026-11-18",
-        "prepTime": "PT10M",
-        "cookTime": "PT1H",
-        "totalTime": "PT1H10M",
-        "recipeYield": "800 ml d'extrait liquide concentré",
-        "recipeCategory": "Reset Homéostasique · Extraction Botanique",
-        "keywords": "phycocyanine Reset Homéostasique, extraction phycocyanine BloomLab, recette spiruline MTC, bienfaits phycocyanine, protocole détox spiruline",
-        "author": {
-          "@type": "Organization",
-          "name": "Bloom by BotaniK",
-          "url": "https://bloombybotanik.com"
-        }
-      };
-      schemaJson = JSON.stringify(phycoRecipeData);
-    } else if (normalized === "/academie/pouvoir-cyclique-femme/") {
-      const womenArticleData = {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": "Le Pouvoir Cyclique et Sacré de la Femme",
-        "description": route.description,
-        "image": [full1200],
-        "datePublished": "2026-11-18",
-        "dateModified": "2026-11-18",
-        "isAccessibleForFree": true,
-        "keywords": "manuscrit de Voynich femme, post-partum dépression naturelle, ménopause chute hormonale symptômes, sagesse féminine manuscrits hérétiques, biologie de la fécondation, plantes ménopause",
-        "author": {
-          "@type": "Organization",
-          "name": "Bloom by BotaniK",
-          "url": "https://bloombybotanik.com"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Bloom by BotaniK",
-          "url": "https://bloombybotanik.com"
-        }
-      };
-      schemaJson = JSON.stringify(womenArticleData);
-    } else if (route.type === "article") {
-      const articleData: any = {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": route.title,
-        "description": route.description,
-        "image": [full1200, full1080],
-        "datePublished": (route as any).datePublished || "2026-09-01T08:00:00+02:00",
-        "dateModified": (route as any).dateModified || "2026-11-18T10:00:00+01:00",
-        "author": {
-          "@type": "Organization",
-          "name": "Bloom by BotaniK",
-          "url": "https://bloombybotanik.com"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Bloom by BotaniK",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://bloombybotanik.com/assets/img/logo-bloom-square-512.png",
-            "width": 512,
-            "height": 512
-          }
-        },
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "@id": canonical
-        }
-      };
+    // 6. Dynamic JSON-LD injection (strictly Organization, WebSite, BreadcrumbList, Product, Article)
+    updated = updated.replace(/<script\b[^>]*id=["']bloom-ssr-schema["'][^>]*>[\s\S]*?<\/script>\s*/gi, "");
+    updated = updated.replace(/<script\b[^>]*id=["']seo-head-jsonld-\d+["'][^>]*>[\s\S]*?<\/script>\s*/gi, "");
+    updated = updated.replace(
+      /<script\b[^>]*id=["']bloom-root-schema["'][^>]*>[\s\S]*?<\/script>/i,
+      `<script type="application/ld+json" id="bloom-root-schema">${JSON.stringify(seo.rootSchemaGraph)}</script>`
+    );
 
-      if ((route as any).isPaywalled) {
-        articleData.isAccessibleForFree = false;
-        articleData.hasPart = {
-          "@type": "WebPageElement",
-          "isAccessibleForFree": false,
-          "cssSelector": ".premium-paywall-content"
-        };
-      }
-
-      schemaJson = JSON.stringify(articleData);
-    } else if (route.type === "product" && canonicalPath === "/bloomlab/") {
-      const isBloomLabProduct = route.sku === "BLOOMLAB-V2";
-      const bloomLabImages = [
-        "https://bloombybotanik.com/images/1.png",
-        "https://bloombybotanik.com/images/2.png",
-        "https://bloombybotanik.com/images/8.png",
-        "https://bloombybotanik.com/img/produit/bloomlab-face-1200x1200.jpg"
-      ];
-      const productPayload: Record<string, any> = {
-        "@context": "https://schema.org",
-        "@type": "Product",
-        "@id": `${canonical}#product`,
-        "name": isBloomLabProduct ? "BloomLab® — Extracteur Botanique de Précision" : route.title,
-        "description": route.description,
-        "image": isBloomLabProduct ? bloomLabImages : [full1080, full1200],
-        "sku": route.sku || "BLOOM-PROD",
-        "mpn": route.sku || "BLOOM-PROD",
-        "brand": {
-          "@type": "Brand",
-          "name": "Bloom by BotaniK"
-        },
-        "offers": {
-          "@type": "Offer",
-          "url": canonical,
-          "priceCurrency": "EUR",
-          "price": isBloomLabProduct ? getBloomLabSoloPrice().toFixed(2) : (route.price || "29.00"),
-          "priceValidUntil": isBloomLabProduct && isChristmasOfferActive() ? "2026-12-18" : "2026-12-31",
-          "itemCondition": "https://schema.org/NewCondition",
-          "availability": "https://schema.org/InStock",
-          "seller": {
-            "@type": "Organization",
-            "name": "Bloom by BotaniK"
-          },
-          "shippingDetails": {
-            "@type": "OfferShippingDetails",
-            "shippingRate": {
-              "@type": "MonetaryAmount",
-              "value": (route.sku && route.sku.includes("BLOOMLAB")) ? "15.99" : "4.15",
-              "currency": "EUR"
-            },
-            "shippingDestination": {
-              "@type": "DefinedRegion",
-              "addressCountry": "FR"
-            },
-            "deliveryTime": {
-              "@type": "ShippingDeliveryTime",
-              "handlingTime": {
-                "@type": "QuantitativeValue",
-                "minValue": 1,
-                "maxValue": 2,
-                "unitCode": "DAY"
-              },
-              "transitTime": {
-                "@type": "QuantitativeValue",
-                "minValue": 2,
-                "maxValue": 4,
-                "unitCode": "DAY"
-              }
-            }
-          },
-          "hasMerchantReturnPolicy": {
-            "@type": "MerchantReturnPolicy",
-            "applicableCountry": "FR",
-            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-            "merchantReturnDays": 14,
-            "returnMethod": "https://schema.org/ReturnByMail",
-            "returnFees": "https://schema.org/ReturnShippingFees"
-          }
-        }
-      };
-      schemaJson = JSON.stringify(productPayload);
-    } else if (normalized === "/questions-frequentes/" || normalized === "/faq/") {
-      const faqPageData = {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "@id": "https://bloombybotanik.com/questions-frequentes/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Qu'est-ce que la charge allostatique ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "La charge allostatique est l'usure biologique accumulée par le corps lorsqu'il doit s'adapter trop souvent, trop longtemps, à trop de stress à la fois (émotionnels, hormonaux, inflammatoires, toxiques, métaboliques). Quand cette charge dépasse sa capacité de récupération, le corps ne revient plus à l'équilibre : c'est là que les symptômes s'installent. Analogie : Le problème n'est pas la paille qui a fait plier le dos de l'âne, mais le fardeau déjà présent sur son dos."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Quelle différence entre stress et charge allostatique ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Le stress est la réaction ponctuelle d'adaptation d'un organisme face à un défi immédiat. La charge allostatique est le prix cumulatif et silencieux de cette adaptation répétée dans le temps, lorsque les périodes de repos font défaut et que les systèmes de régulation finissent par s'épuiser."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Peut-on réduire sa charge allostatique ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Oui, en accompagnant le terrain biologique (profil de vulnérabilité génétique, épigénétique et allostatique) par des gestes de décharge ciblés : respecter le sommeil circadien, soutenir les voies d'élimination émonctorielles (foie, reins, intestins), apaiser les cascades inflammatoires de bas grade par des synergies végétales de haute précision et restaurer la variabilité du système nerveux autonome. Cette démarche ne remplace pas un avis médical."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Faut-il des compétences particulières en herboristerie pour utiliser BloomLab® ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Absolument pas. BloomLab® a été conçu pour guider chaque étape avec une ergonomie intuitive. Nos protocoles documentés et notre bibliothèque de recettes indiquent la température, le solvant adapté (eau, huile végétale ou glycérine végétale) et la durée indicative pour chaque plante."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Pourquoi une régulation thermique douce est-elle importante ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Certains principes végétaux (flavonoïdes, terpènes, polyphénols) sont sensibles à la chaleur excessive : au-delà de seuils variables selon les espèces, ils se dénaturent ou s'évaporent. La BloomLab® utilise une régulation thermique dont la valeur nominale annoncée par le fabricant est de ±0,5°C (sans certification métrologique par laboratoire tiers)."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Comment se déroule le nettoyage et l'entretien de l'appareil ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "La cuve en acier Inoxydable 304 certifié contact alimentaire et le panier filtrant micro-perforé se nettoient en moins de deux minutes à l'eau tiède avec un savon doux naturel. Un cycle d'auto-nettoyage rapide à l'eau chaude permet également un rinçage impeccable entre deux préparations botaniques."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "La BloomLab presse-t-elle les graines pour extraire de l'huile ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Non — c'est un infuseur/extracteur basse température qui aromatise et extrait par macération contrôlée ; elle ne remplace pas une presse à huile."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Faut-il un temps d'adaptation pour maîtriser les réglages ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Oui, compter quelques préparations ; le guide 100 recettes, le démarrage rapide et les vidéos accompagnent les premiers cycles."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Quelle est la différence entre une tisane classique, un bain-marie et BloomLab® ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "L'eau bouillante d'une tisane classique fragilise certains arômes volatils tout en laissant peu extraits les composés liposolubles. Le bain-marie traditionnel est difficile à stabiliser à basse température. BloomLab® régule en continu la température, la durée et l'agitation douce en chambre fermée sans ébullition."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Quels solvants peut-on employer dans la cuve d'extraction ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Dans la cuve en acier inoxydable de la BloomLab®, vous pouvez employer de l'eau filtrée, des huiles végétales vierges, du beurre, de la glycérine végétale bio ainsi que de l'alcool alimentaire dans le respect strict du manuel : le programme prédéfini Tincture (71 °C / 160 °F et 4 h par défaut, réglable manuellement en température et durée selon la plante) s'applique aux préparations alcooliques (exemple du manuel ≥ 75 % vol. / 150 proof sans ajout d'eau ni de lécithine). Les vapeurs d'éthanol étant déjà inflammables à basse température (point d'éclair 13 °C pur, 21 °C à 70 %), travaillez uniquement en pièce bien ventilée, loin de toute flamme, couvercle verrouillé et entre MIN et MAX ; pour les dilutions hydro-alcooliques à l'eau (45° à 70°), utilisez un bocal hermétique hors appareil à l'abri de la chaleur et de toute flamme (ne pas chauffer d'alcool dilué à l'eau dans la cuve ; le bouton Sans chauffe est un mode à température non réglable réservé aux mélanges froids type vinaigrette). Ne jamais laisser l'appareil sans surveillance en fonctionnement ni lorsqu'il est branché."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Qu'appelle-t-on la méthode séquentielle A/B ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Certaines plantes nécessitent des températures ou des solvants distincts pour révéler toutes leurs vertus. La méthode séquentielle A/B permet d'extraire d'abord la fraction la plus sensible (fleurs tendres ou composés volatils du Sachet A à basse température), puis la fraction dense (racines, écorces ou résines du Sachet B à température supérieure), avant réunion synergique du Totum."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Quelles sont les trois dimensions d'usage au quotidien ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "1. Culinaire : huiles infusées gastronomiques, vinaigres botaniques et beurres aromatiques d'exception. 2. Cosmétique : sérums visage purs, macérats régénérants sans conservateurs synthétiques. 3. Systémique : protocoles d'extraits concentrés pour soutenir le terrain biologique et la vitalité naturelle."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Peut-on utiliser ses propres plantes du jardin ou de cueillette locale ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Oui, tout à fait ! BloomLab® est un instrument d'autonomie botanique. Vous pouvez utiliser vos propres récoltes séchées avec soin, des plantes d'herboristerie biologique certifiée, ou nos kits pré-dosés grade Totum."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Quels sont les délais d'expédition et de livraison ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Toutes les commandes sont expédiées sous 24 à 48 heures ouvrées depuis notre atelier logistique en France métropolitaine. La livraison est effectuée via Colissimo suivi à domicile ou en point relais Mondial Relay avec numéro de suivi en temps réel."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Quelle est la garantie de la machine BloomLab® ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "L'extracteur BloomLab® bénéficie de la garantie légale de conformité de 2 ans (UE), avec support et SAV basés en France."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Quels modes de paiement sont proposés ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Le règlement est traité de manière sécurisée via Stripe (carte bancaire, PayPal, Klarna 3x sans frais selon éligibilité)."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Quelles sont les conditions de rétractation et de retour ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Vous bénéficiez du droit légal de rétractation de 14 jours à compter de la réception, ainsi que d'une fenêtre commerciale d'essai de 30 jours selon les conditions détaillées sur la page Livraison & Retours."
-            }
-          }
-        ]
-      };
-      schemaJson = JSON.stringify(faqPageData);
+    if (seo.pageSchemas.length > 0 && !seo.isNotFound) {
+      const schemaScripts = seo.pageSchemas
+        .map(
+          (schema, idx) =>
+            `<script type="application/ld+json" id="seo-head-jsonld-${idx}">${JSON.stringify(schema)}</script>`
+        )
+        .join("\n    ");
+      updated = updated.replace("</head>", `    ${schemaScripts}\n  </head>`);
     }
 
-    if (schemaJson) {
-      const scriptTag = `<script type="application/ld+json" id="bloom-ssr-schema">\n${schemaJson}\n    </script>`;
-      updated = updated.replace("</head>", `    ${scriptTag}\n  </head>`);
-    }
-
-    // 8. Semantic SSR Fallback inside #root for Googlebot & crawlers (cleanly replaced by React createRoot on hydration)
-    if (!isNoindexRoute && /<div id=["']root["']><\/div>/i.test(updated)) {
+    // 7. Semantic SSR Fallback inside #root when empty shell is used
+    if (!seo.isNoindex && /<div id=["']root["']><\/div>/i.test(updated)) {
       const escapeHtml = (val: string) =>
         val
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;");
-      const productSnippet = canonicalPath === "/bloomlab/" && route.type === "product" && route.price
-        ? `<p><strong>Marque :</strong> Bloom by BotaniK · <strong>Prix :</strong> ${escapeHtml(route.price)} EUR · <strong>Disponibilité :</strong> En stock (expédition 24-48h depuis la France)</p>`
-        : "";
-      const summaryHtml = route.ssrSummaryHtml
+      const productSnippet =
+        canonicalPath === "/bloomlab/" && route?.type === "product" && route?.price
+          ? `<p><strong>Marque :</strong> Bloom by BotaniK · <strong>Prix :</strong> ${escapeHtml(route.price)} EUR · <strong>Disponibilité :</strong> En stock (expédition 24-48h depuis la France)</p>`
+          : "";
+      const summaryHtml = route?.ssrSummaryHtml
         ? `<p style="font-size:15px;line-height:1.65;color:#2E3B30;margin-bottom:16px;">${escapeHtml(route.ssrSummaryHtml)}</p>`
         : "";
-      const ssrImages = (route.images && route.images.length > 0)
-        ? route.images
-        : [{ url: route.image1200, alt: route.alt }];
+      const ssrImages =
+        route?.images && route.images.length > 0
+          ? route.images
+          : [{ url: seo.image1200, alt: seo.alt }];
       const imagesHtml = ssrImages
-        .map((img) => {
+        .map((img: any) => {
           const absSrc = img.url.startsWith("http") ? img.url : `https://bloombybotanik.com${img.url}`;
           return `<figure style="margin:0;">
-              <img src="${escapeHtml(absSrc)}" alt="${escapeHtml(img.alt)}" loading="eager" style="width:100%;height:auto;border-radius:12px;display:block;" />
+              <img src="${escapeHtml(absSrc)}" alt="${escapeHtml(img.alt)}" width="1200" height="630" loading="eager" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block;" />
               ${img.caption ? `<figcaption style="font-size:12px;color:#5A6659;margin-top:6px;">${escapeHtml(img.caption)}</figcaption>` : ""}
             </figure>`;
         })
@@ -2605,17 +2177,16 @@ function injectServerSEO(html: string, reqPath: string): { html: string; statusC
             <a href="/academie/">Académie Bloom</a>
             <a href="/academie/pouvoir-cyclique-femme/">Pouvoir Cyclique Femme</a>
             <a href="/academie/reset-homeostasique/">Reset Homéostasique</a>
-            <a href="/academie/reset-homeostasique/phycocyanine/">Phycocyanine 40°C</a>
+            <a href="/academie/reset-homeostasique/phycocyanine/">Phycocyanine</a>
             <a href="/academie/herbier/">Herbier Botanique</a>
-            <a href="/blog/">Journal Botanique</a>
             <a href="/articles/">Articles &amp; Savoirs</a>
             <a href="/la-marque/">La Marque</a>
             <a href="/contact/">Contact</a>
           </nav>
         </header>
         <main>
-          <h1 style="font-size:28px;font-weight:800;line-height:1.25;margin-bottom:12px;">${escapeHtml(route.h1 || route.title)}</h1>
-          <p style="font-size:16px;line-height:1.6;margin-bottom:16px;">${escapeHtml(route.description)}</p>
+          <h1 style="font-size:28px;font-weight:800;line-height:1.25;margin-bottom:12px;">${escapeHtml(seo.h1 || seo.title)}</h1>
+          <p style="font-size:16px;line-height:1.6;margin-bottom:16px;">${escapeHtml(seo.description)}</p>
           ${summaryHtml}
           ${productSnippet}
           <div class="bloom-ssr-gallery" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0;">
@@ -2644,11 +2215,7 @@ function injectServerSEO(html: string, reqPath: string): { html: string; statusC
     return {
       html: updated,
       statusCode: 200,
-      xRobotsTag: isNoindexRoute
-        ? "noindex, nofollow"
-        : isEnRoute
-          ? "noindex, follow"
-          : "index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1",
+      xRobotsTag: seo.xRobotsTag,
     };
   } catch (err) {
     console.error("[injectServerSEO error]", err);
@@ -2662,6 +2229,8 @@ function injectServerSEO(html: string, reqPath: string): { html: string; statusC
 function registerCatchAll(app: express.Express, isProd: boolean) {
   const distPath = path.join(process.cwd(), "dist");
   const distIndex = path.join(distPath, "index.html");
+  const distShell = path.join(distPath, "shell.html");
+  const dist404 = path.join(distPath, "404.html");
   const rootIndex = path.join(process.cwd(), "index.html");
 
   app.use(express.static(distPath, {
@@ -2680,44 +2249,86 @@ function registerCatchAll(app: express.Express, isProd: boolean) {
         return next();
       }
 
-      const normCatch = (req.path.replace(/\/$/, "") + "/").replace(/^\/\/$/, "/");
-      const isPrivateRoute = [
-        "/admin/", "/panier/", "/checkout/", "/commande/", "/compte/", "/activation/", "/en-attente/", "/newsletter/", "/merci/", "/en/merci/", "/de/merci/"
-      ].some((prefix) => normCatch.startsWith(prefix));
-      const catchRouteMeta = getRouteMeta(normCatch);
-      const isStrictNoindexCatch = isPrivateRoute || isPathologyNoindexPath(normCatch) || Boolean(catchRouteMeta?.noindex);
-      const xRobotsTag = isStrictNoindexCatch
-        ? "noindex, nofollow"
-        : isEnLocalePath(normCatch)
-          ? "noindex, follow"
-          : "index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1";
+      const reqTarget = req.originalUrl || req.path;
+      const resolved = resolveServerSeo(reqTarget);
+
+      if (resolved.statusCode === 404) {
+        if (isProd && fs.existsSync(dist404)) {
+          const html404 = fs.readFileSync(dist404, "utf-8");
+          return res.status(404)
+            .set({
+              "Content-Type": "text/html; charset=utf-8",
+              "Cache-Control": "no-cache, must-revalidate",
+              "X-Robots-Tag": "noindex, nofollow",
+            })
+            .end(html404);
+        }
+        const shellFile = isProd
+          ? (fs.existsSync(distShell) ? distShell : distIndex)
+          : rootIndex;
+        if (fs.existsSync(shellFile)) {
+          let rawHtml = fs.readFileSync(shellFile, "utf-8");
+          if (!isProd && viteDevServer) {
+            rawHtml = await viteDevServer.transformIndexHtml(reqTarget, rawHtml);
+          }
+          const notFoundRes = buildNotFoundSsrHtml(rawHtml, resolved.normalizedPath);
+          return res.status(404)
+            .set({
+              "Content-Type": "text/html; charset=utf-8",
+              "Cache-Control": "no-cache, must-revalidate",
+              "X-Robots-Tag": "noindex, nofollow",
+            })
+            .end(notFoundRes.html);
+        }
+        return res.status(404).set({ "X-Robots-Tag": "noindex, nofollow" }).send("404 Page introuvable");
+      }
+
+      const hasCustomPageQuery = Boolean(req.query.page && String(req.query.page) !== "1");
+      if (isProd && !hasCustomPageQuery) {
+        const relHtml =
+          resolved.normalizedPath === "/"
+            ? "index.html"
+            : `${resolved.normalizedPath.replace(/^\/|\/$/g, "")}/index.html`;
+        const prerenderedFile = path.resolve(distPath, relHtml);
+        if (prerenderedFile.startsWith(distPath) && fs.existsSync(prerenderedFile)) {
+          const prerenderedHtml = fs.readFileSync(prerenderedFile, "utf-8");
+          return res.status(200)
+            .set({
+              "Content-Type": "text/html; charset=utf-8",
+              "Cache-Control": "no-cache, must-revalidate",
+              "X-Robots-Tag": resolved.xRobotsTag,
+            })
+            .end(prerenderedHtml);
+        }
+      }
 
       await ensureSsrModules();
 
-      if (isProd && fs.existsSync(distIndex)) {
-        let rawHtml = fs.readFileSync(distIndex, "utf-8");
-        const { html: finalHtml, statusCode, xRobotsTag: seoXRobotsTag } = injectServerSEO(rawHtml, req.originalUrl || req.path);
+      if (isProd && (fs.existsSync(distShell) || fs.existsSync(distIndex))) {
+        const templateFile = fs.existsSync(distShell) ? distShell : distIndex;
+        const rawHtml = fs.readFileSync(templateFile, "utf-8");
+        const { html: finalHtml, statusCode, xRobotsTag: seoXRobotsTag } = injectServerSEO(rawHtml, reqTarget);
         return res.status(statusCode)
           .set({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "no-cache, must-revalidate",
-            "X-Robots-Tag": statusCode === 404 ? "noindex, nofollow" : (seoXRobotsTag || xRobotsTag),
+            "X-Robots-Tag": statusCode === 404 ? "noindex, nofollow" : (seoXRobotsTag || resolved.xRobotsTag),
           })
           .end(finalHtml);
       } else if (fs.existsSync(rootIndex)) {
         let rawHtml = fs.readFileSync(rootIndex, "utf-8");
         if (viteDevServer) {
-          rawHtml = await viteDevServer.transformIndexHtml(req.originalUrl || req.path, rawHtml);
+          rawHtml = await viteDevServer.transformIndexHtml(reqTarget, rawHtml);
         } else {
-          rawHtml = rawHtml.replace(/<script type="module" src="\/@vite\/client"><\/script>/g, '');
-          rawHtml = rawHtml.replace(/<script\b[^>]*src=["']\/@vite\/client["'][^>]*><\/script>/gi, '');
+          rawHtml = rawHtml.replace(/<script type="module" src="\/@vite\/client"><\/script>/g, "");
+          rawHtml = rawHtml.replace(/<script\b[^>]*src=["']\/@vite\/client["'][^>]*><\/script>/gi, "");
         }
-        const { html: finalHtml, statusCode, xRobotsTag: seoXRobotsTag } = injectServerSEO(rawHtml, req.originalUrl || req.path);
+        const { html: finalHtml, statusCode, xRobotsTag: seoXRobotsTag } = injectServerSEO(rawHtml, reqTarget);
         return res.status(statusCode)
           .set({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "no-cache, must-revalidate",
-            "X-Robots-Tag": statusCode === 404 ? "noindex, nofollow" : (seoXRobotsTag || xRobotsTag),
+            "X-Robots-Tag": statusCode === 404 ? "noindex, nofollow" : (seoXRobotsTag || resolved.xRobotsTag),
           })
           .end(finalHtml);
       }

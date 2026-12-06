@@ -45,36 +45,35 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
     }
   };
 
-  // Schema.org FAQPage JSON-LD for SEO & Rich Snippets
-  const faqSchema = {
+  const articleSchema = {
     '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: "Qu'est-ce que la charge allostatique ?",
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: "La charge allostatique désigne l'usure biologique accumulée par le corps lorsqu'il doit s'adapter trop souvent, trop longtemps, à trop de stress à la fois (émotionnels, hormonaux, inflammatoires, toxiques, métaboliques). Quand cette charge dépasse sa capacité de récupération, le corps ne parvient plus à retrouver son équilibre d'origine."
-        }
+    '@type': 'Article',
+    headline: isFR
+      ? 'Bloom by BotaniK : la Troisième Voie de la préparation botanique'
+      : isDE
+      ? 'Bloom by BotaniK: der Dritte Weg der botanischen Zubereitung'
+      : 'Bloom by BotaniK: The Third Way of Botanical Preparation',
+    description: isFR
+      ? 'Manifeste Bloom by BotaniK sur l’extraction botanique de précision et la compréhension systémique du terrain.'
+      : isDE
+      ? 'Bloom by BotaniK Manifest über präzise Pflanzenextraktion und systemische Balance.'
+      : 'Bloom by BotaniK manifesto on precision botanical extraction and physiological balance.',
+    url: 'https://bloombybotanik.com/la-marque/',
+    author: {
+      '@type': 'Organization',
+      name: 'Bloom by BotaniK',
+      url: 'https://bloombybotanik.com',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Bloom by BotaniK',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://bloombybotanik.com/assets/img/logo-bloom-square-512.png',
+        width: 512,
+        height: 512,
       },
-      {
-        '@type': 'Question',
-        name: "Quelle différence entre stress et charge allostatique ?",
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: "Le stress est la réaction ponctuelle d'adaptation d'un organisme face à un défi immédiat. La charge allostatique est le prix cumulatif et silencieux de cette adaptation répétée dans le temps, lorsque les périodes de repos font défaut et que les systèmes de régulation finissent par s'épuiser."
-        }
-      },
-      {
-        '@type': 'Question',
-        name: "Peut-on réduire sa charge allostatique ?",
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: "Oui, en accompagnant le terrain biologique par des gestes de décharge ciblés : respecter le sommeil circadien, soutenir les voies d'élimination émonctorielles (foie, reins, intestins), apaiser les cascades inflammatoires de bas grade par des synergies végétales de haute précision et restaurer la variabilité du système nerveux autonome. Cette démarche d'hygiène de terrain ne remplace pas un avis médical."
-        }
-      }
-    ]
+    },
   };
 
   const getFamilleIcon = (iconName: string) => {
@@ -92,10 +91,9 @@ export default function ManifesteContent({ onBack, onNavigate, lang }: Manifeste
   return (
     <GlossaryProvider pageKey="manifeste">
       <div className="min-h-screen w-full bg-[#FAF7F2] text-[#0F261E]">
-        {/* Inject FAQ Schema */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
         />
 
         <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12 md:py-20">

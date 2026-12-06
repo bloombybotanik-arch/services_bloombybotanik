@@ -38,6 +38,7 @@ import { getPaymentTrustBadgeText } from './config/paymentLinks';
 import { trackViewItem, trackFaqExpand } from './utils/analytics';
 import { AmazonRatingBadge } from './components/AmazonSocialProof';
 import SeoHead from './components/SeoHead';
+import { buildProductSchema, buildBreadcrumbSchema } from './seo/schemaBuilders';
 
 interface HeroViewItem {
   id: string;
@@ -121,10 +122,9 @@ export default function MachineLanding({ onNavigate, onAddToCart, lang }: Machin
 
   const faqItems = (t as any).faq || [];
 
-  const productSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    '@id': 'https://bloombybotanik.com/bloomlab/#product',
+  const productSchema = buildProductSchema({
+    id: 'https://bloombybotanik.com/bloomlab/#product',
+    productId: 'bloomlab',
     name: 'BloomLab® — Extracteur Botanique de Précision',
     description:
       lang === 'fr'
@@ -132,97 +132,24 @@ export default function MachineLanding({ onNavigate, onAddToCart, lang }: Machin
         : lang === 'de'
         ? 'Botanischer Extraktor aus Edelstahl 304 für Naturkosmetik und Küche. 6 automatische Programme (0–121 °C, Nennwert ±0,5 °C), sanftes Rühren, Handbuch und 100 Rezepte. 2 Jahre gesetzliche Gewährleistung.'
         : '304 stainless steel botanical extractor for homemade cosmetics and culinary creations. 6 automated programs (0–121°C, nominal ±0.5°C), gentle stirring, complete manual and 100 recipes. 2-Year Legal Conformity Warranty.',
-    image: [
-      'https://bloombybotanik.com/images/1.png',
-      'https://bloombybotanik.com/images/2.png',
-      'https://bloombybotanik.com/images/8.png',
-      'https://bloombybotanik.com/img/produit/bloomlab-face-1200x1200.jpg',
+    images: [
+      '/images/1.png',
+      '/images/2.png',
+      '/images/8.png',
+      '/img/produit/bloomlab-face-1200x1200.jpg',
     ],
     sku: 'BLOOMLAB-V2',
-    brand: {
-      '@type': 'Brand',
-      name: 'Bloom by BotaniK',
-    },
-    offers: {
-      '@type': 'Offer',
-      url: 'https://bloombybotanik.com/bloomlab/',
-      priceCurrency: 'EUR',
-      price: soloPrice.toFixed(2),
-      priceValidUntil: christmasActive ? '2026-12-18' : '2026-12-31',
-      itemCondition: 'https://schema.org/NewCondition',
-      availability: 'https://schema.org/InStock',
-      seller: {
-        '@type': 'Organization',
-        name: 'Bloom by BotaniK',
-      },
-      shippingDetails: {
-        '@type': 'OfferShippingDetails',
-        shippingRate: {
-          '@type': 'MonetaryAmount',
-          value: '7.90',
-          currency: 'EUR',
-        },
-        shippingDestination: {
-          '@type': 'DefinedRegion',
-          addressCountry: 'FR',
-        },
-        deliveryTime: {
-          '@type': 'ShippingDeliveryTime',
-          handlingTime: {
-            '@type': 'QuantitativeValue',
-            minValue: 1,
-            maxValue: 2,
-            unitCode: 'DAY',
-          },
-          transitTime: {
-            '@type': 'QuantitativeValue',
-            minValue: 2,
-            maxValue: 4,
-            unitCode: 'DAY',
-          },
-        },
-      },
-    },
-  };
+    url: 'https://bloombybotanik.com/bloomlab/',
+    price: soloPrice,
+    priceValidUntil: christmasActive ? '2026-12-18' : '2026-12-31',
+    sellerName: 'Bloom by BotaniK',
+  });
 
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    '@id': 'https://bloombybotanik.com/bloomlab/#faq',
-    mainEntity: faqItems.map((item: any) => ({
-      '@type': 'Question',
-      name: item.q,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.a,
-      },
-    })),
-  };
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Accueil',
-        item: 'https://bloombybotanik.com/',
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Boutique',
-        item: 'https://bloombybotanik.com/boutique/',
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: 'BloomLab®',
-        item: 'https://bloombybotanik.com/bloomlab/',
-      },
-    ],
-  };
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: 'Accueil', item: '/' },
+    { name: 'Boutique', item: '/boutique/' },
+    { name: 'BloomLab®', item: '/bloomlab/' },
+  ]);
 
   const bloomlabSeoTitle =
     lang === 'fr'
@@ -246,7 +173,7 @@ export default function MachineLanding({ onNavigate, onAddToCart, lang }: Machin
         canonical="https://bloombybotanik.com/bloomlab/"
         ogType="product"
         lang={lang}
-        schemas={[productSchema, faqSchema, breadcrumbSchema]}
+        schemas={[productSchema, breadcrumbSchema]}
       />
       {/* Fullscreen Image Overlay */}
       <AnimatePresence>
@@ -330,6 +257,8 @@ export default function MachineLanding({ onNavigate, onAddToCart, lang }: Machin
                     <img 
                       src={activeView.fallbackSrc} 
                       alt={activeView.subtitle || "BloomLab"} 
+                      width={900}
+                      height={900}
                       loading="eager"
                       fetchPriority="high"
                       decoding="async"
@@ -377,6 +306,8 @@ export default function MachineLanding({ onNavigate, onAddToCart, lang }: Machin
                             <img 
                               src={view.fallbackSrc} 
                               alt={view.subtitle} 
+                              width={96}
+                              height={96}
                               loading="lazy"
                               decoding="async"
                               className="w-11 h-11 sm:w-12 sm:h-12 rounded-lg object-cover" 
@@ -991,6 +922,8 @@ export default function MachineLanding({ onNavigate, onAddToCart, lang }: Machin
                 <img 
                   src={bloomSoinsImg} 
                   alt="Cosmétique Botanique Maison — Sérums, Huiles et Baumes" 
+                  width={640}
+                  height={640}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
@@ -1064,6 +997,8 @@ export default function MachineLanding({ onNavigate, onAddToCart, lang }: Machin
                 <img 
                   src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&q=80&w=800" 
                   alt="Application Culinaire" 
+                  width={640}
+                  height={640}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
@@ -1132,6 +1067,8 @@ export default function MachineLanding({ onNavigate, onAddToCart, lang }: Machin
                 <img 
                   src={fourMmImg} 
                   alt="Herboristerie Systémique" 
+                  width={640}
+                  height={640}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 

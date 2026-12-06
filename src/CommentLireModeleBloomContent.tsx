@@ -19,6 +19,8 @@ import { View } from './types';
 import { Language } from './translations';
 import AcademyNavigation from './components/AcademyNavigation';
 import { PageIntroHeader } from './components/ui/PageIntroHeader';
+import { SeoHead } from './components/SeoHead';
+import { buildArticleSchema } from './seo/schemaBuilders';
 
 interface CommentLireModeleBloomProps {
   onNavigate: (view: View, param?: string) => void;
@@ -26,22 +28,22 @@ interface CommentLireModeleBloomProps {
 }
 
 export default function CommentLireModeleBloomContent({ onNavigate, lang = 'fr' }: CommentLireModeleBloomProps) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "EducationalOrganization",
-    "name": "Bloom Académie",
-    "url": "https://bloombybotanik.com/academie/comprendre-le-modele-bloom",
-    "description": lang === 'en'
-      ? "Understanding the Bloom model: architectures, terrains, axes, and plant monographs. Reading guide and methodological landmarks."
-      : lang === 'de'
-      ? "Das Bloom-Modell verstehen: Architekturen, Terrains, Achsen und Pflanzenmonographien. Leitfaden und methodische Orientierungspunkte."
-      : "Comprendre le modèle Bloom : architectures, terrains, axes et fiches plantes. Guide de lecture et repères méthodologiques.",
-    "parentOrganization": {
-      "@type": "Organization",
-      "name": "Bloom by BotaniK",
-      "url": "https://bloombybotanik.com"
-    }
-  };
+  const articleSchema = buildArticleSchema({
+    headline:
+      lang === 'en'
+        ? 'Understanding the Bloom Model: Architectures, Terrains, Axes & Monographs'
+        : lang === 'de'
+        ? 'Das Bloom-Modell verstehen: Architekturen, Terrains, Achsen & Pflanzenprofile'
+        : 'Comprendre le modèle Bloom : architectures, terrains, axes et fiches plantes',
+    description:
+      lang === 'en'
+        ? 'Understanding the Bloom model: architectures, terrains, axes, and plant monographs. Reading guide and methodological landmarks.'
+        : lang === 'de'
+        ? 'Das Bloom-Modell verstehen: Architekturen, Terrains, Achsen und Pflanzenmonographien. Leitfaden und methodische Orientierungspunkte.'
+        : 'Comprendre le modèle Bloom : architectures, terrains, axes et fiches plantes. Guide de lecture et repères méthodologiques.',
+    url: '/academie/comprendre-le-modele-bloom/',
+    articleSection: 'Bloom Académie',
+  });
 
   const t = {
     fr: {
@@ -251,9 +253,12 @@ export default function CommentLireModeleBloomContent({ onNavigate, lang = 'fr' 
       className="w-full min-h-screen bg-[#F9F6F0] text-[#1E2E25] font-sans selection:bg-[#E8772E]/30 selection:text-black pb-24"
       data-bloom-academie="true"
     >
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      <SeoHead
+        title="Comprendre le modèle Bloom | Bloom Académie"
+        description="Guide de lecture méthodologique de l'Académie Bloom : architectures, terrains, axes et fiches botaniques."
+        canonical="/academie/comprendre-le-modele-bloom/"
+        ogType="article"
+        schemas={[articleSchema]}
       />
 
       {/* Secondary Academy Navigation */}

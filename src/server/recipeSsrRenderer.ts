@@ -22,7 +22,7 @@ import {
 
 const DOMAIN = 'https://bloombybotanik.com';
 const LOGO_URL = `${DOMAIN}/assets/img/logo-bloom-square-512.png`;
-const LEGAL_DISCLAIMER = `Les contenus Bloom sont éducatifs. Ils ne remplacent pas un avis médical, dermatologique, pharmaceutique ou nutritionnel. En cas de grossesse, allaitement, allergie, traitement, maladie chronique ou symptôme persistant, demandez conseil à un professionnel de santé.`;
+const LEGAL_DISCLAIMER = `Les contenus Bloom sont éducatifs. Ils ne remplacent pas un avis médical, dermatologique ou nutritionnel. En cas de grossesse, allaitement, allergie, suivi médical en cours ou inconfort persistant, demandez conseil à un professionnel de santé.`;
 
 export function renderRecipePageHtml(recipe: CanonicalRecipe): {
   title: string;
@@ -36,73 +36,34 @@ export function renderRecipePageHtml(recipe: CanonicalRecipe): {
   const canonical = `${DOMAIN}${recipe.canonicalUrl}`;
   const fullImage = recipe.image.startsWith('http') ? recipe.image : `${DOMAIN}${recipe.image}`;
 
-  // 1. JSON-LD Structured Data
-  let mainSchema: any;
-  if (recipe.schemaType === 'Recipe') {
-    mainSchema = {
-      '@context': 'https://schema.org',
-      '@type': 'Recipe',
-      'name': recipe.title,
-      'description': recipe.summary,
-      'image': [fullImage],
-      'author': {
-        '@type': 'Organization',
-        'name': 'Bloom by BotaniK',
-        'url': DOMAIN
-      },
-      'publisher': {
-        '@type': 'Organization',
-        'name': 'Bloom by BotaniK',
-        'logo': {
-          '@type': 'ImageObject',
-          'url': LOGO_URL
-        }
-      },
-      'datePublished': recipe.datePublished,
-      'dateModified': recipe.dateModified,
-      'recipeCategory': recipe.categoryLabel,
-      'recipeCuisine': 'Botanique & Herboristerie',
-      'prepTime': `PT${recipe.activeTimeMinutes}M`,
-      'cookTime': `PT${recipe.machineTimeMinutes}M`,
-      'totalTime': `PT${recipe.totalTimeMinutes}M`,
-      'recipeYield': recipe.dosageOrUsage || '1 préparation BloomLab®',
-      'recipeIngredient': recipe.ingredients,
-      'recipeInstructions': recipe.instructions.map((step, idx) => ({
-        '@type': 'HowToStep',
-        'position': idx + 1,
-        'text': step
-      }))
-    };
-  } else {
-    // Strictly Article for cosmetic and guided paths
-    mainSchema = {
-      '@context': 'https://schema.org',
-      '@type': 'Article',
-      'headline': recipe.title,
-      'description': recipe.summary,
-      'image': [fullImage],
-      'author': {
-        '@type': 'Organization',
-        'name': 'Bloom by BotaniK',
-        'url': DOMAIN
-      },
-      'publisher': {
-        '@type': 'Organization',
-        'name': 'Bloom by BotaniK',
-        'logo': {
-          '@type': 'ImageObject',
-          'url': LOGO_URL
-        }
-      },
-      'datePublished': recipe.datePublished,
-      'dateModified': recipe.dateModified,
-      'mainEntityOfPage': {
-        '@type': 'WebPage',
-        '@id': canonical
-      },
-      'articleSection': recipe.categoryLabel
-    };
-  }
+  // 1. JSON-LD Structured Data (strictly Article + BreadcrumbList)
+  const mainSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    'headline': recipe.title,
+    'description': recipe.summary,
+    'image': [fullImage],
+    'author': {
+      '@type': 'Organization',
+      'name': 'Bloom by BotaniK',
+      'url': DOMAIN
+    },
+    'publisher': {
+      '@type': 'Organization',
+      'name': 'Bloom by BotaniK',
+      'logo': {
+        '@type': 'ImageObject',
+        'url': LOGO_URL
+      }
+    },
+    'datePublished': recipe.datePublished,
+    'dateModified': recipe.dateModified,
+    'mainEntityOfPage': {
+      '@type': 'WebPage',
+      '@id': canonical
+    },
+    'articleSection': recipe.categoryLabel
+  };
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -384,20 +345,6 @@ export function renderCategoryPageHtml(categoryKey: 'culinaires' | 'cosmetiques'
     ? `/recettes/${catMeta.slug}/page/${currentPage + 1}/` 
     : null;
 
-  // ItemList Schema
-  const itemListSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    'name': catMeta.title,
-    'description': catMeta.metaDescription,
-    'itemListElement': pageRecipes.map((r, idx) => ({
-      '@type': 'ListItem',
-      'position': startIdx + idx + 1,
-      'url': `${DOMAIN}${r.canonicalUrl}`,
-      'name': r.title
-    }))
-  };
-
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -408,7 +355,7 @@ export function renderCategoryPageHtml(categoryKey: 'culinaires' | 'cosmetiques'
     ]
   };
 
-  const jsonLd = `<script type="application/ld+json" id="category-itemlist-jsonld">\n${JSON.stringify(itemListSchema, null, 2)}\n</script>\n<script type="application/ld+json" id="category-breadcrumb-jsonld">\n${JSON.stringify(breadcrumbSchema, null, 2)}\n</script>`;
+  const jsonLd = `<script type="application/ld+json" id="category-breadcrumb-jsonld">\n${JSON.stringify(breadcrumbSchema, null, 2)}\n</script>`;
 
   const bodyHtml = `
   <div class="bloom-category-container max-w-7xl mx-auto px-4 sm:px-6 py-10 md:py-16 text-[#0F261E]">

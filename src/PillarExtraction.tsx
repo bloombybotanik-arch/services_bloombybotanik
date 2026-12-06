@@ -127,6 +127,10 @@ export default function PillarExtraction({ lang, onNavigate }: { lang: Language,
               <img
                 src="/img/produit/bloomlab-1200x1200.jpg"
                 alt={tr("Extracteur Botanique BloomLab", "BloomLab Botanical Extractor", "BloomLab Botanischer Extraktor")}
+                width={1200}
+                height={1200}
+                loading="eager"
+                decoding="async"
                 className={heroStyles.videoElement}
               />
             </video>
@@ -134,6 +138,10 @@ export default function PillarExtraction({ lang, onNavigate }: { lang: Language,
             <img
               src="/img/produit/bloomlab-1200x1200.jpg"
               alt={tr("Extracteur Botanique BloomLab", "BloomLab Botanical Extractor", "BloomLab Botanischer Extraktor")}
+              width={1200}
+              height={1200}
+              loading="eager"
+              decoding="async"
               className={heroStyles.videoElement}
             />
           )}

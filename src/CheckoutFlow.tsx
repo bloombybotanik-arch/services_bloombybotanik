@@ -376,7 +376,7 @@ export default function CheckoutFlow({
                 return (
                   <div key={item.id} className="flex gap-4">
                     <div className="w-16 h-16 rounded-xl overflow-hidden bg-white flex-shrink-0">
-                      <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                      <img src={item.image} alt={item.name} width={128} height={128} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                     </div>
                     <div className="flex-1">
                       <div className="font-bold text-[#1B3022] text-sm">{item.name}</div>

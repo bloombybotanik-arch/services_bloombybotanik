@@ -883,9 +883,9 @@ export default function HerbariumContent({
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-2">
           <div>
-            <h1 className="text-2xl md:text-3xl font-bold text-[#0F261E] mb-1">
+            <h2 className="text-2xl md:text-3xl font-bold text-[#0F261E] mb-1">
               Herbier Bloom — Plantes Médicinales & Adaptogènes Documentés
-            </h1>
+            </h2>
             <p className="text-[10px] md:text-xs font-black uppercase tracking-widest text-[#0F261E]/70 mb-1">
               COMPRENDRE LES PLANTES, LEURS PRINCIPES ACTIFS ET LEURS EXTRACTIONS MAISON
             </p>

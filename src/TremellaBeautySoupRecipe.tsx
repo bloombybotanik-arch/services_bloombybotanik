@@ -21,6 +21,7 @@ import {
 import { Language } from './translations';
 import { View } from './types';
 import { TREMELLA_RECIPE_COPY } from './data/tremellaRecipeData';
+import { buildArticleSchema } from './seo/schemaBuilders';
 import tremellaSoupImg from './assets/images/soupe_beaute_tremella_1794992328062.jpg';
 
 interface TremellaBeautySoupRecipeProps {
@@ -35,40 +36,16 @@ export default function TremellaBeautySoupRecipe({
   const [imgError, setImgError] = useState(false);
   const copy = TREMELLA_RECIPE_COPY[lang] || TREMELLA_RECIPE_COPY.fr;
 
-  const recipeJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Recipe',
-    name: copy.jsonLd.name,
-    alternateName: copy.jsonLd.alternateName,
+  const articleJsonLd = buildArticleSchema({
+    headline: copy.jsonLd.name,
     description: copy.metaDescription,
-    image: [
-      'https://bloombybotanik.com/images/og/recette-soupe-beaute-tremella.jpg',
-    ],
-    author: {
-      '@type': 'Organization',
-      name: 'Bloom by BotaniK',
-      url: 'https://bloombybotanik.com',
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: 'Bloom by BotaniK',
-      url: 'https://bloombybotanik.com',
-    },
+    url: '/recettes/culinaires/soupe-beaute-tremella/',
+    images: ['/images/og/recette-soupe-beaute-tremella.jpg'],
     datePublished: '2026-11-18',
-    prepTime: 'PT4H15M',
-    cookTime: 'PT1H',
-    totalTime: 'PT5H15M',
-    recipeYield: copy.jsonLd.recipeYield,
-    recipeCategory: copy.jsonLd.recipeCategory,
-    recipeCuisine: copy.jsonLd.recipeCuisine,
+    dateModified: '2026-11-18',
+    articleSection: copy.jsonLd.recipeCategory,
     keywords: copy.jsonLd.keywords,
-    recipeIngredient: copy.jsonLd.recipeIngredient,
-    recipeInstructions: copy.jsonLd.recipeInstructions.map((step) => ({
-      '@type': 'HowToStep',
-      name: step.name,
-      text: step.text,
-    })),
-  };
+  });
 
   const handleLinkClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -89,10 +66,10 @@ export default function TremellaBeautySoupRecipe({
 
   return (
     <article className="w-full min-h-screen bg-[#F9F6F0] text-[#1E2E25] pb-24 animate-in fade-in duration-700">
-      {/* Données Structurées Schema.org Recipe */}
+      {/* Données Structurées Schema.org Article */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(recipeJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
 
       {/* Top Editorial Breadcrumb Strip */}

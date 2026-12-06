@@ -70,6 +70,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               <img
                 src={cartItem.image || '/img/produit/bloomlab-face-1200x1200.jpg'}
                 alt={cartItem.title}
+                width={128}
+                height={128}
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full object-cover rounded-2xl sm:rounded-xl"

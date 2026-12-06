@@ -134,45 +134,6 @@ const CulinaryAccordion: React.FC<{
               durationMinutes: 60
             }}
           />
-
-          {/* Données structurées Schema.org Recipe (Strictement réservées aux recettes culinaires) */}
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "Recipe",
-                "name": `${plant.nom_commun} — Extraction Botanique Culinaire BloomLab`,
-                "description": `Extraction culinaire de précision de ${plant.nom_commun} : ${plant.profil_aromatique}`,
-                "recipeCategory": "Culinaire",
-                "recipeCuisine": "Botanique / Française",
-                "recipeIngredient": [
-                  `${plant.nom_commun} (frais ou séché)`,
-                  "Huile d'olive extra-vierge, beurre clarifié ou solvant gastronomique"
-                ],
-                "recipeInstructions": [
-                  {
-                    "@type": "HowToStep",
-                    "text": `Peser les matières végétales de ${plant.nom_commun} et les placer dans la cuve.`
-                  },
-                  {
-                    "@type": "HowToStep",
-                    "text": "Ajouter le solvant gastronomique sélectionné et lancer le cycle BloomLab."
-                  },
-                  {
-                    "@type": "HowToStep",
-                    "text": "Filtrer à chaud avec le filtre tamis fin et conditionner en bouteille propre."
-                  }
-                ],
-                "totalTime": "PT1H10M",
-                "additionalProperty": {
-                  "@type": "PropertyValue",
-                  "name": "Niveau de difficulté",
-                  "value": "Très facile"
-                }
-              })
-            }}
-          />
           
           <div>
             <h4 className="text-sm font-bold uppercase tracking-widest text-[#0F261E] mb-4 flex items-center gap-2">
@@ -337,7 +298,7 @@ export default function CulinarySection({
               {lang === 'fr' ? "Bouillons de Plantes Médicinales" : "Medicinal Plant Broths"}
             </h2>
             <p className="text-xs sm:text-sm text-[#0F261E] leading-relaxed">
-              Infusion longue et maîtrisée de racines (gingembre, curcuma, bardane) et de feuilles aromatiques pour extraire minéraux biodisponibles et molécules umami thérapeutiques sans ébullition destructrice.
+              Infusion longue et maîtrisée de racines (gingembre, curcuma, bardane) et de feuilles aromatiques pour extraire minéraux biodisponibles et molécules umami aromatiques sans ébullition destructrice.
             </p>
           </div>
           <div className="bg-white p-6 rounded-2xl md:rounded-3xl border border-[#0F261E]/20 shadow-sm space-y-2">
@@ -362,6 +323,8 @@ export default function CulinarySection({
                 <img
                   src={img.src}
                   alt={img.alt}
+                  width={600}
+                  height={800}
                   loading={idx === 0 ? 'eager' : 'lazy'}
                   decoding="async"
                   className="w-full h-full object-cover object-center"
@@ -387,7 +350,10 @@ export default function CulinarySection({
                   ? "TCM Tremella Schneepilz Schönheitssuppe mit Pfirsichharz, Jujube, Longan und Goji aus der BloomLab"
                   : "Soupe de Beauté au Champignon des Neiges (Tremella), perles de pêche, jujube, longan et goji à la BloomLab"
               }
+              width={960}
+              height={600}
               loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
             />

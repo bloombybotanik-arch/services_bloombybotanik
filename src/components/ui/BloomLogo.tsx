@@ -26,6 +26,8 @@ export const BloomLogo: React.FC<BloomLogoProps> = ({
         alt="Bloom by BotaniK"
         width={imgSize}
         height={imgSize}
+        loading="eager"
+        decoding="async"
         className="rounded-full object-contain shrink-0"
       />
       {shouldShowText && (

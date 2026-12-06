@@ -203,7 +203,7 @@ export const ROUTES_META: Record<string, RouteMeta> = {
     canonical: '/academie/',
     title: 'Académie Bloom — Méthode A/B, Totum & Protocoles',
     h1: 'La méthode Bloom : comprendre le vivant, maîtriser l’extraction',
-    description: 'Guides pédagogiques sur le totum végétal, la méthode A/B et les protocoles botaniques. Contenu éducatif, sans promesse thérapeutique.',
+    description: 'Guides pédagogiques sur le totum végétal, la méthode A/B et les protocoles botaniques. Contenu éducatif et documentaire, sans allégation médicale.',
     image1200: '/images/og/phytotherapie-reset-homeostasie-terrain-1200x630.jpg',
     image1080: '/images/og/phytotherapie-reset-homeostasie-terrain-1080x1080.jpg',
     alt: 'Académie Bloom : physiologie du terrain et herboristerie documentée',

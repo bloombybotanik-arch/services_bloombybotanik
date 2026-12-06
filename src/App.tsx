@@ -413,29 +413,42 @@ function resolveRouteState(rawPathname: string, rawSearch: string = ''): {
   return { view: 'not-found' };
 }
 
-export default function App() {
-  const initialRoute = useMemo(() => {
-    if (typeof window !== 'undefined') {
-      return resolveRouteState(window.location.pathname, window.location.search);
-    }
-    return { view: 'indexbis' as View };
-  }, []);
+export interface AppProps {
+  initialPath?: string;
+  initialSearch?: string;
+}
+
+export default function App({ initialPath, initialSearch }: AppProps = {}) {
+  const resolvedSsrPathname =
+    initialPath !== undefined
+      ? initialPath
+      : typeof window !== 'undefined'
+      ? window.location.pathname
+      : '/';
+  const resolvedSsrSearch =
+    initialSearch !== undefined
+      ? initialSearch
+      : typeof window !== 'undefined'
+      ? window.location.search
+      : '';
+
+  const initialRoute = useMemo(
+    () => resolveRouteState(resolvedSsrPathname, resolvedSsrSearch),
+    [resolvedSsrPathname, resolvedSsrSearch]
+  );
 
   const [currentView, setCurrentView] = useState<View>(initialRoute.view);
-  const [currentUrlPath, setCurrentUrlPath] = useState<string>(() =>
-    typeof window !== 'undefined' ? `${window.location.pathname}${window.location.search}` : '/'
+  const [currentUrlPath, setCurrentUrlPath] = useState<string>(
+    `${resolvedSsrPathname}${resolvedSsrSearch}`
   );
 
   const [selectedLanguage, setSelectedLanguage] = useState<Language>(() => {
-    if (typeof window !== 'undefined') {
-      const langParam = new URLSearchParams(window.location.search).get('lang');
-      if (langParam === 'en' || langParam === 'de' || langParam === 'fr') {
-        return langParam;
-      }
-      const p = window.location.pathname;
-      if (p === '/en' || p.startsWith('/en/')) return 'en';
-      if (p === '/de' || p.startsWith('/de/')) return 'de';
+    const langParam = new URLSearchParams(resolvedSsrSearch).get('lang');
+    if (langParam === 'en' || langParam === 'de' || langParam === 'fr') {
+      return langParam;
     }
+    if (resolvedSsrPathname === '/en' || resolvedSsrPathname.startsWith('/en/')) return 'en';
+    if (resolvedSsrPathname === '/de' || resolvedSsrPathname.startsWith('/de/')) return 'de';
     return 'fr';
   });
   const [selectedProduct, setSelectedProduct] = useState<string>(initialRoute.productId || 'bloomlab');
@@ -453,20 +466,25 @@ export default function App() {
   const [cartToast, setCartToast] = useState<{ name: string; price: number; image?: string } | null>(null);
   const cartToastTimerRef = React.useRef<number | null>(null);
 
-  // Cart state
-  const [cart, setCart] = useState<any[]>(() => {
+  // Cart state (hydrated post-mount to match SSR output identically)
+  const [cart, setCart] = useState<any[]>([]);
+
+  useEffect(() => {
     try {
       const saved = localStorage.getItem('bloom-cart');
       const parsed = saved ? JSON.parse(saved) : [];
-      if (!Array.isArray(parsed)) return [];
-      const currentSoloPrice = getBloomLabSoloPrice();
-      return parsed.map((item) =>
-        isBloomLabSoloItemId(item?.id) ? { ...item, price: currentSoloPrice } : item
-      );
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        const currentSoloPrice = getBloomLabSoloPrice();
+        setCart(
+          parsed.map((item) =>
+            isBloomLabSoloItemId(item?.id) ? { ...item, price: currentSoloPrice } : item
+          )
+        );
+      }
     } catch {
-      return [];
+      // Ignore unavailable storage
     }
-  });
+  }, []);
 
   useEffect(() => {
     const currentSoloPrice = getBloomLabSoloPrice();
@@ -1333,6 +1351,10 @@ export default function App() {
             <img
               src={cartToast.image || '/img/produit/bloomlab-1200x1200.jpg'}
               alt={cartToast.name}
+              width={48}
+              height={48}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover rounded-xl sm:rounded-lg"
             />
           </div>

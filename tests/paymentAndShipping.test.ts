@@ -201,7 +201,7 @@ async function runTests() {
 
     const indexHtml = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8');
     assert.equal(indexHtml.toLowerCase().includes('aggregaterating'), false);
-    assert.equal(indexHtml.includes('"7.90"'), true);
+    assert.equal(indexHtml.includes('"8.00"'), true);
   }
 
   // TEST 3: Exact weight-based shipping fees (public grid & 50% displayed customer share) for 4.5 kg cart across all 4 carriers

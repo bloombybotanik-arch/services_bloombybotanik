@@ -913,6 +913,8 @@ export default function PhytotherapyResetPage({
                     <img 
                       src={botanicalHeroImg} 
                       alt={tr('Planche I : Gentiane et Bardane avec racines profondes', 'Plate I: Gentian and Burdock deep roots', 'Tafel I: Enzian und Klette mit Tiefwurzeln')} 
+                      width={480}
+                      height={360}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-contain filter contrast-110 group-hover:scale-105 transition-transform duration-500" 
@@ -965,6 +967,8 @@ export default function PhytotherapyResetPage({
                     <img 
                       src={botanicalEmonctoiresImg} 
                       alt={tr('Planche II : Prêle et Pissenlit avec chevelu racinaire', 'Plate II: Horsetail and Dandelion root fibers', 'Tafel II: Schachtelhalm und Löwenzahnwurzel')} 
+                      width={480}
+                      height={360}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-contain filter contrast-110 group-hover:scale-105 transition-transform duration-500" 
@@ -1017,6 +1021,8 @@ export default function PhytotherapyResetPage({
                     <img 
                       src={botanicalHepaticImg} 
                       alt={tr('Planche III : Réglisse et Chardon-Marie avec rhizomes', 'Plate III: Licorice and Milk Thistle rhizomes', 'Tafel III: Süßholz und Mariendistel-Rhizome')} 
+                      width={480}
+                      height={360}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-contain filter contrast-110 group-hover:scale-105 transition-transform duration-500" 
@@ -1069,6 +1075,8 @@ export default function PhytotherapyResetPage({
                     <img 
                       src={botanicalVitalityImg} 
                       alt={tr('Planche IV : Ashwagandha et Rhodiola avec racines adaptogènes', 'Plate IV: Ashwagandha and Rhodiola adaptogenic roots', 'Tafel IV: Ashwagandha und Rosenwurz als Adaptogene')} 
+                      width={480}
+                      height={360}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-contain filter contrast-110 group-hover:scale-105 transition-transform duration-500" 
@@ -1216,11 +1224,13 @@ export default function PhytotherapyResetPage({
                   src={phycocyanineImg}
                   alt={
                     lang === 'en'
-                      ? 'Phycocyanin liquid extract at 40 °C for Homeostatic Reset Phases 2 and 3'
+                      ? 'Phycocyanin liquid extract for Homeostatic Reset Phases 2 and 3'
                       : lang === 'de'
-                      ? 'Flüssiger Phycocyanin-Extrakt bei 40 °C für Phase 2 & 3 des Homöostatischen Resets'
-                      : 'Extraction liquide de phycocyanine de spiruline à 40 °C pour les Phases 2 et 3 du Reset Homéostasique'
+                      ? 'Flüssiger Phycocyanin-Extrakt für Phase 2 & 3 des Homöostatischen Resets'
+                      : 'Extraction liquide de phycocyanine de spiruline pour les Phases 2 et 3 du Reset Homéostasique'
                   }
+                  width={640}
+                  height={400}
                   loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"

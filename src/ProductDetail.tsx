@@ -12,6 +12,7 @@ import { getCarrierRateByWeight, getItemWeightGrams } from './lib/shippingUtils'
 import { getProductSheets } from './data/productDetailsData';
 import { AmazonRatingBadge } from './components/AmazonSocialProof';
 import SeoHead from './components/SeoHead';
+import { buildProductSchema, buildBreadcrumbSchema } from './seo/schemaBuilders';
 import { trackViewItem } from './utils/analytics';
 
 interface ProductDetailProps {
@@ -68,95 +69,33 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
         : "Craft homemade hair serums, care oils, and infusions in hours with BloomLab® (304 stainless steel, nominal ±0.5°C setting).")
     : (sheet.description || '');
 
-  const productSchema: Record<string, any> = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "@id": `https://bloombybotanik.com/boutique/${productId}/#product`,
-    "name": isBloomLab ? "BloomLab®" : sheet.name,
-    "description": sheet.description,
-    "image": gallery.map((g: any) => `https://bloombybotanik.com${g.src}`),
-    "sku": productId,
-    "mpn": `BLOOM-${productId.toUpperCase()}`,
-    "brand": {
-      "@type": "Brand",
-      "name": "Bloom by BotaniK"
+  const productSchema = buildProductSchema({
+    id: `https://bloombybotanik.com/boutique/${productId}/#product`,
+    productId,
+    name: isBloomLab ? "BloomLab®" : sheet.name,
+    description: sheet.description,
+    images: gallery.map((g: any) => g.src),
+    sku: productId,
+    mpn: `BLOOM-${productId.toUpperCase()}`,
+    url: `/boutique/${productId}/`,
+    price: isBloomLab ? soloPrice : Number(sheet.price || 0),
+    sellerName: 'Bloom by BotaniK',
+  });
+
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    {
+      name: lang === 'fr' ? "Accueil" : lang === 'de' ? "Startseite" : "Home",
+      item: "/",
     },
-    "offers": {
-      "@type": "Offer",
-      "url": `https://bloombybotanik.com/boutique/${productId}/`,
-      "priceCurrency": "EUR",
-      "price": (isBloomLab ? soloPrice : Number(sheet.price || 0)).toFixed(2),
-      "priceValidUntil": isBloomLab && christmasActive ? "2026-12-18" : "2026-12-31",
-      "itemCondition": "https://schema.org/NewCondition",
-      "availability": "https://schema.org/InStock",
-      "seller": {
-        "@type": "Organization",
-        "name": "Bloom by BotaniK"
-      },
-      "shippingDetails": {
-        "@type": "OfferShippingDetails",
-        "shippingRate": {
-          "@type": "MonetaryAmount",
-          "value": "7.90",
-          "currency": "EUR"
-        },
-        "shippingDestination": {
-          "@type": "DefinedRegion",
-          "addressCountry": "FR"
-        },
-        "deliveryTime": {
-          "@type": "ShippingDeliveryTime",
-          "handlingTime": {
-            "@type": "QuantitativeValue",
-            "minValue": 1,
-            "maxValue": 2,
-            "unitCode": "DAY"
-          },
-          "transitTime": {
-            "@type": "QuantitativeValue",
-            "minValue": 2,
-            "maxValue": 4,
-            "unitCode": "DAY"
-          }
-        }
-      },
-      "hasMerchantReturnPolicy": {
-        "@type": "MerchantReturnPolicy",
-        "applicableCountry": "FR",
-        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-        "merchantReturnDays": 30,
-        "returnMethod": "https://schema.org/ReturnByMail",
-        "returnFees": "https://schema.org/ReturnShippingFees"
-      }
-    }
-  };
-
-  /* schema.org AggregateRating volontairement omis pour les évaluations externes hébergées sur Amazon.fr (voir AmazonSocialProof.tsx) */
-
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": lang === 'fr' ? "Accueil" : lang === 'de' ? "Startseite" : "Home",
-        "item": "https://bloombybotanik.com/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": lang === 'fr' ? "Boutique" : lang === 'de' ? "Shop" : "Shop",
-        "item": "https://bloombybotanik.com/boutique/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": sheet.name,
-        "item": `https://bloombybotanik.com/boutique/${productId}/`
-      }
-    ]
-  };
+    {
+      name: lang === 'fr' ? "Boutique" : "Shop",
+      item: "/boutique/",
+    },
+    {
+      name: sheet.name,
+      item: `/boutique/${productId}/`,
+    },
+  ]);
 
   const handleAddSelectedBloomLab = () => {
     if (isBloomLab && bloomlabOption === 'signature' && packSignatureSheet) {
@@ -1110,6 +1049,8 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
           <img 
             src={gallery[activeImage].src} 
             alt={gallery[activeImage].alt} 
+            width={1200}
+            height={1200}
             loading="lazy"
             decoding="async"
             referrerPolicy="no-referrer"

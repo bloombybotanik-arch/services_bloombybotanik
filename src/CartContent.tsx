@@ -253,6 +253,8 @@ export default function CartContent({
                       <img 
                         src={item.image || `/img/produit/${item.id}-1200x1200.jpg`} 
                         alt={item.name} 
+                        width={288}
+                        height={288}
                         loading="lazy"
                         decoding="async"
                         onError={(e) => {

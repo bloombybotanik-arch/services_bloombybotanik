@@ -28,6 +28,7 @@ import {
 import { Language } from './translations';
 import { View } from './types';
 import { TooltipLexique } from './components/TooltipLexique';
+import { buildArticleSchema } from './seo/schemaBuilders';
 
 interface PillarPageProps {
   pillar: 'guide-complet-extraction-botanique-maison' | 'remedes-naturels-maison-guide' | 'totum-vegetal-comprendre' | 'cosmetiques-naturels-diy' | 'phytotherapie-moderne-scientifique';
@@ -56,67 +57,28 @@ export default function PillarPagesContent({ pillar, lang, onNavigate }: PillarP
 
 /* =========================================================================
    1. PILLAR : GUIDE COMPLET EXTRACTION BOTANIQUE À DOMICILE
-   Schema: HowTo + FAQPage + Article
+   Schema: Article
 ========================================================================= */
 function PillarGuideExtraction({ onNavigate, lang }: { onNavigate: (v: View, p?: string) => void; lang: Language }) {
   const tr = getTr(lang);
-  const howToSchema = {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    "name": "Comment réaliser une extraction botanique de précision à domicile",
-    "description": "Guide technique d'extraction des principes actifs végétaux : choix des solvants, thermorégulation et préservation du totum.",
-    "totalTime": "PT45M",
-    "step": [
-      {
-        "@type": "HowToStep",
-        "name": "Sélection et calibrage de la matière végétale",
-        "text": "Coupez les plantes médicinales en fragments réguliers de 2 à 4 mm pour maximiser la surface de contact sans écraser les parois cellulaires."
-      },
-      {
-        "@type": "HowToStep",
-        "name": "Choix du solvant adapté",
-        "text": "Sélectionnez l'eau osmosée pour les polyphénols hydrosolubles ou une huile végétale vierge pour les terpènes lipophiles."
-      },
-      {
-        "@type": "HowToStep",
-        "name": "Thermorégulation contrôlée",
-        "text": "Programmez la température adaptée à la matrice et au solvant (par exemple 45 à 60 °C pour les infusions aqueuses ou macérats huileux doux de fleurs et feuilles fragiles, ou selon le programme retenu)."
-      },
-      {
-        "@type": "HowToStep",
-        "name": "Filtration et conservation",
-        "text": "Filtrez à 60 microns et conditionnez en flacon verre ambré à l'abri de l'oxygène."
-      }
-    ]
-  };
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Pourquoi ne faut-il pas faire bouillir l'eau pour extraire les plantes ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "L'eau à 100°C détruit instantanément les fractions aromatiques volatiles (monoterpènes) et dénature les flavonoïdes protecteurs thermolabiles au-delà de 65°C."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Quelle est la différence entre une tisane et une extraction thermo-cinétique ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "La tisane est une infusion statique exposée à l'air libre. L'extraction thermo-cinétique en chambre close maintient une agitation régulière et une température régulée pour favoriser le transfert des actifs sans ébullition prolongée (rendement variable selon la plante et le solvant, sans mesure chiffrée universelle)."
-        }
-      }
-    ]
-  };
+  const articleSchema = buildArticleSchema({
+    headline: tr(
+      "Guide Complet : Extraction Botanique à Domicile — Totum, Solvants & Températures",
+      "Complete Guide: Home Botanical Extraction — Totum, Solvents & Temperatures",
+      "Kompletter Guide: Botanische Extraktion zu Hause — Totum, Lösungsmittel & Temperaturen"
+    ),
+    description: tr(
+      "Guide technique d'extraction des principes actifs végétaux : choix des solvants, thermorégulation et préservation du totum.",
+      "Technical guide to plant compound extraction: solvent choice, thermoregulation, and preserving the totum.",
+      "Technischer Leitfaden zur Pflanzenextraktion: Lösungsmittelwahl, Thermoregulation und Bewahrung des Totums."
+    ),
+    url: '/extraction-botanique/',
+    articleSection: 'Extraction Botanique',
+  });
 
   return (
     <article className="min-h-screen bg-[#FAF7F2] text-[#1B3022] font-sans pb-24">
-      <script type="application/ld+json">{JSON.stringify(howToSchema)}</script>
-      <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
 
       {/* Hero Header */}
       <header className="relative bg-[#0F261E] text-white py-20 px-6 overflow-hidden">
@@ -363,48 +325,24 @@ function PillarGuideExtraction({ onNavigate, lang }: { onNavigate: (v: View, p?:
 
 /* =========================================================================
    2. PILLAR : REMÈDES NATURELS MAISON
-   Schema: Article + FAQPage
+   Schema: Article
 ========================================================================= */
 function PillarRemedesNaturels({ onNavigate, lang }: { onNavigate: (v: View, p?: string) => void; lang: Language }) {
   const tr = getTr(lang);
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": tr(
-          "Quelles sont les plantes indispensables pour débuter en herboristerie maison ?",
-          "What are the essential plants to start home herbalism?",
-          "Welche Pflanzen sind für den Einstieg in die Hauskräuterkunde unverzichtbar?"
-        ),
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": tr(
-            "Les 5 piliers recommandés sont la camomille matricaire (infusion douce d'après-repas), le thym à linalol (arômes chauds d'hiver), la mélisse (rituels aromatiques du soir), le romarin (notes résineuses et amères) et le curcuma (extraction en phase lipidique culinaire).",
-            "The 5 recommended pillars are German chamomile (gentle after-meal infusion), linalool thyme (warming winter aromatics), lemon balm (evening aromatic rituals), rosemary (resinous herbal notes), and turmeric (culinary lipid extraction).",
-            "Die 5 empfohlenen Säulen sind Echte Kamille (milder Aufguss nach dem Essen), Linalool-Thymian (wärmende Winteraromen), Zitronenmelisse (aromatische Abendrituale), Rosmarin (harzige Kräuternoten) und Kurkuma (kulinarische Ölextraktion)."
-          )
-        }
-      },
-      {
-        "@type": "Question",
-        "name": tr(
-          "Peut-on remplacer un traitement médical par des infusions ou macérats botaniques ?",
-          "Can botanical home infusions replace a prescribed medical treatment?",
-          "Können pflanzliche Aufgüsse eine ärztliche Behandlung ersetzen?"
-        ),
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": tr(
-            "Non. Les préparations botaniques s'inscrivent dans une démarche éducative, culinaire et d'herboristerie domestique. Elles ne se substituent jamais à un diagnostic ou une prescription médicale.",
-            "No. Botanical preparations are part of an educational, culinary, and home herbalism approach. They never replace a medical diagnosis or prescription.",
-            "Nein. Pflanzliche Zubereitungen dienen einem pädagogischen und kulinarischen Ansatz der Hauskräuterkunde. Sie ersetzen niemals eine ärztliche Diagnose oder Verordnung."
-          )
-        }
-      }
-    ]
-  };
+  const articleSchema = buildArticleSchema({
+    headline: tr(
+      "Préparations & Infusions Botaniques Maison : Guide Pratique — Bloom by BotaniK",
+      "Home Botanical Infusions & Preparations: Practical Guide — Bloom by BotaniK",
+      "Botanische Hauszubereitungen & Aufgüsse: Praxisleitfaden — Bloom by BotaniK"
+    ),
+    description: tr(
+      "Les 10 plantes fondamentales d'herboristerie domestique, les repères de température et les règles de prudence indispensables.",
+      "The 10 foundational home herbalism plants, thermal benchmarks, and essential safety rules.",
+      "Die 10 Basispflanzen der Hauskräuterkunde, Temperaturrichtwerte und Sicherheitsregeln."
+    ),
+    url: '/remedes-naturels/',
+    articleSection: 'Herboristerie Domestique',
+  });
 
   const tenPlants = [
     {
@@ -521,7 +459,7 @@ function PillarRemedesNaturels({ onNavigate, lang }: { onNavigate: (v: View, p?:
 
   return (
     <article className="min-h-screen bg-[#FAF7F2] text-[#1B3022] font-sans pb-24">
-      <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
 
       <header className="relative bg-[#0F261E] text-white py-20 px-6 overflow-hidden">
         <div className="max-w-4xl mx-auto relative z-10">
@@ -617,25 +555,28 @@ function PillarRemedesNaturels({ onNavigate, lang }: { onNavigate: (v: View, p?:
 
 /* =========================================================================
    3. PILLAR : LE TOTUM VÉGÉTAL EXPLIQUÉ
-   Schema: Article + DefinedTerm
+   Schema: Article
 ========================================================================= */
 function PillarTotumVegetal({ onNavigate, lang }: { onNavigate: (v: View, p?: string) => void; lang: Language }) {
   const tr = getTr(lang);
-  const definedTermSchema = {
-    "@context": "https://schema.org",
-    "@type": "DefinedTerm",
-    "name": tr("Totum Végétal", "Plant Totum", "Pflanzen-Totum"),
-    "description": tr(
+  const articleSchema = buildArticleSchema({
+    headline: tr(
+      "Le Totum Végétal Expliqué : Pourquoi la Plante Entière est Plus Puissante",
+      "The Plant Totum Explained: Why the Whole Plant Is Stronger",
+      "Das Pflanzen-Totum erklärt: Warum die ganze Pflanze wirksamer ist"
+    ),
+    description: tr(
       "Ensemble des principes actifs, cofacteurs et substances secondaires naturellement présents dans une plante, agissant en synergie physiologique.",
       "The complete ensemble of active compounds, cofactors, and secondary metabolites naturally present in a plant, working in physiological synergy.",
       "Die Gesamtheit aller Wirkstoffe, Kofaktoren und sekundären Pflanzenstoffe einer Pflanze, die in physiologischer Synergie zusammenwirken."
     ),
-    "inDefinedTermSet": "https://bloombybotanik.com/lexique/"
-  };
+    url: '/totum-vegetal/',
+    articleSection: 'Totum Végétal',
+  });
 
   return (
     <article className="min-h-screen bg-[#FAF7F2] text-[#1B3022] font-sans pb-24">
-      <script type="application/ld+json">{JSON.stringify(definedTermSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
 
       <header className="relative bg-[#0F261E] text-white py-16 px-6 overflow-hidden border-b border-white/10">
         <div className="max-w-5xl mx-auto relative z-10">
@@ -785,64 +726,28 @@ function PillarTotumVegetal({ onNavigate, lang }: { onNavigate: (v: View, p?: st
 
 /* =========================================================================
    4. PILLAR : COSMÉTIQUES NATURELS DIY
-   Schema: HowTo + Recipe + Article
+   Schema: Article
 ========================================================================= */
 function PillarCosmetiquesDIY({ onNavigate, lang }: { onNavigate: (v: View, p?: string) => void; lang: Language }) {
   const tr = getTr(lang);
-  const howToRecipeSchema = {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    "name": tr(
-      "Fabrication d'un Sérum Anti-Âge Végétal à l'Huile de Rose avec BloomLab",
-      "Making a Botanical Anti-Aging Rose Oil Serum with BloomLab",
-      "Herstellung eines botanischen Anti-Aging-Rosenöl-Serums mit BloomLab"
+  const articleSchema = buildArticleSchema({
+    headline: tr(
+      "Cosmétiques Naturels DIY : Créez vos Soins Visage & Corps avec BloomLab",
+      "DIY Natural Cosmetics: Craft Face & Body Care with BloomLab",
+      "DIY Naturkosmetik: Gesichts- & Körperpflege mit BloomLab herstellen"
     ),
-    "description": tr(
-      "Recette et méthode d'extraction d'un sérum visage antioxydant à base de boutons de rose et d'huile de jojoba bio.",
-      "Recipe and extraction method for an antioxidant facial serum made from dried rosebuds and organic jojoba oil.",
-      "Rezept und Extraktionsmethode für ein antioxidatives Gesichtsserum aus Rosenknospen und Bio-Jojobaöl."
+    description: tr(
+      "Émulsions végétales, sérums et baumes cutanés : préparez vos propres soins botaniques à domicile avec des huiles végétales de qualité.",
+      "Botanical emulsions, serums, and skin balms: craft clean home skincare with dried botanicals and virgin carrier oils.",
+      "Pflanzliche Emulsionen, Seren und Balsame: Stellen Sie Ihre eigene Naturkosmetik mit hochwertigen Pflanzenölen her."
     ),
-    "totalTime": "PT40M",
-    "recipeYield": "50 ml",
-    "supply": [
-      { "@type": "HowToSupply", "name": tr("50 ml d'huile de jojoba bio pressée à froid", "50 ml cold-pressed organic jojoba oil", "50 ml kaltgepresstes Bio-Jojobaöl") },
-      { "@type": "HowToSupply", "name": tr("10 g de boutons de rose de Damas séchés", "10 g dried Damask rosebuds", "10 g getrocknete Damaszener-Rosenknospen") },
-      { "@type": "HowToSupply", "name": tr("3 gouttes de vitamine E naturelle (tocophérol)", "3 drops natural vitamin E (tocopherol)", "3 Tropfen natürliches Vitamin E (Tocopherol)") }
-    ],
-    "step": [
-      {
-        "@type": "HowToStep",
-        "name": tr("Calibrage", "Calibration", "Kalibrierung"),
-        "text": tr(
-          "Émiettez délicatement les pétales de rose dans la cuve inox BloomLab.",
-          "Gently crumble the rose petals into the BloomLab stainless-steel vessel.",
-          "Die Rosenblätter vorsichtig in den Edelstahlbehälter der BloomLab zerbröseln."
-        )
-      },
-      {
-        "@type": "HowToStep",
-        "name": tr("Macération thermorégulée", "Thermoregulated Maceration", "Thermoregulierte Mazeration"),
-        "text": tr(
-          "Couvrez avec l'huile de jojoba et lancez le programme Huile Infusée à 50°C pendant 35 minutes sous vortex doux.",
-          "Cover with jojoba oil and start the Infused Oil program at 50°C for 35 minutes under gentle vortex agitation.",
-          "Mit Jojobaöl bedecken und das Infusionsöl-Programm bei 50°C für 35 Minuten mit sanftem Vortex starten."
-        )
-      },
-      {
-        "@type": "HowToStep",
-        "name": tr("Filtration et flaconnage", "Filtration & Bottling", "Filtration & Abfüllung"),
-        "text": tr(
-          "Filtrez au tamis fin inox, incorporez la vitamine E et versez dans un flacon pipette ambré.",
-          "Filter through a fine stainless mesh, blend in vitamin E, and pour into an amber dropper bottle.",
-          "Durch ein feines Edelstahlsieb filtern, Vitamin E einrühren und in eine Braunglas-Pipettenflasche abfüllen."
-        )
-      }
-    ]
-  };
+    url: '/cosmetiques-naturels-diy/',
+    articleSection: 'Cosmétique Botanique',
+  });
 
   return (
     <article className="min-h-screen bg-[#FAF7F2] text-[#1B3022] font-sans pb-24">
-      <script type="application/ld+json">{JSON.stringify(howToRecipeSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
 
       <header className="relative bg-[#0F261E] text-white py-20 px-6 overflow-hidden">
         <div className="max-w-4xl mx-auto relative z-10">
@@ -949,28 +854,24 @@ function PillarCosmetiquesDIY({ onNavigate, lang }: { onNavigate: (v: View, p?: 
 
 /* =========================================================================
    5. PILLAR : PHYTOTHÉRAPIE MODERNE ET SCIENTIFIQUE
-   Schema: Article + ScholarlyArticle
+   Schema: Article
 ========================================================================= */
 function PillarPhytotherapieScientifique({ onNavigate, lang }: { onNavigate: (v: View, p?: string) => void; lang: Language }) {
   const tr = getTr(lang);
-  const scholarlySchema = {
-    "@context": "https://schema.org",
-    "@type": "ScholarlyArticle",
-    "headline": tr(
+  const scholarlySchema = buildArticleSchema({
+    headline: tr(
       "Phytothérapie Moderne : Quand la Science Documente les Plantes",
       "Modern Phytotherapy: How Science Documents Whole Plants",
       "Moderne Phytotherapie: Wie die Wissenschaft Heilpflanzen erforscht"
     ),
-    "description": tr(
+    description: tr(
       "Analyse de la pharmacologie de réseau, revues scientifiques et étude du totum végétal face aux molécules isolées.",
       "Analysis of network pharmacology, scientific reviews, and whole-plant totum synergy compared with isolated molecules.",
       "Analyse der Netzwerkpharmakologie, wissenschaftlicher Übersichtsarbeiten und des Pflanzen-Totums im Vergleich zu Einzelmolekülen."
     ),
-    "author": {
-      "@type": "Organization",
-      "name": tr("Rédaction Bloom by BotaniK", "Bloom by BotaniK Editorial Team", "Redaktion Bloom by BotaniK")
-    }
-  };
+    url: "/phytotherapie-moderne-scientifique/",
+    articleSection: "Phytothérapie & Science",
+  });
 
   return (
     <article className="min-h-screen bg-[#FAF7F2] text-[#1B3022] font-sans pb-24">

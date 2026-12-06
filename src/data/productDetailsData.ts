@@ -410,37 +410,37 @@ export const getProductSheets = (lang: Language): Record<string, any> => {
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
               <div class="text-center group">
                 <div class="aspect-square bg-white rounded-2xl mb-3 overflow-hidden border border-botanik-green/10 shadow-sm group-hover:border-botanik-orange transition-colors">
-                  <img src="${seveFondamentaleImg}" alt="Sève Fondamentale" class="w-full h-full object-cover p-2" />
+                  <img src="${seveFondamentaleImg}" alt="Sève Fondamentale" width="240" height="240" loading="lazy" class="w-full h-full object-cover p-2" />
                 </div>
                 <span class="text-[10px] font-bold text-botanik-green uppercase tracking-tighter">SÈVE FONDAMENTALE</span>
               </div>
               <div class="text-center group">
                 <div class="aspect-square bg-white rounded-2xl mb-3 overflow-hidden border border-botanik-green/10 shadow-sm group-hover:border-botanik-orange transition-colors">
-                  <img src="${nuitProfondeImg}" alt="Infusion Douceur du Soir" class="w-full h-full object-cover p-2" />
+                  <img src="${nuitProfondeImg}" alt="Infusion Douceur du Soir" width="240" height="240" loading="lazy" class="w-full h-full object-cover p-2" />
                 </div>
                 <span class="text-[10px] font-bold text-botanik-green uppercase tracking-tighter">DOUCEUR DU SOIR</span>
               </div>
               <div class="text-center group">
                 <div class="aspect-square bg-white rounded-2xl mb-3 overflow-hidden border border-botanik-green/10 shadow-sm group-hover:border-botanik-orange transition-colors">
-                  <img src="${digestionImg}" alt="Infusion Fraîcheur & Légèreté" class="w-full h-full object-cover p-2" />
+                  <img src="${digestionImg}" alt="Infusion Fraîcheur & Légèreté" width="240" height="240" loading="lazy" class="w-full h-full object-cover p-2" />
                 </div>
                 <span class="text-[10px] font-bold text-botanik-green uppercase tracking-tighter">FRAÎCHEUR & LÉGÈRETÉ</span>
               </div>
               <div class="text-center group">
                 <div class="aspect-square bg-white rounded-2xl mb-3 overflow-hidden border border-botanik-green/10 shadow-sm group-hover:border-botanik-orange transition-colors">
-                  <img src="${feuArticulaireImg}" alt="Infusion Souplesse & Détente" class="w-full h-full object-cover p-2" />
+                  <img src="${feuArticulaireImg}" alt="Infusion Souplesse & Détente" width="240" height="240" loading="lazy" class="w-full h-full object-cover p-2" />
                 </div>
                 <span class="text-[10px] font-bold text-botanik-green uppercase tracking-tighter">SOUPLESSE & DÉTENTE</span>
               </div>
               <div class="text-center group">
                 <div class="aspect-square bg-white rounded-2xl mb-3 overflow-hidden border border-botanik-green/10 shadow-sm group-hover:border-botanik-orange transition-colors">
-                  <img src="${bouclierHiverImg}" alt="Infusion Épicée d'Hiver" class="w-full h-full object-cover p-2" />
+                  <img src="${bouclierHiverImg}" alt="Infusion Épicée d'Hiver" width="240" height="240" loading="lazy" class="w-full h-full object-cover p-2" />
                 </div>
                 <span class="text-[10px] font-bold text-botanik-green uppercase tracking-tighter">ÉPICÉE D'HIVER</span>
               </div>
               <div class="text-center group">
                 <div class="aspect-square bg-white rounded-2xl mb-3 overflow-hidden border border-botanik-green/10 shadow-sm group-hover:border-botanik-orange transition-colors">
-                  <img src="${duoArgilesImg}" alt="Duo RESET" class="w-full h-full object-cover p-2" />
+                  <img src="${duoArgilesImg}" alt="Duo RESET" width="240" height="240" loading="lazy" class="w-full h-full object-cover p-2" />
                 </div>
                 <span class="text-[10px] font-bold text-botanik-green uppercase tracking-tighter">DUO RESET (6μm)</span>
               </div>

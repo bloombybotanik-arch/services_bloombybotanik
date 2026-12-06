@@ -22,15 +22,7 @@ export const FreemiumPaywallGate: React.FC<FreemiumPaywallGateProps> = ({
   teaserContent,
   bulletPoints
 }) => {
-  const [hasAccess, setHasAccess] = useState<boolean>(() => {
-    if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
-      return (
-        localStorage.getItem('bloom_subscriber') === 'true' ||
-        localStorage.getItem('bloom_access') === 'true'
-      );
-    }
-    return false;
-  });
+  const [hasAccess, setHasAccess] = useState<boolean>(false);
 
   const [unlockCode, setUnlockCode] = useState('');
   const [unlockError, setUnlockError] = useState('');

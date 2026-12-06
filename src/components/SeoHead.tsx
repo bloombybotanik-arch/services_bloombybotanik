@@ -1,4 +1,6 @@
 import { useEffect } from 'react';
+import { registerSsrSeo } from '../seo/ssrSeoContext';
+import { filterAllowedSchemas } from '../seo/schemaBuilders';
 
 export interface SeoHeadProps {
   title: string;
@@ -79,7 +81,20 @@ export function SeoHead({
   nofollow = false,
   schemas = [],
 }: SeoHeadProps) {
-  const serializedSchemas = JSON.stringify(schemas);
+  const safeSchemas = filterAllowedSchemas(schemas);
+  const serializedSchemas = JSON.stringify(safeSchemas);
+
+  registerSsrSeo({
+    title,
+    description,
+    canonical,
+    ogType,
+    ogImage,
+    lang,
+    noindex,
+    nofollow,
+    schemas: safeSchemas,
+  });
 
   useEffect(() => {
     if (typeof document === 'undefined') return;
@@ -92,10 +107,7 @@ export function SeoHead({
       ? `noindex, ${nofollow ? 'nofollow' : 'follow'}`
       : 'index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1';
 
-    // 1. Langue du document HTML
     document.documentElement.lang = lang;
-
-    // 2. Title & Meta Description / Open Graph / Twitter
     document.title = title;
     upsertMetaTag('name', 'description', description);
     upsertMetaTag('property', 'og:type', ogType);
@@ -106,33 +118,25 @@ export function SeoHead({
     upsertMetaTag('name', 'twitter:title', title);
     upsertMetaTag('name', 'twitter:description', description);
     upsertMetaTag('name', 'twitter:image', ogImage);
-
-    // 3. Directive robots
     upsertMetaTag('name', 'robots', robotsContent);
-
-    // Marqueur indiquant à seoManager.ts que la route active est pilotée par <SeoHead />
     upsertMetaTag('name', 'seo-head-active', 'true');
 
-    // 4. Balise canonical auto-référencée
     const canonicalEl = upsertLinkTag('canonical', { href: resolvedCanonical });
     canonicalEl.setAttribute('data-seo-head', 'true');
 
-    // 5. Balises hreflang propres (fr / x-default)
     const frPath = normalizeSeoPathname(resolvedCanonical.replace(DEFAULT_ORIGIN, '').replace(/^\/en(?=\/|$)/, '') || '/');
     const frHref = `${DEFAULT_ORIGIN}${frPath}`;
 
     upsertLinkTag('alternate', { hreflang: 'fr', href: frHref });
     upsertLinkTag('alternate', { hreflang: 'x-default', href: frHref });
 
-    // 6. Données structurées JSON-LD dédiées à la route
     const injectedScripts: HTMLScriptElement[] = [];
     document
       .querySelectorAll('script[data-seo-head-jsonld="true"]')
       .forEach((node) => node.remove());
 
-    if (schemas.length > 0) {
+    if (safeSchemas.length > 0) {
       document.getElementById('bloom-ssr-schema')?.remove();
-      // Préserver Organization + WebSite site-wide tout en évitant les doublons Product/FAQPage issus du graphe racine
       const rootSchemaEl = document.getElementById('bloom-root-schema');
       if (rootSchemaEl) {
         rootSchemaEl.textContent = JSON.stringify({
@@ -169,7 +173,7 @@ export function SeoHead({
         });
       }
 
-      schemas.forEach((schemaObj, index) => {
+      safeSchemas.forEach((schemaObj, index) => {
         const script = document.createElement('script');
         script.type = 'application/ld+json';
         script.id = `seo-head-jsonld-${index}`;

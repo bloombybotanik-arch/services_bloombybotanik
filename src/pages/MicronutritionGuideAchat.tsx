@@ -74,23 +74,9 @@ export default function MicronutritionGuideAchat({ onNavigate, lang = 'fr' }: Mi
     "mainEntityOfPage": "https://bloombybotanik.com/academie/nutrition-et-micronutrition/guide-achat/"
   };
 
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": guideFaqData.map(item => ({
-      "@type": "Question",
-      "name": item.question,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": item.answer
-      }
-    }))
-  };
-
   return (
     <article className="min-h-screen bg-[#FAF7F2] text-[#0F261E] pb-24">
       <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
-      <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
 
       {/* HEADER HERO */}
       <header className="relative bg-[#0F261E] text-white pt-16 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-white/10">

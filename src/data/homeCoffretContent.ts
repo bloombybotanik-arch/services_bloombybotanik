@@ -452,71 +452,19 @@ export const HOME_FAQ_ITEMS: HomeFaqItem[] = [
   },
 ];
 
-export const HOME_PRODUCT_SCHEMA: Record<string, any> = {
-  '@context': 'https://schema.org',
-  '@type': 'Product',
-  '@id': 'https://bloombybotanik.com/#product',
+import { buildProductSchema } from '../seo/schemaBuilders';
+
+export const HOME_PRODUCT_SCHEMA: Record<string, any> = buildProductSchema({
+  id: 'https://bloombybotanik.com/#product',
+  productId: 'coffret-decouverte-bloomlab',
   name: 'Coffret Découverte BloomLab®',
   description:
     'Extracteur botanique thermique à infusion contrôlée BloomLab® (cuve 100 % Inox 304 sans revêtement PTFE/PFAS, 0 à 121 °C, minuterie jusqu’à 12 h) avec 2 kits botaniques (2 × 50 g), accessoire de filtration fine et guide illustré 1er Cycle en 2 h.',
+  images: HERO_GALLERY_MEDIA.filter((m) => m.type === 'image').map((m) => m.src),
   sku: 'BLOOMLAB-COFFRET',
-  image: HERO_GALLERY_MEDIA.filter((m) => m.type === 'image').map((m) => `https://bloombybotanik.com${m.src}`),
-  brand: {
-    '@type': 'Brand',
-    name: 'Bloom by BotaniK',
-  },
-  offers: {
-    '@type': 'Offer',
-    url: 'https://bloombybotanik.com/',
-    priceCurrency: 'EUR',
-    price: '269.00',
-    priceValidUntil: '2026-12-31',
-    availability: 'https://schema.org/InStock',
-    itemCondition: 'https://schema.org/NewCondition',
-    seller: {
-      '@type': 'Organization',
-      name: 'SAS GLOBSELL',
-    },
-    shippingDetails: {
-      '@type': 'OfferShippingDetails',
-      shippingRate: {
-        '@type': 'MonetaryAmount',
-        value: '7.90',
-        currency: 'EUR',
-      },
-      shippingDestination: {
-        '@type': 'DefinedRegion',
-        addressCountry: 'FR',
-      },
-      deliveryTime: {
-        '@type': 'ShippingDeliveryTime',
-        handlingTime: {
-          '@type': 'QuantitativeValue',
-          minValue: 1,
-          maxValue: 2,
-          unitCode: 'DAY',
-        },
-        transitTime: {
-          '@type': 'QuantitativeValue',
-          minValue: 2,
-          maxValue: 4,
-          unitCode: 'DAY',
-        },
-      },
-    },
-  },
-};
+  url: 'https://bloombybotanik.com/',
+  price: 269,
+  priceValidUntil: '2026-12-31',
+  sellerName: 'SAS GLOBSELL',
+});
 
-export const HOME_FAQ_SCHEMA: Record<string, any> = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  '@id': 'https://bloombybotanik.com/#faq',
-  mainEntity: HOME_FAQ_ITEMS.map((item) => ({
-    '@type': 'Question',
-    name: item.question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: item.answer,
-    },
-  })),
-};

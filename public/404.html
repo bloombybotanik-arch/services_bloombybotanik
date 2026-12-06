@@ -1,17 +1,24 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <title>Bloom by Botanik</title>
-    <script>
-      // GitHub Pages SPA redirect trick: preserve the requested path
-      // and hand it back to index.html via sessionStorage so App.tsx
-      // can restore the correct view on load.
-      sessionStorage.setItem('spa-redirect-path', location.pathname + location.search + location.hash);
-      location.replace('/');
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Page introuvable — Erreur 404 | Bloom by BotaniK</title>
+    <meta name="description" content="La page demandée est introuvable ou a été déplacée." />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href="https://bloombybotanik.com/404/" />
   </head>
-  <body>
-    Redirection...
+  <body style="background:#F9F6F0;color:#1B3022;font-family:Inter,system-ui,sans-serif;margin:0;padding:48px 20px;text-align:center;">
+    <main style="max-width:640px;margin:0 auto;">
+      <p style="font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#8B6F47;">Erreur 404</p>
+      <h1 style="font-size:2rem;margin:12px 0;">Page introuvable</h1>
+      <p style="line-height:1.6;">La page demandée n&apos;existe pas, a été supprimée ou son adresse a évolué.</p>
+      <p style="margin-top:24px;">
+        <a href="/" style="color:#1B3022;font-weight:700;margin:0 10px;">Accueil Bloom</a>
+        <a href="/bloomlab/" style="color:#1B3022;font-weight:700;margin:0 10px;">BloomLab®</a>
+        <a href="/boutique/" style="color:#1B3022;font-weight:700;margin:0 10px;">Boutique</a>
+        <a href="/recettes/" style="color:#1B3022;font-weight:700;margin:0 10px;">Catalogue des recettes</a>
+      </p>
+    </main>
   </body>
 </html>

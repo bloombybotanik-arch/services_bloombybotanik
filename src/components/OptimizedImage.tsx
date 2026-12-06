@@ -19,8 +19,8 @@ interface OptimizedImageProps extends React.ImgHTMLAttributes<HTMLImageElement> 
 export const OptimizedImage: React.FC<OptimizedImageProps> = ({
   src,
   alt,
-  width,
-  height,
+  width = 800,
+  height = 800,
   priority = false,
   className = '',
   onError,
