@@ -520,9 +520,14 @@ export default function IndexBisContent({
               </h1>
 
               <p className="text-base sm:text-lg text-[#1E2420]/85 leading-relaxed">
-                Réalisez vos macérats huileux, soins cutanés frais et infusions concentrées en 2 h
-                grâce au contrôle thermique au degré près (0 à 121 °C) et à l&apos;agitation douce
-                sans lames broyeuses, pour préserver l&apos;intégralité du spectre végétal (Totum).
+                « Transformez vos plantes brutes en élixirs d&apos;exception, sans être chimiste. 
+                La BloomLab sublime vos ingrédients grâce à une précision 
+                thermique inédite (0 à 121 °C), une durée adaptée à chaque plante (30min jusqu'à 12H)
+                et une agitation douce qui respecte la matière. 
+                Elle ne se contente pas d&apos;infuser : elle révèle le Totum, ce spectre complet 
+                d&apos;actifs vivants que les méthodes classiques détruisent. Créez chez vous des soins
+                cutanés d&apos;une finesse absolue et des macérats d&apos;une efficacité radicale, pour une 
+                routine beauté et bien-être enfin à la hauteur de vos exigences. »
               </p>
             </div>
 
