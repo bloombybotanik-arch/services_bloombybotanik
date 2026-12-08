@@ -51,6 +51,7 @@ import PublicRecipeCatalog from './components/recipes/PublicRecipeCatalog';
 import AdminDashboard from './components/AdminDashboard';
 import ManifesteContent from './ManifesteContent';
 import MachineLanding from './MachineLanding';
+import InfuseurBotaniqueGuide from './InfuseurBotaniqueGuide';
 import PhytotherapyResetPage from './PhytotherapyResetPage';
 import PhycocyanineResetRecipe from './PhycocyanineResetRecipe';
 import PillarExtraction from './PillarExtraction';
@@ -1246,7 +1247,9 @@ export default function App({ initialPath, initialSearch }: AppProps = {}) {
           <SEOArticlesExports.TotumDefinition lang={selectedLanguage} t={t} onNavigate={navigateTo} />
         ) : currentView === 'guide-solvants' ? (
           <SolventsGuide lang={selectedLanguage} onNavigate={navigateTo} />
-        ) : currentView === 'pillar-extraction' || currentView === 'extraction-botanique' || currentView === 'guide-complet' || currentView === 'guide' || currentView === 'how_it_works' || currentView === 'comment-ca-marche' || currentView === 'infuseur-botanique' ? (
+        ) : currentView === 'infuseur-botanique' ? (
+          <InfuseurBotaniqueGuide lang={selectedLanguage} />
+        ) : currentView === 'pillar-extraction' || currentView === 'extraction-botanique' || currentView === 'guide-complet' || currentView === 'guide' || currentView === 'how_it_works' || currentView === 'comment-ca-marche' ? (
           <PillarExtraction lang={selectedLanguage} onNavigate={navigateTo} />
         ) : currentView === 'terrain' || currentView === '7-terrains' ? (
           <TerrainPillar

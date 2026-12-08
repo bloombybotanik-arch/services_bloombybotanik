@@ -9,6 +9,7 @@ import {
   getHerbierRecipeByPath,
   getHerbierRecipesByCategory,
 } from '../data/herbierRecipesRegistry';
+import { getPublicRecipeSubtitle, isSensitivePhytotherapyPath } from '../seo/recipeIndexing';
 
 interface SEOEntry {
   title: string;
@@ -16,7 +17,7 @@ interface SEOEntry {
   path?: string;
 }
 
-const HOME_TITLE = "Coffret Découverte BloomLab® | Extraction Botanique Maison";
+const HOME_TITLE = "Extracteur Botanique de Précision & Infusion Maison | Bloom by BotaniK";
 const HOME_DESCRIPTION = "Créez vos macérats huileux, soins cosmétiques frais et infusions concentrées en 2 h grâce au contrôle thermique au degré près (0-121 °C). Coffret complet.";
 
 const HOME_SEO_I18N: Record<'en' | 'de', SEOEntry> = {
@@ -32,7 +33,7 @@ const HOME_SEO_I18N: Record<'en' | 'de', SEOEntry> = {
 
 const PRODUCT_SEO_MAP: Record<string, SEOEntry> = {
   bloomlab: {
-    title: "BloomLab® — Extracteur Botanique Inox 304 & Recettes Maison",
+    title: "BloomLab® — Extracteur & Infuseur Botanique Inox 304 | Bloom by BotaniK",
     description: "Préparez vos macérâts huileux, baumes et infusions botaniques sans amertume. Accès complet à la Bibliothèque numérique et aux 100 recettes inclus.",
     path: "/bloomlab/"
   },
@@ -95,14 +96,19 @@ const VIEW_SEO_MAP: Record<string, SEOEntry> = {
     path: "/"
   },
   machine: {
-    title: "BloomLab® — Extracteur Botanique Inox 304 & Recettes Maison",
+    title: "BloomLab® — Extracteur & Infuseur Botanique Inox 304 | Bloom by BotaniK",
     description: "Préparez vos macérâts huileux, baumes et infusions botaniques sans amertume. Garantie légale de conformité 2 ans, manuel FR et 100 recettes.",
     path: "/bloomlab/"
   },
   bloomlab: {
-    title: "BloomLab® — Extracteur Botanique Inox 304 & Recettes Maison",
+    title: "BloomLab® — Extracteur & Infuseur Botanique Inox 304 | Bloom by BotaniK",
     description: "Préparez vos macérâts huileux, baumes et infusions botaniques sans amertume. Garantie légale de conformité 2 ans, manuel FR et 100 recettes.",
     path: "/bloomlab/"
+  },
+  'infuseur-botanique': {
+    title: "Infuseur Botanique : Guide de l’Infusion et de la Macération Maison | Bloom by BotaniK",
+    description: "Découvrez les différences entre un infuseur botanique et une théière, les repères de préparation d’une infusion ou d’une huile végétale, et les précautions utiles pour une macération maison.",
+    path: "/infuseur-botanique/"
   },
   'comment-ca-marche': {
     title: "Comment Ça Marche | Le Séquençage Actif BloomLab®",
@@ -1130,8 +1136,7 @@ function resolveClientCanonicalOverride(normalizedPath: string): string | null {
     normalizedPath === '/bloomlab/' ||
     normalizedPath === '/boutique/bloomlab/' ||
     normalizedPath === '/produit/bloomlab/' ||
-    normalizedPath === '/machine/' ||
-    normalizedPath === '/infuseur-botanique/'
+    normalizedPath === '/machine/'
   ) {
     return '/bloomlab/';
   }
@@ -1293,15 +1298,16 @@ export function updateDocumentSEO(config?: any, _lang?: any, productId?: string,
       const herbierRecipe = getHerbierRecipeByPath(normalizedCurrent);
       if (herbierRecipe) {
         const isIncomplete = !herbierRecipe.ingredients?.length || !herbierRecipe.instructions?.length;
-        const isStrict = isIncomplete || normalizedCurrent.includes('psoriasis');
+        const isSensitive = isSensitivePhytotherapyPath(normalizedCurrent);
+        const isNoindex = isIncomplete || isSensitive;
         const title = `${herbierRecipe.title} | ${herbierRecipe.categoryLabel || 'Recette'} BloomLab`;
-        const desc = (herbierRecipe.subtitle || herbierRecipe.instructions?.[0] || herbierRecipe.title).slice(0, 158);
+        const desc = (getPublicRecipeSubtitle(herbierRecipe.subtitle) || herbierRecipe.instructions?.[0] || herbierRecipe.title).slice(0, 158);
         applySEOMetadata(
           title,
           desc,
           `https://bloombybotanik.com${herbierRecipe.canonicalUrl}`,
-          isStrict || isEn,
-          isStrict
+          isNoindex || isEn,
+          isIncomplete
         );
         return;
       }
@@ -1309,15 +1315,16 @@ export function updateDocumentSEO(config?: any, _lang?: any, productId?: string,
       const canonicalRecipe = getRecipeByPath(normalizedCurrent);
       if (canonicalRecipe) {
         const isIncomplete = !canonicalRecipe.ingredients?.length || !canonicalRecipe.instructions?.length;
-        const isStrict = isIncomplete || normalizedCurrent.includes('psoriasis');
+        const isSensitive = isSensitivePhytotherapyPath(normalizedCurrent);
+        const isNoindex = isIncomplete || isSensitive;
         const title = `${canonicalRecipe.title} | Recette BloomLab`;
-        const desc = (canonicalRecipe.summary || canonicalRecipe.instructions?.[0] || canonicalRecipe.title).slice(0, 158);
+        const desc = (getPublicRecipeSubtitle(canonicalRecipe.summary) || canonicalRecipe.instructions?.[0] || canonicalRecipe.title).slice(0, 158);
         applySEOMetadata(
           title,
           desc,
           `https://bloombybotanik.com${canonicalRecipe.canonicalUrl}`,
-          isStrict || isEn,
-          isStrict
+          isNoindex || isEn,
+          isIncomplete
         );
         return;
       }

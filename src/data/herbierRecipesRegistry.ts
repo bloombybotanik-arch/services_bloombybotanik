@@ -103,11 +103,11 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "/herbier/chaga_vitality"
     ],
     "title": "Chaga (Diamant de la Forêt)",
-    "subtitle": "Bouclier (Modulateur Immunitaire) — L'un des plus hauts scores ORAC au monde. L'acide bétulinique (issu du bouleau) est activé par le Chaga pour induire l'a...",
+    "subtitle": "Champignon forestier riche en bêta-glucanes et antioxydants.",
     "category": "phytotherapie",
     "categorySlug": "phytotherapie",
     "categoryLabel": "Phytothérapie",
-    "subcategory": "Infusion & Dual-Extract Thérapeutique",
+    "subcategory": "Préparation botanique documentée",
     "difficultyLevel": 3,
     "difficultyLabel": "Intermédiaire",
     "prepTimeMinutes": 15,
@@ -121,12 +121,12 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "register": "Égypte Antique (Papyrus Ebers, ~1550 av. J.-C.)",
       "period": "XVIe siècle av. J.-C.",
       "quote": "« Que la plante apporte le souffle de vie là où le canal est obstrué. » — Papyrus Ebers",
-      "description": "Usage des macérations aromatiques et résines médicinales pour purifier les conduits vitaux (metu) et rétablir l’équilibre des humeurs corporelles."
+      "description": "Repère historique sur les pratiques de macération et les préparations végétales de l’Égypte ancienne."
     },
     "doctrinaSignaturae": {
       "visualAspect": "Mycélium interconnecté et sporophores adaptatifs croissant en symbiose avec les arbres séculaires.",
-      "doctrineInterpretation": "Les champignons sylvestres symbolisent la communication systémique, l’endurance face aux rigueurs climatiques et l’immunité maîtresse.",
-      "organTarget": "Système immunitaire inné, axe neuro-endocrinien et vitalité mitochondriale"
+      "doctrineInterpretation": "La morphologie du Chaga est présentée comme un repère descriptif, sans déduire d’effet sur la santé.",
+      "organTarget": "Repères botaniques et morphologiques"
     },
     "terrains": [
       "Thérapeutique",
@@ -187,7 +187,7 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
         "evidenceLevel": "Études pharmacologiques in vivo & modèles cellulaires"
       }
     ],
-    "traditionalWisdom": "Utilisé depuis le XVIe siècle en Sibérie et dans les pays nordiques comme tonique universel et soutien immunitaire majeur.",
+    "traditionalWisdom": "Le Chaga est mentionné dans des sources ethnobotaniques de Sibérie et des régions nordiques comme repère historique d’usage.",
     "precautions": [
       "Consultez un médecin en cas de prise d'anticoagulants ou de traitement contre le diabète (effet hypoglycémiant potentiel).",
       "Solvant alcoolique inflammable : manipuler en pièce ventilée loin de toute flamme, couvercle verrouillé et entre MIN/MAX."
@@ -242,11 +242,11 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "/herbier/cordyceps_performance"
     ],
     "title": "Cordyceps (L'Or de l'Himalaya)",
-    "subtitle": "Moteur (Adaptogène Énergétique) — Augmente significativement la production d'ATP cellulaire et l'utilisation de l'oxygène par les mitochondries. Optimise ...",
+    "subtitle": "Champignon de la famille des cordycipitacées, présenté ici comme ingrédient botanique documentaire.",
     "category": "phytotherapie",
     "categorySlug": "phytotherapie",
     "categoryLabel": "Phytothérapie",
-    "subcategory": "Infusion & Dual-Extract Thérapeutique",
+    "subcategory": "Préparation botanique documentée",
     "difficultyLevel": 3,
     "difficultyLabel": "Intermédiaire",
     "prepTimeMinutes": 15,
@@ -259,13 +259,13 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "heritage": {
       "register": "Grèce Classique (Hippocrate & Dioscoride, De Materia Medica, ~60 ap. J.-C.)",
       "period": "Ier siècle ap. J.-C.",
-      "quote": "« Que ton aliment soit ton seul médicament et ton médicament ton aliment. » — Corpus Hippocraticum",
-      "description": "Théorie des quatre éléments et régulation du terrain par des extractions tièdes préservant la quintessence active du végétal."
+      "quote": "Les textes antiques témoignent d’un intérêt ancien pour les plantes, les aliments et leurs préparations.",
+      "description": "Repère historique sur les traditions de préparation botanique dans l’Antiquité grecque."
     },
     "doctrinaSignaturae": {
       "visualAspect": "Mycélium interconnecté et sporophores adaptatifs croissant en symbiose avec les arbres séculaires.",
-      "doctrineInterpretation": "Les champignons sylvestres symbolisent la communication systémique, l’endurance face aux rigueurs climatiques et l’immunité maîtresse.",
-      "organTarget": "Système immunitaire inné, axe neuro-endocrinien et vitalité mitochondriale"
+      "doctrineInterpretation": "La morphologie du Cordyceps est présentée comme un repère descriptif, sans déduire d’effet sur la santé.",
+      "organTarget": "Repères botaniques et morphologiques"
     },
     "terrains": [
       "Thérapeutique",
@@ -326,7 +326,7 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
         "evidenceLevel": "Études pharmacologiques in vivo & modèles cellulaires"
       }
     ],
-    "traditionalWisdom": "Trésor de la médecine tibétaine, réservé autrefois aux empereurs pour la longévité et la vigueur.",
+    "traditionalWisdom": "Le Cordyceps figure dans des récits de traditions asiatiques, présentés ici comme repères historiques et culturels.",
     "precautions": [
       "Éviter en cas de maladies auto-immunes (stimulation immunitaire active).",
       "Solvant alcoolique inflammable : manipuler en pièce ventilée loin de toute flamme, couvercle verrouillé et entre MIN/MAX."
@@ -381,11 +381,11 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "/herbier/hericium_focus"
     ],
     "title": "Hericium (Crinière de Lion)",
-    "subtitle": "Architecte (Régénérateur Nerveux) — Seul composé naturel capable de stimuler la synthèse du NGF (Nerve Growth Factor), favorisant la neurogenèse et la répar...",
+    "subtitle": "Champignon culinaire et botanique traditionnel d’Asie.",
     "category": "phytotherapie",
     "categorySlug": "phytotherapie",
     "categoryLabel": "Phytothérapie",
-    "subcategory": "Infusion & Dual-Extract Thérapeutique",
+    "subcategory": "Préparation botanique documentée",
     "difficultyLevel": 3,
     "difficultyLabel": "Intermédiaire",
     "prepTimeMinutes": 15,
@@ -398,13 +398,13 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "heritage": {
       "register": "Perse & Islam Doré (Avicenne, Le Canon de la Médecine, 1025)",
       "period": "XIe siècle",
-      "quote": "« Le médecin avisé soigne d’abord le terrain, puis fortifie l’organe avant de chasser l’humeur corrompue. » — Avicenne, Kitab al-Qanun fi al-Tibb",
-      "description": "Art raffiné des eaux distillées, macérats huileux et glycérinés doux et synergies polyvalentes régulant les tempéraments fondamentaux."
+      "quote": "Les ouvrages médiévaux témoignent de traditions d’observation et de préparation des plantes.",
+      "description": "Repère historique sur les pratiques botaniques et les préparations végétales du Moyen Âge."
     },
     "doctrinaSignaturae": {
       "visualAspect": "Mycélium interconnecté et sporophores adaptatifs croissant en symbiose avec les arbres séculaires.",
-      "doctrineInterpretation": "Les champignons sylvestres symbolisent la communication systémique, l’endurance face aux rigueurs climatiques et l’immunité maîtresse.",
-      "organTarget": "Système immunitaire inné, axe neuro-endocrinien et vitalité mitochondriale"
+      "doctrineInterpretation": "La morphologie de l’Hericium est présentée comme un repère descriptif, sans déduire d’effet sur la santé.",
+      "organTarget": "Repères botaniques et morphologiques"
     },
     "terrains": [
       "Thérapeutique",
@@ -460,7 +460,7 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
         "evidenceLevel": "Consensus pharmacopée internationale (OMS & Ph. Eur.)"
       }
     ],
-    "traditionalWisdom": "Surnommé 'la nourriture du cerveau' par les moines bouddhistes pour approfondir la méditation et la concentration.",
+    "traditionalWisdom": "Hericium erinaceus est apprécié dans les traditions culinaires d’Asie de l’Est.",
     "precautions": [
       "Généralement très sûr. Prudence en cas d'allergie aux champignons.",
       "Solvant alcoolique inflammable : manipuler en pièce ventilée loin de toute flamme, couvercle verrouillé et entre MIN/MAX."
@@ -2401,11 +2401,11 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "/herbier/arctium_lappa"
     ],
     "title": "Bardane",
-    "subtitle": "Réparateur (Dépuratif sanguin & cutané) — Action dépurative, prébiotique (inuline), et modulation du microbiote cutané et intestinal. Efficace dans les dermatoses...",
+    "subtitle": "Traditionnellement appréciée pour le confort et la pureté de la peau.",
     "category": "phytotherapie",
     "categorySlug": "phytotherapie",
     "categoryLabel": "Phytothérapie",
-    "subcategory": "Infusion & Dual-Extract Thérapeutique",
+    "subcategory": "Préparation botanique documentée",
     "difficultyLevel": 3,
     "difficultyLabel": "Intermédiaire",
     "prepTimeMinutes": 15,
@@ -2423,8 +2423,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     },
     "doctrinaSignaturae": {
       "visualAspect": "Réseau racinaire pivotant et rhizomes denses ancrés profondément dans la terre minérale.",
-      "doctrineInterpretation": "La doctrine des signatures associe les racines denses à l’ancrage métabolique, aux émonctoires profonds (foie, reins) et à la purification du sang.",
-      "organTarget": "Axe hépato-rénal et stabilité du terrain digestif"
+      "doctrineInterpretation": "La morphologie de la racine est présentée comme un repère descriptif, sans déduire d’effet sur la santé.",
+      "organTarget": "Repères botaniques et morphologiques"
     },
     "terrains": [
       "Thérapeutique",
@@ -2480,7 +2480,7 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
         "evidenceLevel": "Consensus pharmacopée internationale (OMS & Ph. Eur.)"
       }
     ],
-    "traditionalWisdom": "Plante majeure de la médecine traditionnelle chinoise (Niu Bang Zi) et européenne pour 'purifier le sang' et traiter les affections cutanées.",
+    "traditionalWisdom": "La racine de bardane est décrite dans plusieurs traditions culinaires et botaniques comme repère historique d’usage.",
     "precautions": [
       "Effet diurétique. Bien s'hydrater. Déconseillé en cas d'allergie aux Astéracées.",
       "Solvant alcoolique inflammable : manipuler en pièce ventilée loin de toute flamme, couvercle verrouillé et entre MIN/MAX."

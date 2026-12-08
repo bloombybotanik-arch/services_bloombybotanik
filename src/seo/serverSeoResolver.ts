@@ -13,6 +13,7 @@ import { getProductSheets } from '../data/productDetailsData';
 import { plantsDatabase } from '../data/therapeuticData';
 import { unifiedBotanicalDatabase } from '../data/unifiedBotanicalData';
 import { getRouteMeta, ROUTES_META, RouteMeta, SITE_ORIGIN } from './routesMeta';
+import { getPublicRecipeSubtitle, isSensitivePhytotherapyPath } from './recipeIndexing';
 import {
   BLOOM_DOMAIN,
   buildArticleSchema,
@@ -221,7 +222,6 @@ function resolveCanonicalPath(
     normalizedPath === '/boutique/bloomlab/' ||
     normalizedPath === '/produit/bloomlab/' ||
     normalizedPath === '/machine/' ||
-    normalizedPath === '/infuseur-botanique/' ||
     normalizedPath === '/bloomlab-extracteur-botanique-et-infuseur-dhuile-intelligent-6-en-1/'
   ) {
     return '/bloomlab/';
@@ -312,15 +312,21 @@ export function resolveServerSeo(
   ) {
     const cleanRecipePath = normalized;
     const isRecipeNoindex = isPathologyNoindexPath(cleanRecipePath);
+    const isSensitiveRecipe = isSensitivePhytotherapyPath(cleanRecipePath);
 
     const herbierRecipe = getHerbierRecipeByPath(cleanRecipePath);
     if (herbierRecipe) {
       const isIncomplete = !herbierRecipe.ingredients?.length || !herbierRecipe.instructions?.length;
-      const isStrict = isRecipeNoindex || isIncomplete;
+      const isStrict = isRecipeNoindex || isSensitiveRecipe || isIncomplete;
+      const recipeRobots = isRecipeNoindex || isSensitiveRecipe
+        ? 'noindex, follow'
+        : isIncomplete
+        ? 'noindex, nofollow'
+        : 'index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1';
       const canonicalUrl = `${BLOOM_DOMAIN}${herbierRecipe.canonicalUrl}`;
       const title = `${herbierRecipe.title} — Recette ${herbierRecipe.categoryLabel} | Bloom`;
       const herbierMeta = herbierRecipe as any;
-      const description = (herbierMeta.metaDescription || herbierRecipe.subtitle || title).slice(0, 158);
+      const description = getPublicRecipeSubtitle(herbierMeta.metaDescription || herbierRecipe.subtitle || title).slice(0, 158);
       const image1200 = herbierRecipe.image || '/images/og/bloom-extracteur-infuseur-botanique-1200x630.jpg';
 
       const articleSchema = buildArticleSchema({
@@ -331,7 +337,9 @@ export function resolveServerSeo(
         datePublished: herbierRecipe.datePublished,
         dateModified: herbierRecipe.dateModified,
         articleSection: `Herbier Botanique · ${herbierRecipe.categoryLabel}`,
-        keywords: Array.isArray(herbierMeta.keywords) ? herbierMeta.keywords.join(', ') : herbierRecipe.terrains?.join(', '),
+        keywords: Array.isArray(herbierMeta.keywords)
+          ? herbierMeta.keywords.join(', ')
+          : herbierRecipe.terrains?.filter((terrain) => terrain !== 'Thérapeutique').join(', '),
       });
       const breadcrumb = buildBreadcrumbSchema(
         buildBreadcrumbItems(cleanRecipePath, canonicalUrl, herbierRecipe.title)
@@ -348,12 +356,8 @@ export function resolveServerSeo(
         image1200,
         image1080: image1200,
         alt: herbierRecipe.imageAlt || herbierRecipe.title,
-        robots: isStrict
-          ? 'noindex, nofollow'
-          : 'index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1',
-        xRobotsTag: isStrict
-          ? 'noindex, nofollow'
-          : 'index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1',
+        robots: recipeRobots,
+        xRobotsTag: recipeRobots,
         statusCode: 200,
         isNotFound: false,
         isNoindex: isStrict,
@@ -373,11 +377,16 @@ export function resolveServerSeo(
     const canonicalRecipe = getRecipeByPath(cleanRecipePath);
     if (canonicalRecipe) {
       const isIncomplete = !canonicalRecipe.ingredients?.length || !canonicalRecipe.instructions?.length;
-      const isStrict = isRecipeNoindex || isIncomplete;
+      const isStrict = isRecipeNoindex || isSensitiveRecipe || isIncomplete;
+      const recipeRobots = isRecipeNoindex || isSensitiveRecipe
+        ? 'noindex, follow'
+        : isIncomplete
+        ? 'noindex, nofollow'
+        : 'index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1';
       const canonicalUrl = `${BLOOM_DOMAIN}${canonicalRecipe.canonicalUrl}`;
       const title = `${canonicalRecipe.title} — Recette ${canonicalRecipe.categoryLabel} | Bloom`;
       const canonicalMeta = canonicalRecipe as any;
-      const description = (canonicalMeta.metaDescription || canonicalRecipe.summary || title).slice(0, 158);
+      const description = getPublicRecipeSubtitle(canonicalMeta.metaDescription || canonicalRecipe.summary || title).slice(0, 158);
       const image1200 = canonicalRecipe.image || '/images/og/bloom-extracteur-infuseur-botanique-1200x630.jpg';
 
       const articleSchema = buildArticleSchema({
@@ -405,12 +414,8 @@ export function resolveServerSeo(
         image1200,
         image1080: image1200,
         alt: canonicalRecipe.imageAlt || canonicalRecipe.title,
-        robots: isStrict
-          ? 'noindex, nofollow'
-          : 'index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1',
-        xRobotsTag: isStrict
-          ? 'noindex, nofollow'
-          : 'index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1',
+        robots: recipeRobots,
+        xRobotsTag: recipeRobots,
         statusCode: 200,
         isNotFound: false,
         isNoindex: isStrict,

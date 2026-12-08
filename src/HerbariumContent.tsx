@@ -27,8 +27,10 @@ const PlantAccordion: React.FC<{
     return (plant as any).translations?.[lang]?.[field] || plant[field];
   };
 
-  const family = t.details.families[plant.famille_bloom] || plant.famille_bloom;
-  const terrains = plant.terrains_cibles.map(ter => t.details.terrains[ter] || ter);
+  const family = 'Usage Traditionnel & Botanique';
+  const terrains = plant.terrains_cibles
+    .filter((terrain) => terrain !== 'Thérapeutique')
+    .map(ter => t.details.terrains[ter] || ter);
 
   return (
     <div 
@@ -66,7 +68,7 @@ const PlantAccordion: React.FC<{
       </div>
 
       <p className="text-sm text-botanik-green/60 leading-relaxed mb-8 flex-grow line-clamp-3">
-        {getTranslated('preuve_scientifique').slice(0, 150)}...
+        Fiche documentaire de repères botaniques et de composition. Les usages traditionnels ne permettent pas de conclure à un effet sur la santé.
       </p>
 
       <div className="flex flex-wrap gap-2 mt-auto">
@@ -418,8 +420,10 @@ export default function HerbariumContent({
   }, []);
 
   if (selectedPlant) {
-    const family = t.details.families[selectedPlant.famille_bloom] || selectedPlant.famille_bloom;
-    const terrains = selectedPlant.terrains_cibles.map(ter => t.details.terrains[ter] || ter);
+    const family = 'Usage Traditionnel & Botanique';
+    const terrains = selectedPlant.terrains_cibles
+      .filter((terrain) => terrain !== 'Thérapeutique')
+      .map(ter => t.details.terrains[ter] || ter);
 
     return (
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -462,7 +466,7 @@ export default function HerbariumContent({
                     {selectedPlant.actifs_cles.map(a => (
                       <div key={a.nom} className="flex justify-between items-center py-2 border-b border-botanik-green/5">
                         <span className="text-sm font-medium text-botanik-green">{(a as any).translations?.[lang]?.nom || a.nom}</span>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-botanik-green/40">{(a as any).translations?.[lang]?.polarite || a.polarite}</span>
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-botanik-green/40">Repère de composition</span>
                       </div>
                     ))}
                   </div>
@@ -470,7 +474,7 @@ export default function HerbariumContent({
                 <div className="bg-botanik-green/5 p-8 rounded-3xl">
                   <h4 className="text-sm font-bold uppercase tracking-widest text-botanik-green mb-4">{t.details.science.evidence_title}</h4>
                   <p className="text-sm text-botanik-green/70 leading-relaxed italic">
-                    "{getTranslated(selectedPlant, 'preuve_scientifique')}"
+                    "Cette fiche présente des repères botaniques et de composition. Elle ne démontre pas d'effet sur la santé."
                   </p>
                 </div>
               </div>
@@ -487,7 +491,7 @@ export default function HerbariumContent({
                 </h2>
                 <div className="mb-12 max-w-2xl">
                   <h3 className="text-3xl font-bold mb-4">{t.details.engineering.why_extraction}</h3>
-                  <p className="text-white/80 leading-relaxed">{selectedPlant.pourquoi_bloomlab.translations?.[lang]?.probleme_traditionnel || selectedPlant.pourquoi_bloomlab.probleme_traditionnel}</p>
+                  <p className="text-white/80 leading-relaxed">Les paramètres de préparation décrivent une méthode documentaire ; ils ne permettent pas de conclure à un effet sur la santé.</p>
                 </div>
                 
                 <div className="grid md:grid-cols-2 gap-8">
@@ -506,7 +510,7 @@ export default function HerbariumContent({
                         <span className="font-bold">{selectedPlant.pourquoi_bloomlab.phase_A.temps || t.details.engineering.variable}</span>
                       </div>
                       <div className="pt-4 border-t border-white/10">
-                        <p className="text-xs italic text-white/80">{selectedPlant.pourquoi_bloomlab.phase_A.translations?.[lang]?.cible || selectedPlant.pourquoi_bloomlab.phase_A.cible}</p>
+                        <p className="text-xs italic text-white/80">Repères de préparation de la phase aqueuse.</p>
                       </div>
                     </div>
                   </div>
@@ -526,7 +530,7 @@ export default function HerbariumContent({
                         <span className="font-bold">{selectedPlant.pourquoi_bloomlab.phase_B.temps || t.details.engineering.variable}</span>
                       </div>
                       <div className="pt-4 border-t border-white/10">
-                        <p className="text-xs italic text-white/80">{selectedPlant.pourquoi_bloomlab.phase_B.translations?.[lang]?.cible || selectedPlant.pourquoi_bloomlab.phase_B.cible}</p>
+                        <p className="text-xs italic text-white/80">Repères de préparation de la phase huileuse ou alcoolique.</p>
                       </div>
                     </div>
                   </div>
@@ -785,7 +789,7 @@ export default function HerbariumContent({
                           <span className="font-bold text-sm text-botanik-green">{(c as any).translations?.[lang]?.nom || c.nom}</span>
                           <span className="text-[10px] font-bold text-botanik-orange">{(c as any).translations?.[lang]?.dose || c.dose}</span>
                         </div>
-                        <p className="text-xs text-botanik-green/60 leading-relaxed">{(c as any).translations?.[lang]?.role || c.role}</p>
+                        <p className="text-xs text-botanik-green/60 leading-relaxed">Repère documentaire associé à cet ingrédient.</p>
                       </div>
                     ))}
                   </div>
@@ -797,7 +801,7 @@ export default function HerbariumContent({
                           <span className="font-bold text-sm text-botanik-green">{(l as any).translations?.[lang]?.nom || l.nom}</span>
                           <span className="text-[10px] font-bold text-botanik-orange">{(l as any).translations?.[lang]?.frequence || l.frequence}</span>
                         </div>
-                        <p className="text-xs text-botanik-green/60 leading-relaxed">{(l as any).translations?.[lang]?.role || l.role}</p>
+                        <p className="text-xs text-botanik-green/60 leading-relaxed">Repère documentaire associé à cette préparation.</p>
                       </div>
                     ))}
                   </div>
@@ -811,14 +815,14 @@ export default function HerbariumContent({
               <div className="mb-10">
                 <h4 className="text-[10px] font-bold uppercase tracking-[0.3em] text-botanik-green/30 mb-4">{t.details.expert.title}</h4>
                 <p className="text-sm font-medium text-botanik-green/80 leading-relaxed italic">
-                  "{getTranslated(selectedPlant, 'note_expert') || t.details.expert.default_note}"
+                  "Cette fiche propose des informations documentaires sur les ingrédients et leur préparation."
                 </p>
               </div>
 
               <div className="space-y-10">
                 <div>
                   <h4 className="text-[10px] font-bold uppercase tracking-[0.3em] text-botanik-green/30 mb-4">{t.details.expert.convergence}</h4>
-                  <p className="text-xs text-botanik-green/70 leading-relaxed">{getTranslated(selectedPlant, 'convergence_ancestrale')}</p>
+                  <p className="text-xs text-botanik-green/70 leading-relaxed">Les repères historiques et les données de composition ne constituent pas une indication d'effet sur la santé.</p>
                 </div>
                 
                 <div>
@@ -1097,18 +1101,20 @@ export default function HerbariumContent({
               || plant.latinName 
               || plant.id;
             
-            const displayDescription = (therapeuticData && ((therapeuticData as any).translations?.[lang]?.preuve_scientifique || therapeuticData.preuve_scientifique))
+            const displayDescription = (therapeuticData && 'Fiche documentaire de repères botaniques et de composition, sans allégation d’effet sur la santé.')
               || plant.description 
               || (plant as any).subtitle 
               || (plant as any).summary 
               || '';
 
             const displayFamily = therapeuticData
-              ? t.details.families[therapeuticData.famille_bloom] || therapeuticData.famille_bloom
+              ? 'Usage Traditionnel & Botanique'
               : plant.category;
 
             const displayTags = therapeuticData
-              ? (therapeuticData.terrains_cibles || []).map(ter => t.details.terrains[ter] || ter)
+              ? (therapeuticData.terrains_cibles || [])
+                .filter(ter => ter !== 'Thérapeutique')
+                .map(ter => t.details.terrains[ter] || ter)
               : (plant.tags || []);
 
             const displayImage = plant.image || (therapeuticData as any)?.image || '/src/assets/images/herbs_close_up_cleaned_1786616800877.jpg';

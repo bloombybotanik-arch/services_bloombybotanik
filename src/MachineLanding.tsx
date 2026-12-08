@@ -154,7 +154,7 @@ export default function MachineLanding({ onNavigate, onAddToCart, lang }: Machin
 
   const bloomlabSeoTitle =
     lang === 'fr'
-      ? 'BloomLab® — Extracteur Botanique Inox 304 & Recettes Maison'
+      ? 'BloomLab® — Extracteur & Infuseur Botanique Inox 304 | Bloom by BotaniK'
       : lang === 'de'
       ? 'BloomLab® — Botanischer Extraktor Edelstahl 304 & Hausrezepte'
       : 'BloomLab® — 304 Stainless Botanical Extractor & Home Recipes';
@@ -327,7 +327,7 @@ export default function MachineLanding({ onNavigate, onAddToCart, lang }: Machin
               <div className="space-y-2.5">
                 <h1 className="text-2xl sm:text-3xl font-black text-white leading-tight tracking-tight">
                   {lang === 'fr'
-                    ? "BloomLab® — Extracteur Botanique Inox 304 & Recettes Maison"
+                    ? "BloomLab® — Extracteur & Infuseur Botanique de Précision (Cuve Inox 304)"
                     : lang === 'de'
                     ? "BloomLab® — Botanischer Extraktor Edelstahl 304 & Hausrezepte"
                     : "BloomLab® — 304 Stainless Botanical Extractor & Home Recipes"}

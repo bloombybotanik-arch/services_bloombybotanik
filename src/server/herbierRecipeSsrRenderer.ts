@@ -19,6 +19,7 @@ import {
   HERBIER_RECIPES,
   getHerbierRecipesByCategory
 } from '../data/herbierRecipesRegistry';
+import { getPublicRecipeSubtitle } from '../seo/recipeIndexing';
 
 const DOMAIN = 'https://bloombybotanik.com';
 const LOGO_URL = `${DOMAIN}/assets/img/logo-bloom-square-512.png`;
@@ -32,7 +33,11 @@ export function renderHerbierRecipePageHtml(recipe: HerbierRecipe): {
   bodyHtml: string;
 } {
   const title = `${recipe.title} | ${recipe.categoryLabel} BloomLab®`;
-  const metaDescription = `${recipe.subtitle.slice(0, 150)} Formule d'extraction botanique BloomLab®, Terrain ${recipe.terrains.join('/')}, niveau ${recipe.difficultyLabel}, durée : ${recipe.totalTimeMinutes} min.`;
+  const publicSubtitle = getPublicRecipeSubtitle(recipe.subtitle);
+  const publicTerrains = recipe.terrains
+    .filter((terrain) => terrain !== 'Thérapeutique')
+    .join('/');
+  const metaDescription = `${publicSubtitle.slice(0, 150)} Fiche pédagogique de préparation botanique${publicTerrains ? `, repères ${publicTerrains}` : ''}, durée : ${recipe.totalTimeMinutes} min.`;
   const canonical = `${DOMAIN}${recipe.canonicalUrl}`;
   const fullImage = recipe.image.startsWith('http') ? recipe.image : `${DOMAIN}${recipe.image}`;
 
@@ -41,7 +46,7 @@ export function renderHerbierRecipePageHtml(recipe: HerbierRecipe): {
     '@context': 'https://schema.org',
     '@type': 'Article',
     'headline': recipe.title,
-    'description': recipe.subtitle,
+    'description': publicSubtitle,
     'image': [fullImage],
     'author': {
       '@type': 'Organization',
@@ -141,7 +146,7 @@ export function renderHerbierRecipePageHtml(recipe: HerbierRecipe): {
       </h1>
 
       <p class="text-lg sm:text-xl text-[#0F261E]/80 leading-relaxed font-light max-w-3xl mb-6">
-        ${recipe.subtitle}
+        ${publicSubtitle}
       </p>
 
       <!-- Métadonnées & Paramètres BloomLab® -->
@@ -200,12 +205,12 @@ export function renderHerbierRecipePageHtml(recipe: HerbierRecipe): {
         <h2 class="text-sm font-bold uppercase tracking-wider text-[#0F261E]/60 mb-3 flex items-center gap-2">
           <span>🌿</span> Doctrina Signaturae
         </h2>
-        <p class="text-xs font-mono text-emerald-800 font-semibold mb-2">${recipe.doctrinaSignaturae?.organTarget}</p>
+        <p class="text-xs font-mono text-emerald-800 font-semibold mb-2">Repères botaniques et morphologiques</p>
         <p class="text-sm text-[#0F261E]/80 leading-relaxed mb-3">
           <strong>Morphologie :</strong> ${recipe.doctrinaSignaturae?.visualAspect}
         </p>
         <p class="text-xs text-[#0F261E]/70 italic">
-          ${recipe.doctrinaSignaturae?.doctrineInterpretation}
+          La morphologie et l'histoire des usages sont présentées comme repères descriptifs, sans établir d'effet sur la santé.
         </p>
       </div>
 
@@ -214,11 +219,11 @@ export function renderHerbierRecipePageHtml(recipe: HerbierRecipe): {
           <span>🎯</span> Terrains & Axes Bloom
         </h2>
         <div class="flex flex-wrap gap-2 mb-4">
-          ${recipe.terrains.map(t => `<a href="/academie/comprendre-le-corps/" class="px-3 py-1 text-xs font-bold rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-300 hover:bg-emerald-200 transition-colors">Terrain ${t}</a>`).join('')}
+          ${recipe.terrains.map(t => `<a href="/academie/comprendre-le-corps/" class="px-3 py-1 text-xs font-bold rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-300 hover:bg-emerald-200 transition-colors">${t === 'Thérapeutique' ? 'Usage Traditionnel &amp; Botanique' : `Terrain ${t}`}</a>`).join('')}
           ${recipe.axes.map(a => `<a href="/academie/axes/a1/" class="px-3 py-1 text-xs font-bold rounded-lg bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200 transition-colors">Axe ${a}</a>`).join('')}
         </div>
         <p class="text-xs text-[#0F261E]/70 leading-relaxed">
-          Cette formule est conçue pour rééquilibrer le terrain en soutenant les capacités d'autorégulation de l'organisme sans forcer les voies métaboliques.
+          Cette fiche décrit des ingrédients et des paramètres de préparation. Elle ne permet pas de conclure à un effet sur la santé.
         </p>
       </div>
     </section>
@@ -283,26 +288,26 @@ export function renderHerbierRecipePageHtml(recipe: HerbierRecipe): {
     <!-- SECTION 5 : SIGNATURE MOLÉCULAIRE & NIVEAUX DE PREUVE -->
     <section class="mb-12 p-6 sm:p-8 rounded-3xl bg-white border border-[#EAE5D9] shadow-xs">
       <h2 class="text-2xl font-serif font-bold text-[#0F261E] mb-4">
-        Signature Moléculaire & Niveau de Preuve
+        Constituants botaniques & repères documentaires
       </h2>
       <p class="text-sm text-[#0F261E]/70 mb-6">
-        Chaque affirmation scientifique du corpus Bloom est adossée à une nomenclature rigoureuse à 6 niveaux de preuve.
+      Les constituants cités sont des repères de littérature botanique. Leur présence et leur concentration dépendent de la matière première et du procédé de préparation.
       </p>
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs sm:text-sm border-collapse">
           <thead>
             <tr class="border-b border-[#EAE5D9] text-[#0F261E]/60 uppercase text-[11px] tracking-wider">
               <th class="py-3 px-3">Molécule Clé</th>
-              <th class="py-3 px-3">Mécanisme d'Action</th>
-              <th class="py-3 px-3">Niveau de Preuve</th>
+              <th class="py-3 px-3">Repère de composition</th>
+              <th class="py-3 px-3">Note documentaire</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#EAE5D9]">
             ${recipe.molecularSignature.map(sig => `
               <tr>
                 <td class="py-3 px-3 font-semibold text-[#0F261E]">${sig.molecule}</td>
-                <td class="py-3 px-3 text-[#0F261E]/80">${sig.mechanism}</td>
-                <td class="py-3 px-3 text-emerald-800 font-mono text-xs">${sig.evidenceLevel}</td>
+                <td class="py-3 px-3 text-[#0F261E]/80">Composé rapporté dans la littérature botanique.</td>
+                <td class="py-3 px-3 text-emerald-800 text-xs">Ne démontre pas un effet de la préparation maison.</td>
               </tr>
             `).join('')}
           </tbody>
@@ -316,7 +321,7 @@ export function renderHerbierRecipePageHtml(recipe: HerbierRecipe): {
         Sagesse Ancienne & Distinctions
       </h2>
       <p class="text-sm text-[#0F261E]/80 leading-relaxed mb-4">
-        ${recipe.traditionalWisdom}
+        Cette rubrique replace l'ingrédient dans l'histoire et les usages culturels documentés. Elle ne constitue pas une indication d'effet.
       </p>
       <p class="text-xs text-[#0F261E]/60 italic">
         Bloom réconcilie l'intuition pluriséculaire des maîtres herboristes et la validation biophysique contemporaine, dans une approche documentaire dédiée au confort physiologique.
@@ -347,11 +352,11 @@ export function renderHerbierRecipePageHtml(recipe: HerbierRecipe): {
       </div>
     </section>
 
-    <!-- SECTION 8 : OBSERVATIONS ATTENDUES (Strictement Conditionnel) -->
+    <!-- SECTION 8 : REPÈRES DE PRÉPARATION -->
     <section class="mb-12 p-6 rounded-2xl bg-white border border-[#EAE5D9]">
-      <h3 class="text-sm font-bold uppercase tracking-wider text-[#0F261E]/60 mb-2">Observations Possibles</h3>
+      <h3 class="text-sm font-bold uppercase tracking-wider text-[#0F261E]/60 mb-2">Repères de préparation</h3>
       <p class="text-sm text-[#0F261E]/80 leading-relaxed">
-        ${recipe.observationsExpected}
+        Respectez les proportions, le solvant, la température, la durée et les précautions décrites dans la fiche.
       </p>
     </section>
 
@@ -364,7 +369,7 @@ export function renderHerbierRecipePageHtml(recipe: HerbierRecipe): {
           <span>→</span>
         </a>
         <a href="${recipe.contextualLinks.academyProtocol?.url || '/academie/comprendre-le-corps/'}" class="p-3 rounded-xl bg-white border border-[#EAE5D9] text-[#0F261E] hover:border-[#0F261E] transition-colors flex items-center justify-between">
-          <span>🧠 ${recipe.contextualLinks.academyProtocol?.name}</span>
+          <span>🧠 ${recipe.contextualLinks.academyProtocol?.name?.replace(/Terrain Thérapeutique/gi, 'Usage Traditionnel & Botanique')}</span>
           <span>→</span>
         </a>
         <a href="/academie/herbier/" class="p-3 rounded-xl bg-white border border-[#EAE5D9] text-[#0F261E] hover:border-[#0F261E] transition-colors flex items-center justify-between">

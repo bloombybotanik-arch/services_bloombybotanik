@@ -23,7 +23,9 @@ export const HerbierRecipeCard: React.FC<HerbierRecipeCardProps> = ({
 }) => {
   const [imgError, setImgError] = useState(false);
   const title = recipe.title || (recipe as any).name || (recipe as any).nom_commun || (recipe as any).latinName || '';
-  const subtitle = recipe.subtitle || (recipe as any).summary || (recipe as any).description || '';
+  const subtitle = recipe.category === 'phytotherapie'
+    ? 'Fiche pédagogique de préparation botanique, avec des repères sur les ingrédients et les précautions.'
+    : recipe.subtitle || (recipe as any).summary || (recipe as any).description || '';
   
   // Pick an authentic botanical root illustration instead of lifestyle or landscape photos
   const rawImage = recipe.image || (recipe as any).imageUrl;
@@ -49,6 +51,12 @@ export const HerbierRecipeCard: React.FC<HerbierRecipeCardProps> = ({
   const terrains = Array.isArray(recipe.terrains) && recipe.terrains.length > 0 
     ? recipe.terrains 
     : (Array.isArray((recipe as any).terrains_cibles) ? (recipe as any).terrains_cibles : (Array.isArray((recipe as any).tags) ? (recipe as any).tags : ['T1']));
+  const hasTraditionalUsageTag = terrains.some(
+    (terrain) => String(terrain).toLocaleLowerCase('fr') === 'thérapeutique'
+  );
+  const visibleTerrains = terrains.filter(
+    (terrain) => String(terrain).toLocaleLowerCase('fr') !== 'thérapeutique'
+  );
   const axes = Array.isArray(recipe.axes) ? recipe.axes : [];
   const tempSachetA = recipe.tempSachetA || ((recipe as any).temperatures ? (recipe as any).temperatures.split('/')[0]?.replace(/Phase A:?/i, '').trim() : '85°C');
   const tempSachetB = recipe.tempSachetB || ((recipe as any).temperatures ? (recipe as any).temperatures.split('/')[1]?.replace(/Phase B:?/i, '').trim() : '70°C');
@@ -117,9 +125,9 @@ export const HerbierRecipeCard: React.FC<HerbierRecipeCardProps> = ({
             <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${theme.badge}`}>
               {categoryLabel}
             </span>
-            {terrains.length > 0 && (
+            {(hasTraditionalUsageTag || terrains.length > 0) && (
               <span className="px-2 py-1 rounded-full text-[10px] font-mono font-bold bg-[#0F261E]/80 text-white backdrop-blur-xs">
-                Terrain {String(terrains[0])}
+                {hasTraditionalUsageTag ? 'Usage Traditionnel & Botanique' : `Terrain ${String(terrains[0])}`}
               </span>
             )}
           </div>
@@ -165,7 +173,7 @@ export const HerbierRecipeCard: React.FC<HerbierRecipeCardProps> = ({
 
           {/* Terrains & Axes Tags */}
           <div className="flex flex-wrap gap-1.5 pt-1">
-            {terrains.map(t => (
+            {visibleTerrains.map(t => (
               <span key={String(t)} className="px-2 py-0.5 rounded-md bg-[#FAF7F2] text-[10px] font-mono font-medium text-[#0F261E]/70 border border-[#EAE5D9]">
                 T{String(t).replace(/\D/g, '') || String(t)}
               </span>

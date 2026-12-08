@@ -84,7 +84,7 @@ export const VIEW_PATHS: Record<string, string> = {
   admin: '/admin/', 
   blog: '/blog/', 
   withdrawal: '/droit-de-retractation/', 
-  'infuseur-botanique': '/bloomlab/',
+  'infuseur-botanique': '/infuseur-botanique/',
   'terrain': '/academie/comprendre-le-corps/7-terrains/',
   'hormese': '/hormese/',
   cgv: '/conditions-generales-de-vente/',

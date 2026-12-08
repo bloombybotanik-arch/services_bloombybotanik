@@ -17,6 +17,7 @@ import {
 } from '../../data/herbierRecipesRegistry';
 import { trackRecipeView } from '../../utils/analytics';
 import { updateDocumentSEO } from '../../utils/seoManager';
+import { getPublicRecipeSubtitle } from '../../seo/recipeIndexing';
 
 interface PublicRecipeCatalogProps {
   initialPath?: string;
@@ -467,7 +468,7 @@ function HerbierRecipeDetailView({
           </span>
           {recipe.terrains.map((t) => (
             <span key={t} className="px-2.5 py-1 text-xs font-bold rounded-full bg-[#0F261E]/5 text-[#0F261E]">
-              Terrain {t}
+              {t === 'Thérapeutique' ? 'Usage Traditionnel & Botanique' : `Terrain ${t}`}
             </span>
           ))}
         </div>
@@ -476,7 +477,7 @@ function HerbierRecipeDetailView({
           {recipe.title}
         </h1>
         <p className="text-lg sm:text-xl text-[#0F261E]/80 leading-relaxed font-light max-w-3xl mb-6">
-          {recipe.subtitle}
+          {getPublicRecipeSubtitle(recipe.subtitle)}
         </p>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-5 rounded-2xl bg-[#FAF7F2] border border-[#EAE5D9]">

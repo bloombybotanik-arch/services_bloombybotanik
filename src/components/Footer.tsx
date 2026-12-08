@@ -176,6 +176,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, lang = 'fr' }) => {
         <div className="md:hidden pb-6 mb-6 border-b border-white/15 text-xs text-white/80">
           <div className="grid grid-cols-2 gap-x-4 gap-y-2.5">
             <div><NavLink view="machine">BloomLab®</NavLink></div>
+            <div><NavLink view="infuseur-botanique">{isFR ? "Guide de l’infuseur botanique" : isDE ? "Leitfaden für botanische Infuser" : "Botanical infuser guide"}</NavLink></div>
             <div><NavLink view="boutique-kits">{isFR ? "Soins Botaniques" : isDE ? "Botanische Pflege" : "Botanical Care"}</NavLink></div>
             <div><NavLink view="contact">{isFR ? "Contact SAV" : isDE ? "Kundenservice" : "Support Contact"}</NavLink></div>
             <div><NavLink view="faq">FAQ</NavLink></div>
@@ -226,6 +227,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, lang = 'fr' }) => {
             </h4>
             <ul className="space-y-2.5">
               <li><NavLink view="machine">BloomLab®</NavLink></li>
+              <li><NavLink view="infuseur-botanique">{isFR ? "Guide de l’infuseur botanique" : isDE ? "Leitfaden für botanische Infuser" : "Botanical infuser guide"}</NavLink></li>
               <li><NavLink view="boutique-kits">{isFR ? "Préparations Botaniques" : isDE ? "Botanische Mischungen" : "Botanical Blends"}</NavLink></li>
               <li><NavLink view="boutique">{isFR ? "Accessoires & Argiles" : isDE ? "Zubehör & Tonerden" : "Accessories & Clays"}</NavLink></li>
             </ul>

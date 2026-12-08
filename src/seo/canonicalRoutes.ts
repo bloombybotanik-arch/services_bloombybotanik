@@ -11,6 +11,7 @@ import {
   getHerbierRecipesByCategory,
 } from '../data/herbierRecipesRegistry';
 import { getProductSheets } from '../data/productDetailsData';
+import { isSensitivePhytotherapyRecipe } from './recipeIndexing';
 
 export interface SitemapImageEntry {
   url: string;
@@ -220,6 +221,7 @@ export function getCanonicalRouteEntries(): CanonicalRouteEntry[] {
   for (const r of HERBIER_RECIPES) {
     if (!r.ingredients?.length || !r.instructions?.length) continue;
     if (r.canonicalUrl.includes('psoriasis')) continue;
+    if (isSensitivePhytotherapyRecipe(r)) continue;
     const p = r.canonicalUrl.endsWith('/') ? r.canonicalUrl : `${r.canonicalUrl}/`;
     if (entriesByPath.has(p)) continue;
     entriesByPath.set(p, {
@@ -233,6 +235,7 @@ export function getCanonicalRouteEntries(): CanonicalRouteEntry[] {
   for (const r of CANONICAL_RECIPES) {
     if (!r.ingredients?.length || !r.instructions?.length) continue;
     if (r.canonicalUrl.includes('psoriasis')) continue;
+    if (isSensitivePhytotherapyRecipe(r)) continue;
     const p = r.canonicalUrl.endsWith('/') ? r.canonicalUrl : `${r.canonicalUrl}/`;
     if (entriesByPath.has(p)) continue;
     entriesByPath.set(p, {

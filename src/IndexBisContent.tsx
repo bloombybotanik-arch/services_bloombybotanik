@@ -516,7 +516,7 @@ export default function IndexBisContent({
                 style={HEADING_FONT}
                 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#1B3B2B] leading-[1.08]"
               >
-                Coffret Découverte BloomLab® : l&apos;atelier de précision botanique à domicile.
+                BloomLab® : L&apos;Extracteur Botanique de Précision pour Vos Soins &amp; Infusions Maison
               </h1>
 
               <p className="text-base sm:text-lg text-[#1E2420]/85 leading-relaxed">

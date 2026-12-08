@@ -1,4 +1,8 @@
 import http from 'http';
+import { HERBIER_RECIPES } from '../src/data/herbierRecipesRegistry';
+import { isSensitivePhytotherapyRecipe } from '../src/seo/recipeIndexing';
+
+const TEST_SERVER_PORT = Number(process.env.PORT || 3000);
 
 interface HtmlAssertion {
   canonicalPath: string;
@@ -36,7 +40,7 @@ function fetchHttp(
     const req = http.request(
       {
         hostname: 'localhost',
-        port: 3000,
+        port: TEST_SERVER_PORT,
         path: urlPath,
         method: options.method || 'GET',
         headers: options.headers || {},
@@ -79,6 +83,16 @@ function decodeBasicEntities(val: string): string {
 async function runHttpAndMetadataTests() {
   console.log("=== Test d'intégration HTTP & Métadonnées (Chantiers 1, 2 & 3 — GSC, Canonicals, YMYL & Assets) ===");
 
+  const sensitivePhytotherapyRecipe = HERBIER_RECIPES.find(
+    (recipe) =>
+      recipe.ingredients?.length &&
+      recipe.instructions?.length &&
+      isSensitivePhytotherapyRecipe(recipe)
+  );
+  if (!sensitivePhytotherapyRecipe) {
+    throw new Error('[FAIL] Aucune recette phytothérapie sensible disponible pour le test noindex.');
+  }
+
   const testCases: RouteTestCase[] = [
     {
       path: '/health',
@@ -94,16 +108,14 @@ async function runHttpAndMetadataTests() {
       expectedSubstring: '<div id="root">',
       htmlAssertions: {
         canonicalPath: '/',
-        expectedTitleFragment: 'BloomLab® — Extracteur Botanique de Précision | Bloom by BotaniK',
-        exactTitle: 'BloomLab® — Extracteur Botanique de Précision | Bloom by BotaniK',
+        expectedTitleFragment: 'Extracteur Botanique de Précision & Infusion Maison | Bloom by BotaniK',
+        exactTitle: 'Extracteur Botanique de Précision & Infusion Maison | Bloom by BotaniK',
         requireRootImg: true,
         requireRootH1: true,
-        expectedH1Fragment: 'BloomLab',
-        requireVideoObject: true,
-        forbidProductSchema: true,
+        expectedH1Fragment: "BloomLab® : L'Extracteur Botanique de Précision pour Vos Soins & Infusions Maison",
         forbiddenSubstrings: ['~3,8 mg', '3,8 mg par tasse', 'alcool chauffé en cuve suspendu', 'garantie constructeur 1 an', 'souveraineté sanitaire', 'S4508', 'S508B']
       },
-      description: "Page d'accueil / (Titre naturel, VideoObject, sans Product JSON-LD)"
+      description: "Page d'accueil / (titre SEO ciblé et rendu SSR)"
     },
     {
       path: '/?utm_source=test&fbclid=12345',
@@ -111,8 +123,8 @@ async function runHttpAndMetadataTests() {
       expectedContentType: 'text/html',
       htmlAssertions: {
         canonicalPath: '/',
-        expectedTitleFragment: 'BloomLab® — Extracteur Botanique de Précision | Bloom by BotaniK',
-        exactTitle: 'BloomLab® — Extracteur Botanique de Précision | Bloom by BotaniK',
+        expectedTitleFragment: 'Extracteur Botanique de Précision & Infusion Maison | Bloom by BotaniK',
+        exactTitle: 'Extracteur Botanique de Précision & Infusion Maison | Bloom by BotaniK',
         requireRootH1: true,
       },
       description: 'Nettoyage query/UTM sur / -> self-canonical propre'
@@ -124,10 +136,11 @@ async function runHttpAndMetadataTests() {
       expectedSubstring: 'Bibliothèque numérique',
       htmlAssertions: {
         canonicalPath: '/bloomlab/',
-        expectedTitleFragment: 'BloomLab® — Extracteur Botanique Inox 304 & Recettes Maison',
-        exactTitle: 'BloomLab® — Extracteur Botanique Inox 304 & Recettes Maison',
+        expectedTitleFragment: 'BloomLab® — Extracteur & Infuseur Botanique Inox 304 | Bloom by BotaniK',
+        exactTitle: 'BloomLab® — Extracteur & Infuseur Botanique Inox 304 | Bloom by BotaniK',
         requireRootImg: true,
         requireRootH1: true,
+        expectedH1Fragment: 'BloomLab® — Extracteur & Infuseur Botanique de Précision (Cuve Inox 304)',
         requireProductSchema: true,
         forbiddenSubstrings: ['~3,8 mg', 'sans surveillance pendant', 'fonctionnement autonome sans surveillance', 'garantie constructeur 1 an', '3 mois d\'accès', 'aggregateRating', 'Black Friday', 'Acheteur Amazon', 'S4508', 'S508B']
       },
@@ -139,9 +152,24 @@ async function runHttpAndMetadataTests() {
       expectedContentType: 'text/html',
       htmlAssertions: {
         canonicalPath: '/bloomlab/',
-        expectedTitleFragment: 'BloomLab® — Extracteur Botanique Inox 304 & Recettes Maison',
+        expectedTitleFragment: 'BloomLab® — Extracteur & Infuseur Botanique Inox 304 | Bloom by BotaniK',
       },
       description: 'Nettoyage fbclid sur /bloomlab/ -> self-canonical propre'
+    },
+    {
+      path: '/infuseur-botanique/',
+      expectedStatus: 200,
+      expectedContentType: 'text/html',
+      expectedSubstring: 'href="/infuseur-botanique/"',
+      htmlAssertions: {
+        canonicalPath: '/infuseur-botanique/',
+        expectedTitleFragment: 'Infuseur Botanique : Guide de l’Infusion et de la Macération Maison',
+        exactTitle: 'Infuseur Botanique : Guide de l’Infusion et de la Macération Maison | Bloom by BotaniK',
+        requireRootH1: true,
+        expectedH1Fragment: 'Guide de l’infuseur botanique',
+        forbiddenSubstrings: ['BloomLab® : L’Ingénierie de l’Extraction Botanique de Précision']
+      },
+      description: 'Guide dédié infuseur botanique : HTTP 200, canonical propre, contenu et lien Footer'
     },
     {
       path: '/extraction-botanique/',
@@ -458,6 +486,18 @@ async function runHttpAndMetadataTests() {
         expectedXRobotsTag: 'noindex, nofollow',
       },
       description: 'Recette incomplète noindex, nofollow : artichaut-classique-750-ml'
+    },
+    {
+      path: sensitivePhytotherapyRecipe.canonicalUrl,
+      expectedStatus: 200,
+      expectedContentType: 'text/html',
+      htmlAssertions: {
+        canonicalPath: sensitivePhytotherapyRecipe.canonicalUrl,
+        expectedTitleFragment: sensitivePhytotherapyRecipe.title,
+        expectedRobots: 'noindex, follow',
+        expectedXRobotsTag: 'noindex, follow',
+      },
+      description: `Recette phytothérapie sensible exclue de l'index : ${sensitivePhytotherapyRecipe.canonicalUrl}`
     },
     {
       path: '/en/bloomlab/',
@@ -849,6 +889,7 @@ async function runHttpAndMetadataTests() {
     '/recettes/cosmetiques/page/2/',
     '/recettes/parcours-botaniques/decoction-detox-soutien-hepatique/',
     '/recettes/phytotherapie/artichaut-classique-750-ml/',
+    sensitivePhytotherapyRecipe.canonicalUrl,
   ]) {
     if (smRecettesRes.body.includes(forbiddenRecetteUrl)) {
       throw new Error(`[FAIL] URL exclue "${forbiddenRecetteUrl}" présente dans /sitemap-recettes.xml`);

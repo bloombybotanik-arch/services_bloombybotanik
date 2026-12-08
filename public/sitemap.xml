@@ -2,11 +2,14 @@
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
     <loc>https://bloombybotanik.com/sitemap-fr.xml</loc>
+    <lastmod>2026-12-08</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://bloombybotanik.com/sitemap-recettes.xml</loc>
+    <lastmod>2026-12-08</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://bloombybotanik.com/sitemap-images.xml</loc>
+    <lastmod>2026-12-08</lastmod>
   </sitemap>
 </sitemapindex>

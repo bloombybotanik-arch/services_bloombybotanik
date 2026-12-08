@@ -290,7 +290,6 @@ RewriteRule ^herbier/zingiber_officinale/?$ https://bloombybotanik.com/recettes/
 RewriteRule ^herboristerie/?$ https://bloombybotanik.com/academie/herbier/ [R=301,L]
 RewriteRule ^how-it-works-diy-natural-recipes/?$ https://bloombybotanik.com/boutique/ [R=301,L]
 RewriteRule ^indexbis/?$ https://bloombybotanik.com/ [R=301,L]
-RewriteRule ^infuseur-botanique/?$ https://bloombybotanik.com/bloomlab/ [R=301,L]
 RewriteRule ^infusion-botanique/?$ https://bloombybotanik.com/infusion-botanique-maison-comment-ca-marche/ [R=301,L]
 RewriteRule ^latelier-des-plantes-independance-botanique/?$ https://bloombybotanik.com/manifeste/ [R=301,L]
 RewriteRule ^machine/?$ https://bloombybotanik.com/bloomlab/ [R=301,L]

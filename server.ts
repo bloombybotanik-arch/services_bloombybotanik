@@ -25,6 +25,7 @@ import { createRequire } from "module";
 import dotenv from "dotenv";
 import { getRouteMeta, ROUTES_META, type RouteMeta } from "./src/seo/routesMeta";
 import { resolveServerSeo } from "./src/seo/serverSeoResolver";
+import { isSensitivePhytotherapyPath } from "./src/seo/recipeIndexing";
 import {
   buildOrganizationSchema,
   buildWebSiteSchema,
@@ -808,7 +809,6 @@ function registerAppRoutes(app: express.Express) {
     "/bloomlab-extracteur-botanique-et-infuseur-dhuile-intelligent-6-en-1": "/bloomlab/",
     "/boutique/bloomlab": "/bloomlab/",
     "/produit/bloomlab": "/bloomlab/",
-    "/infuseur-botanique": "/bloomlab/",
     "/guide-complet-extraction-botanique-maison": "/extraction-botanique/",
     "/remedes-naturels-maison-guide": "/remedes-naturels/",
     "/retours-et-remboursements": "/retour-et-remboursement/",
@@ -1786,7 +1786,8 @@ function finalizeRecipeSsrHtml(
   ogType: string = 'website',
   isNotFound: boolean = false,
   isStrictNoindex: boolean = isNotFound,
-  normalizedPath: string = "/"
+  normalizedPath: string = "/",
+  isSensitiveRecipe: boolean = false
 ): string {
   let updated = stripHomepageSpecificSchemas(html, rendered.canonical, rendered.title, normalizedPath);
   updated = updated.replace(/<title>.*?<\/title>/i, `<title>${rendered.title}</title>`);
@@ -1798,7 +1799,9 @@ function finalizeRecipeSsrHtml(
   updated = updated.replace(/<link\s+rel=["']canonical["']\s+href=["'].*?["']\s*\/?>/i, `<link rel="canonical" href="${rendered.canonical}" />`);
   updated = updated.replace(/<meta\s+name=["']twitter:title["']\s+content=["'].*?["']\s*\/?>/i, `<meta name="twitter:title" content="${rendered.title}">`);
   updated = updated.replace(/<meta\s+name=["']twitter:description["']\s+content=["'].*?["']\s*\/?>/i, `<meta name="twitter:description" content="${rendered.metaDescription}">`);
-  const robotsVal = isNotFound || isStrictNoindex
+  const robotsVal = isSensitiveRecipe
+    ? "noindex, follow"
+    : isNotFound || isStrictNoindex
     ? "noindex, nofollow"
     : "index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1";
   if (/<meta\s+name=["']robots["'][^>]*>/i.test(updated)) {
@@ -1919,12 +1922,13 @@ function injectServerSEO(html: string, reqPath: string): { html: string; statusC
     ) {
       const cleanRecipePath = pathOnly.endsWith("/") ? pathOnly : pathOnly + "/";
       const isRecipeNoindex = isPathologyNoindexPath(cleanRecipePath);
+      const isSensitiveRecipe = isSensitivePhytotherapyPath(cleanRecipePath);
 
       // 0.1 Fiche Recette Herbier Migrée
       const herbierRecipe = ssrMods.getHerbierRecipeByPath(cleanRecipePath);
       if (herbierRecipe) {
         const isIncomplete = !herbierRecipe.ingredients?.length || !herbierRecipe.instructions?.length;
-        const isStrict = isRecipeNoindex || isIncomplete;
+        const isStrict = isRecipeNoindex || isSensitiveRecipe || isIncomplete;
         const rendered = ssrMods.renderHerbierRecipePageHtml(herbierRecipe);
         return {
           html: finalizeRecipeSsrHtml(
@@ -1933,10 +1937,15 @@ function injectServerSEO(html: string, reqPath: string): { html: string; statusC
             herbierRecipe.schemaType === 'Recipe' ? 'website' : 'article',
             false,
             isStrict,
-            cleanRecipePath
+            cleanRecipePath,
+            isSensitiveRecipe
           ),
           statusCode: 200,
-          xRobotsTag: isStrict ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1",
+          xRobotsTag: isSensitiveRecipe
+            ? "noindex, follow"
+            : isStrict
+            ? "noindex, nofollow"
+            : "index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1",
         };
       }
 
@@ -1944,7 +1953,7 @@ function injectServerSEO(html: string, reqPath: string): { html: string; statusC
       const recipe = ssrMods.getRecipeByPath(cleanRecipePath);
       if (recipe) {
         const isIncomplete = !recipe.ingredients?.length || !recipe.instructions?.length;
-        const isStrict = isRecipeNoindex || isIncomplete;
+        const isStrict = isRecipeNoindex || isSensitiveRecipe || isIncomplete;
         const rendered = ssrMods.renderRecipePageHtml(recipe);
         return {
           html: finalizeRecipeSsrHtml(
@@ -1953,10 +1962,15 @@ function injectServerSEO(html: string, reqPath: string): { html: string; statusC
             recipe.schemaType === 'Recipe' ? 'website' : 'article',
             false,
             isStrict,
-            cleanRecipePath
+            cleanRecipePath,
+            isSensitiveRecipe
           ),
           statusCode: 200,
-          xRobotsTag: isStrict ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1",
+          xRobotsTag: isSensitiveRecipe
+            ? "noindex, follow"
+            : isStrict
+            ? "noindex, nofollow"
+            : "index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1",
         };
       }
 

@@ -88,7 +88,7 @@ export interface HomeFaqItem {
   answer: string;
 }
 
-export const HOME_SEO_TITLE = "Coffret Découverte BloomLab® | Extraction Botanique Maison";
+export const HOME_SEO_TITLE = "Extracteur Botanique de Précision & Infusion Maison | Bloom by BotaniK";
 export const HOME_SEO_DESCRIPTION =
   "Créez vos macérats huileux, soins cosmétiques frais et infusions concentrées en 2 h grâce au contrôle thermique au degré près (0-121 °C). Coffret complet.";
 
