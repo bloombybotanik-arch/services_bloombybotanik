@@ -1202,6 +1202,12 @@ export function updateDocumentSEO(config?: any, _lang?: any, productId?: string,
       document.getElementById('bloom-ssr-schema')?.remove();
     }
 
+    if (!hasActiveSeoHead) {
+      document
+        .querySelectorAll('script[id^="seo-head-jsonld-"], script[data-seo-head-jsonld="true"]')
+        .forEach((node) => node.remove());
+    }
+
     // Sur toute navigation client hors accueil, préserver Organization + WebSite tout en retirant les autres nœuds de la home
     const rootSchemaEl = document.getElementById('bloom-root-schema');
     if (rootSchemaEl && (rootSchemaEl.textContent?.includes('Product') || rootSchemaEl.textContent?.includes('FAQPage'))) {

@@ -1700,6 +1700,7 @@ function stripHomepageSpecificSchemas(html: string, canonical: string, title: st
     ],
   };
   let cleaned = html.replace(/<script\b[^>]*id=["']seo-head-jsonld-\d+["'][^>]*>[\s\S]*?<\/script>\s*/gi, "");
+  cleaned = cleaned.replace(/<script\b[^>]*data-seo-head-jsonld=["']true["'][^>]*>[\s\S]*?<\/script>\s*/gi, "");
   cleaned = cleaned.replace(/<script\b[^>]*id=["']bloom-ssr-schema["'][^>]*>[\s\S]*?<\/script>\s*/gi, "");
   return cleaned.replace(
     /<script\b[^>]*id=["']bloom-root-schema["'][^>]*>[\s\S]*?<\/script>/i,
@@ -2117,6 +2118,7 @@ function injectServerSEO(html: string, reqPath: string): { html: string; statusC
     // 6. Dynamic JSON-LD injection (strictly Organization, WebSite, BreadcrumbList, Product, Article)
     updated = updated.replace(/<script\b[^>]*id=["']bloom-ssr-schema["'][^>]*>[\s\S]*?<\/script>\s*/gi, "");
     updated = updated.replace(/<script\b[^>]*id=["']seo-head-jsonld-\d+["'][^>]*>[\s\S]*?<\/script>\s*/gi, "");
+    updated = updated.replace(/<script\b[^>]*data-seo-head-jsonld=["']true["'][^>]*>[\s\S]*?<\/script>\s*/gi, "");
     updated = updated.replace(
       /<script\b[^>]*id=["']bloom-root-schema["'][^>]*>[\s\S]*?<\/script>/i,
       `<script type="application/ld+json" id="bloom-root-schema">${JSON.stringify(seo.rootSchemaGraph)}</script>`
@@ -2126,7 +2128,7 @@ function injectServerSEO(html: string, reqPath: string): { html: string; statusC
       const schemaScripts = seo.pageSchemas
         .map(
           (schema, idx) =>
-            `<script type="application/ld+json" id="seo-head-jsonld-${idx}">${JSON.stringify(schema)}</script>`
+            `<script type="application/ld+json" id="seo-head-jsonld-${idx}" data-seo-head-jsonld="true">${JSON.stringify(schema)}</script>`
         )
         .join("\n    ");
       updated = updated.replace("</head>", `    ${schemaScripts}\n  </head>`);

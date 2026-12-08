@@ -785,8 +785,10 @@ export function resolveServerSeo(
           '/images/4.png',
         ],
         sku: 'BLOOMLAB-COFFRET',
+        mpn: 'BLOOMLAB-COFFRET',
         url: '/',
         price: 269,
+        sellerName: 'SAS GLOBSELL',
       }),
     ];
   } else if (canonicalPath === '/bloomlab/') {
@@ -841,6 +843,17 @@ export function resolveServerSeo(
     ];
   }
 
+  // Deduplicate pageSchemas by @id (preserving first occurrence)
+  const seenSchemaIds = new Set<string>();
+  const dedupedPageSchemas = filterAllowedSchemas(pageSchemas).filter((schema) => {
+    const schemaId = typeof schema?.['@id'] === 'string' ? schema['@id'] : null;
+    if (schemaId) {
+      if (seenSchemaIds.has(schemaId)) return false;
+      seenSchemaIds.add(schemaId);
+    }
+    return true;
+  });
+
   return {
     normalizedPath: normalized,
     canonicalPath,
@@ -861,7 +874,7 @@ export function resolveServerSeo(
       '@context': 'https://schema.org',
       '@graph': rootNodes,
     },
-    pageSchemas: filterAllowedSchemas(pageSchemas),
+    pageSchemas: dedupedPageSchemas,
     lang,
   };
 }

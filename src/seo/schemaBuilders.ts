@@ -94,7 +94,7 @@ export function buildMerchantReturnPolicy() {
     returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
     merchantReturnDays: 14,
     returnMethod: 'https://schema.org/ReturnByMail',
-    returnFees: 'https://schema.org/ReturnShippingFees',
+    returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
   };
 }
 
@@ -184,7 +184,7 @@ export function buildProductSchema(input: ProductSchemaInput) {
       img.startsWith('http') ? img : `${BLOOM_DOMAIN}${img}`
     ),
     sku: input.sku,
-    ...(input.mpn ? { mpn: input.mpn } : {}),
+    mpn: input.mpn || input.sku,
     brand: {
       '@type': 'Brand',
       name: 'Bloom by BotaniK',

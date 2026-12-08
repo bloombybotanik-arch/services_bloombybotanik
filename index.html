@@ -69,7 +69,7 @@
     <meta name="twitter:image" content="https://bloombybotanik.com/images/og/bloom-extracteur-infuseur-botanique-1200x630.jpg">
     <meta name="twitter:image:alt" content="Coffret Découverte BloomLab® — Bloom by BotaniK®">
     
-    <!-- Schema.org Organization, WebSite & Product -->
+    <!-- Schema.org Organization & WebSite (Page schemas injected per-route via SeoHead / SSR) -->
     <script type="application/ld+json" id="bloom-root-schema">
     {
       "@context": "https://schema.org",
@@ -121,71 +121,6 @@
             "@type": "SearchAction",
             "target": "https://bloombybotanik.com/academie/herbier/?q={search_term_string}",
             "query-input": "required name=search_term_string"
-          }
-        },
-        {
-          "@type": "Product",
-          "@id": "https://bloombybotanik.com/#product",
-          "name": "Coffret Découverte BloomLab®",
-          "description": "Extracteur botanique thermique à infusion contrôlée BloomLab® (cuve 100 % Inox 304 sans revêtement PTFE/PFAS, 0 à 121 °C, minuterie jusqu'à 12 h) avec 2 kits botaniques (2 × 50 g), accessoire de filtration fine et guide illustré 1er Cycle en 2 h.",
-          "sku": "BLOOMLAB-COFFRET",
-          "image": [
-            "https://bloombybotanik.com/img/produit/bloomlab-face-1200x1200.jpg",
-            "https://bloombybotanik.com/images/2.png",
-            "https://bloombybotanik.com/images/3.png",
-            "https://bloombybotanik.com/images/4.png"
-          ],
-          "brand": {
-            "@type": "Brand",
-            "name": "Bloom by BotaniK"
-          },
-          "offers": {
-            "@type": "Offer",
-            "url": "https://bloombybotanik.com/",
-            "priceCurrency": "EUR",
-            "price": "269.00",
-            "priceValidUntil": "2026-12-31",
-            "availability": "https://schema.org/InStock",
-            "itemCondition": "https://schema.org/NewCondition",
-            "seller": {
-              "@type": "Organization",
-              "name": "SAS GLOBSELL"
-            },
-            "hasMerchantReturnPolicy": {
-              "@type": "MerchantReturnPolicy",
-              "applicableCountry": "FR",
-              "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-              "merchantReturnDays": 14,
-              "returnMethod": "https://schema.org/ReturnByMail",
-              "returnFees": "https://schema.org/ReturnShippingFees"
-            },
-            "shippingDetails": {
-              "@type": "OfferShippingDetails",
-              "shippingRate": {
-                "@type": "MonetaryAmount",
-                "value": "8.00",
-                "currency": "EUR"
-              },
-              "shippingDestination": {
-                "@type": "DefinedRegion",
-                "addressCountry": "FR"
-              },
-              "deliveryTime": {
-                "@type": "ShippingDeliveryTime",
-                "handlingTime": {
-                  "@type": "QuantitativeValue",
-                  "minValue": 1,
-                  "maxValue": 2,
-                  "unitCode": "DAY"
-                },
-                "transitTime": {
-                  "@type": "QuantitativeValue",
-                  "minValue": 2,
-                  "maxValue": 4,
-                  "unitCode": "DAY"
-                }
-              }
-            }
           }
         }
       ]

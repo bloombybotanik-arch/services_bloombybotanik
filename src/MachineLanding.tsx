@@ -139,6 +139,7 @@ export default function MachineLanding({ onNavigate, onAddToCart, lang }: Machin
       '/img/produit/bloomlab-face-1200x1200.jpg',
     ],
     sku: 'BLOOMLAB-V2',
+    mpn: 'BLOOMLAB-V2',
     url: 'https://bloombybotanik.com/bloomlab/',
     price: soloPrice,
     priceValidUntil: christmasActive ? '2026-12-18' : '2026-12-31',

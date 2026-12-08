@@ -462,6 +462,7 @@ export const HOME_PRODUCT_SCHEMA: Record<string, any> = buildProductSchema({
     'Extracteur botanique thermique à infusion contrôlée BloomLab® (cuve 100 % Inox 304 sans revêtement PTFE/PFAS, 0 à 121 °C, minuterie jusqu’à 12 h) avec 2 kits botaniques (2 × 50 g), accessoire de filtration fine et guide illustré 1er Cycle en 2 h.',
   images: HERO_GALLERY_MEDIA.filter((m) => m.type === 'image').map((m) => m.src),
   sku: 'BLOOMLAB-COFFRET',
+  mpn: 'BLOOMLAB-COFFRET',
   url: 'https://bloombybotanik.com/',
   price: 269,
   priceValidUntil: '2026-12-31',

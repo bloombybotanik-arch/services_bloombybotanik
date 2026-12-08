@@ -142,6 +142,7 @@ export function injectSsrResultIntoHtml(
   // Replace root JSON-LD graph cleanly & strip any stale injected schemas
   updated = updated.replace(/<script\b[^>]*id=["']bloom-ssr-schema["'][^>]*>[\s\S]*?<\/script>\s*/gi, '');
   updated = updated.replace(/<script\b[^>]*id=["']seo-head-jsonld-\d+["'][^>]*>[\s\S]*?<\/script>\s*/gi, '');
+  updated = updated.replace(/<script\b[^>]*data-seo-head-jsonld=["']true["'][^>]*>[\s\S]*?<\/script>\s*/gi, '');
   updated = updated.replace(
     /<script\b[^>]*id=["']bloom-root-schema["'][^>]*>[\s\S]*?<\/script>/i,
     `<script type="application/ld+json" id="bloom-root-schema">${JSON.stringify(seo.rootSchemaGraph)}</script>`
@@ -151,7 +152,7 @@ export function injectSsrResultIntoHtml(
     const schemaScripts = seo.pageSchemas
       .map(
         (schema, idx) =>
-          `<script type="application/ld+json" id="seo-head-jsonld-${idx}">${JSON.stringify(schema)}</script>`
+          `<script type="application/ld+json" id="seo-head-jsonld-${idx}" data-seo-head-jsonld="true">${JSON.stringify(schema)}</script>`
       )
       .join('\n    ');
     updated = updated.replace('</head>', `    ${schemaScripts}\n  </head>`);

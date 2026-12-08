@@ -8,7 +8,7 @@ import {
   isChristmasOfferActive,
 } from './config/christmasOffer';
 import { getPaymentTrustBadgeText } from './config/paymentLinks';
-import { getCarrierRateByWeight, getItemWeightGrams } from './lib/shippingUtils';
+import { getCarrierRateByWeight, getItemWeightGrams, isDigitalProduct } from './lib/shippingUtils';
 import { getProductSheets } from './data/productDetailsData';
 import { AmazonRatingBadge } from './components/AmazonSocialProof';
 import SeoHead from './components/SeoHead';
@@ -69,15 +69,27 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
         : "Craft homemade hair serums, care oils, and infusions in hours with BloomLab® (304 stainless steel, nominal ±0.5°C setting).")
     : (sheet.description || '');
 
+  const canonicalProductUrl = isBloomLab
+    ? 'https://bloombybotanik.com/bloomlab/'
+    : productId === 'algue-sea-moss'
+    ? 'https://bloombybotanik.com/boutique/chondrus/'
+    : `https://bloombybotanik.com/boutique/${productId}/`;
+
+  const hasValidProductOffer =
+    Number(isBloomLab ? soloPrice : sheet.price || 0) > 0 &&
+    !isDigitalProduct({ id: productId });
+
   const productSchema = buildProductSchema({
-    id: `https://bloombybotanik.com/boutique/${productId}/#product`,
+    id: isBloomLab
+      ? 'https://bloombybotanik.com/bloomlab/#product'
+      : `https://bloombybotanik.com/boutique/${productId}/#product`,
     productId,
-    name: isBloomLab ? "BloomLab®" : sheet.name,
+    name: isBloomLab ? "BloomLab® — Extracteur Botanique de Précision" : sheet.name,
     description: sheet.description,
     images: gallery.map((g: any) => g.src),
-    sku: productId,
-    mpn: `BLOOM-${productId.toUpperCase()}`,
-    url: `/boutique/${productId}/`,
+    sku: isBloomLab ? 'BLOOMLAB-V2' : productId,
+    mpn: isBloomLab ? 'BLOOMLAB-V2' : `BLOOM-${productId.toUpperCase()}`,
+    url: isBloomLab ? '/bloomlab/' : `/boutique/${productId}/`,
     price: isBloomLab ? soloPrice : Number(sheet.price || 0),
     sellerName: 'Bloom by BotaniK',
   });
@@ -93,7 +105,7 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
     },
     {
       name: sheet.name,
-      item: `/boutique/${productId}/`,
+      item: isBloomLab ? '/bloomlab/' : `/boutique/${productId}/`,
     },
   ]);
 
@@ -135,14 +147,10 @@ export default function ProductDetail({ onBack, onAddToCart, onNavigate, product
       <SeoHead
         title={seoTitle}
         description={seoDescription}
-        canonical={
-          isBloomLab
-            ? 'https://bloombybotanik.com/bloomlab/'
-            : `https://bloombybotanik.com/boutique/${productId}/`
-        }
-        ogType={isBloomLab ? "product" : "website"}
+        canonical={canonicalProductUrl}
+        ogType={hasValidProductOffer ? "product" : "website"}
         lang={lang}
-        schemas={isBloomLab ? [productSchema, breadcrumbSchema] : [breadcrumbSchema]}
+        schemas={hasValidProductOffer ? [productSchema, breadcrumbSchema] : [breadcrumbSchema]}
       />
       {/* Promotional Banner */}
       <div className={christmasActive && isBloomLab

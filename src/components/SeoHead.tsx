@@ -1,6 +1,10 @@
 import { useEffect } from 'react';
 import { registerSsrSeo } from '../seo/ssrSeoContext';
-import { filterAllowedSchemas } from '../seo/schemaBuilders';
+import {
+  buildOrganizationSchema,
+  buildWebSiteSchema,
+  filterAllowedSchemas,
+} from '../seo/schemaBuilders';
 
 export interface SeoHeadProps {
   title: string;
@@ -70,6 +74,68 @@ function resolveSelfCanonical(explicitCanonical?: string): string {
   return `${DEFAULT_ORIGIN}${normalizeSeoPathname(window.location.pathname || '/')}`;
 }
 
+function extractSchemaIds(schemaObj: any): string[] {
+  if (!schemaObj || typeof schemaObj !== 'object') return [];
+  const ids: string[] = [];
+  if (typeof schemaObj['@id'] === 'string' && schemaObj['@id'].trim()) {
+    ids.push(schemaObj['@id'].trim());
+  }
+  if (Array.isArray(schemaObj['@graph'])) {
+    for (const node of schemaObj['@graph']) {
+      if (node && typeof node === 'object' && typeof node['@id'] === 'string' && node['@id'].trim()) {
+        ids.push(node['@id'].trim());
+      }
+    }
+  }
+  return ids;
+}
+
+function deduplicateSchemasById(schemas: Record<string, any>[]): Record<string, any>[] {
+  const seenIds = new Set<string>();
+  return schemas.filter((schema) => {
+    const ids = extractSchemaIds(schema);
+    if (ids.length === 0) return true;
+    if (ids.some((id) => seenIds.has(id))) return false;
+    ids.forEach((id) => seenIds.add(id));
+    return true;
+  });
+}
+
+function sanitizeRootSchemaElement(
+  rootSchemaEl: Element | null,
+  targetIds: Set<string>,
+  stripBreadcrumbList: boolean
+) {
+  if (!rootSchemaEl) return;
+  const fallbackGraph = {
+    '@context': 'https://schema.org',
+    '@graph': [buildOrganizationSchema(), buildWebSiteSchema()],
+  };
+  try {
+    const parsed = JSON.parse(rootSchemaEl.textContent || '{}');
+    if (Array.isArray(parsed['@graph'])) {
+      const filteredGraph = parsed['@graph'].filter((node: any) => {
+        if (!node || typeof node !== 'object') return false;
+        const type = node['@type'];
+        if (type === 'Product' || type === 'FAQPage') return false;
+        if (stripBreadcrumbList && type === 'BreadcrumbList') return false;
+        if (typeof node['@id'] === 'string' && targetIds.has(node['@id'])) return false;
+        return true;
+      });
+      if (filteredGraph.length !== parsed['@graph'].length) {
+        rootSchemaEl.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': filteredGraph.length > 0 ? filteredGraph : fallbackGraph['@graph'],
+        });
+      }
+      return;
+    }
+  } catch {
+    // Rebuild clean root graph below if malformed
+  }
+  rootSchemaEl.textContent = JSON.stringify(fallbackGraph);
+}
+
 export function SeoHead({
   title,
   description,
@@ -81,7 +147,7 @@ export function SeoHead({
   nofollow = false,
   schemas = [],
 }: SeoHeadProps) {
-  const safeSchemas = filterAllowedSchemas(schemas);
+  const safeSchemas = deduplicateSchemasById(filterAllowedSchemas(schemas));
   const serializedSchemas = JSON.stringify(safeSchemas);
 
   registerSsrSeo({
@@ -130,64 +196,92 @@ export function SeoHead({
     upsertLinkTag('alternate', { hreflang: 'fr', href: frHref });
     upsertLinkTag('alternate', { hreflang: 'x-default', href: frHref });
 
-    const injectedScripts: HTMLScriptElement[] = [];
-    document
-      .querySelectorAll('script[data-seo-head-jsonld="true"]')
-      .forEach((node) => node.remove());
+    const targetIds = new Set<string>();
+    let hasBreadcrumbInSchemas = false;
+    safeSchemas.forEach((schemaObj) => {
+      extractSchemaIds(schemaObj).forEach((id) => targetIds.add(id));
+      if (schemaObj?.['@type'] === 'BreadcrumbList') {
+        hasBreadcrumbInSchemas = true;
+      }
+    });
 
-    if (safeSchemas.length > 0) {
-      document.getElementById('bloom-ssr-schema')?.remove();
-      const rootSchemaEl = document.getElementById('bloom-root-schema');
-      if (rootSchemaEl) {
-        rootSchemaEl.textContent = JSON.stringify({
-          '@context': 'https://schema.org',
-          '@graph': [
-            {
-              '@type': 'Organization',
-              '@id': 'https://bloombybotanik.com/#organization',
-              name: 'Bloom by BotaniK',
-              url: 'https://bloombybotanik.com',
-              logo: {
-                '@type': 'ImageObject',
-                url: 'https://bloombybotanik.com/assets/img/logo-bloom-square-512.png',
-                width: 512,
-                height: 512,
-              },
-              sameAs: [
-                'https://www.instagram.com/bloombybotanik/',
-                'https://www.tiktok.com/@bloombybotanik',
-                'https://www.youtube.com/@BloomByBotanik',
-                'https://fr.pinterest.com/bloombybotanik',
-                'https://www.facebook.com/profile.php?id=61577892110122',
-                'https://www.amazon.fr/dp/B0F7GGTMNR',
-              ],
-            },
-            {
-              '@type': 'WebSite',
-              '@id': 'https://bloombybotanik.com/#website',
-              url: 'https://bloombybotanik.com',
-              name: 'Bloom by BotaniK',
-              publisher: { '@id': 'https://bloombybotanik.com/#organization' },
-            },
-          ],
-        });
+    document.getElementById('bloom-ssr-schema')?.remove();
+    document.getElementById('seo-structured-data')?.remove();
+    sanitizeRootSchemaElement(
+      document.getElementById('bloom-root-schema'),
+      targetIds,
+      hasBreadcrumbInSchemas
+    );
+
+    const reusableByIndex = new Map<number, HTMLScriptElement>();
+    const allJsonLdScripts = Array.from(
+      document.querySelectorAll<HTMLScriptElement>('script[type="application/ld+json"]')
+    );
+
+    allJsonLdScripts.forEach((scriptEl) => {
+      if (scriptEl.id === 'bloom-root-schema') return;
+
+      const scriptId = scriptEl.id || '';
+      const hasSeoHeadId = /^seo-head-jsonld-(\d+)$/.test(scriptId);
+      const hasSeoHeadAttr = scriptEl.getAttribute('data-seo-head-jsonld') === 'true';
+
+      let hasMatchingAtId = false;
+      if (targetIds.size > 0 && scriptEl.textContent) {
+        try {
+          const parsed = JSON.parse(scriptEl.textContent);
+          hasMatchingAtId = extractSchemaIds(parsed).some((id) => targetIds.has(id));
+        } catch {
+          // Ignore malformed third-party JSON-LD
+        }
       }
 
-      safeSchemas.forEach((schemaObj, index) => {
+      if (!hasSeoHeadId && !hasSeoHeadAttr && !hasMatchingAtId) {
+        return;
+      }
+
+      const idMatch = scriptId.match(/^seo-head-jsonld-(\d+)$/);
+      const idx = idMatch ? Number(idMatch[1]) : -1;
+      if (
+        safeSchemas.length > 0 &&
+        idx >= 0 &&
+        idx < safeSchemas.length &&
+        scriptEl.parentElement === document.head &&
+        !reusableByIndex.has(idx)
+      ) {
+        reusableByIndex.set(idx, scriptEl);
+        return;
+      }
+
+      scriptEl.remove();
+    });
+
+    const managedScripts: HTMLScriptElement[] = [];
+    safeSchemas.forEach((schemaObj, index) => {
+      const serialized = JSON.stringify(schemaObj);
+      const existingScript = reusableByIndex.get(index);
+      if (existingScript) {
+        existingScript.type = 'application/ld+json';
+        existingScript.id = `seo-head-jsonld-${index}`;
+        existingScript.setAttribute('data-seo-head-jsonld', 'true');
+        if (existingScript.textContent !== serialized) {
+          existingScript.textContent = serialized;
+        }
+        managedScripts.push(existingScript);
+      } else {
         const script = document.createElement('script');
         script.type = 'application/ld+json';
         script.id = `seo-head-jsonld-${index}`;
         script.setAttribute('data-seo-head-jsonld', 'true');
-        script.textContent = JSON.stringify(schemaObj);
+        script.textContent = serialized;
         document.head.appendChild(script);
-        injectedScripts.push(script);
-      });
-    }
+        managedScripts.push(script);
+      }
+    });
 
     return () => {
       const marker = document.head.querySelector('meta[name="seo-head-active"]');
       if (marker) marker.remove();
-      injectedScripts.forEach((script) => script.remove());
+      managedScripts.forEach((script) => script.remove());
     };
   }, [title, description, canonical, ogType, ogImage, lang, noindex, nofollow, serializedSchemas]);
 

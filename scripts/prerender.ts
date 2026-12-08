@@ -12,9 +12,23 @@ function countH1Tags(htmlFragment: string): number {
 }
 
 function validateJsonLdHead(fullHtml: string, routePath: string) {
-  const scripts = [...fullHtml.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+  const scripts = [...fullHtml.matchAll(/<script\b([^>]*)type=["']application\/ld\+json["']([^>]*)>([\s\S]*?)<\/script>/gi)];
+  const seenScriptIds = new Set<string>();
+  const seenAtIds = new Set<string>();
+  let productCount = 0;
+
   for (const m of scripts) {
-    const raw = (m[1] || '').trim();
+    const attrs = `${m[1] || ''} ${m[2] || ''}`;
+    const idMatch = attrs.match(/\bid=["']([^"']+)["']/i);
+    if (idMatch) {
+      const domId = idMatch[1];
+      if (seenScriptIds.has(domId)) {
+        throw new Error(`[prerender] Duplicate JSON-LD <script id="${domId}"> found on ${routePath}`);
+      }
+      seenScriptIds.add(domId);
+    }
+
+    const raw = (m[3] || '').trim();
     if (!raw) continue;
     if (FORBIDDEN_TYPES_RE.test(raw)) {
       throw new Error(`[prerender] Forbidden Schema.org @type found on ${routePath}: ${raw.slice(0, 200)}`);
@@ -25,7 +39,21 @@ function validateJsonLdHead(fullHtml: string, routePath: string) {
       if (node?.['@type'] && !ALLOWED_SCHEMA_TYPES.has(node['@type'])) {
         throw new Error(`[prerender] Disallowed Schema.org @type "${node['@type']}" on ${routePath}`);
       }
+      if (node?.['@type'] === 'Product') {
+        productCount++;
+      }
+      if (typeof node?.['@id'] === 'string' && node['@id'].trim()) {
+        const atId = node['@id'].trim();
+        if (seenAtIds.has(atId)) {
+          throw new Error(`[prerender] Duplicate Schema.org @id "${atId}" found on ${routePath}`);
+        }
+        seenAtIds.add(atId);
+      }
     }
+  }
+
+  if (productCount > 1) {
+    throw new Error(`[prerender] Multiple Product schemas (${productCount}) found on ${routePath}`);
   }
 }
 
