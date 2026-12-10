@@ -1508,18 +1508,18 @@ export const ROUTES_META: Record<string, RouteMeta> = {
   '/academie/reset-homeostasique/phycocyanine/': {
     path: '/academie/reset-homeostasique/phycocyanine/',
     canonical: '/academie/reset-homeostasique/phycocyanine/',
-    title: 'Phycocyanine de Spiruline à 40 °C | Extraction BloomLab',
-    description: 'Extrayez la phycocyanine de spiruline à 40 °C avec la BloomLab® pour préserver ce pigment thermosensible dans vos préparations.',
+    title: 'Phycocyanine de spiruline | Espace acheteurs BloomLab',
+    description: 'La phycocyanine est le pigment bleu thermosensible de la spiruline. La recette complète fait partie du Reset Homéostasique réservé aux acheteurs BloomLab.',
     image1200: '/images/og/recette-phycocyanine-reset.jpg',
     image1080: '/images/og/recette-phycocyanine-reset.jpg',
-    alt: 'Extrait liquide bleu de phycocyanine de spiruline préparé à 40 °C avec BloomLab',
+    alt: 'Extrait liquide bleu de phycocyanine de spiruline préparé avec la BloomLab',
     type: 'article',
     datePublished: '2026-11-18T08:00:00+01:00',
     dateModified: '2026-11-18T09:00:00+01:00',
     images: [
       {
         url: '/images/og/recette-phycocyanine-reset.jpg',
-        alt: 'Extrait bleu de phycocyanine préparé à 40 °C sur BloomLab®',
+        alt: 'Extrait bleu de phycocyanine préparé sur BloomLab®',
       },
     ],
   },

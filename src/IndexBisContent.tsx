@@ -92,7 +92,28 @@ export default function IndexBisContent({
 }: IndexBisContentProps) {
   const [selectedImageIdx, setSelectedImageIdx] = useState(0);
   const heroVideoRef = useRef<HTMLVideoElement>(null);
-  const [heroVideoPaused, setHeroVideoPaused] = useState(false);
+  const [heroVideoPaused, setHeroVideoPaused] = useState(true);
+  // Barre d'achat mobile : visible quand le bouton d'achat principal est sorti de l'écran (vers le bas).
+  const [showStickyBuyBar, setShowStickyBuyBar] = useState(false);
+  useEffect(() => {
+    const cta = document.querySelector('[data-primary-cta]');
+    if (!cta || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(([entry]) => {
+      setShowStickyBuyBar(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+    });
+    io.observe(cta);
+    return () => io.disconnect();
+  }, []);
+  // Lecture automatique seulement sur grand écran et sans « économiseur de données » :
+  // sur mobile, la vidéo démarre au toucher (forfait et vitesse préservés).
+  useEffect(() => {
+    const video = heroVideoRef.current;
+    if (!video) return;
+    const saveData = (navigator as any).connection?.saveData === true;
+    if (window.matchMedia('(min-width: 1024px)').matches && !saveData) {
+      void video.play().catch(() => {});
+    }
+  }, [selectedImageIdx]);
   const toggleHeroVideo = () => {
     const video = heroVideoRef.current;
     if (!video) return;
@@ -398,7 +419,7 @@ export default function IndexBisContent({
                     key={activeGalleryMedia.src}
                     ref={heroVideoRef}
                     className="w-full h-full object-cover"
-                    autoPlay
+                    onClick={toggleHeroVideo}
                     loop
                     muted
                     playsInline
@@ -410,12 +431,22 @@ export default function IndexBisContent({
                   >
                     <source src={activeGalleryMedia.src} type="video/mp4" />
                   </video>
+                  {heroVideoPaused && (
+                    <button
+                      type="button"
+                      onClick={toggleHeroVideo}
+                      aria-label="Lire la vidéo de démonstration"
+                      className="absolute inset-0 m-auto w-16 h-16 rounded-full bg-white/90 text-[#1B3B2B] flex items-center justify-center shadow-md cursor-pointer lg:hidden"
+                    >
+                      <Play className="w-7 h-7 fill-current ml-1" />
+                    </button>
+                  )}
                   {/* Pause discrète (WCAG 2.2.2 : vidéo en lecture automatique > 5 s) */}
                   <button
                     type="button"
                     onClick={toggleHeroVideo}
                     aria-label={heroVideoPaused ? 'Lire la vidéo' : 'Mettre la vidéo en pause'}
-                    className="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-white/80 text-[#1B3B2B] flex items-center justify-center shadow-sm opacity-70 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white transition-opacity cursor-pointer"
+                    className="absolute bottom-3 right-3 w-11 h-11 rounded-full bg-white/80 text-[#1B3B2B] flex items-center justify-center shadow-sm opacity-70 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white transition-opacity cursor-pointer"
                   >
                     {heroVideoPaused ? (
                       <Play className="w-4 h-4 fill-current ml-0.5" />
@@ -520,14 +551,9 @@ export default function IndexBisContent({
               </h1>
 
               <p className="text-base sm:text-lg text-[#1E2420]/85 leading-relaxed">
-                « Transformez vos plantes brutes en élixirs d&apos;exception, sans être chimiste. 
-                La BloomLab sublime vos ingrédients grâce à une précision 
-                thermique inédite (0 à 121 °C), une durée adaptée à chaque plante (30min jusqu'à 12H)
-                et une agitation douce qui respecte la matière. 
-                Elle ne se contente pas d&apos;infuser : elle révèle le Totum, ce spectre complet 
-                d&apos;actifs vivants que les méthodes classiques détruisent. Créez chez vous des soins
-                cutanés d&apos;une finesse absolue et des macérats d&apos;une efficacité radicale, pour une 
-                routine beauté et bien-être enfin à la hauteur de vos exigences. »
+                Vos huiles, macérats et infusions de plantes en quelques heures au lieu de plusieurs semaines.
+                Température (0 à 121 °C), durée (jusqu&apos;à 12 h) et agitation réglées pour vous :
+                vous choisissez les plantes, la BloomLab tient la précision.
               </p>
             </div>
 
@@ -670,13 +696,89 @@ export default function IndexBisContent({
               )}
 
               <p className="text-xs sm:text-sm text-center text-[#1E2420]/75 font-medium">
-                Expédition sous 24/48 h · Essai 30 jours · {getPaymentTrustBadgeText(resolvedLang)} · SAV français (Paris)
+                Expédition sous 24/48 h · Essai 30 jours · Garantie 2 ans · {getPaymentTrustBadgeText(resolvedLang)} · SAV français (Paris)
               </p>
 
               <div className="pt-1">
                 <PaymentBadges />
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Barre d'achat collante (mobile uniquement) */}
+      {showStickyBuyBar && (
+        <div
+          className="lg:hidden fixed inset-x-0 bottom-0 z-50 bg-[#0F261E] text-[#FAF7F2] border-t border-white/15 px-4 pt-3 shadow-[0_-4px_16px_rgba(0,0,0,0.18)]"
+          style={{ paddingBottom: 'calc(0.75rem + env(safe-area-inset-bottom))' }}
+          data-keep-clear-of-chat
+        >
+          <div className="max-w-xl mx-auto flex items-center justify-between gap-3">
+            <span className="text-sm font-semibold tabular-nums leading-tight">
+              {homeOffers
+                .map((o) => `${o.id === 'bloomlab' ? 'BloomLab' : 'Coffret'} ${formatEuro(o.priceTTC, resolvedLang)}`)
+                .join(' · ')}
+            </span>
+            <button
+              type="button"
+              onClick={() => document.getElementById('offre-coffret')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              className="shrink-0 min-h-[44px] px-5 rounded-xl bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] font-bold text-sm cursor-pointer"
+            >
+              {resolvedLang === 'en' ? 'Choose' : resolvedLang === 'de' ? 'Wählen' : 'Choisir'}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* =================================================================== */}
+      {/* BLOC 4 — TABLEAU COMPARATIF                                         */}
+      {/* =================================================================== */}
+      <section className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#F0EAE0]/50 border-b border-[#E5DDD0]">
+        <div className="max-w-7xl mx-auto space-y-8">
+          <div className="max-w-3xl space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5E806A]">
+              Bocal, bain-marie ou BloomLab ?
+            </p>
+            <h2
+              style={HEADING_FONT}
+              className="text-3xl sm:text-4xl font-bold text-[#1B3B2B] tracking-tight"
+            >
+              Les mêmes macérats, sans attendre six semaines
+            </h2>
+          </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-[#E5DDD0] bg-white">
+            <table className="w-full min-w-[720px] text-left border-collapse">
+              <thead>
+                <tr className="border-b border-[#E5DDD0] bg-[#FAF7F2]">
+                  <th className="py-4 px-5 text-xs font-semibold uppercase tracking-wider text-[#1E2420]/70">
+                    Critère
+                  </th>
+                  <th className="py-4 px-5 text-xs font-semibold uppercase tracking-wider text-[#1E2420]/70">
+                    Bocal (macération à froid)
+                  </th>
+                  <th className="py-4 px-5 text-xs font-semibold uppercase tracking-wider text-[#1E2420]/70">
+                    Bain-marie
+                  </th>
+                  <th className="py-4 px-5 text-xs font-bold uppercase tracking-wider text-[#FAF7F2] bg-[#1B3B2B]">
+                    BloomLab®
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E5DDD0] text-sm">
+                {HOME_COMPARISON_ROWS.map((row) => (
+                  <tr key={row.criterion}>
+                    <td className="py-4 px-5 font-semibold text-[#1B3B2B]">{row.criterion}</td>
+                    <td className="py-4 px-5 text-[#1E2420]/75">{row.traditional}</td>
+                    <td className="py-4 px-5 text-[#1E2420]/75">{row.blender}</td>
+                    <td className="py-4 px-5 font-semibold text-[#1B3B2B] bg-[#1B3B2B]/[0.04]">
+                      {row.bloomlab}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
@@ -718,58 +820,6 @@ export default function IndexBisContent({
                 </div>
               </article>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =================================================================== */}
-      {/* BLOC 4 — TABLEAU COMPARATIF                                         */}
-      {/* =================================================================== */}
-      <section className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#F0EAE0]/50 border-b border-[#E5DDD0]">
-        <div className="max-w-7xl mx-auto space-y-8">
-          <div className="max-w-3xl space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5E806A]">
-              Comparatif Technique
-            </p>
-            <h2
-              style={HEADING_FONT}
-              className="text-3xl sm:text-4xl font-bold text-[#1B3B2B] tracking-tight"
-            >
-              Pourquoi choisir l&apos;extraction contrôlée BloomLab® ?
-            </h2>
-          </div>
-
-          <div className="overflow-x-auto rounded-2xl border border-[#E5DDD0] bg-white">
-            <table className="w-full min-w-[720px] text-left border-collapse">
-              <thead>
-                <tr className="border-b border-[#E5DDD0] bg-[#FAF7F2]">
-                  <th className="py-4 px-5 text-xs font-semibold uppercase tracking-wider text-[#1E2420]/70">
-                    Critère
-                  </th>
-                  <th className="py-4 px-5 text-xs font-semibold uppercase tracking-wider text-[#1E2420]/70">
-                    Méthode Traditionnelle (Soleil / Bain-marie)
-                  </th>
-                  <th className="py-4 px-5 text-xs font-semibold uppercase tracking-wider text-[#1E2420]/70">
-                    Robot Ménager Classique
-                  </th>
-                  <th className="py-4 px-5 text-xs font-bold uppercase tracking-wider text-[#FAF7F2] bg-[#1B3B2B]">
-                    Coffret Découverte BloomLab®
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#E5DDD0] text-sm">
-                {HOME_COMPARISON_ROWS.map((row) => (
-                  <tr key={row.criterion}>
-                    <td className="py-4 px-5 font-semibold text-[#1B3B2B]">{row.criterion}</td>
-                    <td className="py-4 px-5 text-[#1E2420]/75">{row.traditional}</td>
-                    <td className="py-4 px-5 text-[#1E2420]/75">{row.blender}</td>
-                    <td className="py-4 px-5 font-semibold text-[#1B3B2B] bg-[#1B3B2B]/[0.04]">
-                      {row.bloomlab}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
           </div>
         </div>
       </section>

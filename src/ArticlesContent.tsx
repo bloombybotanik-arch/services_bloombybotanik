@@ -10,7 +10,17 @@ interface ArticlesContentProps {
 }
 
 export default function ArticlesContent({ lang, onNavigate, initialSlug }: ArticlesContentProps) {
-  const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
+  // Résolu dès le premier rendu (et pas seulement dans useEffect) pour que le prérendu
+  // de /articles/<slug>/ contienne le texte de l'article et non la liste des articles.
+  const findPost = (slug?: string): BlogPost | null => {
+    if (!slug) return null;
+    return (
+      blogPosts.find(p => p.slug === slug || (p.slug.includes('theiere') && slug.includes('tisane')) || (p.slug.includes('remedes-de-grand-mere') && slug.includes('aspirine'))) ||
+      blogPosts[0] ||
+      null
+    );
+  };
+  const [selectedPost, setSelectedPost] = useState<BlogPost | null>(() => findPost(initialSlug));
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
@@ -18,16 +28,7 @@ export default function ArticlesContent({ lang, onNavigate, initialSlug }: Artic
   const isDE = lang === 'de';
 
   useEffect(() => {
-    if (initialSlug) {
-      const match = blogPosts.find(p => p.slug === initialSlug || (p.slug.includes('theiere') && initialSlug.includes('tisane')) || (p.slug.includes('remedes-de-grand-mere') && initialSlug.includes('aspirine')));
-      if (match) {
-        setSelectedPost(match);
-      } else if (blogPosts.length > 0) {
-        setSelectedPost(blogPosts[0]);
-      }
-    } else {
-      setSelectedPost(null);
-    }
+    setSelectedPost(findPost(initialSlug));
   }, [initialSlug]);
 
   const categories = ['all', ...Array.from(new Set(blogPosts.map(p => p.category)))];

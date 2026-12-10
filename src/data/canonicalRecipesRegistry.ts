@@ -84,11 +84,10 @@ export const CANONICAL_RECIPES: CanonicalRecipe[] = [
     "activeStepCount": 3,
     "instructions": [
       "Préparez vos sachets A et B selon la composition.",
-      "Lancer le cycle de phase A à 85°C.",
-      "Lancer le cycle de phase B à 70°C."
+      "Les températures, durées et la répartition des plantes entre les phases A et B font partie du protocole réservé aux acheteurs de la BloomLab."
     ],
     "extractionPhaseCount": 2,
-    "temperatures": "85°C / 70°C",
+    "temperatures": "Réservé aux acheteurs BloomLab",
     "machineTimeMinutes": 25,
     "activeTimeMinutes": 20,
     "totalTimeMinutes": 45,
@@ -109,7 +108,7 @@ export const CANONICAL_RECIPES: CanonicalRecipe[] = [
     "difficultyFinalScore": 42,
     "difficultyLevel": 3,
     "difficultyLabel": "Intermédiaire",
-    "difficultyReason": "Extraction séquentielle en 2 phases (85°C puis 70°C) avec filtration intermédiaire.",
+    "difficultyReason": "Extraction séquentielle en 2 phases (à température maîtrisée puis à température maîtrisée) avec filtration intermédiaire.",
     "difficultyConfidence": "high",
     "breakdown": {
       "active_steps": 7,
@@ -148,8 +147,8 @@ export const CANONICAL_RECIPES: CanonicalRecipe[] = [
     "imageAlt": "Huile Botanique de Massage — Extraction botanique BloomLab",
     "ingredientCount": 2,
     "ingredients": [
-      "Huile végétale d'Arnica (100ml)",
-      "Fleurs d'Hélichryse italienne (10g)"
+      "Huile végétale d'Arnica",
+      "Fleurs d'Hélichryse italienne"
     ],
     "activeStepCount": 2,
     "instructions": [
@@ -157,7 +156,7 @@ export const CANONICAL_RECIPES: CanonicalRecipe[] = [
       "Ajoutez les fleurs en phase B."
     ],
     "extractionPhaseCount": 2,
-    "temperatures": "45°C / 42°C",
+    "temperatures": "Réservé aux acheteurs BloomLab",
     "machineTimeMinutes": 75,
     "activeTimeMinutes": 20,
     "totalTimeMinutes": 95,
@@ -178,7 +177,7 @@ export const CANONICAL_RECIPES: CanonicalRecipe[] = [
     "difficultyFinalScore": 49,
     "difficultyLevel": 3,
     "difficultyLabel": "Intermédiaire",
-    "difficultyReason": "Extraction séquentielle en 2 phases (45°C puis 42°C) avec filtration intermédiaire.",
+    "difficultyReason": "Extraction séquentielle en 2 phases (à température maîtrisée puis à température maîtrisée) avec filtration intermédiaire.",
     "difficultyConfidence": "high",
     "breakdown": {
       "active_steps": 7,
@@ -226,7 +225,7 @@ export const CANONICAL_RECIPES: CanonicalRecipe[] = [
       "Phase B : Rose"
     ],
     "extractionPhaseCount": 2,
-    "temperatures": "35°C / 35°C",
+    "temperatures": "Réservé aux acheteurs BloomLab",
     "machineTimeMinutes": 80,
     "activeTimeMinutes": 20,
     "totalTimeMinutes": 100,
@@ -247,7 +246,7 @@ export const CANONICAL_RECIPES: CanonicalRecipe[] = [
     "difficultyFinalScore": 49,
     "difficultyLevel": 3,
     "difficultyLabel": "Intermédiaire",
-    "difficultyReason": "Extraction séquentielle en 2 phases (35°C puis 35°C) avec filtration intermédiaire.",
+    "difficultyReason": "Extraction séquentielle en 2 phases (à température maîtrisée puis à température maîtrisée) avec filtration intermédiaire.",
     "difficultyConfidence": "high",
     "breakdown": {
       "active_steps": 7,
@@ -295,7 +294,7 @@ export const CANONICAL_RECIPES: CanonicalRecipe[] = [
       "Extraire phase B"
     ],
     "extractionPhaseCount": 2,
-    "temperatures": "65°C / 45°C",
+    "temperatures": "Réservé aux acheteurs BloomLab",
     "machineTimeMinutes": 35,
     "activeTimeMinutes": 20,
     "totalTimeMinutes": 55,
@@ -315,7 +314,7 @@ export const CANONICAL_RECIPES: CanonicalRecipe[] = [
     "difficultyFinalScore": 49,
     "difficultyLevel": 3,
     "difficultyLabel": "Intermédiaire",
-    "difficultyReason": "Extraction séquentielle en 2 phases (65°C puis 45°C) avec filtration intermédiaire.",
+    "difficultyReason": "Extraction séquentielle en 2 phases (à température maîtrisée puis à température maîtrisée) avec filtration intermédiaire.",
     "difficultyConfidence": "high",
     "breakdown": {
       "active_steps": 7,
@@ -348,23 +347,23 @@ export const CANONICAL_RECIPES: CanonicalRecipe[] = [
     "categorySlug": "parcours-botaniques",
     "categoryLabel": "Parcours botanique guidé",
     "subcategory": "Extrait glycériné",
-    "summary": "Une teinture concentrée des résines et flavonoïdes de la propolis brute dans de l'alcool à 90°–96° (sans ajout d'eau) via le programme Tincture de la BloomLab® réglé manuellement à 45 °C (ou en bocal hermétique hors appareil, ou base glycérinée sans alcool).",
+    "summary": "Une teinture concentrée des résines et flavonoïdes de la propolis brute dans de l'alcool à 90°–96° (sans ajout d'eau) via le programme Tincture de la BloomLab® réglé manuellement à température maîtrisée (ou en bocal hermétique hors appareil, ou base glycérinée sans alcool).",
     "image": "/images/recettes/teinture-propolis-maison.jpg",
     "imageAlt": "Teinture Mère de Propolis Maison — Extraction botanique BloomLab",
     "ingredientCount": 2,
     "ingredients": [
-      "Propolis brute (20g)",
+      "Propolis brute",
       "Alcool éthylique alimentaire bio 90°–96° (150ml, sans eau)"
     ],
     "activeStepCount": 4,
     "instructions": [
       "Congeler brièvement la propolis brute puis la concasser grossièrement.",
       "Placer la propolis et 150 ml d'alcool 90°–96° (sans eau) dans la cuve propre et sèche (entre MIN et MAX ; pièce ventilée, aucune flamme).",
-      "Verrouiller le couvercle et lancer le programme Tincture (défaut 71 °C / 160 °F – 4 h, modifiable manuellement via TEMP/TIME à 45 °C pendant 2h30 pour ménager la fraction aromatique), ou réaliser la macération en bocal hermétique hors appareil.",
+      "Les températures, durées et la répartition des plantes entre les phases A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Filtrer à froid à travers un filtre fin (la cire reste sur le filtre) et embouteiller en flacon ambré."
     ],
     "extractionPhaseCount": 2,
-    "temperatures": "45°C (Tincture réglé manuellement) ou défaut 71°C",
+    "temperatures": "Réservé aux acheteurs BloomLab",
     "machineTimeMinutes": 60,
     "activeTimeMinutes": 20,
     "totalTimeMinutes": 80,
@@ -406,7 +405,7 @@ export const CANONICAL_RECIPES: CanonicalRecipe[] = [
       "Sensibilité ou sevrage alcoolique",
       "Allergie aux produits de la ruche"
     ],
-    "bloomNote": "Les résines cireuses de la propolis exigent un alcool de 90° à 96° (sans eau ajoutée) pour se solubiliser pleinement, adapté au programme Tincture (71 °C / 4 h par défaut, réglable manuellement en TEMP/TIME) en milieu ventilé sans flamme et sous surveillance, ou en bocal hermétique / glycérine.",
+    "bloomNote": "Les résines cireuses de la propolis exigent un alcool de 90° à 96° (sans eau ajoutée) pour se solubiliser pleinement, adapté au programme Tincture (à température maîtrisée / 4 h par défaut, réglable manuellement en TEMP/TIME) en milieu ventilé sans flamme et sous surveillance, ou en bocal hermétique / glycérine.",
     "datePublished": "2026-09-01T08:00:00+02:00",
     "dateModified": "2026-10-05T08:00:00+02:00",
     "schemaType": "Article",
@@ -437,7 +436,7 @@ export const CANONICAL_RECIPES: CanonicalRecipe[] = [
       "Ajout miel phase B"
     ],
     "extractionPhaseCount": 2,
-    "temperatures": "90°C / 40°C",
+    "temperatures": "Réservé aux acheteurs BloomLab",
     "machineTimeMinutes": 30,
     "activeTimeMinutes": 20,
     "totalTimeMinutes": 50,
@@ -457,7 +456,7 @@ export const CANONICAL_RECIPES: CanonicalRecipe[] = [
     "difficultyFinalScore": 42,
     "difficultyLevel": 3,
     "difficultyLabel": "Intermédiaire",
-    "difficultyReason": "Extraction séquentielle en 2 phases (90°C puis 40°C) avec filtration intermédiaire.",
+    "difficultyReason": "Extraction séquentielle en 2 phases (à température maîtrisée puis à température maîtrisée) avec filtration intermédiaire.",
     "difficultyConfidence": "high",
     "breakdown": {
       "active_steps": 7,
@@ -496,19 +495,17 @@ export const CANONICAL_RECIPES: CanonicalRecipe[] = [
     "imageAlt": "Atelier Botanique — Bardane, Pensée Sauvage & Mahonia — Extraction botanique BloomLab",
     "ingredientCount": 3,
     "ingredients": [
-      "Racine de Bardane (30g)",
-      "Pensée Sauvage (25g)",
-      "Écorce de Mahonia (20g)"
+      "Racine de Bardane",
+      "Pensée Sauvage",
+      "Écorce de Mahonia"
     ],
     "activeStepCount": 4,
     "instructions": [
-      "Phase A : Extraction hydroglycérinée de la Bardane et de la Pensée Sauvage à 75°C pendant 2h00 dans BloomLab® (sous surveillance). Filtrer et réserver l'extrait A.",
-      "Transition obligatoire : Vider, rincer (programme Nettoyage 5 min) et sécher intégralement la cuve.",
-      "Phase B : Macération hydro-alcoolique à 70° (dilution contenant de l'eau) du Mahonia en bocal en verre hermétique hors appareil à l'abri de la lumière (ne pas chauffer une dilution à l'eau en mode Tincture ; alternatif ≥ 75 % vol. sans eau possible en mode Tincture sous surveillance).",
+      "Les températures, durées et la répartition des plantes entre les phases A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Filtrer, presser le marc et réunir les fractions A et B hors appareil en flacons ambrés."
     ],
     "extractionPhaseCount": 2,
-    "temperatures": "Phase A: 75°C / Phase B: Bocal hermétique hors appareil (70°)",
+    "temperatures": "Réservé aux acheteurs BloomLab",
     "machineTimeMinutes": 240,
     "activeTimeMinutes": 20,
     "totalTimeMinutes": 260,
@@ -529,7 +526,7 @@ export const CANONICAL_RECIPES: CanonicalRecipe[] = [
     "difficultyFinalScore": 54,
     "difficultyLevel": 3,
     "difficultyLabel": "Intermédiaire",
-    "difficultyReason": "Extraction séquentielle en 2 phases (75°C puis 50°C) avec filtration intermédiaire.",
+    "difficultyReason": "Extraction séquentielle en 2 phases (à température maîtrisée puis à température maîtrisée) avec filtration intermédiaire.",
     "difficultyConfidence": "high",
     "breakdown": {
       "active_steps": 12,
@@ -570,19 +567,18 @@ export const CANONICAL_RECIPES: CanonicalRecipe[] = [
     "imageAlt": "Atelier Botanique — Plantain, Camomille & Fumeterre — Extraction botanique BloomLab",
     "ingredientCount": 3,
     "ingredients": [
-      "Feuilles de Plantain lancéolé (25g)",
-      "Capitules de Camomille Matricaire (25g)",
-      "Fumeterre fleurie (25g)"
+      "Feuilles de Plantain lancéolé",
+      "Capitules de Camomille Matricaire",
+      "Fumeterre fleurie"
     ],
     "activeStepCount": 4,
     "instructions": [
-      "Phase A : Extraction douce de l'aucuboside du Plantain et de l'apigénine de Camomille à 68°C pendant 1h45 dans BloomLab® (sous surveillance). Filtrer et réserver.",
-      "Transition obligatoire : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve.",
+      "Les températures, durées et la répartition des plantes entre les phases A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Phase B : Macération hydro-alcoolique à 50° (dilution contenant de l'eau) des sommités fleuries en bocal en verre hermétique hors appareil (ou option sans alcool en glycérine/huile végétale dans BloomLab®).",
       "Pressage doux sans broyer les tiges et réunion des fractions A et B."
     ],
     "extractionPhaseCount": 2,
-    "temperatures": "Phase A: 68°C / Phase B: Bocal hermétique hors appareil (50°)",
+    "temperatures": "Réservé aux acheteurs BloomLab",
     "machineTimeMinutes": 180,
     "activeTimeMinutes": 20,
     "totalTimeMinutes": 200,
@@ -602,7 +598,7 @@ export const CANONICAL_RECIPES: CanonicalRecipe[] = [
     "difficultyFinalScore": 54,
     "difficultyLevel": 3,
     "difficultyLabel": "Intermédiaire",
-    "difficultyReason": "Extraction séquentielle en 2 phases (68°C puis 48°C) avec filtration intermédiaire.",
+    "difficultyReason": "Extraction séquentielle en 2 phases (à température maîtrisée puis à température maîtrisée) avec filtration intermédiaire.",
     "difficultyConfidence": "high",
     "breakdown": {
       "active_steps": 12,
@@ -644,19 +640,18 @@ export const CANONICAL_RECIPES: CanonicalRecipe[] = [
     "imageAlt": "Atelier Botanique — Palmier Nain, Ortie & Ginkgo — Extraction botanique BloomLab",
     "ingredientCount": 3,
     "ingredients": [
-      "Baies de Palmier Nain / Saw Palmetto (30g)",
-      "Racine d'Ortie concassée (25g)",
-      "Feuilles de Ginkgo Biloba (20g)"
+      "Baies de Palmier Nain / Saw Palmetto",
+      "Racine d'Ortie concassée",
+      "Feuilles de Ginkgo Biloba"
     ],
     "activeStepCount": 4,
     "instructions": [
-      "Phase A : Extraction hydroglycérinée des composés hydrosolubles, de la silice d'ortie et des flavonoïdes de Ginkgo à 72°C pendant 2h00 dans BloomLab® (sous surveillance). Filtrer et réserver.",
+      "Les températures, durées et la répartition des plantes entre les phases A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Transition obligatoire : Vider, nettoyer et sécher intégralement la cuve.",
-      "Phase B : Macération du Palmier Nain concassé soit à 70° en bocal hermétique hors appareil, soit dans un alcool ≥ 75 % vol. sans eau via programme Tincture (71 °C / 4 h par défaut, réglable manuellement) en pièce ventilée loin de toute flamme et sous surveillance.",
       "Conditionnement bimodal hors cuve en flacons ambrés hermétiques."
     ],
     "extractionPhaseCount": 2,
-    "temperatures": "Phase A: 72°C / Phase B: Tincture ≥75° sans eau ou Bocal hermétique hors appareil (70°)",
+    "temperatures": "Réservé aux acheteurs BloomLab",
     "machineTimeMinutes": 300,
     "activeTimeMinutes": 20,
     "totalTimeMinutes": 320,
@@ -676,7 +671,7 @@ export const CANONICAL_RECIPES: CanonicalRecipe[] = [
     "difficultyFinalScore": 49,
     "difficultyLevel": 3,
     "difficultyLabel": "Intermédiaire",
-    "difficultyReason": "Extraction séquentielle en 2 phases (72°C puis 52°C) avec filtration intermédiaire.",
+    "difficultyReason": "Extraction séquentielle en 2 phases (à température maîtrisée puis à température maîtrisée) avec filtration intermédiaire.",
     "difficultyConfidence": "high",
     "breakdown": {
       "active_steps": 7,
@@ -718,28 +713,24 @@ export const CANONICAL_RECIPES: CanonicalRecipe[] = [
     "imageAlt": "Sérum Liftant Encens & Myrrhe — Fermeté & Élastase — Extraction botanique BloomLab",
     "ingredientCount": 2,
     "ingredients": [
-      "Phase A : Centella asiatica & Aloe vera 200:1 (40g) dans Eau distillée extra pure + Glycérine végétale (500 ml + 100 ml)",
-      "Phase B : Résine de Boswellia serrata & Résine de Myrrhe (65g) dans Glycérine végétale bio ou Huile végétale de Jojoba (600 ml)"
+      "Phase A : Centella asiatica & Aloe vera 200:1 dans Eau distillée extra pure + Glycérine végétale (500 ml + 100 ml)",
+      "Phase B : Résine de Boswellia serrata & Résine de Myrrhe dans Glycérine végétale bio ou Huile végétale de Jojoba"
     ],
     "activeStepCount": 14,
     "instructions": [
       "Versez dans la cuve BloomLab® : 500 ml d'eau distillée extra pure et 100 ml de glycérine végétale.",
       "Ajoutez 30 g de Centella asiatica et 10 g d'Aloe vera poudre 200:1.",
-      "Sélectionnez TEMP 42–45°C, TEMPS 2 heures, agitation cyclique douce.",
+      "Les températures, durées et la répartition des plantes entre les phases A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "En fin de cycle, filtrez soigneusement pour obtenir ~550 ml d'extrait aqueux et conservez au frais en flacon ambré.",
       "Laisser reposer naturellement cuve éteinte jusqu'à refroidissement complet avant ouverture sécurisée.",
       "Rincez parfaitement la cuve de l'extracteur BloomLab® à l'eau chaude puis séchez intégralement.",
-      "Concassez grossièrement les larmes de résine de Boswellia serrata (50 g) et de Myrrhe (15 g).",
+      "Concassez grossièrement les larmes de résine de Boswellia serrata et de Myrrhe.",
       "Versez 600 ml de glycérine végétale bio ou d'huile végétale vierge (Jojoba) dans la cuve BloomLab® sèche.",
       "Ajoutez les 50 g de Boswellia et 15 g de Myrrhe concassées.",
-      "Réglez TEMP 50°C, TEMPS 3 heures, agitation cyclique régulière, puis filtrez et réservez au frais (~550 ml).",
-      "Au bain-marie à 70°C, faites fondre 20 g de cire d'abeille naturelle avec 100 ml d'huile de Rose musquée et 60 ml d'huile de Jojoba.",
-      "Versez délicatement 300 ml de Phase B (extrait résineux) tiédie à 45°C dans la phase huileuse en fouettant.",
-      "Versez 300 ml de Phase A (extrait aqueux) à 45°C en filet continu tout en fouettant énergiquement jusqu'à refroidissement complet (~5 minutes).",
       "Incorporez 40 gouttes d'huile essentielle d'Encens et 2 g de Vitamine E naturelle, puis conditionnez en flacons en verre ambré hermétiques (~800 ml)."
     ],
     "extractionPhaseCount": 2,
-    "temperatures": "Phase A: 65°C / Phase B: 45°C (Tincture 90–96° anhydre réglé manuellement)",
+    "temperatures": "Réservé aux acheteurs BloomLab",
     "machineTimeMinutes": 300,
     "activeTimeMinutes": 25,
     "totalTimeMinutes": 325,
@@ -798,23 +789,21 @@ export const CANONICAL_RECIPES: CanonicalRecipe[] = [
     "imageAlt": "Sérum Réparateur Nuit — Barrière Cutanée — Extraction botanique BloomLab",
     "ingredientCount": 2,
     "ingredients": [
-      "Phase A : Centella Asiatica (50g) dans Huile de Jojoba",
-      "Phase B : Calendula (25g) dans Huile de Rosehip (Églantier)"
+      "Phase A : Centella Asiatica dans Huile de Jojoba",
+      "Phase B : Calendula dans Huile de Rosehip (Églantier)"
     ],
     "activeStepCount": 9,
     "instructions": [
       "Versez les 500 ml d'huile de Jojoba dans la cuve propre de la BloomLab®.",
       "Ajoutez les 50 g de Centella Asiatica et fermez la cuve hermétiquement.",
-      "Sélectionnez le mode manuel 'OIL', réglez TEMP 45°C, TEMPS 3h00 et appuyez sur START.",
+      "Les températures, durées et la répartition des plantes entre les phases A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "À la fin du cycle, éteignez la machine et laissez reposer 20 minutes cuve éteinte jusqu'à refroidissement complet avant ouverture.",
-      "⚠️ SÉCURITÉ : Attendez que la cuve soit tiédie (< 40°C) avant d'ouvrir et de lancer la Phase B pour préserver les actifs thermolabiles du Rosehip.",
       "Ouvrez la cuve, versez délicatement les 250 ml d'huile de Rosehip et ajoutez les 25 g de fleurs de Calendula.",
-      "Refermez hermétiquement et lancez le mode manuel 'OIL' à TEMP 40°C, TEMPS 2h00.",
       "Laissez reposer 10 minutes puis filtrez très finement avec le sac filtre fourni la préparation encore tiède en pressant fermement le marc.",
       "Ajoutez 15 à 20 gouttes de Vitamine E naturelle (Tocophérol), mélangez doucement et conditionnez en flacon ambré."
     ],
     "extractionPhaseCount": 2,
-    "temperatures": "Phase A: 45°C / Phase B: 40°C",
+    "temperatures": "Réservé aux acheteurs BloomLab",
     "machineTimeMinutes": 300,
     "activeTimeMinutes": 25,
     "totalTimeMinutes": 325,
@@ -1385,21 +1374,19 @@ export const CANONICAL_RECIPES: CanonicalRecipe[] = [
     "imageAlt": "Baume Lèvres Nourrissant — Calendula & Miel — Extraction botanique BloomLab",
     "ingredientCount": 2,
     "ingredients": [
-      "Phase A : Calendula (15g) dans Beurre de Karité",
-      "Phase B : Miel (10g) dans Huile d'Amande Douce"
+      "Phase A : Calendula dans Beurre de Karité",
+      "Phase B : Miel dans Huile d'Amande Douce"
     ],
     "activeStepCount": 7,
     "instructions": [
-      "Faites fondre le Beurre de Karité avec les fleurs de Calendula en mode 'OIL' à 50°C pendant 1h30.",
+      "Les températures, durées et la répartition des plantes entre les phases A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Filtrez le beurre fondu encore tiède pour retirer les fleurs avant la Phase B.",
-      "Laissez refroidir naturellement cuve éteinte jusqu'à ~45°C avant ouverture sécurisée.",
       "Ajoutez l'huile d'Amande Douce et le Miel.",
-      "Relancez le mode 'OIL' à 45°C pendant 1h00.",
       "Coulez immédiatement dans des petits pots propres.",
       "Laissez durcir au froid avant de refermer les pots."
     ],
     "extractionPhaseCount": 2,
-    "temperatures": "Phase A: 50°C / Phase B: 45°C",
+    "temperatures": "Réservé aux acheteurs BloomLab",
     "machineTimeMinutes": 120,
     "activeTimeMinutes": 25,
     "totalTimeMinutes": 145,
@@ -5384,7 +5371,7 @@ export const CANONICAL_RECIPES: CanonicalRecipe[] = [
       "Filtration sous vide partiel et mise en flacon ambré hermétique à l'abri de la lumière."
     ],
     "extractionPhaseCount": 2,
-    "temperatures": "Phase A: 75°C / Phase B: Bocal hermétique hors appareil (70°)",
+    "temperatures": "Réservé aux acheteurs BloomLab",
     "machineTimeMinutes": 240,
     "activeTimeMinutes": 30,
     "totalTimeMinutes": 270,
@@ -5453,7 +5440,7 @@ export const CANONICAL_RECIPES: CanonicalRecipe[] = [
       "Filtration sous vide partiel et mise en flacon ambré hermétique à l'abri de la lumière."
     ],
     "extractionPhaseCount": 2,
-    "temperatures": "Phase A: 68°C / Phase B: Bocal hermétique hors appareil (50°)",
+    "temperatures": "Réservé aux acheteurs BloomLab",
     "machineTimeMinutes": 240,
     "activeTimeMinutes": 30,
     "totalTimeMinutes": 270,
@@ -5518,11 +5505,11 @@ export const CANONICAL_RECIPES: CanonicalRecipe[] = [
     "instructions": [
       "Préparer les plantes et séparer les phases hydrosolubles et lipophiles selon les directives du panier.",
       "Phase A : Extraction aqueuse / glycérinée à 450ml (Eau purifiée distillée + Glycérine végétale bio (70/30)).",
-      "Phase B : Extraction hydroalcoolique stabilisée à 300ml (Alcool alimentaire ≥ 75 % vol. sans eau (cycle Tincture) ou alcool 70° en bocal hermétique hors appareil).",
+      "Les températures, durées et la répartition des plantes entre les phases A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Filtration sous vide partiel et mise en flacon ambré hermétique à l'abri de la lumière."
     ],
     "extractionPhaseCount": 2,
-    "temperatures": "Phase A: 72°C / Phase B: Tincture ≥75° sans eau ou Bocal hermétique hors appareil (70°)",
+    "temperatures": "Réservé aux acheteurs BloomLab",
     "machineTimeMinutes": 240,
     "activeTimeMinutes": 30,
     "totalTimeMinutes": 270,

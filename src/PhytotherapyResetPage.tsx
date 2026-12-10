@@ -306,37 +306,37 @@ export default function PhytotherapyResetPage({
   const supplements = [
     {
       name: tr('Oméga-3 EPA/DHA', 'Omega-3 EPA/DHA', 'Omega-3 EPA/DHA'),
-      dose: tr('2g / jour', '2g / day', '2g / Tag'),
+      dose: tr('Dosage réservé aux acheteurs BloomLab', 'Dosage reserved for BloomLab owners', 'Dosierung nur für BloomLab-Besitzer'),
       role: tr("Soutien des membranes cellulaires et régulation de l'inflammation lipidique.", 'Cell membrane fluidity support and balanced lipid signaling.', 'Unterstützung der Zellmembranen und ausgeglichener Lipid-Signalwege.'),
       target: tr('Membranes & SRA', 'Membranes & Resolution', 'Membranen & Resolving')
     },
     {
       name: tr('Magnésium Bisglycinate', 'Magnesium Bisglycinate', 'Magnesiumbisglycinat'),
-      dose: tr('300mg / soir', '300mg / evening', '300mg / Abend'),
+      dose: tr('Dosage réservé aux acheteurs BloomLab', 'Dosage reserved for BloomLab owners', 'Dosierung nur für BloomLab-Besitzer'),
       role: tr('Relâchement neuro-musculaire et activation de plus de 300 enzymes vitales.', 'Neuromuscular relaxation and cofactor for over 300 enzymatic reactions.', 'Neuromuskuläre Entspannung und Aktivierung von über 300 Enzymen.'),
       target: tr('Axe HPA & Sommeil', 'HPA Axis & Sleep', 'HPA-Achse & Schlaf')
     },
     {
       name: 'L-Glutamine',
-      dose: tr('5g / matin', '5g / morning', '5g / Morgen'),
+      dose: tr('Dosage réservé aux acheteurs BloomLab', 'Dosage reserved for BloomLab owners', 'Dosierung nur für BloomLab-Besitzer'),
       role: tr('Carburant préférentiel des entérocytes et consolidation de la barrière intestinale.', 'Primary fuel for enterocytes and intestinal mucosal barrier comfort.', 'Bevorzugter Brennstoff für Enterozyten und Erhalt der Darmschleimhaut.'),
       target: tr('T1 Microbiome & A2', 'T1 Microbiome & A2', 'T1 Mikrobiom & A2')
     },
     {
       name: tr('Vitamine D3 + K2 (MK7)', 'Vitamin D3 + K2 (MK7)', 'Vitamin D3 + K2 (MK7)'),
-      dose: tr('2000 UI / 100µg', '2000 IU / 100µg', '2000 IE / 100µg'),
+      dose: tr('Dosage réservé aux acheteurs BloomLab', 'Dosage reserved for BloomLab owners', 'Dosierung nur für BloomLab-Besitzer'),
       role: tr('Modulation immunitaire, expression génique et fixation minérale osseuse.', 'Immune balance support, cellular signaling and bone mineral utilization.', 'Unterstützung der Immunbalance, Genexpression und Knochenmineralisierung.'),
       target: tr('Immunité & Fascia', 'Immunity & Fascia', 'Immunität & Faszien')
     },
     {
       name: tr('Sélénium Méthionine', 'Selenomethionine', 'Selenomethionin'),
-      dose: tr('200µg / jour', '200µg / day', '200µg / Tag'),
+      dose: tr('Dosage réservé aux acheteurs BloomLab', 'Dosage reserved for BloomLab owners', 'Dosierung nur für BloomLab-Besitzer'),
       role: tr('Cofacteur de la désiodase thyroïdienne et protection antioxydante (glutathion).', 'Thyroid deiodinase cofactor and glutathione antioxidant defense support.', 'Kofaktor der Schilddrüsen-Deiodase und Glutathion-Antioxidansschutz.'),
       target: tr('Métabolisme T5', 'T5 Metabolism', 'Stoffwechsel T5')
     },
     {
       name: tr('Glycine Pure', 'Pure Glycine', 'Reines Glycin'),
-      dose: tr('3g / soir', '3g / evening', '3g / Abend'),
+      dose: tr('Dosage réservé aux acheteurs BloomLab', 'Dosage reserved for BloomLab owners', 'Dosierung nur für BloomLab-Besitzer'),
       role: tr('Acide aminé fondamental de la matrice collagénique du fascia et du sommeil lent.', 'Core amino acid for fascia collagen structure and deep sleep quality.', 'Grundbaustein der Faszien-Kollagenmatrix und für ruhigen Tiefschlaf.'),
       target: tr('Fascia & Sommeil', 'Fascia & Sleep', 'Faszien & Schlaf')
     }
@@ -1415,24 +1415,24 @@ export default function PhytotherapyResetPage({
                   </p>
                   <h3 className="text-xl sm:text-2xl font-extrabold text-[#0F261E] leading-tight">
                     {lang === 'en'
-                      ? 'Phycocyanin Extraction at 40 °C: Cellular Cleansing & Mitochondrial Support'
+                      ? 'Phycocyanin Recipe: BloomLab Owners Area'
                       : lang === 'de'
-                      ? 'Phycocyanin-Extraktion bei 40 °C: Zellschutz & Mitochondrien-Balance'
-                      : 'Recette Phycocyanine à 40 °C : Le Bleu qui Potentialise vos Phases 2 & 3'}
+                      ? 'Phycocyanin-Rezept: Bereich für BloomLab-Besitzer'
+                      : 'Recette Phycocyanine : espace acheteurs BloomLab'}
                   </h3>
                   <p className="text-xs sm:text-sm text-[#0F261E] leading-relaxed">
                     {lang === 'en'
-                      ? 'Extracted gently at 40 °C with BloomLab, water-soluble spirulina phycocyanin protects mitochondria, modulates NF-κB / Nrf2 pathways, and helps lower allostatic load during Phase 2 and Phase 3.'
+                      ? 'Phycocyanin is the water-soluble blue pigment of spirulina, sensitive to heat. It is part of Phases 2 and 3 of the Reset.'
                       : lang === 'de'
-                      ? 'Schonend bei 40 °C mit der BloomLab extrahiert, schützt Phycocyanin Mitochondrien, moduliert NF-κB / Nrf2 und entlastet die allostatische Last in Phase 2 & 3.'
-                      : 'Extraite en douceur à 40 °C avec la BloomLab®, la phycocyanine de spiruline protège les mitochondries, module les voies NF-κB / Nrf2 et accompagne le Drainage Profond (Phase 2) ainsi que la Régénération de l’Axe HPA (Phase 3).'}
+                      ? 'Phycocyanin ist das wasserlösliche, hitzeempfindliche blaue Pigment der Spirulina. Es gehört zu den Phasen 2 und 3 des Resets.'
+                      : 'La phycocyanine est le pigment bleu hydrosoluble de la spiruline, sensible à la chaleur. Elle fait partie des Phases 2 et 3 du Reset.'}
                   </p>
                   <p className="text-xs font-semibold text-[#0F261E]/80 tabular-nums">
                     {lang === 'en'
-                      ? '40–50 g organic spirulina · 800 ml water (pH 7) · 1 h at 40 °C (< 45 °C)'
+                      ? 'Quantities, temperature and duration: BloomLab owners area'
                       : lang === 'de'
-                      ? '40–50 g Bio-Spirulina · 800 ml Wasser (pH 7) · 1 Std. bei 40 °C (< 45 °C)'
-                      : '40–50 g de spiruline bio · 800 ml d’eau (pH 7) · 1 h à 40 °C (< 45 °C)'}
+                      ? 'Mengen, Temperatur und Dauer: Bereich für BloomLab-Besitzer'
+                      : 'Quantités, température et durée : espace acheteurs BloomLab'}
                   </p>
                 </div>
                 <div className="pt-1">

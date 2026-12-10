@@ -129,8 +129,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "L'un des plus hauts scores ORAC au monde. L'acide bétulinique (issu du bouleau) est activé par le Chaga pour induire l'apoptose des cellules anormales tout en régulant les cytokines inflammatoires.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Les bêta-glucanes sont piégés dans une matrice de chitine ultra-résistante. Une simple tisane n'extrait que 15% des actifs. L'acide bétulinique, lui, ne sort qu'en phase alcoolique à température contrôlée.",
-      phase_A: { temp: "80°C", temps: "4h00", solvant: "Eau purifiée", cible: "Déstructuration de la chitine et libération des polysaccharides", translations: { en: { cible: "Chitin destructuring and release of polysaccharides" }, de: { cible: "Chitindestrukturierung und Freisetzung von Polysacchariden" } } },
-      phase_B: { temp: "55°C", temps: "3h00", solvant: "Alcool alimentaire bio 70° (acide bétulinique et triterpènes fongiques)", cible: "Extraction de l'acide bétulinique et des triterpènes", translations: { en: { cible: "Extraction of betulinic acid and triterpenes" }, de: { cible: "Extraktion von Betulinsäure und Triterpenen" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Eau purifiée", cible: "Déstructuration de la chitine et libération des polysaccharides", translations: { en: { cible: "Chitin destructuring and release of polysaccharides" }, de: { cible: "Chitindestrukturierung und Freisetzung von Polysacchariden" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Extraction de l'acide bétulinique et des triterpènes", translations: { en: { cible: "Extraction of betulinic acid and triterpenes" }, de: { cible: "Extraktion von Betulinsäure und Triterpenen" } } },
       resultat: "Un Totum 'Dual-Extract' concentré, biodisponible immédiatement, capturant la fraction hydrosoluble et liposoluble du champignon.",
       translations: { 
         en: { 
@@ -202,8 +202,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Augmente significativement la production d'ATP cellulaire et l'utilisation de l'oxygène par les mitochondries. Optimise la réponse au stress en régulant l'axe HPA.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "La cordycépine est fragile. Une extraction à l'eau bouillante peut dégrader une partie des nucléosides. Le ratio eau/alcool doit être précis pour maintenir la stabilité de l'adénosine.",
-      phase_A: { temp: "65°C", temps: "3h00", solvant: "Eau distillée", cible: "Libération douce des nucléosides et cordycépine", translations: { en: { cible: "Gentle release of nucleosides and cordycepin" }, de: { cible: "Sanfte Freisetzung von Nukleosiden und Cordycepin" } } },
-      phase_B: { temp: "45°C", temps: "2h00", solvant: "Alcool alimentaire bio 70° (stérols et fraction triterpénique)", cible: "Extraction des stérols et stabilisation du mélange", translations: { en: { cible: "Extraction of sterols and stabilization of the mixture" }, de: { cible: "Extraktion von Sterolen und Stabilisierung der Mischung" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Eau distillée", cible: "Libération douce des nucléosides et cordycépine", translations: { en: { cible: "Gentle release of nucleosides and cordycepin" }, de: { cible: "Sanfte Freisetzung von Nukleosiden und Cordycepin" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Extraction des stérols et stabilisation du mélange", translations: { en: { cible: "Extraction of sterols and stabilization of the mixture" }, de: { cible: "Extraktion von Sterolen und Stabilisierung der Mischung" } } },
       resultat: "Une puissance énergétique décuplée, idéale pour la récupération sportive et la fatigue chronique.",
       translations: {
         en: {
@@ -251,8 +251,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Seul composé naturel capable de stimuler la synthèse du NGF (Nerve Growth Factor), favorisant la neurogenèse et la réparation de la gaine de myéline.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Les héricénones (cerveau) sont lipophiles, alors que les polysaccharides (estomac) sont hydrophiles. Une simple poudre ingérée n'offre pas une concentration suffisante pour traverser la barrière hémato-encéphalique.",
-      phase_A: { temp: "75°C", temps: "3h30", solvant: "Eau distillée + Glycérine", cible: "Extraction des polysaccharides et protection muqueuse", translations: { en: { cible: "Extraction of polysaccharides and mucosal protection" }, de: { cible: "Extraktion von Polysacchariden und Schleimhautschutz" } } },
-      phase_B: { temp: "55°C", temps: "2h30", solvant: "Alcool alimentaire bio 70° (héricénones et érinacines fongiques)", cible: "Concentration des héricénones pour l'effet neurotrophique", translations: { en: { cible: "Concentration of hericenones for neurotrophic effect" }, de: { cible: "Konzentration von Hericenonen für neurotrophen Effekt" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Eau distillée + Glycérine", cible: "Extraction des polysaccharides et protection muqueuse", translations: { en: { cible: "Extraction of polysaccharides and mucosal protection" }, de: { cible: "Extraktion von Polysacchariden und Schleimhautschutz" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Concentration des héricénones pour l'effet neurotrophique", translations: { en: { cible: "Concentration of hericenones for neurotrophic effect" }, de: { cible: "Konzentration von Hericenonen für neurotrophen Effekt" } } },
       resultat: "Un élixir de clarté mentale agissant à la fois sur l'axe intestin-cerveau et la régénération neuronale.",
       translations: {
         en: {
@@ -300,8 +300,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Action adaptogène puissante. Les tritérpènes inhibent la libération d'histamine et protègent le foie, tandis que les polysaccharides modulent les cellules NK (Natural Killers).",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Le Reishi est incroyablement dur et amer. Sa saveur amère vient des tritérpènes qui ne s'extraient que difficilement à l'eau. Une ébullition prolongée détruit les polysaccharides fragiles.",
-      phase_A: { temp: "85°C", temps: "4h00", solvant: "Eau pure", cible: "Extraction lente des sucres complexes et modulation immunitaire", translations: { en: { cible: "Slow extraction of complex sugars and immune modulation" }, de: { cible: "Langsame Extraktion komplexer Zucker und Immunmodulation" } } },
-      phase_B: { temp: "60°C", temps: "3h00", solvant: "Alcool alimentaire bio 70° (acides ganodériques et triterpènes)", cible: "Extraction des acides ganodériques (amertume médicinale, effet foie/stress)", translations: { en: { cible: "Extraction of ganoderic acids (medicinal bitterness, liver/stress effect)" }, de: { cible: "Extraktion von Ganodersäuren (medizinische Bitterkeit, Leber-/Stresseffekt)" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Eau pure", cible: "Extraction lente des sucres complexes et modulation immunitaire", translations: { en: { cible: "Slow extraction of complex sugars and immune modulation" }, de: { cible: "Langsame Extraktion komplexer Zucker und Immunmodulation" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Extraction des acides ganodériques (amertume médicinale, effet foie/stress)", translations: { en: { cible: "Extraction of ganoderic acids (medicinal bitterness, liver/stress effect)" }, de: { cible: "Extraktion von Ganodersäuren (medizinische Bitterkeit, Leber-/Stresseffekt)" } } },
       resultat: "Une extraction biphasique équilibrée offrant un apaisement profond du système nerveux et une immunité résiliente.",
       translations: {
         en: {
@@ -350,8 +350,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Inhibition puissante de NF-κB et de la 5-LOX. La pipérine augmente la biodisponibilité de la curcumine de 2000% en inhibant la glucuronidation hépatique et intestinale.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "La curcumine est quasi-insoluble dans l'eau et thermolabile. Une infusion est inutile. Une cuisson à 100°C dans l'huile oxyde les curcuminoïdes et évapore la turmérone.",
-      phase_A: { temp: "70°C", temps: "2h00", solvant: "Eau distillée + Glycérine (70/30)", cible: "Polysaccharides prébiotiques et composés hydrosolubles", translations: { en: { cible: "Prebiotic polysaccharides and water-soluble compounds" }, de: { cible: "Präbiotische Polysaccharide und wasserlösliche Verbindungen" } } },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 70° (curcuminoïdes et pipérine lipophiles)", cible: "Curcuminoïdes, pipérine et huiles essentielles", translations: { en: { cible: "Curcuminoids, piperine and essential oils" }, de: { cible: "Curcuminoide, Piperin und ätherische Öle" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Polysaccharides prébiotiques et composés hydrosolubles", translations: { en: { cible: "Prebiotic polysaccharides and water-soluble compounds" }, de: { cible: "Präbiotische Polysaccharide und wasserlösliche Verbindungen" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Curcuminoïdes, pipérine et huiles essentielles", translations: { en: { cible: "Curcuminoids, piperine and essential oils" }, de: { cible: "Curcuminoide, Piperin und ätherische Öle" } } },
       resultat: "Extraction complète du spectre anti-inflammatoire sans oxydation thermique en cuve close inox 304.",
       translations: {
         en: {
@@ -364,58 +364,24 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-      batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-      ingredients: {
-        phase_A: ["50g de poudre de Curcuma (ou tranches fines)", "350ml d'Eau distillée", "150ml de Glycérine végétale"],
-        phase_B: ["15g de poudre de Curcuma", "10g de Poivre noir concassé", "250ml d'alcool alimentaire bio à 70° (ou option glycérine sans alcool)"]
-      },
-      preparation: [
-        "1. Pesez précisément les ingrédients à l'aide d'une balance de précision (0,1g).",
-        "2. Si vous utilisez des tranches de curcuma, mixez-les brièvement pour obtenir une poudre grossière (cela augmente la surface de contact).",
-        "3. Concassez les baies de poivre noir au mortier juste avant l'extraction pour libérer la pipérine."
-      ],
-      phase_A_instructions: [
-        "1. Versez les 350ml d'eau et les 150ml de glycérine dans la cuve propre de la BloomLab.",
-        "2. Ajoutez les 50g de curcuma.",
-        "3. Fermez la cuve hermétiquement.",
-        "4. Allumez la machine, sélectionnez le mode manuel 'OIL' (ou 'BUTTER').",
-        "5. Réglez la TEMPÉRATURE sur 70°C et le TEMPS sur 2h00.",
-        "6. Appuyez sur START. Laissez le cycle se terminer."
-      ],
-      transition: [
-        "1. À la fin du bip, éteignez la machine.",
-        "2. Laissez reposer 15 à 20 minutes. La température doit descendre naturellement en dessous de 45°C.",
-        "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-      ],
-      phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-      filtration_et_finition: [
-        "1. À la fin du cycle, laissez reposer 10 min pour que les particules tombent au fond.",
-        "2. Placez une étamine (tissu en coton fin) sur un grand saladier en verre.",
-        "3. Versez le contenu de la cuve lentement.",
-        "4. Ramassez les bords de l'étamine et pressez fermement le marc avec vos mains (portez des gants, c'est tachant) pour extraire chaque goutte.",
-        "5. Transvasez l'élixir filtré dans des flacons en verre ambré. Conservez à l'abri de la lumière."
-      ]
-    },
     socle_synergique: {
       cofacteurs_complements: [
         { 
           nom: "Oméga-3 (EPA/DHA)", 
-          dose: "2g/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Fournit les membranes cellulaires pour que les curcuminoïdes puissent moduler l'inflammation lipidique.",
           translations: {
-            en: { nom: "Omega-3 (EPA/DHA)", dose: "2g/day", role: "Provides cell membranes so that curcuminoids can modulate lipid inflammation." },
-            de: { nom: "Omega-3 (EPA/DHA)", dose: "2g/Tag", role: "Liefert Zellmembranen, damit Curcuminoide die Lipid-Entzündung modulieren können." }
+            en: { nom: "Omega-3 (EPA/DHA)", dose: "Réservé aux acheteurs BloomLab", role: "Provides cell membranes so that curcuminoids can modulate lipid inflammation." },
+            de: { nom: "Omega-3 (EPA/DHA)", dose: "Réservé aux acheteurs BloomLab", role: "Liefert Zellmembranen, damit Curcuminoide die Lipid-Entzündung modulieren können." }
           }
         },
         { 
           nom: "Vitamine D3 + K2", 
-          dose: "2000 UI / 100µg", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Synergie immunitaire et régulation de l'expression génique anti-inflammatoire.",
           translations: {
-            en: { nom: "Vitamin D3 + K2", dose: "2000 IU / 100µg", role: "Immune synergy and regulation of anti-inflammatory gene expression." },
-            de: { nom: "Vitamin D3 + K2", dose: "2000 IE / 100µg", role: "Immun-Synergie und Regulierung der entzündungshemmenden Genexpression." }
+            en: { nom: "Vitamin D3 + K2", dose: "Réservé aux acheteurs BloomLab", role: "Immune synergy and regulation of anti-inflammatory gene expression." },
+            de: { nom: "Vitamin D3 + K2", dose: "Réservé aux acheteurs BloomLab", role: "Immun-Synergie und Regulierung der entzündungshemmenden Genexpression." }
           }
         }
       ],
@@ -475,8 +441,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Inhibiteur spécifique et puissant de la 5-LOX (5-lipoxygénase), bloquant la production de leucotriènes pro-inflammatoires. Répare la barrière intestinale et régénère le tissu conjonctif.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "La résine est insoluble dans l'eau. Une tisane ne donne qu'un liquide amer sans actifs. Chauffer la résine à 90°C dans l'alcool détruit les acides boswelliques thermolabiles.",
-      phase_A: { temp: "60°C", temps: "2h00", solvant: "Eau distillée + Glycérine (70/30)", cible: "Polysaccharides apaisants pour les muqueuses", translations: { en: { cible: "Soothing polysaccharides for mucous membranes" }, de: { cible: "Beruhigende Polysaccharide für Schleimhäute" } } },
-      phase_B: { temp: "45°C (Tincture réglé manuellement)", temps: "2h30", solvant: "Alcool alimentaire bio 90°–96° (sans eau)", cible: "Acides boswelliques (AKBA) et résines", translations: { en: { cible: "Boswellic acids (AKBA) and resins" }, de: { cible: "Boswelliasäuren (AKBA) und Harze" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Polysaccharides apaisants pour les muqueuses", translations: { en: { cible: "Soothing polysaccharides for mucous membranes" }, de: { cible: "Beruhigende Polysaccharide für Schleimhäute" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Acides boswelliques (AKBA) et résines", translations: { en: { cible: "Boswellic acids (AKBA) and resins" }, de: { cible: "Boswelliasäuren (AKBA) und Harze" } } },
       resultat: "Capture des polysaccharides muqueux (Phase A) et des acides boswelliques AKBA dans l’alcool 90°–96° sans eau via Tincture réglé manuellement à 45 °C / 2h30 (ou bocal hermétique hors appareil) après séchage complet de la cuve.",
       translations: {
         en: {
@@ -489,51 +455,24 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-      batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-      ingredients: {
-        phase_A: ["50g de Résine de Boswellia en larmes", "350ml d'Eau distillée", "150ml de Glycérine végétale"],
-        phase_B: ["25g de Résine de Boswellia concassée", "250ml d'alcool éthylique bio 90°–96° (sans eau) (pièce ventilée, aucune flamme)"]
-      },
-      preparation: [
-        "1. Placez les larmes de résine au congélateur 30 minutes avant de les peser (cela évite qu'elles ne collent à la balance).",
-        "2. Concassez les larmes froides au mortier ou avec le dos d'une cuillère lourde pour obtenir des morceaux de la taille d'un grain de riz."
-      ],
-      phase_A_instructions: [
-        "1. Versez les 350ml d'eau et 150ml de glycérine dans la cuve.",
-        "2. Ajoutez les 50g de résine concassée.",
-        "3. Fermez, mode manuel 'OIL', TEMP 60°C, TEMPS 2h00. START.",
-      ],
-      transition: [
-        "1. Éteignez la machine à la fin du cycle.",
-        "2. Laissez reposer 20 minutes. La température doit descendre naturellement en dessous de 45°C.",
-        "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-      ],
-      phase_B_instructions: ["1. Cuve propre et sèche (pièce ventilée, zéro flamme, couvercle verrouillé, respect MIN/MAX, surveillance continue — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché) : verser 250 ml d'alcool 90°–96° sans ajout d'eau et lancer Tincture réglé manuellement à 45 °C / 2h30 (ou macération en bocal hermétique hors appareil)."],
-      filtration_et_finition: [
-        "1. Le filtrage de la résine peut être collant. Utilisez une étamine fine et pressez le marc avec un peu d'huile végétale tiède ou de glycérine pour récupérer les derniers actifs.",
-        "2. Pressez fermement. Mettez en flacon ambré."
-      ]
-    },
     socle_synergique: {
       cofacteurs_complements: [
         { 
           nom: "L-Glutamine", 
-          dose: "5g le matin à jeun", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Carburant principal des entérocytes, synergise avec le Boswellia pour fermer le 'Leaky Gut'.",
           translations: {
-            en: { nom: "L-Glutamine", dose: "5g in the morning on an empty stomach", role: "Main fuel for enterocytes, synergizes with Boswellia to close the 'Leaky Gut'." },
-            de: { nom: "L-Glutamin", dose: "5g morgens auf nüchternen Magen", role: "Hauptbrennstoff für Enterozyten, wirkt synergetisch mit Boswellia zum Schließen des 'Leaky Gut'." }
+            en: { nom: "L-Glutamine", dose: "Réservé aux acheteurs BloomLab", role: "Main fuel for enterocytes, synergizes with Boswellia to close the 'Leaky Gut'." },
+            de: { nom: "L-Glutamin", dose: "Réservé aux acheteurs BloomLab", role: "Hauptbrennstoff für Enterozyten, wirkt synergetisch mit Boswellia zum Schließen des 'Leaky Gut'." }
           }
         },
         { 
           nom: "Zinc Carnosine", 
-          dose: "75mg 2x/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Stabilise la muqueuse gastro-intestinale et réduit l'inflammation locale.",
           translations: {
-            en: { nom: "Zinc Carnosine", dose: "75mg 2x/day", role: "Stabilizes the gastrointestinal mucosa and reduces local inflammation." },
-            de: { nom: "Zink-Carnosin", dose: "75mg 2x/Tag", role: "Stabilisiert die Magen-Darm-Schleimhaut und reduziert lokale Entzündungen." }
+            en: { nom: "Zinc Carnosine", dose: "Réservé aux acheteurs BloomLab", role: "Stabilizes the gastrointestinal mucosa and reduces local inflammation." },
+            de: { nom: "Zink-Carnosin", dose: "Réservé aux acheteurs BloomLab", role: "Stabilisiert die Magen-Darm-Schleimhaut und reduziert lokale Entzündungen." }
           }
         }
       ],
@@ -584,8 +523,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Modulation de la recapture de la séonine, dopamine et noradrénaline. Effets antidépresseurs et anxiolytiques validés cliniquement. Neuroprotecteur.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Le safranal est extrêmement volatil. Une infusion à l'eau bouillante le fait s'évaporer instantanément. Le séchage à l'air libre l'oxyde.",
-      phase_A: { temp: "50°C", temps: "1h30", solvant: "Eau distillée + Glycérine (70/30)", cible: "Crocine et Picrocrocine", translations: { en: { cible: "Crocin and Picrocrocin" }, de: { cible: "Crocin und Picrocrocin" } } },
-      phase_B: { temp: "40°C", temps: "2h00", solvant: "Alcool alimentaire bio 50° (crocines, picrocrocine et safranal)", cible: "Safranal et composés volatils", translations: { en: { cible: "Safranal and volatile compounds" }, de: { cible: "Safranal und flüchtige Verbindungen" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Crocine et Picrocrocine", translations: { en: { cible: "Crocin and Picrocrocin" }, de: { cible: "Crocin und Picrocrocin" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Safranal et composés volatils", translations: { en: { cible: "Safranal and volatile compounds" }, de: { cible: "Safranal und flüchtige Verbindungen" } } },
       resultat: "Préservation totale de l'arôme et des actifs neurologiques volatils grâce à une extraction à très basse température.",
       translations: {
         en: {
@@ -598,40 +537,15 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-      batch_standard: "Cible BloomLab : 750ml de solvant + 3g de Safran (Rendement final estimé : ~700ml). Note : Le safran est dosé à l'effet, pas au poids végétal standard.",
-      ingredients: {
-        phase_A: ["2g de Stigmates de Safran", "350ml d'Eau distillée", "150ml de Glycérine végétale"],
-        phase_B: ["1g de Stigmates de Safran", "250ml d'alcool alimentaire bio à 50° (ou option glycérine sans alcool)"]
-      },
-      preparation: [
-        "1. Pesez le safran with une balance de précision (0,01g si possible). 3g au total suffisent pour un effet thérapeutique puissant sur ce volume.",
-        "2. Ne broyez pas les fils, laissez-les entiers pour éviter l'oxydation prématurée."
-      ],
-      phase_A_instructions: [
-        "1. Versez eau et glycérine dans la cuve. Ajoutez 2g de safran.",
-        "2. Fermez, mode manuel 'OIL', TEMP 50°C, TEMPS 1h30. START."
-      ],
-      transition: [
-        "1. Éteignez. Laissez reposer 20 minutes.",
-        "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-      ],
-      phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 50° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-      filtration_et_finition: [
-        "1. Filtrez TRÈS finement avec le sac filtre fournit, la préparation encore tiède. Pressez fermement le marc.",
-        "2. Le liquide final aura une couleur rouge rubis profond. Conservez impérativement dans du verre violet (Miron) ou ambré, au réfrigérateur après ouverture."
-      ]
-    },
     socle_synergique: {
       cofacteurs_complements: [
         { 
           nom: "Magnésium Bisglycinate", 
-          dose: "300mg le soir", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Active le GABA et synergise avec le safran pour calmer le système nerveux.",
           translations: {
-            en: { nom: "Magnesium Bisglycinate", dose: "300mg in the evening", role: "Activates GABA and synergizes with saffron to calm the nervous system." },
-            de: { nom: "Magnesiumbisglycinat", dose: "300mg abends", role: "Aktiviert GABA und wirkt synergetisch mit Safran, um das Nervensystem zu beruhigen." }
+            en: { nom: "Magnesium Bisglycinate", dose: "Réservé aux acheteurs BloomLab", role: "Activates GABA and synergizes with saffron to calm the nervous system." },
+            de: { nom: "Magnesiumbisglycinat", dose: "Réservé aux acheteurs BloomLab", role: "Aktiviert GABA und wirkt synergetisch mit Safran, um das Nervensystem zu beruhigen." }
           }
         },
         { 
@@ -710,8 +624,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "La racine inhibe la liaison de la SHBG et la 5-alpha-réductase (réduisant le DHT libre). La feuille est l'une des sources les plus riches en minéraux biodisponibles et en silice pour la kératine.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "La silice et les minéraux nécessitent une chaleur soutenue pour être extraits des parois cellulaires. Les phytostérols de la racine nécessitent un solvant organique. Une simple tisane rate la racine et l'huile rate la feuille.",
-      phase_A: { temp: "75°C", temps: "2h00", solvant: "Eau distillée + Glycérine (70/30)", cible: "Silice, minéraux, polyphénols de la feuille", translations: { en: { cible: "Silica, minerals, leaf polyphenols" }, de: { cible: "Silizium, Mineralien, Blattpolyphenole" } } },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 55° (lignanes, flavonoïdes et stérols d’ortie)", cible: "Phytostérols de la racine, chlorophylle", translations: { en: { cible: "Root phytosterols, chlorophyll" }, de: { cible: "Wurzelphytosterine, Chlorophyll" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Silice, minéraux, polyphénols de la feuille", translations: { en: { cible: "Silica, minerals, leaf polyphenols" }, de: { cible: "Silizium, Mineralien, Blattpolyphenole" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Phytostérols de la racine, chlorophylle", translations: { en: { cible: "Root phytosterols, chlorophyll" }, de: { cible: "Wurzelphytosterine, Chlorophyll" } } },
       resultat: "Un élixir complet qui agit à la fois sur la structure du cheveu (silice) et sur le blocage hormonal du follicule (phytostérols).",
       translations: {
         en: {
@@ -724,49 +638,24 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-      batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-      ingredients: {
-        phase_A: ["50g de Feuilles d'Ortie séchées", "350ml d'Eau distillée", "150ml de Glycérine végétale"],
-        phase_B: ["25g de Racines d'Ortie séchées (concassées)", "250ml d'alcool alimentaire bio à 55° (ou option glycérine sans alcool)"]
-      },
-      preparation: [
-        "1. Les racines d'ortie sont très dures. Concassez-les vigoureusement au mortier ou hachez-les finement.",
-        "2. Les feuilles peuvent être utilisées telles quelles, ou légèrement froissées à la main."
-      ],
-      phase_A_instructions: [
-        "1. Versez eau et glycérine. Ajoutez les 50g de feuilles.",
-        "2. Fermez, mode manuel 'OIL', TEMP 75°C, TEMPS 2h00. START."
-      ],
-      transition: [
-        "1. Éteignez. Laissez reposer 20 minutes.",
-        "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-      ],
-      phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 55° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-      filtration_et_finition: [
-        "1. Filtrez TRÈS finement with le sac filtre fournit, la préparation encore tiède. Pressez fermement le marc. Pressez bien le marc de racines, c'est là que se concentrent les phytostérols.",
-        "2. Le liquide aura une belle couleur vert-brun foncé. Mettez en flacon."
-      ]
-    },
     socle_synergique: {
       cofacteurs_complements: [
         { 
           nom: "Zinc Picolinate", 
-          dose: "15-30mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Cofacteur essentiel de la synthèse de la kératine et de la régulation du sébum.",
           translations: {
-            en: { nom: "Zinc Picolinate", dose: "15-30mg/day", role: "Essential cofactor for keratin synthesis and sebum regulation." },
-            de: { nom: "Zink-Picolinat", dose: "15-30mg/Tag", role: "Wichtiger Cofaktor für die Keratinsynthese und Talgregulierung." }
+            en: { nom: "Zinc Picolinate", dose: "Réservé aux acheteurs BloomLab", role: "Essential cofactor for keratin synthesis and sebum regulation." },
+            de: { nom: "Zink-Picolinat", dose: "Réservé aux acheteurs BloomLab", role: "Wichtiger Cofaktor für die Keratinsynthese und Talgregulierung." }
           }
         },
         { 
           nom: "Fer (Bisglycinate)", 
-          dose: "Selon ferritine (si < 50ng/mL)", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "L'ortie apporte du fer végétal, mais le complément assure le seuil critique pour la pousse.",
           translations: {
-            en: { nom: "Iron (Bisglycinate)", dose: "According to ferritin (if < 50ng/mL)", role: "Nettle provides plant-based iron, but the supplement ensures the critical threshold for growth." },
-            de: { nom: "Eisen (Bisglycinat)", dose: "Je nach Ferritin (wenn < 50ng/mL)", role: "Brennnessel liefert pflanzliches Eisen, aber die Ergänzung stellt die kritische Schwelle für das Wachstum sicher." }
+            en: { nom: "Iron (Bisglycinate)", dose: "Réservé aux acheteurs BloomLab", role: "Nettle provides plant-based iron, but the supplement ensures the critical threshold for growth." },
+            de: { nom: "Eisen (Bisglycinat)", dose: "Réservé aux acheteurs BloomLab", role: "Brennnessel liefert pflanzliches Eisen, aber die Ergänzung stellt die kritische Schwelle für das Wachstum sicher." }
           }
         }
       ],
@@ -801,8 +690,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "La plante terrestre la plus riche en silice (jusqu'à 10%). La silice est indispensable à la synthèse du collagène, à la minéralisation osseuse et à la structure de la kératine.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "La silice est piégée dans des parois cellulaires très lignifiées. Elle nécessite une température proche de l'ébullition pour être extraite, mais une ébullition prolongée dégrade les flavonoïdes associés.",
-      phase_A: { temp: "80°C", temps: "2h30", solvant: "Eau distillée + Glycérine (70/30)", cible: "Silice, minéraux, saponines", translations: { en: { cible: "Silica, minerals, saponins" }, de: { cible: "Silizium, Mineralien, Saponine" } } },
-      phase_B: { temp: "50°C", temps: "2h00", solvant: "Alcool alimentaire bio 55° (flavonoïdes et fraction minérale de prêle)", cible: "Flavonoïdes et stabilisation", translations: { en: { cible: "Flavonoids and stabilization" }, de: { cible: "Flavonoide und Stabilisierung" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Silice, minéraux, saponines", translations: { en: { cible: "Silica, minerals, saponins" }, de: { cible: "Silizium, Mineralien, Saponine" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Flavonoïdes et stabilisation", translations: { en: { cible: "Flavonoids and stabilization" }, de: { cible: "Flavonoide und Stabilisierung" } } },
       resultat: "Extraction maximale de la silice grâce à la chaleur prolongée à 80°C, tout en préservant les flavonoïdes lors d'une Phase B douce.",
       translations: {
         en: {
@@ -815,49 +704,24 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-      batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-      ingredients: {
-        phase_A: ["50g de Tiges de Prêle séchées", "350ml d'Eau distillée", "150ml de Glycérine végétale"],
-        phase_B: ["25g de Tiges de Prêle séchées", "250ml d'alcool alimentaire bio à 55° (ou option glycérine sans alcool)"]
-      },
-      preparation: [
-        "1. La prêle est très abrasive et coupante. Portez des gants si vous la manipulez à mains nues.",
-        "2. Cassez les tiges en morceaux de 1 à 2 cm de long pour optimiser l'extraction sans faire de la poussière."
-      ],
-      phase_A_instructions: [
-        "1. Versez eau et glycérine. Ajoutez 50g de prêle.",
-        "2. Fermez, mode manuel 'OIL', TEMP 80°C, TEMPS 2h30. START. (La température plus haute est nécessaire pour la silice)."
-      ],
-      transition: [
-        "1. Éteignez. Laissez reposer 25 minutes. La prêle retient beaucoup de chaleur, soyez patient.",
-        "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-      ],
-      phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 55° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-      filtration_et_finition: [
-        "1. Filtrez TRÈS finement with le sac filtre fournit, la préparation encore tiède. Pressez fermement le marc. La prêle laisse beaucoup de résidus siliceux (une fine poudre au fond).",
-        "2. Laissez décanter le filtrat 2h au réfrigérateur, puis soutirez le liquide clair pour éviter les dépôts dans le flacon final."
-      ]
-    },
     socle_synergique: {
       cofacteurs_complements: [
         { 
           nom: "Vitamine C (Liposomale ou Acérola)", 
-          dose: "500mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "La silice ne peut pas synthétiser le collagène sans la Vitamine C. Elles sont indissociables.",
           translations: {
-            en: { nom: "Vitamin C (Liposomal or Acerola)", dose: "500mg/day", role: "Silica cannot synthesize collagen without Vitamin C. They are inseparable." },
-            de: { nom: "Vitamin C (Liposomal oder Acerola)", dose: "500mg/Tag", role: "Silizium kann ohne Vitamin C kein Kollagen synthetisieren. Sie sind untrennbar." }
+            en: { nom: "Vitamin C (Liposomal or Acerola)", dose: "Réservé aux acheteurs BloomLab", role: "Silica cannot synthesize collagen without Vitamin C. They are inseparable." },
+            de: { nom: "Vitamin C (Liposomal oder Acerola)", dose: "Réservé aux acheteurs BloomLab", role: "Silizium kann ohne Vitamin C kein Kollagen synthetisieren. Sie sind untrennbar." }
           }
         },
         { 
           nom: "Collagène hydrolysé (Type I et III)", 
-          dose: "10g/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Apporte les acides aminés spécifiques (glycine, proline) que la silice va 'cimenter'.",
           translations: {
-            en: { nom: "Hydrolyzed Collagen (Type I and III)", dose: "10g/day", role: "Provides specific amino acids (glycine, proline) that silica will 'cement'." },
-            de: { nom: "Hydrolysiertes Kollagen (Typ I und III)", dose: "10g/Tag", role: "Liefert spezifische Aminosäuren (Glycin, Prolin), die das Silizium 'zementieren' wird." }
+            en: { nom: "Hydrolyzed Collagen (Type I and III)", dose: "Réservé aux acheteurs BloomLab", role: "Provides specific amino acids (glycine, proline) that silica will 'cement'." },
+            de: { nom: "Hydrolysiertes Kollagen (Typ I und III)", dose: "Réservé aux acheteurs BloomLab", role: "Liefert spezifische Aminosäuren (Glycin, Prolin), die das Silizium 'zementieren' wird." }
           }
         }
       ],
@@ -909,8 +773,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Activation de l'autophagie, stimulation de la microcirculation, inhibition du NLRP3 inflammasome et action anti-nauséeuse puissante via les récepteurs sérotoninergiques 5-HT3.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Le [6]-gingérol se transforme en shogaol (moins actif pour certaines cibles) au-delà de 60°C. L'huile essentielle (zingibérène) s'évapore à l'air libre ou à l'ébullition.",
-      phase_A: { temp: "70°C", temps: "2h00", solvant: "Eau distillée + Glycérine (70/30)", cible: "Polysaccharides prébiotiques et amidons", translations: { en: { cible: "Prebiotic polysaccharides and starches" }, de: { cible: "Präbiotische Polysaccharide und Stärken" } } },
-      phase_B: { temp: "45°C", temps: "3h00", solvant: "Alcool alimentaire bio 70° (gingérols et shogaols de rhizome)", cible: "Gingérols, shogaols et huiles essentielles", translations: { en: { cible: "Gingerols, shogaols and essential oils" }, de: { cible: "Gingerole, Shogaole und ätherische Öle" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Polysaccharides prébiotiques et amidons", translations: { en: { cible: "Prebiotic polysaccharides and starches" }, de: { cible: "Präbiotische Polysaccharide und Stärken" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Gingérols, shogaols et huiles essentielles", translations: { en: { cible: "Gingerols, shogaols and essential oils" }, de: { cible: "Gingerole, Shogaole und ätherische Öle" } } },
       resultat: "Capture totale de la puissance digestive et circulatoire sans dénaturer les molécules thermosensibles.",
       translations: {
         en: {
@@ -922,33 +786,6 @@ export const plantsDatabase: PlantData[] = [
           resultat: "Vollständige Erfassung der Verdauungs- und Durchblutungskraft, ohne hitzeempfindliche Moleküle zu denaturieren."
         }
       }
-    },
-    recette_pas_a_pas: {
-      batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-      ingredients: {
-        phase_A: ["50g de Rhizome de Gingembre séché (tranches)", "350ml d'Eau distillée", "150ml de Glycérine végétale"],
-        phase_B: ["25g de Rhizome de Gingembre séché (poudre grossière)", "250ml d'alcool alimentaire bio à 70° (ou option glycérine sans alcool)"]
-      },
-      preparation: [
-        "1. Pesez 50g de tranches pour la Phase A et mixez les 25g restants en poudre grossière pour la Phase B (augmente la surface de contact).",
-        "2. Si le gingembre est très sec, n'hésitez pas à le concasser légèrement au mortier."
-      ],
-      phase_A_instructions: [
-        "1. Versez les 350ml d'eau et 150ml de glycérine dans the cuve.",
-        "2. Ajoutez les 50g de tranches de gingembre.",
-        "3. Fermez, mode manuel 'OIL', TEMP 70°C, TEMPS 2h00. START."
-      ],
-      transition: [
-        "1. À la fin du bip, éteignez la machine.",
-        "2. Laissez reposer 15 à 20 minutes. La température doit descendre naturellement en dessous de 45°C.",
-        "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-      ],
-      phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-      filtration_et_finition: [
-        "1. Filtrez TRÈS finement with le sac filtre fournit, la préparation encore tiède. Pressez fermement le marc.",
-        "2. Pressez fermement le marc. Le liquide aura une couleur ambrée dorée et une odeur épicée puissante. Mettez en flacon ambré."
-      ]
     },
     socle_synergique: {
       cofacteurs_complements: [
@@ -963,11 +800,11 @@ export const plantsDatabase: PlantData[] = [
         },
         { 
           nom: "Magnésium", 
-          dose: "300mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Le gingembre améliore l'absorption intestinale des minéraux.",
           translations: {
-            en: { nom: "Magnesium", dose: "300mg/day", role: "Ginger improves intestinal absorption of minerals." },
-            de: { nom: "Magnesium", dose: "300mg/Tag", role: "Ingwer verbessert die intestinale Aufnahme von Mineralien." }
+            en: { nom: "Magnesium", dose: "Réservé aux acheteurs BloomLab", role: "Ginger improves intestinal absorption of minerals." },
+            de: { nom: "Magnesium", dose: "Réservé aux acheteurs BloomLab", role: "Ingwer verbessert die intestinale Aufnahme von Mineralien." }
           }
         }
       ],
@@ -1019,8 +856,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Inhibition puissante de la neuro-inflammation, protection de la barrière hémato-encéphalique, modulation des récepteurs GABA-A (anxiolytique) et inhibition de la voie NF-κB.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Les flavonoïdes de la scutellaire ont des polarités différentes. La baicaline s'extrait à l'eau chaude, mais la wogonine (cruciale pour le cerveau) nécessite un solvant organique et une chaleur douce.",
-      phase_A: { temp: "75°C", temps: "2h00", solvant: "Eau distillée + Glycérine (70/30)", cible: "Baicaline et glycosides hydrosolubles", translations: { en: { cible: "Baicalin and water-soluble glycosides" }, de: { cible: "Baicalin und wasserlösliche Glykoside" } } },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 60° (baïcaline et baïcaléine de racine)", cible: "Wogonine, baicaléine et fractions lipophiles", translations: { en: { cible: "Wogonin, baicalein and lipophilic fractions" }, de: { cible: "Wogonin, Baicalein und lipophile Fraktionen" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Baicaline et glycosides hydrosolubles", translations: { en: { cible: "Baicalin and water-soluble glycosides" }, de: { cible: "Baicalin und wasserlösliche Glykoside" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Wogonine, baicaléine et fractions lipophiles", translations: { en: { cible: "Wogonin, baicalein and lipophilic fractions" }, de: { cible: "Wogonin, Baicalein und lipophile Fraktionen" } } },
       resultat: "Spectre complet pour apaiser le 'feu' neuro-inflammatoire sans sédation chimique.",
       translations: {
         en: {
@@ -1033,49 +870,24 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-      batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-      ingredients: {
-        phase_A: ["50g de Racine de Scutellaire (morceaux)", "350ml d'Eau distillée", "150ml de Glycérine végétale"],
-        phase_B: ["25g de Racine de Scutellaire (poudre)", "250ml d'alcool alimentaire bio à 60° (ou option glycérine sans alcool)"]
-      },
-      preparation: [
-        "1. La racine est très dure et fibreuse. Concassez les 50g en petits copeaux.",
-        "2. Mixez les 25g restants en poudre fine pour la Phase B."
-      ],
-      phase_A_instructions: [
-        "1. Versez eau et glycérine. Ajoutez les 50g de copeaux.",
-        "2. Fermez, mode manuel 'OIL', TEMP 75°C, TEMPS 2h00. START."
-      ],
-      transition: [
-        "1. Éteignez. Laissez reposer 20 minutes.",
-        "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-      ],
-      phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 60° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-      filtration_et_finition: [
-        "1. Filtrez TRÈS finement with le sac filtre fournit, la préparation encore tiède. Pressez fermement le marc. La racine de scutellaire laisse un dépôt jaune caractéristique (la baicaline).",
-        "2. Pressez bien. Le liquide final est d'un jaune intense. Mettez en flacon ambré."
-      ]
-    },
     socle_synergique: {
       cofacteurs_complements: [
         { 
           nom: "Magnésium Bisglycinate", 
-          dose: "300mg le soir", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Synergie GABAergique pour calmer le système nerveux.",
           translations: {
-            en: { nom: "Magnesium Bisglycinate", dose: "300mg in the evening", role: "GABAergic synergy to calm the nervous system." },
-            de: { nom: "Magnesiumbisglycinat", dose: "300mg abends", role: "GABAerge Synergie zur Beruhigung des Nervensystems." }
+            en: { nom: "Magnesium Bisglycinate", dose: "Réservé aux acheteurs BloomLab", role: "GABAergic synergy to calm the nervous system." },
+            de: { nom: "Magnesiumbisglycinat", dose: "Réservé aux acheteurs BloomLab", role: "GABAerge Synergie zur Beruhigung des Nervensystems." }
           }
         },
         { 
           nom: "Oméga-3 (EPA/DHA)", 
-          dose: "2g/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Nourrit les membranes neuronales ciblées par la scutellaire.",
           translations: {
-            en: { nom: "Omega-3 (EPA/DHA)", dose: "2g/day", role: "Nourishes the neuronal membranes targeted by skullcap." },
-            de: { nom: "Omega-3 (EPA/DHA)", dose: "2g/Tag", role: "Nährt die durch Helmkraut angezielten Neuronenmembranen." }
+            en: { nom: "Omega-3 (EPA/DHA)", dose: "Réservé aux acheteurs BloomLab", role: "Nourishes the neuronal membranes targeted by skullcap." },
+            de: { nom: "Omega-3 (EPA/DHA)", dose: "Réservé aux acheteurs BloomLab", role: "Nährt die durch Helmkraut angezielten Neuronenmembranen." }
           }
         }
       ],
@@ -1127,8 +939,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Réduction de la fatigue et du cortisol, amélioration de la performance cognitive et physique, modulation des neurotransmetteurs (sérotonine, dopamine).",
     pourquoi_bloomlab: {
       probleme_traditionnel: "L'arôme de rose (signe de qualité) et les composés volatils s'évaporent à la chaleur. Les rosavines nécessitent une extraction aqueuse chaude, le salidroside un solvant mixte.",
-      phase_A: { temp: "75°C", temps: "2h00", solvant: "Eau distillée + Glycérine (70/30)", cible: "Rosavines et polysaccharides", translations: { en: { cible: "Rosavins and polysaccharides" }, de: { cible: "Rosavine und Polysaccharide" } } },
-      phase_B: { temp: "45°C", temps: "3h00", solvant: "Alcool alimentaire bio 70° (rosavines et salidroside de racine)", cible: "Salidroside, tyrosol et volatils", translations: { en: { cible: "Salidroside, tyrosol and volatiles" }, de: { cible: "Salidrosid, Tyrosol und flüchtige Stoffe" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Rosavines et polysaccharides", translations: { en: { cible: "Rosavins and polysaccharides" }, de: { cible: "Rosavine und Polysaccharide" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Salidroside, tyrosol et volatils", translations: { en: { cible: "Salidroside, tyrosol and volatiles" }, de: { cible: "Salidrosid, Tyrosol und flüchtige Stoffe" } } },
       resultat: "Un adaptogène complet qui tonifie sans épuiser les surrénales, with son profil aromatique intact.",
       translations: {
         en: {
@@ -1140,31 +952,6 @@ export const plantsDatabase: PlantData[] = [
           resultat: "Ein komplettes Adaptogen, das tonisiert, ohne die Nebennieren zu erschöpfen, wobei sein aromatisches Profil intakt bleibt."
         }
       }
-    },
-    recette_pas_a_pas: {
-      batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-      ingredients: {
-        phase_A: ["50g de Rhizome de Rhodiola (morceaux)", "350ml d'Eau distillée", "150ml de Glycérine végétale"],
-        phase_B: ["25g de Rhizome de Rhodiola (poudre)", "250ml d'alcool alimentaire bio à 70° (ou option glycérine sans alcool)"]
-      },
-      preparation: [
-        "1. Le rhizome est très dense. Concassez les 50g en copeaux.",
-        "2. Mixez les 25g restants en poudre."
-      ],
-      phase_A_instructions: [
-        "1. Versez eau et glycérine. Ajoutez les 50g de copeaux.",
-        "2. Fermez, mode manuel 'OIL', TEMP 75°C, TEMPS 2h00. START."
-      ],
-      transition: [
-        "1. Éteignez. Laissez reposer 20 minutes.",
-        "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-      ],
-      phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-      filtration_et_finition: [
-        "1. Filtrez TRÈS finement with le sac filtre fournit, la préparation encore tiède. Pressez fermement le marc. Pressez le marc.",
-        "2. L'élixir aura une couleur brun-rouge et une odeur subtile de rose et de terre. Mettez en flacon."
-      ]
     },
     socle_synergique: {
       cofacteurs_complements: [
@@ -1179,11 +966,11 @@ export const plantsDatabase: PlantData[] = [
         },
         { 
           nom: "CoQ10", 
-          dose: "100mg matin", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Optimise la chaîne respiratoire, synergise avec l'effet anti-fatigue.",
           translations: {
-            en: { nom: "CoQ10", dose: "100mg morning", role: "Optimizes the respiratory chain, synergizes with the anti-fatigue effect." },
-            de: { nom: "CoQ10", dose: "100mg morgens", role: "Optimiert die Atmungskette, wirkt synergetisch mit dem Anti-Müdigkeits-Effekt." }
+            en: { nom: "CoQ10", dose: "Réservé aux acheteurs BloomLab", role: "Optimizes the respiratory chain, synergizes with the anti-fatigue effect." },
+            de: { nom: "CoQ10", dose: "Réservé aux acheteurs BloomLab", role: "Optimiert die Atmungskette, wirkt synergetisch mit dem Anti-Müdigkeits-Effekt." }
           }
         }
       ],
@@ -1234,8 +1021,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Le 5-HTP traverse la barrière hémato-encéphalique et est converti directement en sérotonine, puis en mélatonine. Efficace sur l'humeur, les compulsions sucrées et l'endormissement.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Le 5-HTP s'extrait bien à l'eau, mais les graines contiennent d'autres alcaloïdes lipophiles qui modulent l'effet. Une extraction unique rate une partie du totum.",
-      phase_A: { temp: "70°C", temps: "2h00", solvant: "Eau distillée + Glycérine (70/30)", cible: "5-HTP et composés hydrosolubles", translations: { en: { cible: "5-HTP and water-soluble compounds" }, de: { cible: "5-HTP und wasserlösliche Verbindungen" } } },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 70° (graines dures et fraction indole)", cible: "Alcaloïdes lipophiles et fractions secondaires", translations: { en: { cible: "Lipophilic alkaloids and secondary fractions" }, de: { cible: "Lipophile Alkaloide und sekundäre Fraktionen" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "5-HTP et composés hydrosolubles", translations: { en: { cible: "5-HTP and water-soluble compounds" }, de: { cible: "5-HTP und wasserlösliche Verbindungen" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Alcaloïdes lipophiles et fractions secondaires", translations: { en: { cible: "Lipophilic alkaloids and secondary fractions" }, de: { cible: "Lipophile Alkaloide und sekundäre Fraktionen" } } },
       resultat: "Un précurseur de sérotonine naturel, mieux toléré et plus complet que le 5-HTP isolé en gélule.",
       translations: {
         en: {
@@ -1248,35 +1035,10 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-      batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-      ingredients: {
-        phase_A: ["50g de Graines de Griffonia (entières ou concassées)", "350ml d'Eau distillée", "150ml de Glycérine végétale"],
-        phase_B: ["25g de Graines de Griffonia (poudre)", "250ml d'alcool alimentaire bio à 70° (ou option glycérine sans alcool)"]
-      },
-      preparation: [
-        "1. Les graines sont dures. Concassez les 50g au moulin à café ou au mortier.",
-        "2. Mixez les 25g restants en poudre fine."
-      ],
-      phase_A_instructions: [
-        "1. Versez eau et glycérine. Ajoutez les 50g de graines concassées.",
-        "2. Fermez, mode manuel 'OIL', TEMP 70°C, TEMPS 2h00. START."
-      ],
-      transition: [
-        "1. Éteignez. Laissez reposer 20 minutes.",
-        "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-      ],
-      phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-      filtration_et_finition: [
-        "1. Filtrez TRÈS finement with le sac filtre fournit, la préparation encore tiède. Pressez fermement le marc.",
-        "2. Mettez en flacon ambré. À conserver à l'obscurité."
-      ]
-    },
     socle_synergique: {
       cofacteurs_complements: [
-        { nom: "Vitamine B6 (P-5-P)", dose: "20mg/jour", role: "Cofacteur obligatoire de la décarboxylation du 5-HTP en Sérotonine." },
-        { nom: "Magnésium Bisglycinate", dose: "300mg le soir", role: "Réduit l'excitabilité neuronale, facilitant l'action apaisante de la sérotonine." }
+        { nom: "Vitamine B6 (P-5-P)", dose: "Réservé aux acheteurs BloomLab", role: "Cofacteur obligatoire de la décarboxylation du 5-HTP en Sérotonine." },
+        { nom: "Magnésium Bisglycinate", dose: "Réservé aux acheteurs BloomLab", role: "Réduit l'excitabilité neuronale, facilitant l'action apaisante de la sérotonine." }
       ],
       leviers_du_vivant: [
         { nom: "Éviction des écrans (lumière bleue)", frequence: "2h avant le coucher", role: "Préserve la mélatonine que le Griffonia aide à produire." }
@@ -1306,8 +1068,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Stimulation puissante des récepteurs du goût amer (TAS2R), entraînant une augmentation réflexe de la sécrétion de bile, d'acide gastrique et d'enzymes pancréatiques. Régulation du SRA (Système Rénine-Angiotensine) via l'amélioration de la digestion et la réduction de l'inflammation intestinale.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Les principes amers sont hydrosolubles mais nécessitent une chaleur soutenue pour être extraits de la racine dense. Les xanthones hépatoprotectrices nécessitent un solvant organique.",
-      phase_A: { temp: "75°C", temps: "2h00", solvant: "Eau distillée + Glycérine (70/30)", cible: "Gentiopicroside, amarogentine", translations: { en: { cible: "Gentiopicroside, amarogentin" }, de: { cible: "Gentiopicrosid, Amarogentin" } } },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 70° (amarogentine et xanthones de racine)", cible: "Xanthones", translations: { en: { cible: "Xanthones" }, de: { cible: "Xanthone" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Gentiopicroside, amarogentine", translations: { en: { cible: "Gentiopicroside, amarogentin" }, de: { cible: "Gentiopicrosid, Amarogentin" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Xanthones", translations: { en: { cible: "Xanthones" }, de: { cible: "Xanthone" } } },
       resultat: "Spectre complet pour stimuler les sécrétions digestives tout en protégeant le foie.",
       translations: {
         en: {
@@ -1320,56 +1082,24 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-        batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-        ingredients: {
-          phase_A: [
-            "50g de Racine de Gentiane (copeaux)",
-            "350ml d'Eau distillée",
-            "150ml de Glycérine végétale"
-          ],
-          phase_B: [
-            "25g de Racine de Gentiane (poudre)",
-            "250ml d'alcool alimentaire bio à 70° (ou option glycérine sans alcool)"
-          ]
-        },
-        preparation: [
-          "Concassez vigoureusement les 50g de racine pour la Phase A.",
-          "Mixez les 25g restants en poudre fine pour la Phase B."
-        ],
-        phase_A_instructions: [
-          "Versez eau et glycérine. Ajoutez les 50g de copeaux.",
-          "Fermez, mode manuel 'OIL', TEMP 75°C, TEMPS 2h00. START."
-        ],
-        transition: [
-          "1. Éteignez. Laissez reposer 20 minutes.",
-          "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-        ],
-        phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-        filtration_et_finition: [
-          "Filtrez à l'étamine. Pressez fermement le marc de racine.",
-          "Le liquide sera d'un brun-rouge profond, extrêmement amer. Mettez en flacon ambré."
-        ]
-      },
     socle_synergique: {
       cofacteurs_complements: [
         { 
           nom: "Zinc", 
-          dose: "15mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Cofacteur essentiel des enzymes digestives stimulées par l'amertume.",
           translations: {
-            en: { nom: "Zinc", dose: "15mg/day", role: "Essential cofactor for digestive enzymes stimulated by bitterness." },
-            de: { nom: "Zink", dose: "15mg/Tag", role: "Essenzieller Cofaktor für Verdauungsenzyme, die durch Bitterkeit stimuliert werden." }
+            en: { nom: "Zinc", dose: "Réservé aux acheteurs BloomLab", role: "Essential cofactor for digestive enzymes stimulated by bitterness." },
+            de: { nom: "Zink", dose: "Réservé aux acheteurs BloomLab", role: "Essenzieller Cofaktor für Verdauungsenzyme, die durch Bitterkeit stimuliert werden." }
           }
         },
         { 
           nom: "Magnésium Bisglycinate", 
-          dose: "300mg", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Relaxe le sphincter d'Oddi, facilitant l'évacuation de la bile stimulée par la gentiane.",
           translations: {
-            en: { nom: "Magnesium Bisglycinate", dose: "300mg", role: "Relaxes the sphincter of Oddi, facilitating the evacuation of bile stimulated by gentian." },
-            de: { nom: "Magnesiumbisglycinat", dose: "300mg", role: "Entspannt den Sphinkter Oddi und erleichtert den Abfluss der durch Enzian stimulierten Galle." }
+            en: { nom: "Magnesium Bisglycinate", dose: "Réservé aux acheteurs BloomLab", role: "Relaxes the sphincter of Oddi, facilitating the evacuation of bile stimulated by gentian." },
+            de: { nom: "Magnesiumbisglycinat", dose: "Réservé aux acheteurs BloomLab", role: "Entspannt den Sphinkter Oddi und erleichtert den Abfluss der durch Enzian stimulierten Galle." }
           }
         }
       ],
@@ -1424,8 +1154,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Stimulation cholérétique (production de bile) et cholagogue (évacuation de la bile). Soutien des enzymes de détoxification de Phase II du foie (conjugaison).",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Les glucosinolates sont hydrosolubles, mais les isothiocyanates (actifs détoxifiants majeurs) sont volatils et se perdent à l'ébullition.",
-      phase_A: { temp: "70°C", temps: "2h00", solvant: "Eau distillée + Glycérine (70/30)", cible: "Glucosinolates, raphanines", translations: { en: { cible: "Glucosinolates, raphanins" }, de: { cible: "Glucosinolate, Raphanine" } } },
-      phase_B: { temp: "45°C", temps: "3h00", solvant: "Alcool alimentaire bio 70° (glucosinolates et isothiocyanates de racine)", cible: "Isothiocyanates", translations: { en: { cible: "Isothiocyanates" }, de: { cible: "Isothiocyanate" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Glucosinolates, raphanines", translations: { en: { cible: "Glucosinolates, raphanins" }, de: { cible: "Glucosinolate, Raphanine" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Isothiocyanates", translations: { en: { cible: "Isothiocyanates" }, de: { cible: "Isothiocyanate" } } },
       resultat: "Un drainage hépato-biliaire puissant respectant la fragilité des actifs soufrés.",
       translations: {
         en: {
@@ -1438,47 +1168,15 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-        batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-        ingredients: {
-          phase_A: [
-            "50g de Racine de Radis Noir (morceaux)",
-            "350ml d'Eau distillée",
-            "150ml de Glycérine végétale"
-          ],
-          phase_B: [
-            "25g de Racine de Radis Noir (poudre)",
-            "250ml d'alcool alimentaire bio à 70° (ou option glycérine sans alcool)"
-          ]
-        },
-        preparation: [
-          "Concassez les 50g de racine pour la Phase A.",
-          "Mixez les 25g restants en poudre pour la Phase B."
-        ],
-        phase_A_instructions: [
-          "Versez eau et glycérine. Ajoutez les 50g de morceaux.",
-          "Fermez, mode manuel 'OIL', TEMP 70°C, TEMPS 2h00. START."
-        ],
-        transition: [
-          "1. Éteignez. Laissez reposer 20 minutes.",
-          "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-        ],
-        phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-        filtration_et_finition: [
-          "Filtrez à l'étamine. L'odeur sera soufrée et caractéristique.",
-          "Pressez le marc. Mettez en flacon ambré."
-        ]
-      },
     socle_synergique: {
       cofacteurs_complements: [
         { 
           nom: "NAC (N-Acétyl Cystéine)", 
-          dose: "600mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Fournit le glutathion nécessaire au foie pour conjuguer les toxines mobilisées par le radis noir.",
           translations: {
-            en: { nom: "NAC (N-Acetyl Cysteine)", dose: "600mg/day", role: "Provides glutathione needed by the liver to conjugate toxins mobilized by black radish." },
-            de: { nom: "NAC (N-Acetylcystein)", dose: "600mg/Tag", role: "Liefert das Glutathion, das die Leber benötigt, um die durch Rettich mobilisierten Toxine zu konjugieren." }
+            en: { nom: "NAC (N-Acetyl Cysteine)", dose: "Réservé aux acheteurs BloomLab", role: "Provides glutathione needed by the liver to conjugate toxins mobilized by black radish." },
+            de: { nom: "NAC (N-Acetylcystein)", dose: "Réservé aux acheteurs BloomLab", role: "Liefert das Glutathion, das die Leber benötigt, um die durch Rettich mobilisierten Toxine zu konjugieren." }
           }
         },
         { 
@@ -1542,8 +1240,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Action hépatoprotectrice puissante, réduction de la stéatose hépatique, et amélioration de la microcirculation veineuse et lymphatique.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Les flavonoïdes nécessitent une extraction aqueuse chaude, tandis que les saponines (cruciales pour l'action veineuse et hépatique) sont liposolubles.",
-      phase_A: { temp: "70°C", temps: "2h00", solvant: "Eau distillée + Glycérine (70/30)", cible: "Flavonoïdes, acides phénoliques", translations: { en: { cible: "Flavonoids, phenolic acids" }, de: { cible: "Flavonoide, Phenolsäuren" } } },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 50° (flavonoïdes et saponosides aériens)", cible: "Saponines stéroïdiques", translations: { en: { cible: "Steroidal saponins" }, de: { cible: "Steroidsaponine" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Flavonoïdes, acides phénoliques", translations: { en: { cible: "Flavonoids, phenolic acids" }, de: { cible: "Flavonoide, Phenolsäuren" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Saponines stéroïdiques", translations: { en: { cible: "Steroidal saponins" }, de: { cible: "Steroidsaponine" } } },
       resultat: "Double action de protection hépatique et de tonification veineuse dans un seul élixir.",
       translations: {
         en: {
@@ -1556,38 +1254,6 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-        batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-        ingredients: {
-          phase_A: [
-            "50g de Chrysanthellum séché",
-            "350ml d'Eau distillée",
-            "150ml de Glycérine végétale"
-          ],
-          phase_B: [
-            "25g de Chrysanthellum séché",
-            "250ml d'alcool alimentaire bio à 50° (ou option glycérine sans alcool)"
-          ]
-        },
-        preparation: [
-          "La plante est légère et volumineuse. Tassez les 50g dans la cuve.",
-          "Mixez les 25g restants pour la Phase B."
-        ],
-        phase_A_instructions: [
-          "Versez eau et glycérine. Ajoutez les 50g de plante tassée.",
-          "Fermez, mode manuel 'OIL', TEMP 70°C, TEMPS 2h00. START."
-        ],
-        transition: [
-          "1. Éteignez. Laissez reposer 20 minutes.",
-          "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-        ],
-        phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 50° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-        filtration_et_finition: [
-          "Filtrez à l'étamine. Pressez le marc.",
-          "Le liquide sera vert-brun. Mettez en flacon ambré."
-        ]
-      },
     socle_synergique: {
       cofacteurs_complements: [
         { 
@@ -1601,11 +1267,11 @@ export const plantsDatabase: PlantData[] = [
         },
         { 
           nom: "Vitamine C", 
-          dose: "500mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Renforce l'action des flavonoïdes sur la microcirculation.",
           translations: {
-            en: { nom: "Vitamin C", dose: "500mg/day", role: "Strengthens the action of flavonoids on microcirculation." },
-            de: { nom: "Vitamin C", dose: "500mg/Tag", role: "Stärkt die Wirkung von Flavonoiden auf die Mikrozirkulation." }
+            en: { nom: "Vitamin C", dose: "Réservé aux acheteurs BloomLab", role: "Strengthens the action of flavonoids on microcirculation." },
+            de: { nom: "Vitamin C", dose: "Réservé aux acheteurs BloomLab", role: "Stärkt die Wirkung von Flavonoiden auf die Mikrozirkulation." }
           }
         }
       ],
@@ -1660,8 +1326,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Protection spécifique des membranes des hépatocytes contre les toxines (médicaments, alcool, virus). Action anti-allergique et anti-inflammatoire puissante.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Les saponosides (actifs régénérateurs clés) sont liposolubles et nécessitent un solvant organique, tandis que les flavonoïdes sont hydrosolubles.",
-      phase_A: { temp: "70°C", temps: "2h00", solvant: "Eau distillée + Glycérine (70/30)", cible: "Flavonoïdes, alcaloïdes hydrosolubles", translations: { en: { cible: "Flavonoids, water-soluble alkaloids" }, de: { cible: "Flavonoide, wasserlösliche Alkaloide" } } },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 50° (soyasaponines et alcaloïdes doux)", cible: "Saponosides triterpéniques", translations: { en: { cible: "Triterpenoid saponosides" }, de: { cible: "Triterpen-Saponoside" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Flavonoïdes, alcaloïdes hydrosolubles", translations: { en: { cible: "Flavonoids, water-soluble alkaloids" }, de: { cible: "Flavonoide, wasserlösliche Alkaloide" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Saponosides triterpéniques", translations: { en: { cible: "Triterpenoid saponosides" }, de: { cible: "Triterpen-Saponoside" } } },
       resultat: "Une protection hépatique et pulmonaire complète capturant l'ensemble du totum de la plante.",
       translations: {
         en: {
@@ -1674,56 +1340,24 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-        batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-        ingredients: {
-          phase_A: [
-            "50g de Desmodium séché",
-            "350ml d'Eau distillée",
-            "150ml de Glycérine végétale"
-          ],
-          phase_B: [
-            "25g de Desmodium séché",
-            "250ml d'alcool alimentaire bio à 50° (ou option glycérine sans alcool)"
-          ]
-        },
-        preparation: [
-          "La plante est très légère. Tassez fermement les 50g dans la cuve.",
-          "Mixez les 25g restants pour la Phase B."
-        ],
-        phase_A_instructions: [
-          "Versez eau et glycérine. Ajoutez les 50g de plante tassée.",
-          "Fermez, mode manuel 'OIL', TEMP 70°C, TEMPS 2h00. START."
-        ],
-        transition: [
-          "1. Éteignez. Laissez reposer 20 minutes.",
-          "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-        ],
-        phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 50° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-        filtration_et_finition: [
-          "Filtrez à l'étamine. Pressez le marc.",
-          "Le liquide sera vert foncé. Mettez en flacon ambré."
-        ]
-      },
     socle_synergique: {
       cofacteurs_complements: [
         { 
           nom: "NAC", 
-          dose: "600mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Soutient la production de glutathion, travaillant en synergie avec le desmodium pour protéger le foie.",
           translations: {
-            en: { nom: "NAC", dose: "600mg/day", role: "Supports glutathione production, working in synergy with desmodium to protect the liver." },
-            de: { nom: "NAC", dose: "600mg/Tag", role: "Unterstützt die Glutathionproduktion und wirkt synergetisch mit Desmodium zum Schutz der Leber." }
+            en: { nom: "NAC", dose: "Réservé aux acheteurs BloomLab", role: "Supports glutathione production, working in synergy with desmodium to protect the liver." },
+            de: { nom: "NAC", dose: "Réservé aux acheteurs BloomLab", role: "Unterstützt die Glutathionproduktion und wirkt synergetisch mit Desmodium zum Schutz der Leber." }
           }
         },
         { 
           nom: "Vitamine E", 
-          dose: "400 UI/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Protège les membranes lipidiques des hépatocytes que le desmodium vise à réparer.",
           translations: {
-            en: { nom: "Vitamin E", dose: "400 IU/day", role: "Protects the lipid membranes of hepatocytes that desmodium aims to repair." },
-            de: { nom: "Vitamin E", dose: "400 IE/Tag", role: "Schützt die Lipidmembranen der Hepatozyten, die das Desmodium zu reparieren versucht." }
+            en: { nom: "Vitamin E", dose: "Réservé aux acheteurs BloomLab", role: "Protects the lipid membranes of hepatocytes that desmodium aims to repair." },
+            de: { nom: "Vitamin E", dose: "Réservé aux acheteurs BloomLab", role: "Schützt die Lipidmembranen der Hepatozyten, die das Desmodium zu reparieren versucht." }
           }
         }
       ],
@@ -1778,8 +1412,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Action dépurative, prébiotique (inuline), et modulation du microbiote cutané et intestinal. Efficace dans les dermatoses chroniques (acné, eczéma, psoriasis).",
     pourquoi_bloomlab: {
       probleme_traditionnel: "L'inuline (prébiotique majeur) nécessite une extraction aqueuse chaude, tandis que les polyacétylènes (actifs cutanés) sont liposolubles.",
-      phase_A: { temp: "75°C", temps: "2h30", solvant: "Eau distillée + Glycérine (70/30)", cible: "Inuline, tanins", translations: { en: { cible: "Inulin, tannins" }, de: { cible: "Inulin, Tannine" } } },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 70° (polyacétylènes et lignanes de racine)", cible: "Polyacétylènes", translations: { en: { cible: "Polyacetylenes" }, de: { cible: "Polyacetylene" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Inuline, tanins", translations: { en: { cible: "Inulin, tannins" }, de: { cible: "Inulin, Tannine" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Polyacétylènes", translations: { en: { cible: "Polyacetylenes" }, de: { cible: "Polyacetylene" } } },
       resultat: "Une extraction purifiante complète pour assainir le terrain cutané et intestinal.",
       translations: {
         en: {
@@ -1792,47 +1426,15 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-        batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-        ingredients: {
-          phase_A: [
-            "50g de Racine de Bardane (copeaux)",
-            "350ml d'Eau distillée",
-            "150ml de Glycérine végétale"
-          ],
-          phase_B: [
-            "25g de Racine de Bardane (poudre)",
-            "250ml d'alcool alimentaire bio à 70° (ou option glycérine sans alcool)"
-          ]
-        },
-        preparation: [
-          "Concassez les 50g de racine pour la Phase A.",
-          "Mixez les 25g restants en poudre pour la Phase B."
-        ],
-        phase_A_instructions: [
-          "Versez eau et glycérine. Ajoutez les 50g de copeaux.",
-          "Fermez, mode manuel 'OIL', TEMP 75°C, TEMPS 2h30. START."
-        ],
-        transition: [
-          "1. Éteignez. Laissez reposer 25 minutes (la racine dense retient la chaleur).",
-          "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-        ],
-        phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-        filtration_et_finition: [
-          "Filtrez à l'étamine. Pressez fermement le marc de racine.",
-          "Le liquide sera brun-jaune. Mettez en flacon ambré."
-        ]
-      },
     socle_synergique: {
       cofacteurs_complements: [
         { 
           nom: "Zinc", 
-          dose: "15mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Cofacteur essentiel de la régénération cutanée et de la régulation du sébum.",
           translations: {
-            en: { nom: "Zinc", dose: "15mg/day", role: "Essential cofactor for skin regeneration and sebum regulation." },
-            de: { nom: "Zink", dose: "15mg/Tag", role: "Essenzieller Cofaktor für die Hautregeneration und Talgregulierung." }
+            en: { nom: "Zinc", dose: "Réservé aux acheteurs BloomLab", role: "Essential cofactor for skin regeneration and sebum regulation." },
+            de: { nom: "Zink", dose: "Réservé aux acheteurs BloomLab", role: "Essenzieller Cofaktor für die Hautregeneration und Talgregulierung." }
           }
         },
         { 
@@ -1896,8 +1498,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Modulation immunitaire (activation des macrophages et des cellules NK), protection des télomères (action sur la télomérase), et soutien de la fonction mitochondriale.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Les polysaccharides immuno-modulateurs nécessitent une extraction aqueuse chaude, tandis que l'astragaloside IV (actif anti-âge clé) est liposoluble.",
-      phase_A: { temp: "75°C", temps: "2h30", solvant: "Eau distillée + Glycérine (70/30)", cible: "Polysaccharides, flavonoïdes", translations: { en: { cible: "Polysaccharides, flavonoids" }, de: { cible: "Polysaccharide, Flavonoide" } } },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 70° (astragaloside IV et saponines de racine)", cible: "Astragaloside IV", translations: { en: { cible: "Astragaloside IV" }, de: { cible: "Astragalosid IV" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Polysaccharides, flavonoïdes", translations: { en: { cible: "Polysaccharides, flavonoids" }, de: { cible: "Polysaccharide, Flavonoide" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Astragaloside IV", translations: { en: { cible: "Astragaloside IV" }, de: { cible: "Astragalosid IV" } } },
       resultat: "Un élixir de longévité capturant à la fois les modulateurs de l'immunité et les protecteurs cellulaires.",
       translations: {
         en: {
@@ -1910,47 +1512,15 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-        batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-        ingredients: {
-          phase_A: [
-            "50g de Racine d'Astragale (copeaux)",
-            "350ml d'Eau distillée",
-            "150ml de Glycérine végétale"
-          ],
-          phase_B: [
-            "25g de Racine d'Astragale (poudre)",
-            "250ml d'alcool alimentaire bio à 70° (ou option glycérine sans alcool)"
-          ]
-        },
-        preparation: [
-          "Concassez les 50g de racine pour la Phase A.",
-          "Mixez les 25g restants en poudre pour la Phase B."
-        ],
-        phase_A_instructions: [
-          "Versez eau et glycérine. Ajoutez les 50g de copeaux.",
-          "Fermez, mode manuel 'OIL', TEMP 75°C, TEMPS 2h30. START."
-        ],
-        transition: [
-          "1. Éteignez. Laissez reposer 25 minutes.",
-          "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-        ],
-        phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-        filtration_et_finition: [
-          "Filtrez à l'étamine. Pressez fermement le marc.",
-          "Le liquide sera jaune pâle. Mettez en flacon ambré."
-        ]
-      },
     socle_synergique: {
       cofacteurs_complements: [
         { 
           nom: "Vitamine D3", 
-          dose: "2000-4000 UI/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Indispensable à la maturation des cellules immunitaires que l'astragale active.",
           translations: {
-            en: { nom: "Vitamin D3", dose: "2000-4000 IU/day", role: "Essential for the maturation of immune cells that astragalus activates." },
-            de: { nom: "Vitamin D3", dose: "2000-4000 IE/Tag", role: "Unerlässlich für die Reifung der Immunzellen, die Astragalus aktiviert." }
+            en: { nom: "Vitamin D3", dose: "Réservé aux acheteurs BloomLab", role: "Essential for the maturation of immune cells that astragalus activates." },
+            de: { nom: "Vitamin D3", dose: "Réservé aux acheteurs BloomLab", role: "Unerlässlich für die Reifung der Immunzellen, die Astragalus aktiviert." }
           }
         },
         { 
@@ -2013,8 +1583,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Augmentation de la résistance non-spécifique au stress, amélioration de l'endurance physique et mentale, modulation de l'axe HPA sans effet stimulant direct (contrairement au café).",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Les éleuthérosides (B et E) ont des polarités mixtes et nécessitent une extraction séquentielle pour être capturés intégralement sans dégradation thermique.",
-      phase_A: { temp: "75°C", temps: "2h00", solvant: "Eau distillée + Glycérine (70/30)", cible: "Polysaccharides, éleuthérosides hydrosolubles", translations: { en: { cible: "Polysaccharides, water-soluble eleutherosides" }, de: { cible: "Polysaccharide, wasserlösliche Eleutheroside" } } },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 70° (éleuthérosides B et E de racine)", cible: "Éleuthérosides liposolubles", translations: { en: { cible: "Fat-soluble eleutherosides" }, de: { cible: "Fettlösliche Eleutheroside" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Polysaccharides, éleuthérosides hydrosolubles", translations: { en: { cible: "Polysaccharides, water-soluble eleutherosides" }, de: { cible: "Polysaccharide, wasserlösliche Eleutheroside" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Éleuthérosides liposolubles", translations: { en: { cible: "Fat-soluble eleutherosides" }, de: { cible: "Fettlösliche Eleutheroside" } } },
       resultat: "Une extraction adaptogène complète pour renforcer la résilience face aux agressions environnementales.",
       translations: {
         en: {
@@ -2027,47 +1597,15 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-        batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-        ingredients: {
-          phase_A: [
-            "50g de Racine d'Eleuthérocoque (copeaux)",
-            "350ml d'Eau distillée",
-            "150ml de Glycérine végétale"
-          ],
-          phase_B: [
-            "25g de Racine d'Eleuthérocoque (poudre)",
-            "250ml d'alcool alimentaire bio à 70° (ou option glycérine sans alcool)"
-          ]
-        },
-        preparation: [
-          "Concassez les 50g de racine pour la Phase A.",
-          "Mixez les 25g restants en poudre pour la Phase B."
-        ],
-        phase_A_instructions: [
-          "Versez eau et glycérine. Ajoutez les 50g de copeaux.",
-          "Fermez, mode manuel 'OIL', TEMP 75°C, TEMPS 2h00. START."
-        ],
-        transition: [
-          "1. Éteignez. Laissez reposer 20 minutes.",
-          "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-        ],
-        phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-        filtration_et_finition: [
-          "Filtrez à l'étamine. Pressez le marc.",
-          "Le liquide sera brun clair. Mettez en flacon ambré."
-        ]
-      },
     socle_synergique: {
       cofacteurs_complements: [
         { 
           nom: "Magnésium", 
-          dose: "300mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Cofacteur essentiel de la production d'ATP, potentialisant l'effet anti-fatigue de l'eleuthérocoque.",
           translations: {
-            en: { nom: "Magnesium", dose: "300mg/day", role: "Essential cofactor for ATP production, enhancing the anti-fatigue effect of eleutherococcus." },
-            de: { nom: "Magnesium", dose: "300mg/Tag", role: "Essenzieller Cofaktor der ATP-Produktion, der die Anti-Müdigkeits-Wirkung von Eleutherococcus verstärkt." }
+            en: { nom: "Magnesium", dose: "Réservé aux acheteurs BloomLab", role: "Essential cofactor for ATP production, enhancing the anti-fatigue effect of eleutherococcus." },
+            de: { nom: "Magnesium", dose: "Réservé aux acheteurs BloomLab", role: "Essenzieller Cofaktor der ATP-Produktion, der die Anti-Müdigkeits-Wirkung von Eleutherococcus verstärkt." }
           }
         },
         { 
@@ -2131,8 +1669,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Amélioration de la mémoire et de la vitesse de traitement de l'information. Réduction de l'anxiété via la modulation des récepteurs GABAergiques et la protection des neurones contre le stress oxydatif.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Les bacosides (actifs nootropiques majeurs) sont lipophiles. Une extraction aqueuse seule est inefficace.",
-      phase_A: { temp: "65°C", temps: "2h00", solvant: "Eau distillée + Glycérine (70/30)", cible: "Flavonoïdes, alcaloïdes hydrosolubles", translations: { en: { cible: "Flavonoids, water-soluble alkaloids" }, de: { cible: "Flavonoide, wasserlösliche Alkaloide" } } },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 60° (bacosides triterpéniques A et B)", cible: "Bacosides", translations: { en: { cible: "Bacosides" }, de: { cible: "Bacoside" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Flavonoïdes, alcaloïdes hydrosolubles", translations: { en: { cible: "Flavonoids, water-soluble alkaloids" }, de: { cible: "Flavonoide, wasserlösliche Alkaloide" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Bacosides", translations: { en: { cible: "Bacosides" }, de: { cible: "Bacoside" } } },
       resultat: "Un extrait nootropique puissant optimisant la conduction synaptique et la résilience neuronale.",
       translations: {
         en: {
@@ -2145,47 +1683,15 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-        batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-        ingredients: {
-          phase_A: [
-            "50g de Bacopa séché",
-            "350ml d'Eau distillée",
-            "150ml de Glycérine végétale"
-          ],
-          phase_B: [
-            "25g de Bacopa séché",
-            "250ml d'alcool alimentaire bio à 60° (ou option glycérine sans alcool)"
-          ]
-        },
-        preparation: [
-          "La plante est légère. Tassez les 50g dans la cuve.",
-          "Mixez les 25g restants pour la Phase B."
-        ],
-        phase_A_instructions: [
-          "Versez eau et glycérine. Ajoutez les 50g de plante tassée.",
-          "Fermez, mode manuel 'OIL', TEMP 65°C, TEMPS 2h00. START."
-        ],
-        transition: [
-          "1. Éteignez. Laissez reposer 20 minutes.",
-          "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-        ],
-        phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 60° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-        filtration_et_finition: [
-          "Filtrez à l'étamine. Pressez le marc.",
-          "Le liquide sera vert-brun. Mettez en flacon ambré."
-        ]
-      },
     socle_synergique: {
       cofacteurs_complements: [
         { 
           nom: "Oméga-3 (DHA)", 
-          dose: "1000mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Les bacosides améliorent la communication neuronale, mais le DHA est la brique structurelle des membranes neuronales.",
           translations: {
-            en: { nom: "Omega-3 (DHA)", dose: "1000mg/day", role: "Bacosides improve neuronal communication, but DHA is the structural building block of neuronal membranes." },
-            de: { nom: "Omega-3 (DHA)", dose: "1000mg/Tag", role: "Bacoside verbessern die neuronale Kommunikation, aber DHA ist der strukturelle Baustein der neuronalen Membranen." }
+            en: { nom: "Omega-3 (DHA)", dose: "Réservé aux acheteurs BloomLab", role: "Bacosides improve neuronal communication, but DHA is the structural building block of neuronal membranes." },
+            de: { nom: "Omega-3 (DHA)", dose: "Réservé aux acheteurs BloomLab", role: "Bacoside verbessern die neuronale Kommunikation, aber DHA ist der strukturelle Baustein der neuronalen Membranen." }
           }
         },
         { 
@@ -2248,8 +1754,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Modulation immunitaire (équilibre Th1/Th2, augmentation des cellules NK), action hépatoprotectrice, et effet calmant sur le système nerveux central via les triterpènes.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "La paroi de chitine du champignon nécessite une chaleur prolongée pour libérer les bêta-glucanes. Les triterpènes (amers et calmants) nécessitent un solvant organique.",
-      phase_A: { temp: "80°C", temps: "3h00", solvant: "Eau distillée + Glycérine (70/30)", cible: "Polysaccharides (Bêta-glucanes)", translations: { en: { cible: "Polysaccharides (Beta-glucans)" }, de: { cible: "Polysaccharide (Beta-Glucane)" } } },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 70° (acides ganodériques et triterpènes)", cible: "Triterpènes", translations: { en: { cible: "Triterpenes" }, de: { cible: "Triterpene" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Polysaccharides (Bêta-glucanes)", translations: { en: { cible: "Polysaccharides (Beta-glucans)" }, de: { cible: "Polysaccharide (Beta-Glucane)" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Triterpènes", translations: { en: { cible: "Triterpenes" }, de: { cible: "Triterpene" } } },
       resultat: "Une double extraction fongique complète libérant l'intégralité du potentiel immuno-modulateur et calmant du Reishi.",
       translations: {
         en: {
@@ -2262,56 +1768,24 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-        batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-        ingredients: {
-          phase_A: [
-            "50g de Reishi en poudre grossière",
-            "350ml d'Eau distillée",
-            "150ml de Glycérine végétale"
-          ],
-          phase_B: [
-            "25g de Reishi en poudre fine",
-            "250ml d'alcool alimentaire bio à 70° (ou option glycérine sans alcool)"
-          ]
-        },
-        preparation: [
-          "Utilisez du Reishi déjà broyé ou broyez-le finement. La texture est très dure.",
-          "Séparez en 50g pour la Phase A et 25g pour la Phase B."
-        ],
-        phase_A_instructions: [
-          "Versez eau et glycérine. Ajoutez les 50g de poudre.",
-          "Fermez, mode manuel 'OIL', TEMP 80°C, TEMPS 3h00. START."
-        ],
-        transition: [
-          "1. Éteignez. Laissez reposer 30 minutes (la poudre de champignon retient la chaleur).",
-          "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-        ],
-        phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-        filtration_et_finition: [
-          "Filtrez à l'étamine double épaisseur. Pressez très fermement.",
-          "Le liquide sera brun foncé et amer. Mettez en flacon ambré."
-        ]
-      },
     socle_synergique: {
       cofacteurs_complements: [
         { 
           nom: "Vitamine C", 
-          dose: "500mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Potentialise l'absorption et l'activité immunitaire des bêta-glucanes.",
           translations: {
-            en: { nom: "Vitamin C", dose: "500mg/day", role: "Enhances the absorption and immune activity of beta-glucans." },
-            de: { nom: "Vitamin C", dose: "500mg/Tag", role: "Verstärkt die Aufnahme und Immunaktivität von Beta-Glucanen." }
+            en: { nom: "Vitamin C", dose: "Réservé aux acheteurs BloomLab", role: "Enhances the absorption and immune activity of beta-glucans." },
+            de: { nom: "Vitamin C", dose: "Réservé aux acheteurs BloomLab", role: "Verstärkt die Aufnahme und Immunaktivität von Beta-Glucanen." }
           }
         },
         { 
           nom: "Zinc", 
-          dose: "15mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Cofacteur essentiel de la fonction des cellules NK activées par le Reishi.",
           translations: {
-            en: { nom: "Zinc", dose: "15mg/day", role: "Essential cofactor for the function of NK cells activated by Reishi." },
-            de: { nom: "Zink", dose: "15mg/Tag", role: "Essenzieller Cofaktor für die Funktion der durch Reishi aktivierten NK-Zellen." }
+            en: { nom: "Zinc", dose: "Réservé aux acheteurs BloomLab", role: "Essential cofactor for the function of NK cells activated by Reishi." },
+            de: { nom: "Zink", dose: "Réservé aux acheteurs BloomLab", role: "Essenzieller Cofaktor für die Funktion der durch Reishi aktivierten NK-Zellen." }
           }
         }
       ],
@@ -2366,8 +1840,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Modulation du système endocannabinoïde (récepteurs CB1 et CB2). Réduction de l'inflammation intestinale (leaky gut), action anxiolytique sans effet psychotrope, et modulation de la douleur.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Les cannabinoïdes et les terpènes sont strictement liposolubles et très thermolabiles. Une extraction aqueuse est inutile. Une chaleur >60°C dégrade les terpènes et décarboxyle le CBD de manière incontrôlée.",
-      phase_A: { temp: "50°C", temps: "1h00", solvant: "Eau distillée + Glycérine (70/30)", cible: "Flavonoïdes mineurs (cannaflavines)", translations: { en: { cible: "Minor flavonoids (cannaflavines)" }, de: { cible: "Geringe Flavonoide (Cannaflavine)" } } },
-      phase_B: { temp: "45°C", temps: "4h00", solvant: "Huile de Jojoba ou Huile de Coco MCT", cible: "CBD, CBG, Terpènes", translations: { en: { cible: "CBD, CBG, Terpenes" }, de: { cible: "CBD, CBG, Terpene" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Flavonoïdes mineurs (cannaflavines)", translations: { en: { cible: "Minor flavonoids (cannaflavines)" }, de: { cible: "Geringe Flavonoide (Cannaflavine)" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Huile de Jojoba ou Huile de Coco MCT", cible: "CBD, CBG, Terpènes", translations: { en: { cible: "CBD, CBG, Terpenes" }, de: { cible: "CBD, CBG, Terpene" } } },
       resultat: "Un extrait riche en cannabinoïdes et terpènes préservés pour une modulation optimale du système endocannabinoïde.",
       translations: {
         en: {
@@ -2380,59 +1854,24 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-        batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-        ingredients: {
-          phase_A: [
-            "50g de Fleurs de Chanvre (légèrement concassées)",
-            "350ml d'Eau distillée",
-            "150ml de Glycérine végétale"
-          ],
-          phase_B: [
-            "25g de Fleurs de Chanvre (légèrement concassées)",
-            "250ml d'Huile de Jojoba ou Coco MCT"
-          ]
-        },
-        preparation: [
-          "Ne mixez pas les fleurs en poudre fine pour éviter une extraction trop agressive des chlorophylles.",
-          "Concassez grossièrement à la main."
-        ],
-        phase_A_instructions: [
-          "Versez eau et glycérine. Ajoutez les 50g de fleurs.",
-          "Fermez, mode manuel 'OIL', TEMP 50°C, TEMPS 1h00. START."
-        ],
-        transition: [
-          "1. Éteignez. Laissez reposer 20 minutes.",
-          "Attendre le refroidissement complet du cycle avant ouverture sécurisée (ne pas toucher la paroi chaude).",
-          "3. ⚠️ SÉCURITÉ : N'ajoutez l'huile que lorsque ce test est validé."
-        ],
-        phase_B_instructions: [
-          "Ajoutez l'huile et les 25g de fleurs restantes.",
-          "Fermez, mode manuel 'OIL', TEMP 45°C, TEMPS 4h00. START."
-        ],
-        filtration_et_finition: [
-          "Filtrez à l'étamine. Pressez doucement pour éviter de troubler l'huile.",
-          "Le liquide sera une huile verte/dorée aromatique. Mettez en flacon ambré."
-        ]
-      },
     socle_synergique: {
       cofacteurs_complements: [
         { 
           nom: "Oméga-3", 
-          dose: "2g/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Les acides gras oméga-3 sont les précurseurs des endocannabinoïdes naturels du corps, créant une synergie parfaite avec le CBD.",
           translations: {
-            en: { nom: "Omega-3", dose: "2g/day", role: "Omega-3 fatty acids are the precursors of the body's natural endocannabinoids, creating a perfect synergy with CBD." },
-            de: { nom: "Omega-3", dose: "2g/Tag", role: "Omega-3-Fettsäuren sind die Vorstufen der körpereigenen Endocannabinoide und bilden eine perfekte Synergie mit CBD." }
+            en: { nom: "Omega-3", dose: "Réservé aux acheteurs BloomLab", role: "Omega-3 fatty acids are the precursors of the body's natural endocannabinoids, creating a perfect synergy with CBD." },
+            de: { nom: "Omega-3", dose: "Réservé aux acheteurs BloomLab", role: "Omega-3-Fettsäuren sind die Vorstufen der körpereigenen Endocannabinoide und bilden eine perfekte Synergie mit CBD." }
           }
         },
         { 
           nom: "Magnésium", 
-          dose: "300mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Potentialise l'effet relaxant musculaire et nerveux du chanvre.",
           translations: {
-            en: { nom: "Magnesium", dose: "300mg/day", role: "Enhances the muscular and nervous relaxant effect of hemp." },
-            de: { nom: "Magnesium", dose: "300mg/Tag", role: "Verstärkt die muskel- und nervenentspannende Wirkung von Hanf." }
+            en: { nom: "Magnesium", dose: "Réservé aux acheteurs BloomLab", role: "Enhances the muscular and nervous relaxant effect of hemp." },
+            de: { nom: "Magnesium", dose: "Réservé aux acheteurs BloomLab", role: "Verstärkt die muskel- und nervenentspannende Wirkung von Hanf." }
           }
         }
       ],
@@ -2487,8 +1926,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Amélioration de la microcirculation cérébrale et périphérique, protection contre le stress oxydatif neuronal, et inhibition du facteur d'activation plaquettaire (PAF).",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Les ginkgolides (actifs vasculaires majeurs) sont liposolubles, tandis que les flavones sont hydrosolubles. Une infusion rate les ginkgolides, une macération alcoolique seule rate les flavones.",
-      phase_A: { temp: "70°C", temps: "2h00", solvant: "Eau distillée + Glycérine (70/30)", cible: "Flavones glycosides", translations: { en: { cible: "Flavone glycosides" }, de: { cible: "Flavonglykoside" } } },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 55° (ginkgolides et flavonol-glycosides)", cible: "Ginkgolides, acide ginkgolique", translations: { en: { cible: "Ginkgolides, ginkgolic acid" }, de: { cible: "Ginkgolide, Ginkgolsäure" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Flavones glycosides", translations: { en: { cible: "Flavone glycosides" }, de: { cible: "Flavonglykoside" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Ginkgolides, acide ginkgolique", translations: { en: { cible: "Ginkgolides, ginkgolic acid" }, de: { cible: "Ginkgolide, Ginkgolsäure" } } },
       resultat: "Une extraction neuro-vasculaire complète pour optimiser la microcirculation et la protection cérébrale.",
       translations: {
         en: {
@@ -2501,56 +1940,24 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-        batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-        ingredients: {
-          phase_A: [
-            "50g de Feuilles de Ginkgo",
-            "350ml d'Eau distillée",
-            "150ml de Glycérine végétale"
-          ],
-          phase_B: [
-            "25g de Feuilles de Ginkgo",
-            "250ml d'alcool alimentaire bio à 55° (ou option glycérine sans alcool)"
-          ]
-        },
-        preparation: [
-          "Les feuilles sont relativement légères. Tassez les 50g dans la cuve.",
-          "Mixez les 25g restants pour la Phase B."
-        ],
-        phase_A_instructions: [
-          "Versez eau et glycérine. Ajoutez les 50g de feuilles tassées.",
-          "Fermez, mode manuel 'OIL', TEMP 70°C, TEMPS 2h00. START."
-        ],
-        transition: [
-          "1. Éteignez. Laissez reposer 20 minutes.",
-          "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-        ],
-        phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 55° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-        filtration_et_finition: [
-          "Filtrez à l'étamine. Pressez le marc.",
-          "Le liquide sera jaune-vert. Mettez en flacon ambré."
-        ]
-      },
     socle_synergique: {
       cofacteurs_complements: [
         { 
           nom: "Oméga-3 (EPA/DHA)", 
-          dose: "1000mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Fluidifie les membranes cellulaires, potentialisant l'action microcirculatoire du Ginkgo.",
           translations: {
-            en: { nom: "Omega-3 (EPA/DHA)", dose: "1000mg/day", role: "Fluids cell membranes, enhancing the microcirculatory action of Ginkgo." },
-            de: { nom: "Omega-3 (EPA/DHA)", dose: "1000mg/Tag", role: "Verflüssigt Zellmembranen und verstärkt die mikrozirkulatorische Wirkung von Ginkgo." }
+            en: { nom: "Omega-3 (EPA/DHA)", dose: "Réservé aux acheteurs BloomLab", role: "Fluids cell membranes, enhancing the microcirculatory action of Ginkgo." },
+            de: { nom: "Omega-3 (EPA/DHA)", dose: "Réservé aux acheteurs BloomLab", role: "Verflüssigt Zellmembranen und verstärkt die mikrozirkulatorische Wirkung von Ginkgo." }
           }
         },
         { 
           nom: "Magnésium", 
-          dose: "300mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Relaxant vasculaire naturel, synergique avec l'effet du Ginkgo.",
           translations: {
-            en: { nom: "Magnesium", dose: "300mg/day", role: "Natural vascular relaxant, synergistic with the effect of Ginkgo." },
-            de: { nom: "Magnesium", dose: "300mg/Tag", role: "Natürliches Gefäßentspannungsmittel, synergetisch mit der Wirkung von Ginkgo." }
+            en: { nom: "Magnesium", dose: "Réservé aux acheteurs BloomLab", role: "Natural vascular relaxant, synergistic with the effect of Ginkgo." },
+            de: { nom: "Magnesium", dose: "Réservé aux acheteurs BloomLab", role: "Natürliches Gefäßentspannungsmittel, synergetisch mit der Wirkung von Ginkgo." }
           }
         }
       ],
@@ -2605,8 +2012,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Modulation de la glycémie (stimulation de la sécrétion d'insuline), action galactogène, et apport de précurseurs hormonaux naturels soutenant la densité capillaire et la vitalité.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Les mucilages (apaisants intestinaux) nécessitent de l'eau tiède, tandis que les saponines stéroïdiques (régulatrices) nécessitent un solvant organique et une chaleur modérée.",
-      phase_A: { temp: "65°C", temps: "2h00", solvant: "Eau distillée + Glycérine (70/30)", cible: "Mucilages, 4-hydroxyisoleucine", translations: { en: { cible: "Mucilages, 4-hydroxyisoleucine" }, de: { cible: "Schleimstoffe, 4-Hydroxyisoleucin" } } },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 60° (saponines stéroïdiennes de graines)", cible: "Saponines stéroïdiques", translations: { en: { cible: "Steroidal saponins" }, de: { cible: "Steroidsaponine" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Mucilages, 4-hydroxyisoleucine", translations: { en: { cible: "Mucilages, 4-hydroxyisoleucine" }, de: { cible: "Schleimstoffe, 4-Hydroxyisoleucin" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Saponines stéroïdiques", translations: { en: { cible: "Steroidal saponins" }, de: { cible: "Steroidsaponine" } } },
       resultat: "Une extraction anabolique naturelle complète pour le soutien métabolisme et hormonal.",
       translations: {
         en: {
@@ -2619,47 +2026,15 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-        batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-        ingredients: {
-          phase_A: [
-            "50g de Graines de Fenugrec (légèrement concassées)",
-            "350ml d'Eau distillée",
-            "150ml de Glycérine végétale"
-          ],
-          phase_B: [
-            "25g de Graines de Fenugrec (poudre)",
-            "250ml d'alcool alimentaire bio à 60° (ou option glycérine sans alcool)"
-          ]
-        },
-        preparation: [
-          "Concassez légèrement les 50g de graines pour la Phase A (évitez la poudre fine pour ne pas géifier l'eau).",
-          "Mixez les 25g restants en poudre pour la Phase B."
-        ],
-        phase_A_instructions: [
-          "Versez eau et glycérine. Ajoutez les 50g de graines concassées.",
-          "Fermez, mode manuel 'OIL', TEMP 65°C, TEMPS 2h00. START."
-        ],
-        transition: [
-          "1. Éteignez. Laissez reposer 20 minutes.",
-          "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-        ],
-        phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 60° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-        filtration_et_finition: [
-          "Filtrez à l'étamine. Le mélange sera légèrement visqueux (mucilages). Pressez fermement.",
-          "Mettez en flacon ambré."
-        ]
-      },
     socle_synergique: {
       cofacteurs_complements: [
         { 
           nom: "Zinc", 
-          dose: "15mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Cofacteur essentiel de la synthèse des hormones stéroïdiennes et de la kératine.",
           translations: {
-            en: { nom: "Zinc", dose: "15mg/day", role: "Essential cofactor for the synthesis of steroid hormones and keratin." },
-            de: { nom: "Zink", dose: "15mg/Tag", role: "Essenzieller Cofaktor der Synthese von Steroidhormonen und Keratin." }
+            en: { nom: "Zinc", dose: "Réservé aux acheteurs BloomLab", role: "Essential cofactor for the synthesis of steroid hormones and keratin." },
+            de: { nom: "Zink", dose: "Réservé aux acheteurs BloomLab", role: "Essenzieller Cofaktor der Synthese von Steroidhormonen und Keratin." }
           }
         },
         { 
@@ -2723,8 +2098,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Action émolliente, anti-inflammatoire et cicatrisante sur les muqueuses (intestinales, respiratoires) et la peau. Réduction de la perméabilité intestinale.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Les mucilages sont très sensibles à la chaleur excessive (qui les dégrade en sucres simples) et aux solvants organiques forts.",
-      phase_A: { temp: "60°C", temps: "1h30", solvant: "Eau distillée + Glycérine (70/30)", cible: "Mucilages, iridoïdes, tanins", translations: { en: { cible: "Mucilages, iridoids, tannins" }, de: { cible: "Schleimstoffe, Iridoide, Tannine" } } },
-      phase_B: { temp: "45°C", temps: "2h00", solvant: "Alcool alimentaire bio 50° (aucuboside, actéoside et flavonoïdes)", cible: "Stabilisation et extraction douce des composés secondaires", translations: { en: { cible: "Stabilization and gentle extraction of secondary compounds" }, de: { cible: "Stabilisierung und sanfte Extraktion von Sekundärverbindungen" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Mucilages, iridoïdes, tanins", translations: { en: { cible: "Mucilages, iridoids, tannins" }, de: { cible: "Schleimstoffe, Iridoide, Tannine" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Stabilisation et extraction douce des composés secondaires", translations: { en: { cible: "Stabilization and gentle extraction of secondary compounds" }, de: { cible: "Stabilisierung und sanfte Extraktion von Sekundärverbindungen" } } },
       resultat: "Une extraction douce préservant l'intégrité des mucilages pour une réparation profonde des muqueuses.",
       translations: {
         en: {
@@ -2737,56 +2112,24 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-        batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-        ingredients: {
-          phase_A: [
-            "50g de Feuilles de Plantain",
-            "350ml d'Eau distillée",
-            "150ml de Glycérine végétale"
-          ],
-          phase_B: [
-            "25g de Feuilles de Plantain",
-            "250ml d'alcool alimentaire bio à 50° (ou option glycérine sans alcool)"
-          ]
-        },
-        preparation: [
-          "Les feuilles sont volumineuses. Tassez les 50g dans la cuve.",
-          "Mixez les 25g restants pour la Phase B."
-        ],
-        phase_A_instructions: [
-          "Versez eau et glycérine. Ajoutez les 50g de feuilles tassées.",
-          "Fermez, mode manuel 'OIL', TEMP 60°C, TEMPS 1h30. START."
-        ],
-        transition: [
-          "1. Éteignez. Laissez reposer 20 minutes.",
-          "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-        ],
-        phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 50° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-        filtration_et_finition: [
-          "Filtrez à l'étamine. Pressez doucement pour éviter de troubler l'extrait avec trop de particules.",
-          "Mettez en flacon ambré."
-        ]
-      },
     socle_synergique: {
       cofacteurs_complements: [
         { 
           nom: "L-Glutamine", 
-          dose: "5g le matin", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Synergie parfaite avec les mucilages pour sceller les jonctions serrées de l'intestin.",
           translations: {
-            en: { nom: "L-Glutamine", dose: "5g in the morning", role: "Perfect synergy with mucilages to seal the tight junctions of the intestine." },
-            de: { nom: "L-Glutamin", dose: "5g am Morgen", role: "Perfekte Synergie mit Schleimstoffen zur Versiegelung der Tight Junctions des Darms." }
+            en: { nom: "L-Glutamine", dose: "Réservé aux acheteurs BloomLab", role: "Perfect synergy with mucilages to seal the tight junctions of the intestine." },
+            de: { nom: "L-Glutamin", dose: "Réservé aux acheteurs BloomLab", role: "Perfekte Synergie mit Schleimstoffen zur Versiegelung der Tight Junctions des Darms." }
           }
         },
         { 
           nom: "Zinc Carnosine", 
-          dose: "75mg 2x/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Réparation ciblée de la muqueuse gastrique et intestinale.",
           translations: {
-            en: { nom: "Zinc Carnosine", dose: "75mg 2x/day", role: "Targeted repair of the gastric and intestinal mucosa." },
-            de: { nom: "Zink-Carnosin", dose: "75mg 2x/Tag", role: "Gezielte Reparatur der Magen- und Darmschleimhaut." }
+            en: { nom: "Zinc Carnosine", dose: "Réservé aux acheteurs BloomLab", role: "Targeted repair of the gastric and intestinal mucosa." },
+            de: { nom: "Zink-Carnosin", dose: "Réservé aux acheteurs BloomLab", role: "Gezielte Reparatur der Magen- und Darmschleimhaut." }
           }
         }
       ],
@@ -2841,8 +2184,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Inhibition puissante du NLRP3 inflammasome, protection mitochondriale, et action hépatoprotectrice. C'est l'une des sources naturelles les plus concentrées en resvératrol.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "La racine est très dure et lignifiée. Le resvératrol est strictement liposoluble et sensible à l'oxydation.",
-      phase_A: { temp: "75°C", temps: "2h30", solvant: "Eau distillée + Glycérine (70/30)", cible: "Polyphénols hydrosolubles", translations: { en: { cible: "Water-soluble polyphenols" }, de: { cible: "Wasserlösliche Polyphenole" } } },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 70° (trans-resvératrol de rhizome ligneux)", cible: "Resvératrol, émodine", translations: { en: { cible: "Resveratrol, emodin" }, de: { cible: "Resveratrol, Emodin" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Polyphénols hydrosolubles", translations: { en: { cible: "Water-soluble polyphenols" }, de: { cible: "Wasserlösliche Polyphenole" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Resvératrol, émodine", translations: { en: { cible: "Resveratrol, emodin" }, de: { cible: "Resveratrol, Emodin" } } },
       resultat: "Une extraction de resvératrol hautement biodisponible pour un soutien systémique anti-inflammatoire.",
       translations: {
         en: {
@@ -2855,56 +2198,24 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-        batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-        ingredients: {
-          phase_A: [
-            "50g de Racine de Renouée (copeaux)",
-            "350ml d'Eau distillée",
-            "150ml de Glycérine végétale"
-          ],
-          phase_B: [
-            "25g de Racine de Renouée (poudre)",
-            "250ml d'alcool alimentaire bio à 70° (ou option glycérine sans alcool)"
-          ]
-        },
-        preparation: [
-          "Concassez vigoureusement les 50g de racine pour la Phase A.",
-          "Mixez les 25g restants en poudre fine pour la Phase B."
-        ],
-        phase_A_instructions: [
-          "Versez eau et glycérine. Ajoutez les 50g de copeaux.",
-          "Fermez, mode manuel 'OIL', TEMP 75°C, TEMPS 2h30. START."
-        ],
-        transition: [
-          "1. Éteignez. Laissez reposer 25 minutes (la racine dense retient la chaleur).",
-          "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-        ],
-        phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-        filtration_et_finition: [
-          "Filtrez à l'étamine. Pressez fermement le marc de racine.",
-          "Le liquide sera brun-rouge. Mettez en flacon ambré."
-        ]
-      },
     socle_synergique: {
       cofacteurs_complements: [
         { 
           nom: "Pipérine (Poivre noir)", 
-          dose: "5-10mg", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Augmente la biodisponibilité du resvératrol de plus de 2000%.",
           translations: {
-            en: { nom: "Piperine (Black pepper)", dose: "5-10mg", role: "Increases resveratrol bioavailability by over 2000%." },
-            de: { nom: "Piperin (Schwarzer Pfeffer)", dose: "5-10mg", role: "Erhöht die Bioverfügbarkeit von Resveratrol um mehr als 2000 %." }
+            en: { nom: "Piperine (Black pepper)", dose: "Réservé aux acheteurs BloomLab", role: "Increases resveratrol bioavailability by over 2000%." },
+            de: { nom: "Piperin (Schwarzer Pfeffer)", dose: "Réservé aux acheteurs BloomLab", role: "Erhöht die Bioverfügbarkeit von Resveratrol um mehr als 2000 %." }
           }
         },
         { 
           nom: "NAC", 
-          dose: "600mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Synergie antioxydante pour protéger les mitochondries avec le resvératrol.",
           translations: {
-            en: { nom: "NAC", dose: "600mg/day", role: "Antioxidant synergy to protect mitochondria with resveratrol." },
-            de: { nom: "NAC", dose: "600mg/Tag", role: "Antioxidative Synergie zum Schutz der Mitochondrien mit Resveratrol." }
+            en: { nom: "NAC", dose: "Réservé aux acheteurs BloomLab", role: "Antioxidant synergy to protect mitochondria with resveratrol." },
+            de: { nom: "NAC", dose: "Réservé aux acheteurs BloomLab", role: "Antioxidative Synergie zum Schutz der Mitochondrien mit Resveratrol." }
           }
         }
       ],
@@ -2958,8 +2269,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "L'une des substances les plus amères connues. Stimule fortement la sécrétion de bile et de sucs gastriques. Action antiparasitaire et antifongique (Candida) douce mais efficace.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Le bois est très dur. Les quassinoïdes nécessitent une extraction séquentielle pour être pleinement capturés sans sur-extraction des tanins astringents.",
-      phase_A: { temp: "70°C", temps: "2h00", solvant: "Eau distillée + Glycérine (70/30)", cible: "Quassinoïdes hydrosolubles, tanins", translations: { en: { cible: "Water-soluble quassinoids, tannins" }, de: { cible: "Wasserlösliche Quassinoide, Tannine" } } },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 70° (quassinoïdes de bois amer)", cible: "Quassinoïdes liposolubles", translations: { en: { cible: "Fat-soluble quassinoids" }, de: { cible: "Fettlösliche Quassinoide" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Quassinoïdes hydrosolubles, tanins", translations: { en: { cible: "Water-soluble quassinoids, tannins" }, de: { cible: "Wasserlösliche Quassinoide, Tannine" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Quassinoïdes liposolubles", translations: { en: { cible: "Fat-soluble quassinoids" }, de: { cible: "Fettlösliche Quassinoide" } } },
       resultat: "Une extraction amère ultra-puissante pour relancer la digestion et assainir l'écosystème intestinal.",
       translations: {
         en: {
@@ -2972,38 +2283,6 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-        batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-        ingredients: {
-          phase_A: [
-            "50g de Copeaux de Quassia",
-            "350ml d'Eau distillée",
-            "150ml de Glycérine végétale"
-          ],
-          phase_B: [
-            "25g de Quassia (poudre)",
-            "250ml d'alcool alimentaire bio à 70° (ou option glycérine sans alcool)"
-          ]
-        },
-        preparation: [
-          "Utilisez des copeaux fins pour la Phase A.",
-          "Mixez les 25g restants en poudre pour la Phase B."
-        ],
-        phase_A_instructions: [
-          "Versez eau et glycérine. Ajoutez les 50g de copeaux.",
-          "Fermez, mode manuel 'OIL', TEMP 70°C, TEMPS 2h00. START."
-        ],
-        transition: [
-          "1. Éteignez. Laissez reposer 20 minutes.",
-          "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-        ],
-        phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-        filtration_et_finition: [
-          "Filtrez à l'étamine. Pressez fermement.",
-          "Le liquide sera jaune pâle, d'une amertume extrême. Mettez en flacon ambré."
-        ]
-      },
     socle_synergique: {
       cofacteurs_complements: [
         { 
@@ -3017,11 +2296,11 @@ export const plantsDatabase: PlantData[] = [
         },
         { 
           nom: "Zinc", 
-          dose: "15mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Restaure le sens du goût, souvent altéré par les régimes ou les carences, permettant de mieux tolérer l'amertume.",
           translations: {
-            en: { nom: "Zinc", dose: "15mg/day", role: "Restores the sense of taste, often altered by diets or deficiencies, allowing better tolerance of bitterness." },
-            de: { nom: "Zink", dose: "15mg/Tag", role: "Stellt den Geschmackssinn wieder her, der oft durch Diäten oder Mangelerscheinungen beeinträchtigt ist, und ermöglicht eine bessere Toleranz gegenüber Bitterkeit." }
+            en: { nom: "Zinc", dose: "Réservé aux acheteurs BloomLab", role: "Restores the sense of taste, often altered by diets or deficiencies, allowing better tolerance of bitterness." },
+            de: { nom: "Zink", dose: "Réservé aux acheteurs BloomLab", role: "Stellt den Geschmackssinn wieder her, der oft durch Diäten oder Mangelerscheinungen beeinträchtigt ist, und ermöglicht eine bessere Toleranz gegenüber Bitterkeit." }
           }
         }
       ],
@@ -3076,8 +2355,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Action astringente, anti-inflammatoire et décongestionnante spécifique des muqueuses (oculaires, respiratoires, intestinales).",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Les iridoïdes sont sensibles à la chaleur prolongée. Une extraction douce et séquencée préserve leur activité sur les muqueuses.",
-      phase_A: { temp: "65°C", temps: "1h30", solvant: "Eau distillée + Glycérine (70/30)", cible: "Iridoïdes, tanins, flavonoïdes", translations: { en: { cible: "Iridoids, tannins, flavonoids" }, de: { cible: "Iridoide, Tannine, Flavonoide" } } },
-      phase_B: { temp: "45°C", temps: "2h00", solvant: "Alcool alimentaire bio 50° (iridoïdes et polyphénols délicats)", cible: "Stabilisation des composés", translations: { en: { cible: "Stabilization of compounds" }, de: { cible: "Stabilisierung der Verbindungen" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Iridoïdes, tanins, flavonoïdes", translations: { en: { cible: "Iridoids, tannins, flavonoids" }, de: { cible: "Iridoide, Tannine, Flavonoide" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Stabilisation des composés", translations: { en: { cible: "Stabilization of compounds" }, de: { cible: "Stabilisierung der Verbindungen" } } },
       resultat: "Une extraction douce et complète pour une décongestion profonde des muqueuses irritées.",
       translations: {
         en: {
@@ -3090,38 +2369,6 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-        batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-        ingredients: {
-          phase_A: [
-            "50g d'Euphraise séchée",
-            "350ml d'Eau distillée",
-            "150ml de Glycérine végétale"
-          ],
-          phase_B: [
-            "25g d'Euphraise séchée",
-            "250ml d'alcool alimentaire bio à 50° (ou option glycérine sans alcool)"
-          ]
-        },
-        preparation: [
-          "La plante est très légère. Tassez les 50g dans la cuve.",
-          "Mixez les 25g restants pour la Phase B."
-        ],
-        phase_A_instructions: [
-          "Versez eau et glycérine. Ajoutez les 50g de plante tassée.",
-          "Fermez, mode manuel 'OIL', TEMP 65°C, TEMPS 1h30. START."
-        ],
-        transition: [
-          "1. Éteignez. Laissez reposer 20 minutes.",
-          "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-        ],
-        phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 50° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-        filtration_et_finition: [
-          "Filtrez à l'étamine fine. Pressez le marc.",
-          "Le liquide sera brun-vert. Mettez en flacon ambré."
-        ]
-      },
     socle_synergique: {
       cofacteurs_complements: [
         { 
@@ -3135,11 +2382,11 @@ export const plantsDatabase: PlantData[] = [
         },
         { 
           nom: "Quercétine", 
-          dose: "500mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Stabilise mastocytes, réduisant l'inflammation allergique des muqueuses.",
           translations: {
-            en: { nom: "Quercetin", dose: "500mg/day", role: "Stabilizes mast cells, reducing allergic inflammation of the mucous membranes." },
-            de: { nom: "Quercetin", dose: "500mg/Tag", role: "Stabilisiert Mastzellen und reduziert allergische Entzündungen der Schleimhäute." }
+            en: { nom: "Quercetin", dose: "Réservé aux acheteurs BloomLab", role: "Stabilizes mast cells, reducing allergic inflammation of the mucous membranes." },
+            de: { nom: "Quercetin", dose: "Réservé aux acheteurs BloomLab", role: "Stabilisiert Mastzellen und reduziert allergische Entzündungen der Schleimhäute." }
           }
         }
       ],
@@ -3194,8 +2441,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Protection de la microcirculation (rétine, peau, cerveau), renforcement du collagène, et action antioxydante puissante.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Les anthocyanes sont extrêmement thermolabiles. Une cuisson >70°C les détruit presque entièrement, annulant le bénéfice microcirculatoire.",
-      phase_A: { temp: "60°C", temps: "1h30", solvant: "Eau distillée + Glycérine (70/30)", cible: "Anthocyanes, myrtilline", translations: { en: { cible: "Anthocyanins, myrtillin" }, de: { cible: "Anthocyane, Myrtillin" } } },
-      phase_B: { temp: "45°C", temps: "2h00", solvant: "Alcool alimentaire bio 50° (anthocyanosides de myrtille)", cible: "Stabilisation des polyphénols", translations: { en: { cible: "Stabilization of polyphenols" }, de: { cible: "Stabilisierung der Polyphenole" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Anthocyanes, myrtilline", translations: { en: { cible: "Anthocyanins, myrtillin" }, de: { cible: "Anthocyane, Myrtillin" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Stabilisation des polyphénols", translations: { en: { cible: "Stabilization of polyphenols" }, de: { cible: "Stabilisierung der Polyphenole" } } },
       resultat: "Une extraction douce préservant l'intégrité des anthocyanes pour un soutien vasculaire et oculaire maximal.",
       translations: {
         en: {
@@ -3208,56 +2455,24 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-        batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-        ingredients: {
-          phase_A: [
-            "50g de Myrtilles séchées",
-            "350ml d'Eau distillée",
-            "150ml de Glycérine végétale"
-          ],
-          phase_B: [
-            "25g de Myrtilles séchées",
-            "250ml d'alcool alimentaire bio à 50° (ou option glycérine sans alcool)"
-          ]
-        },
-        preparation: [
-          "Les fruits séchés sont collants. Séparez-les bien avant de les peser.",
-          "Mixez légèrement les 25g de la Phase B."
-        ],
-        phase_A_instructions: [
-          "Versez eau et glycérine. Ajoutez les 50g de myrtilles.",
-          "Fermez, mode manuel 'OIL', TEMP 60°C, TEMPS 1h30. START."
-        ],
-        transition: [
-          "1. Éteignez. Laissez reposer 20 minutes.",
-          "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-        ],
-        phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 50° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-        filtration_et_finition: [
-          "Filtrez à l'étamine. Pressez doucement.",
-          "Le liquide sera rouge-violet profond. Mettez en flacon ambré ou violet (Miron)."
-        ]
-      },
     socle_synergique: {
       cofacteurs_complements: [
         { 
           nom: "Vitamine C", 
-          dose: "500mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Synergie obligatoire : la vitamine C est le cofacteur de la synthèse du collagène que les anthocyanes protègent.",
           translations: {
-            en: { nom: "Vitamin C", dose: "500mg/day", role: "Mandatory synergy: vitamin C is the cofactor for the synthesis of collagen that anthocyanins protect." },
-            de: { nom: "Vitamin C", dose: "500mg/Tag", role: "Zwingende Synergie: Vitamin C ist der Cofaktor für die Synthese von Kollagen, das Anthocyane schützen." }
+            en: { nom: "Vitamin C", dose: "Réservé aux acheteurs BloomLab", role: "Mandatory synergy: vitamin C is the cofactor for the synthesis of collagen that anthocyanins protect." },
+            de: { nom: "Vitamin C", dose: "Réservé aux acheteurs BloomLab", role: "Zwingende Synergie: Vitamin C ist der Cofaktor für die Synthese von Kollagen, das Anthocyane schützen." }
           }
         },
         { 
           nom: "Oméga-3", 
-          dose: "1000mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Fluidifie les membranes des capillaires, améliorant l'effet de la myrtille.",
           translations: {
-            en: { nom: "Omega-3", dose: "1000mg/day", role: "Fluids capillary membranes, improving the effect of bilberry." },
-            de: { nom: "Omega-3", dose: "1000mg/Tag", role: "Verflüssigt Kapillarmembranen und verbessert die Wirkung der Heidelbeere." }
+            en: { nom: "Omega-3", dose: "Réservé aux acheteurs BloomLab", role: "Fluids capillary membranes, improving the effect of bilberry." },
+            de: { nom: "Omega-3", dose: "Réservé aux acheteurs BloomLab", role: "Verflüssigt Kapillarmembranen und verbessert die Wirkung der Heidelbeere." }
           }
         }
       ],
@@ -3312,8 +2527,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Modulation de l'axe HPA sans contenir d'hormones exogènes. Amélioration de la libido, de l'énergie et de l'humeur via l'équilibre des neurotransmetteurs.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "La racine de maca est très dense. Les macamides (actifs endocriniens) sont liposolubles, tandis que les glucosinolates sont hydrosolubles.",
-      phase_A: { temp: "70°C", temps: "2h00", solvant: "Eau distillée + Glycérine (70/30)", cible: "Glucosinolates, polysaccharides", translations: { en: { cible: "Glucosinolates, polysaccharides" }, de: { cible: "Glucosinolate, Polysaccharide" } } },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 70° (macamides et glucosinolates de racine)", cible: "Macamides, macaènes", translations: { en: { cible: "Macamides, macaenes" }, de: { cible: "Macamide, Macaene" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Glucosinolates, polysaccharides", translations: { en: { cible: "Glucosinolates, polysaccharides" }, de: { cible: "Glucosinolate, Polysaccharide" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Macamides, macaènes", translations: { en: { cible: "Macamides, macaenes" }, de: { cible: "Macamide, Macaene" } } },
       resultat: "Une extraction adaptogène complète pour le soutien de l'énergie et de l'équilibre hormonal.",
       translations: {
         en: {
@@ -3326,56 +2541,24 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-        batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-        ingredients: {
-          phase_A: [
-            "50g de Racine de Maca (poudre grossière)",
-            "350ml d'Eau distillée",
-            "150ml de Glycérine végétale"
-          ],
-          phase_B: [
-            "25g de Racine de Maca (poudre fine)",
-            "250ml d'alcool alimentaire bio à 70° (ou option glycérine sans alcool)"
-          ]
-        },
-        preparation: [
-          "Utilisez de la poudre de maca de qualité alimentaire.",
-          "Séparez 50g pour la Phase A et 25g pour la Phase B."
-        ],
-        phase_A_instructions: [
-          "Versez eau et glycérine. Ajoutez les 50g de poudre.",
-          "Fermez, mode manuel 'OIL', TEMP 70°C, TEMPS 2h00. START."
-        ],
-        transition: [
-          "1. Éteignez. Laissez reposer 20 minutes.",
-          "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-        ],
-        phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-        filtration_et_finition: [
-          "Filtrez à l'étamine. Pressez fermement (la poudre de maca absorbe beaucoup de liquide).",
-          "Le liquide sera beige-brun, avec un goût de caramel/malt. Mettez en flacon ambré."
-        ]
-      },
     socle_synergique: {
       cofacteurs_complements: [
         { 
           nom: "Magnésium Bisglycinate", 
-          dose: "300mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Soutient la production d'énergie cellulaire et calme le système nerveux, potentialisant l'adaptogène.",
           translations: {
-            en: { nom: "Magnesium Bisglycinate", dose: "300mg/day", role: "Supports cellular energy production and calms the nervous system, enhancing the adaptogen." },
-            de: { nom: "Magnesium-Bisglycinat", dose: "300mg/Tag", role: "Unterstützt die zelluläre Energieproduktion und beruhigt das Nervensystem, was das Adaptogen verstärkt." }
+            en: { nom: "Magnesium Bisglycinate", dose: "Réservé aux acheteurs BloomLab", role: "Supports cellular energy production and calms the nervous system, enhancing the adaptogen." },
+            de: { nom: "Magnesium-Bisglycinat", dose: "Réservé aux acheteurs BloomLab", role: "Unterstützt die zelluläre Energieproduktion und beruhigt das Nervensystem, was das Adaptogen verstärkt." }
           }
         },
         { 
           nom: "Zinc", 
-          dose: "15mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Cofacteur essentiel de la synthèse de la testostérone et de la santé reproductive, que la Maca soutient.",
           translations: {
-            en: { nom: "Zinc", dose: "15mg/day", role: "Essential cofactor for testosterone synthesis and reproductive health, which Maca supports." },
-            de: { nom: "Zink", dose: "15mg/Tag", role: "Essenzieller Cofaktor der Testosteronsynthese und der reproduktiven Gesundheit, die Maca unterstützt." }
+            en: { nom: "Zinc", dose: "Réservé aux acheteurs BloomLab", role: "Essential cofactor for testosterone synthesis and reproductive health, which Maca supports." },
+            de: { nom: "Zink", dose: "Réservé aux acheteurs BloomLab", role: "Essenzieller Cofaktor der Testosteronsynthese und der reproduktiven Gesundheit, die Maca unterstützt." }
           }
         }
       ],
@@ -3430,8 +2613,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Action astringente, hémostatique et régulatrice sur les muqueuses, en particulier l'utérus et le tube digestif. Soulage les règles douloureuses et les leucorrhées.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Les tanins s'extraient bien à l'eau, mais l'acide salicylique (anti-inflammatoire doux) nécessite un solvant organique et une chaleur modérée.",
-      phase_A: { temp: "65°C", temps: "2h00", solvant: "Eau distillée + Glycérine (70/30)", cible: "Tanins, flavonoïdes", translations: { en: { cible: "Tannins, flavonoids" }, de: { cible: "Tannine, Flavonoide" } } },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 50° (tanins galliques et flavonoïdes)", cible: "Acide salicylique, composés lipophiles", translations: { en: { cible: "Salicylic acid, lipophilic compounds" }, de: { cible: "Salicylsäure, lipophile Verbindungen" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Tanins, flavonoïdes", translations: { en: { cible: "Tannins, flavonoids" }, de: { cible: "Tannine, Flavonoide" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Acide salicylique, composés lipophiles", translations: { en: { cible: "Salicylic acid, lipophilic compounds" }, de: { cible: "Salicylsäure, lipophile Verbindungen" } } },
       resultat: "Une extraction gynécologique et digestive complète pour le soutien des muqueuses et la régulation du cycle.",
       translations: {
         en: {
@@ -3444,56 +2627,24 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-        batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-        ingredients: {
-          phase_A: [
-            "50g d'Alchémille séchée",
-            "350ml d'Eau distillée",
-            "150ml de Glycérine végétale"
-          ],
-          phase_B: [
-            "25g d'Alchémille séchée",
-            "250ml d'alcool alimentaire bio à 50° (ou option glycérine sans alcool)"
-          ]
-        },
-        preparation: [
-          "La plante est volumineuse. Tassez les 50g dans la cuve.",
-          "Mixez les 25g restants pour la Phase B."
-        ],
-        phase_A_instructions: [
-          "Versez eau et glycérine. Ajoutez les 50g de plante tassée.",
-          "Fermez, mode manuel 'OIL', TEMP 65°C, TEMPS 2h00. START."
-        ],
-        transition: [
-          "1. Éteignez. Laissez reposer 20 minutes.",
-          "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-        ],
-        phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 50° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-        filtration_et_finition: [
-          "Filtrez à l'étamine. Pressez le marc.",
-          "Le liquide sera vert-brun, légèrement astringent. Mettez en flacon ambré."
-        ]
-      },
     socle_synergique: {
       cofacteurs_complements: [
         { 
           nom: "Fer (Bisglycinate)", 
-          dose: "Si ferritine < 50ng/mL", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Compense les pertes sanguines menstruelles que l'alchémille aide à réguler.",
           translations: {
-            en: { nom: "Iron (Bisglycinate)", dose: "If ferritin < 50ng/mL", role: "Compensates for menstrual blood loss that lady's mantle helps regulate." },
-            de: { nom: "Eisen (Bisglycinat)", dose: "Wenn Ferritin < 50ng/mL", role: "Gleicht menstruelle Blutverluste aus, die Frauenmantel regulieren hilft." }
+            en: { nom: "Iron (Bisglycinate)", dose: "Réservé aux acheteurs BloomLab", role: "Compensates for menstrual blood loss that lady's mantle helps regulate." },
+            de: { nom: "Eisen (Bisglycinat)", dose: "Réservé aux acheteurs BloomLab", role: "Gleicht menstruelle Blutverluste aus, die Frauenmantel regulieren hilft." }
           }
         },
         { 
           nom: "Magnésium", 
-          dose: "300mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Relaxe les spasmes utérins et intestinaux, synergique avec l'action de l'alchémille.",
           translations: {
-            en: { nom: "Magnesium", dose: "300mg/day", role: "Relaxes uterine and intestinal spasms, synergistic with lady's mantle action." },
-            de: { nom: "Magnesium", dose: "300mg/Tag", role: "Entspannt Gebärmutter- und Darmkrämpfe, synergetisch mit der Wirkung von Frauenmantel." }
+            en: { nom: "Magnesium", dose: "Réservé aux acheteurs BloomLab", role: "Relaxes uterine and intestinal spasms, synergistic with lady's mantle action." },
+            de: { nom: "Magnesium", dose: "Réservé aux acheteurs BloomLab", role: "Entspannt Gebärmutter- und Darmkrämpfe, synergetisch mit der Wirkung von Frauenmantel." }
           }
         }
       ],
@@ -3548,8 +2699,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Action immunomodulatrice puissante, antiparasitaire, et anti-inflammatoire via l'inhibition de la voie NF-κB. L'artémisinine agit en présence de fer (abondant dans les cellules inflammatoires ou parasitées).",
     pourquoi_bloomlab: {
       probleme_traditionnel: "L'artémisinine est très thermolabile et liposoluble. Une infusion à l'eau bouillante la détruit presque totalement.",
-      phase_A: { temp: "60°C", temps: "1h30", solvant: "Eau distillée + Glycérine (70/30)", cible: "Flavonoïdes, composés hydrosolubles", translations: { en: { cible: "Flavonoids, water-soluble compounds" }, de: { cible: "Flavonoide, wasserlösliche Verbindungen" } } },
-      phase_B: { temp: "45°C", temps: "3h00", solvant: "Alcool alimentaire bio 60° (artémisinine et flavonoïdes lipophiles)", cible: "Artémisinine, huiles essentielles", translations: { en: { cible: "Artemisinin, essential oils" }, de: { cible: "Artemisinin, ätherische Öle" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Flavonoïdes, composés hydrosolubles", translations: { en: { cible: "Flavonoids, water-soluble compounds" }, de: { cible: "Flavonoide, wasserlösliche Verbindungen" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Artémisinine, huiles essentielles", translations: { en: { cible: "Artemisinin, essential oils" }, de: { cible: "Artemisinin, ätherische Öle" } } },
       resultat: "Une extraction à froid préservant l'artémisinine pour une modulation immunitaire et anti-parasitaire maximale.",
       translations: {
         en: {
@@ -3562,38 +2713,6 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-        batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-        ingredients: {
-          phase_A: [
-            "50g d'Armoise annuelle",
-            "350ml d'Eau distillée",
-            "150ml de Glycérine végétale"
-          ],
-          phase_B: [
-            "25g d'Armoise annuelle",
-            "250ml d'alcool alimentaire bio à 60° (ou option glycérine sans alcool)"
-          ]
-        },
-        preparation: [
-          "La plante est légère et aromatique. Tassez les 50g.",
-          "Mixez les 25g restants pour la Phase B."
-        ],
-        phase_A_instructions: [
-          "Versez eau et glycérine. Ajoutez les 50g de plante tassée.",
-          "Fermez, mode manuel 'OIL', TEMP 60°C, TEMPS 1h30. START."
-        ],
-        transition: [
-          "1. Éteignez. Laissez reposer 20 minutes.",
-          "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-        ],
-        phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 60° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-        filtration_et_finition: [
-          "Filtrez à l'étamine. Pressez le marc.",
-          "Le liquide sera vert foncé, très aromatique. Mettez en flacon ambré."
-        ]
-      },
     socle_synergique: {
       cofacteurs_complements: [
         { 
@@ -3607,11 +2726,11 @@ export const plantsDatabase: PlantData[] = [
         },
         { 
           nom: "Vitamine C", 
-          dose: "500mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Potentialise l'action de l'artémisinine en générant des radicaux libres localisés dans les cellules cibles.",
           translations: {
-            en: { nom: "Vitamin C", dose: "500mg/day", role: "Potentiates the action of artemisinin by generating localized free radicals in the target cells." },
-            de: { nom: "Vitamin C", dose: "500mg/Tag", role: "Potenziert die Wirkung von Artemisinin durch die Erzeugung lokalisierter freier Radikale in den Zielzellen." }
+            en: { nom: "Vitamin C", dose: "Réservé aux acheteurs BloomLab", role: "Potentiates the action of artemisinin by generating localized free radicals in the target cells." },
+            de: { nom: "Vitamin C", dose: "Réservé aux acheteurs BloomLab", role: "Potenziert die Wirkung von Artemisinin durch die Erzeugung lokalisierter freier Radikale in den Zielzellen." }
           }
         }
       ],
@@ -3666,8 +2785,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Action dopaminergique au niveau de l'hypophyse, inhibant la sécrétion de prolactine et favorisant la production de progestérone par le corps jaune. Maître du syndrome prémenstruel et de l'insuffisance lutéale.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Les diterpènes (actifs endocriniens majeurs) sont strictement liposolubles. Une infusion aqueuse rate totalement l'action sur la progestérone.",
-      phase_A: { temp: "70°C", temps: "2h00", solvant: "Eau distillée + Glycérine (70/30)", cible: "Iridoïdes (Agnuside)", translations: { en: { cible: "Iridoids (Agnuside)" }, de: { cible: "Iridoide (Agnusid)" } } },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 70° (diterpènes et casticine de fruits denses)", cible: "Diterpènes, Casticine", translations: { en: { cible: "Diterpenes, Casticin" }, de: { cible: "Diterpene, Casticin" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Iridoïdes (Agnuside)", translations: { en: { cible: "Iridoids (Agnuside)" }, de: { cible: "Iridoide (Agnusid)" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Diterpènes, Casticine", translations: { en: { cible: "Diterpenes, Casticin" }, de: { cible: "Diterpene, Casticin" } } },
       resultat: "Une extraction hormonale complète pour la régulation du cycle et le soutien de la progestérone.",
       translations: {
         en: {
@@ -3680,56 +2799,24 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-        batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-        ingredients: {
-          phase_A: [
-            "50g de Fruits de Vitex (légèrement concassées)",
-            "350ml d'Eau distillée",
-            "150ml de Glycérine végétale"
-          ],
-          phase_B: [
-            "25g de Fruits de Vitex (poudre)",
-            "250ml d'alcool alimentaire bio à 70° (ou option glycérine sans alcool)"
-          ]
-        },
-        preparation: [
-          "Concassez les 50g de fruits pour la Phase A (évitez la poudre fine pour ne pas géifier l'eau avec les mucilages).",
-          "Mixez les 25g restants en poudre pour la Phase B."
-        ],
-        phase_A_instructions: [
-          "Versez eau et glycérine. Ajoutez les 50g de fruits concassés.",
-          "Fermez, mode manuel 'OIL', TEMP 70°C, TEMPS 2h00. START."
-        ],
-        transition: [
-          "1. Éteignez. Laissez reposer 20 minutes.",
-          "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-        ],
-        phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-        filtration_et_finition: [
-          "Filtrez à l'étamine. Pressez fermement le marc.",
-          "Le liquide sera brun foncé. Mettez en flacon ambré."
-        ]
-      },
     socle_synergique: {
       cofacteurs_complements: [
         { 
           nom: "Magnésium Bisglycinate", 
-          dose: "300mg/jour (phase lutéale)", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Réduit les spasmes utérins et soutient la méthylation hépatique des œstrogènes.",
           translations: {
-            en: { nom: "Magnesium Bisglycinate", dose: "300mg/day (luteal phase)", role: "Reduces uterine spasms and supports hepatic methylation of estrogens." },
-            de: { nom: "Magnesium-Bisglycinat", dose: "300mg/Tag (Lutealphase)", role: "Reduziert Gebärmutterkrämpfe und unterstützt die hepatische Methylierung von Östrogenen." }
+            en: { nom: "Magnesium Bisglycinate", dose: "Réservé aux acheteurs BloomLab", role: "Reduces uterine spasms and supports hepatic methylation of estrogens." },
+            de: { nom: "Magnesium-Bisglycinat", dose: "Réservé aux acheteurs BloomLab", role: "Reduziert Gebärmutterkrämpfe und unterstützt die hepatische Methylierung von Östrogenen." }
           }
         },
         { 
           nom: "Vitamine B6 (P-5-P)", 
-          dose: "50mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Cofacteur essentiel de la synthèse de la progestérone et de la dopamine.",
           translations: {
-            en: { nom: "Vitamin B6 (P-5-P)", dose: "50mg/day", role: "Essential cofactor for progesterone and dopamine synthesis." },
-            de: { nom: "Vitamin B6 (P-5-P)", dose: "50mg/Tag", role: "Essenzieller Cofaktor der Progesteron- und Dopaminsynthese." }
+            en: { nom: "Vitamin B6 (P-5-P)", dose: "Réservé aux acheteurs BloomLab", role: "Essential cofactor for progesterone and dopamine synthesis." },
+            de: { nom: "Vitamin B6 (P-5-P)", dose: "Réservé aux acheteurs BloomLab", role: "Essenzieller Cofaktor der Progesteron- und Dopaminsynthese." }
           }
         }
       ],
@@ -3784,8 +2871,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "La thymoquinone est un puissant inhibiteur de NF-κB et des leucotriènes. Action antihistaminique, bronchodilatatrice et protectrice des muqueuses. Modulation fine de la réponse Th1/Th2.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "La thymoquinone est strictement lipophile et volatile. Une extraction aqueuse est inutile. Une chaleur >60°C oxyde les acides gras précieux de la graine.",
-      phase_A: { temp: "60°C", temps: "1h30", solvant: "Eau distillée + Glycérine (70/30)", cible: "Saponines, protéines hydrosolubles", translations: { en: { cible: "Saponins, water-soluble proteins" }, de: { cible: "Saponine, wasserlösliche Proteine" } } },
-      phase_B: { temp: "45°C", temps: "3h00", solvant: "Alcool alimentaire bio 70° (thymoquinone et lipides de graines)", cible: "Thymoquinone, Nigellone", translations: { en: { cible: "Thymoquinone, Nigellone" }, de: { cible: "Thymoquinon, Nigellon" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Saponines, protéines hydrosolubles", translations: { en: { cible: "Saponins, water-soluble proteins" }, de: { cible: "Saponine, wasserlösliche Proteine" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Thymoquinone, Nigellone", translations: { en: { cible: "Thymoquinone, Nigellone" }, de: { cible: "Thymoquinon, Nigellon" } } },
       resultat: "Une extraction immunitaire et anti-inflammatoire préservant la thymoquinone pour une efficacité maximale.",
       translations: {
         en: {
@@ -3798,47 +2885,15 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-        batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-        ingredients: {
-          phase_A: [
-            "50g de Graines de Nigelle (légèrement concassées)",
-            "350ml d'Eau distillée",
-            "150ml de Glycérine végétale"
-          ],
-          phase_B: [
-            "25g de Graines de Nigelle (poudre)",
-            "250ml d'alcool alimentaire bio à 70° (ou option glycérine sans alcool)"
-          ]
-        },
-        preparation: [
-          "Concassez légèrement les 50g pour la Phase A.",
-          "Mixez les 25g restants pour la Phase B."
-        ],
-        phase_A_instructions: [
-          "Versez eau et glycérine. Ajoutez les 50g de graines.",
-          "Fermez, mode manuel 'OIL', TEMP 60°C, TEMPS 1h30. START."
-        ],
-        transition: [
-          "1. Éteignez. Laissez reposer 20 minutes.",
-          "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-        ],
-        phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-        filtration_et_finition: [
-          "Filtrez à l'étamine. Pressez fermement.",
-          "Le liquide sera noir/brun très foncé, avec une odeur épicée. Mettez en flacon ambré."
-        ]
-      },
     socle_synergique: {
       cofacteurs_complements: [
         { 
           nom: "Oméga-3 (EPA/DHA)", 
-          dose: "2g/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Synergie anti-inflammatoire majeure avec la thymoquinone sur les membranes cellulaires.",
           translations: {
-            en: { nom: "Omega-3 (EPA/DHA)", dose: "2g/day", role: "Major anti-inflammatory synergy with thymoquinone on cell membranes." },
-            de: { nom: "Omega-3 (EPA/DHA)", dose: "2g/Tag", role: "Wichtige entzündungshemmende Synergie mit Thymoquinon auf Zellmembranen." }
+            en: { nom: "Omega-3 (EPA/DHA)", dose: "Réservé aux acheteurs BloomLab", role: "Major anti-inflammatory synergy with thymoquinone on cell membranes." },
+            de: { nom: "Omega-3 (EPA/DHA)", dose: "Réservé aux acheteurs BloomLab", role: "Wichtige entzündungshemmende Synergie mit Thymoquinon auf Zellmembranen." }
           }
         },
         { 
@@ -3902,8 +2957,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Augmentation de la production d'ATP mitochondrial, amélioration de l'utilisation de l'oxygène (VO2 max), et modulation de l'immunité via les bêta-glucanes.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "La paroi de chitine du champignon nécessite une chaleur prolongée (80°C) pour libérer les polysaccharides. Les stérols nécessitent un solvant organique.",
-      phase_A: { temp: "80°C", temps: "3h00", solvant: "Eau distillée + Glycérine (70/30)", cible: "Polysaccharides, Cordycépine", translations: { en: { cible: "Polysaccharides, Cordycepin" }, de: { cible: "Polysaccharide, Cordycepin" } } },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 70° (ergostérols et fraction dense)", cible: "Stérols, composés lipophiles", translations: { en: { cible: "Sterols, lipophilic compounds" }, de: { cible: "Sterine, lipophile Verbindungen" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Polysaccharides, Cordycépine", translations: { en: { cible: "Polysaccharides, Cordycepin" }, de: { cible: "Polysaccharide, Cordycepin" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Stérols, composés lipophiles", translations: { en: { cible: "Sterols, lipophilic compounds" }, de: { cible: "Sterine, lipophile Verbindungen" } } },
       resultat: "Une extraction mitochondriale et immunitaire complète pour le soutien de l'énergie et de la vitalité.",
       translations: {
         en: {
@@ -3916,55 +2971,24 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-        batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-        ingredients: {
-          phase_A: [
-            "50g de Cordyceps en poudre grossière",
-            "350ml d'Eau distillée",
-            "150ml de Glycérine végétale"
-          ],
-          phase_B: [
-            "25g de Cordyceps en poudre fine",
-            "250ml d'alcool alimentaire bio à 70° (ou option glycérine sans alcool)"
-          ]
-        },
-        preparation: [
-          "Utilisez du Cordyceps déjà broyé. Séparez 50g pour la Phase A et 25g pour la Phase B."
-        ],
-        phase_A_instructions: [
-          "Versez eau et glycérine. Ajoutez les 50g de poudre.",
-          "Fermez, mode manuel 'OIL', TEMP 80°C, TEMPS 3h00. START."
-        ],
-        transition: [
-          "1. Éteignez. Laissez reposer 30 minutes (la poudre retient la chaleur).",
-          "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-        ],
-        phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-        filtration_et_finition: [
-          "Filtrez à l'étamine double épaisseur. Pressez très fermement.",
-          "Le liquide sera brun doré. Mettez en flacon ambré."
-        ]
-      },
     socle_synergique: {
       cofacteurs_complements: [
         { 
           nom: "CoQ10 (Ubiquinol)", 
-          dose: "100-200mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Synergie directe avec le Cordyceps sur la chaîne respiratoire mitochondriale.",
           translations: {
-            en: { nom: "CoQ10 (Ubiquinol)", dose: "100-200mg/day", role: "Direct synergy with Cordyceps on the mitochondrial respiratory chain." },
-            de: { nom: "CoQ10 (Ubiquinol)", dose: "100-200mg/Tag", role: "Direkte Synergie mit Cordyceps in der mitochondrialen Atmungskette." }
+            en: { nom: "CoQ10 (Ubiquinol)", dose: "Réservé aux acheteurs BloomLab", role: "Direct synergy with Cordyceps on the mitochondrial respiratory chain." },
+            de: { nom: "CoQ10 (Ubiquinol)", dose: "Réservé aux acheteurs BloomLab", role: "Direkte Synergie mit Cordyceps in der mitochondrialen Atmungskette." }
           }
         },
         { 
           nom: "Magnésium", 
-          dose: "300mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Cofacteur obligatoire de la synthèse d'ATP.",
           translations: {
-            en: { nom: "Magnesium", dose: "300mg/day", role: "Mandatory cofactor for ATP synthesis." },
-            de: { nom: "Magnesium", dose: "300mg/Tag", role: "Zwingender Cofaktor der ATP-Synthese." }
+            en: { nom: "Magnesium", dose: "Réservé aux acheteurs BloomLab", role: "Mandatory cofactor for ATP synthesis." },
+            de: { nom: "Magnesium", dose: "Réservé aux acheteurs BloomLab", role: "Zwingender Cofaktor der ATP-Synthese." }
           }
         }
       ],
@@ -4019,8 +3043,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Puissant diurétique épargnant le potassium (contrairement aux diurétiques chimiques). Action anti-inflammatoire sur les voies urinaires. Maître du drainage des surcharges hydriques.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Les flavonoïdes diurétiques s'extraient à l'eau, mais l'ombelliférone (antibactérien urinaire) nécessite un solvant organique.",
-      phase_A: { temp: "65°C", temps: "2h00", solvant: "Eau distillée + Glycérine (70/30)", cible: "Flavonoïdes, acide chlorogénique", translations: { en: { cible: "Flavonoids, chlorogenic acid" }, de: { cible: "Flavonoide, Chlorogensäure" } } },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 50° (umbelliférone et acide chlorogénique)", cible: "Ombelliférone", translations: { en: { cible: "Umbelliferone" }, de: { cible: "Umbelliferon" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Flavonoïdes, acide chlorogénique", translations: { en: { cible: "Flavonoids, chlorogenic acid" }, de: { cible: "Flavonoide, Chlorogensäure" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Ombelliférone", translations: { en: { cible: "Umbelliferone" }, de: { cible: "Umbelliferon" } } },
       resultat: "Une extraction rénale complète pour le drainage des fluides et le soutien des voies urinaires.",
       translations: {
         en: {
@@ -4033,38 +3057,6 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-        batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-        ingredients: {
-          phase_A: [
-            "50g de Piloselle séchée",
-            "350ml d'Eau distillée",
-            "150ml de Glycérine végétale"
-          ],
-          phase_B: [
-            "25g de Piloselle séchée",
-            "250ml d'alcool alimentaire bio à 50° (ou option glycérine sans alcool)"
-          ]
-        },
-        preparation: [
-          "La plante est volumineuse. Tassez les 50g dans la cuve.",
-          "Mixez les 25g restants pour la Phase B."
-        ],
-        phase_A_instructions: [
-          "Versez eau et glycérine. Ajoutez les 50g de plante tassée.",
-          "Fermez, mode manuel 'OIL', TEMP 65°C, TEMPS 2h00. START."
-        ],
-        transition: [
-          "1. Éteignez. Laissez reposer 20 minutes.",
-          "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-        ],
-        phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 50° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-        filtration_et_finition: [
-          "Filtrez à l'étamine. Pressez le marc.",
-          "Le liquide sera vert-brun. Mettez en flacon ambré."
-        ]
-      },
     socle_synergique: {
       cofacteurs_complements: [
         { 
@@ -4078,11 +3070,11 @@ export const plantsDatabase: PlantData[] = [
         },
         { 
           nom: "Magnésium", 
-          dose: "300mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Prévient les crampes lors d'un drainage intensif.",
           translations: {
-            en: { nom: "Magnesium", dose: "300mg/day", role: "Prevents cramps during intensive drainage." },
-            de: { nom: "Magnesium", dose: "300mg/Tag", role: "Beugt Krämpfen bei intensiver Drainage vor." }
+            en: { nom: "Magnesium", dose: "Réservé aux acheteurs BloomLab", role: "Prevents cramps during intensive drainage." },
+            de: { nom: "Magnesium", dose: "Réservé aux acheteurs BloomLab", role: "Beugt Krämpfen bei intensiver Drainage vor." }
           }
         }
       ],
@@ -4137,8 +3129,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Action émolliente, anti-inflammatoire et protectrice des muqueuses (intestin, gorge, peau). Les mucilages forment un film protecteur sur l'épithélium intestinal, réduisant l'irritation et la perméabilité.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Les mucilages sont extrêmement thermolabiles. Une température >60°C les dégrade en sucres simples, annulant l'effet protecteur.",
-      phase_A: { temp: "50°C", temps: "1h30", solvant: "Eau distillée + Glycérine (70/30)", cible: "Mucilages, anthocyanes", translations: { en: { cible: "Mucilages, anthocyanins" }, de: { cible: "Schleimstoffe, Anthocyane" } } },
-      phase_B: { temp: "40°C", temps: "2h00", solvant: "Alcool alimentaire bio 45° (anthocyanes et mucilages des fleurs)", cible: "Stabilisation douce", translations: { en: { cible: "Gentle stabilization" }, de: { cible: "Sanfte Stabilisierung" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Mucilages, anthocyanes", translations: { en: { cible: "Mucilages, anthocyanins" }, de: { cible: "Schleimstoffe, Anthocyane" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Stabilisation douce", translations: { en: { cible: "Gentle stabilization" }, de: { cible: "Sanfte Stabilisierung" } } },
       resultat: "Une extraction douce préservant les mucilages pour une protection maximale des muqueuses enflammées.",
       translations: {
         en: {
@@ -4151,56 +3143,24 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-        batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-        ingredients: {
-          phase_A: [
-            "50g de Mauve (feuilles/fleurs)",
-            "350ml d'Eau distillée",
-            "150ml de Glycérine végétale"
-          ],
-          phase_B: [
-            "25g de Mauve",
-            "250ml d'alcool alimentaire bio à 45° (ou option glycérine sans alcool)"
-          ]
-        },
-        preparation: [
-          "La plante est très volumineuse. Tassez fermement les 50g.",
-          "Mixez les 25g restants pour la Phase B."
-        ],
-        phase_A_instructions: [
-          "Versez eau et glycérine. Ajoutez les 50g de plante tassée.",
-          "Fermez, mode manuel 'OIL', TEMP 50°C, TEMPS 1h30. START."
-        ],
-        transition: [
-          "1. Éteignez. Laissez reposer 20 minutes.",
-          "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-        ],
-        phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 45° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-        filtration_et_finition: [
-          "Filtrez à l'étamine. Pressez doucement (le liquide sera visqueux).",
-          "Mettez en flacon ambré."
-        ]
-      },
     socle_synergique: {
       cofacteurs_complements: [
         { 
           nom: "L-Glutamine", 
-          dose: "5g le matin", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Synergie parfaite : la Mauve apaise la muqueuse, la Glutamine nourrit les entérocytes.",
           translations: {
-            en: { nom: "L-Glutamine", dose: "5g in the morning", role: "Perfect synergy: Mallow soothes the mucosa, Glutamine nourishes the enterocytes." },
-            de: { nom: "L-Glutamin", dose: "5g am Morgen", role: "Perfekte Synergie: Malve beruhigt die Schleimhaut, Glutamin nährt die Enterozyten." }
+            en: { nom: "L-Glutamine", dose: "Réservé aux acheteurs BloomLab", role: "Perfect synergy: Mallow soothes the mucosa, Glutamine nourishes the enterocytes." },
+            de: { nom: "L-Glutamin", dose: "Réservé aux acheteurs BloomLab", role: "Perfekte Synergie: Malve beruhigt die Schleimhaut, Glutamin nährt die Enterozyten." }
           }
         },
         { 
           nom: "Zinc Carnosine", 
-          dose: "75mg 2x/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Réparation ciblée des jonctions serrées.",
           translations: {
-            en: { nom: "Zinc Carnosine", dose: "75mg 2x/day", role: "Targeted repair of tight junctions." },
-            de: { nom: "Zink-Carnosin", dose: "75mg 2x/Tag", role: "Gezielte Reparatur von 'Tight Junctions'." }
+            en: { nom: "Zinc Carnosine", dose: "Réservé aux acheteurs BloomLab", role: "Targeted repair of tight junctions." },
+            de: { nom: "Zink-Carnosin", dose: "Réservé aux acheteurs BloomLab", role: "Gezielte Reparatur von 'Tight Junctions'." }
           }
         }
       ],
@@ -4255,8 +3215,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Adaptogène féminin majeur. Soutient la production d'œstrogènes naturels, hydrate les muqueuses (sècheresse vaginale, digestive), et module l'humeur via l'axe HPA.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Les shatavarines (actifs hormonaux) sont liposolubles, tandis que les mucilages (hydratation) sont hydrosolubles et thermolabiles.",
-      phase_A: { temp: "65°C", temps: "2h00", solvant: "Eau distillée + Glycérine (70/30)", cible: "Mucilages, alcaloïdes hydrosolubles", translations: { en: { cible: "Mucilages, water-soluble alkaloids" }, de: { cible: "Schleimstoffe, wasserlösliche Alkaloide" } } },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 70° (shatavarines de racine dense)", cible: "Shatavarines", translations: { en: { cible: "Shatavarins" }, de: { cible: "Shatavarine" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Mucilages, alcaloïdes hydrosolubles", translations: { en: { cible: "Mucilages, water-soluble alkaloids" }, de: { cible: "Schleimstoffe, wasserlösliche Alkaloide" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Shatavarines", translations: { en: { cible: "Shatavarins" }, de: { cible: "Shatavarine" } } },
       resultat: "Une extraction hormonale et hydratante complète pour le soutien du Yin féminin.",
       translations: {
         en: {
@@ -4269,56 +3229,24 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-        batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-        ingredients: {
-          phase_A: [
-            "50g de Racine de Shatavari (copeaux)",
-            "350ml d'Eau distillée",
-            "150ml de Glycérine végétale"
-          ],
-          phase_B: [
-            "25g de Racine de Shatavari (poudre)",
-            "250ml d'alcool alimentaire bio à 70° (ou option glycérine sans alcool)"
-          ]
-        },
-        preparation: [
-          "Concassez les 50g de racine pour la Phase A.",
-          "Mixez les 25g restants en poudre pour la Phase B."
-        ],
-        phase_A_instructions: [
-          "Versez eau et glycérine. Ajoutez les 50g de copeaux.",
-          "Fermez, mode manuel 'OIL', TEMP 65°C, TEMPS 2h00. START."
-        ],
-        transition: [
-          "1. Éteignez. Laissez reposer 20 minutes.",
-          "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-        ],
-        phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-        filtration_et_finition: [
-          "Filtrez à l'étamine. Pressez fermement le marc.",
-          "Le liquide sera brun clair, légèrement visqueux. Mettez en flacon ambré."
-        ]
-      },
     socle_synergique: {
       cofacteurs_complements: [
         { 
           nom: "Oméga-3", 
-          dose: "2g/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Fournit les lipides nécessaires à la synthèse hormonale et à l'hydratation cellulaire.",
           translations: {
-            en: { nom: "Omega-3", dose: "2g/day", role: "Provides the lipids necessary for hormonal synthesis and cellular hydration." },
-            de: { nom: "Omega-3", dose: "2g/Tag", role: "Liefert die für die Hormonsynthese und zelluläre Hydratation notwendigen Lipide." }
+            en: { nom: "Omega-3", dose: "Réservé aux acheteurs BloomLab", role: "Provides the lipids necessary for hormonal synthesis and cellular hydration." },
+            de: { nom: "Omega-3", dose: "Réservé aux acheteurs BloomLab", role: "Liefert die für die Hormonsynthese und zelluläre Hydratation notwendigen Lipide." }
           }
         },
         { 
           nom: "Magnésium", 
-          dose: "300mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Soutient le système nerveux pendant les fluctuations hormonales.",
           translations: {
-            en: { nom: "Magnesium", dose: "300mg/day", role: "Supports the nervous system during hormonal fluctuations." },
-            de: { nom: "Magnesium", dose: "300mg/Tag", role: "Unterstützt das Nervensystem bei hormonellen Schwankungen." }
+            en: { nom: "Magnesium", dose: "Réservé aux acheteurs BloomLab", role: "Supports the nervous system during hormonal fluctuations." },
+            de: { nom: "Magnesium", dose: "Réservé aux acheteurs BloomLab", role: "Unterstützt das Nervensystem bei hormonellen Schwankungen." }
           }
         }
       ],
@@ -4373,8 +3301,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Stimulation de la synthèse du NGF (Nerve Growth Factor). Amélioration de la cognition, de la mémoire et de l'humeur. Réparation de la barrière intestinale via la modulation du microbiote.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Les héricénones (NGF) sont liposolubles. La paroi de chitine nécessite une chaleur prolongée pour libérer les bêta-glucanes.",
-      phase_A: { temp: "80°C", temps: "3h00", solvant: "Eau distillée + Glycérine (70/30)", cible: "Bêta-glucanes, polysaccharides", translations: { en: { cible: "Beta-glucans, polysaccharides" }, de: { cible: "Beta-Glucane, Polysaccharide" } } },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 70° (héricénones et érinacines fongiques)", cible: "Héricénones, Érinacines", translations: { en: { cible: "Hericenones, Erinacines" }, de: { cible: "Hericenone, Erinacine" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Bêta-glucanes, polysaccharides", translations: { en: { cible: "Beta-glucans, polysaccharides" }, de: { cible: "Beta-Glucane, Polysaccharide" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Héricénones, Érinacines", translations: { en: { cible: "Hericenones, Erinacines" }, de: { cible: "Hericenone, Erinacine" } } },
       resultat: "Une extraction neurologique et immunitaire complète pour le soutien de la neuroplasticité.",
       translations: {
         en: {
@@ -4387,42 +3315,11 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-        batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-        ingredients: {
-          phase_A: [
-            "50g de Lion's Mane en poudre grossière",
-            "350ml d'Eau distillée",
-            "150ml de Glycérine végétale"
-          ],
-          phase_B: [
-            "25g de Lion's Mane en poudre fine",
-            "250ml d'alcool alimentaire bio à 70° (ou option glycérine sans alcool)"
-          ]
-        },
-        preparation: [
-          "Utilisez du Lion's Mane déjà broyé. Séparez 50g pour la Phase A et 25g pour la Phase B."
-        ],
-        phase_A_instructions: [
-          "Versez eau et glycérine. Ajoutez les 50g de poudre.",
-          "Fermez, mode manuel 'OIL', TEMP 80°C, TEMPS 3h00. START."
-        ],
-        transition: [
-          "1. Éteignez. Laissez reposer 30 minutes.",
-          "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-        ],
-        phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-        filtration_et_finition: [
-          "Filtrez à l'étamine double épaisseur. Pressez très fermement.",
-          "Le liquide sera brun ambré. Mettez en flacon ambré."
-        ]
-      },
     socle_synergique: {
         cofacteurs_complements: [
           {
             nom: "Oméga-3 (DHA)",
-            dose: "1000mg/jour",
+            dose: "Réservé aux acheteurs BloomLab",
             role: "Le DHA est la brique structurelle des neurones que le Lion's Mane aide à réparer."
           },
           {
@@ -4466,8 +3363,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "L'un des antioxydants les plus puissants de la planète (ORAC > 100 000). Modulation immunitaire, protection de l'ADN contre le stress oxydatif, et soutien de la fonction hépatique.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Le Chaga est dur comme de la pierre. La mélanine et la SOD nécessitent une extraction aqueuse chaude mais contrôlée. L'acide bétulinique (anti-tumoral) nécessite un solvant organique.",
-      phase_A: { temp: "75°C", temps: "3h00", solvant: "Eau distillée + Glycérine (70/30)", cible: "Mélanine, SOD, bêta-glucanes", translations: { en: { cible: "Melanin, SOD, beta-glucans" }, de: { cible: "Melanin, SOD, Beta-Glucane" } } },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 70° (acide bétulinique et triterpènes fongiques)", cible: "Acide bétulinique, triterpènes", translations: { en: { cible: "Betulinic acid, triterpenes" }, de: { cible: "Betulinsäure, Triterpene" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Mélanine, SOD, bêta-glucanes", translations: { en: { cible: "Melanin, SOD, beta-glucans" }, de: { cible: "Melanin, SOD, Beta-Glucane" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Acide bétulinique, triterpènes", translations: { en: { cible: "Betulinic acid, triterpenes" }, de: { cible: "Betulinsäure, Triterpene" } } },
       resultat: "Une extraction antioxydante et immunitaire totale, capturant l'acide bétulinique rare du Chaga.",
       translations: {
         en: {
@@ -4480,46 +3377,15 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-        batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-        ingredients: {
-          phase_A: [
-            "50g de Chaga en poudre grossière",
-            "350ml d'Eau distillée",
-            "150ml de Glycérine végétale"
-          ],
-          phase_B: [
-            "25g de Chaga en poudre fine",
-            "250ml d'alcool alimentaire bio à 70° (ou option glycérine sans alcool)"
-          ]
-        },
-        preparation: [
-          "Le Chaga doit être finement broyé (texture de marc de café). Séparez 50g et 25g."
-        ],
-        phase_A_instructions: [
-          "Versez eau et glycérine. Ajoutez les 50g de poudre.",
-          "Fermez, mode manuel 'OIL', TEMP 75°C, TEMPS 3h00. START."
-        ],
-        transition: [
-          "1. Éteignez. Laissez reposer 30 minutes.",
-          "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-        ],
-        phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-        filtration_et_finition: [
-          "Filtrez à l'étamine double épaisseur. Pressez très fermement.",
-          "Le liquide sera noir profond (mélanine). Mettez en flacon ambré ou violet (Miron)."
-        ]
-      },
     socle_synergique: {
       cofacteurs_complements: [
         { 
           nom: "Vitamine C", 
-          dose: "500mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Régénère les antioxydants du Chaga après qu'ils aient neutralisé les radicaux libres.",
           translations: {
-            en: { nom: "Vitamin C", dose: "500mg/day", role: "Regenerates Chaga's antioxidants after they have neutralized free radicals." },
-            de: { nom: "Vitamin C", dose: "500mg/Tag", role: "Regeneriert die Antioxidantien von Chaga, nachdem sie freie Radikale neutralisiert haben." }
+            en: { nom: "Vitamin C", dose: "Réservé aux acheteurs BloomLab", role: "Regenerates Chaga's antioxidants after they have neutralized free radicals." },
+            de: { nom: "Vitamin C", dose: "Réservé aux acheteurs BloomLab", role: "Regeneriert die Antioxidantien von Chaga, nachdem sie freie Radikale neutralisiert haben." }
           }
         },
         { 
@@ -4583,8 +3449,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Action veinotonique, lymphagogue et anti-inflammatoire puissante. Réduit la perméabilité capillaire et l'œdème. Maître des jambes lourdes, de la couperose et des hémorroïdes.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Les tanins s'extraient bien à l'eau, mais une chaleur excessive (>70°C) les rend trop astringents et irritants pour les muqueuses.",
-      phase_A: { temp: "65°C", temps: "2h00", solvant: "Eau distillée + Glycérine (70/30)", cible: "Hamamélitane, flavonoïdes", translations: { en: { cible: "Hamamelitannin, flavonoids" }, de: { cible: "Hamamelitannin, Flavonoide" } } },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 55° (hamamélitanins et proanthocyanidines)", cible: "Tanins contrôlés, composés lipophiles", translations: { en: { cible: "Controlled tannins, lipophilic compounds" }, de: { cible: "Kontrollierte Gerbstoffe, lipophile Verbindungen" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Hamamélitane, flavonoïdes", translations: { en: { cible: "Hamamelitannin, flavonoids" }, de: { cible: "Hamamelitannin, Flavonoide" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Tanins contrôlés, composés lipophiles", translations: { en: { cible: "Controlled tannins, lipophilic compounds" }, de: { cible: "Kontrollierte Gerbstoffe, lipophile Verbindungen" } } },
       resultat: "Une extraction veinotonique complète sans astringence excessive, idéale pour la circulation.",
       translations: {
         en: {
@@ -4597,56 +3463,24 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-        batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-        ingredients: {
-          phase_A: [
-            "50g d'Hamamélis (feuilles/écorce)",
-            "350ml d'Eau distillée",
-            "150ml de Glycérine végétale"
-          ],
-          phase_B: [
-            "25g d'Hamamélis",
-            "250ml d'alcool alimentaire bio à 55° (ou option glycérine sans alcool)"
-          ]
-        },
-        preparation: [
-          "Concassez grossièrement les 50g pour la Phase A.",
-          "Mixez les 25g restants pour la Phase B."
-        ],
-        phase_A_instructions: [
-          "Versez eau et glycérine. Ajoutez les 50g de plante.",
-          "Fermez, mode manuel 'OIL', TEMP 65°C, TEMPS 2h00. START."
-        ],
-        transition: [
-          "1. Éteignez. Laissez reposer 20 minutes.",
-          "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-        ],
-        phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 55° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-        filtration_et_finition: [
-          "Filtrez à l'étamine. Pressez le marc.",
-          "Le liquide sera brun-rouge. Mettez en flacon ambré."
-        ]
-      },
     socle_synergique: {
       cofacteurs_complements: [
         { 
           nom: "Vitamine C + Bioflavonoïdes (Rutine)", 
-          dose: "500mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Renforce la paroi des capillaires en synergie avec l'hamamélis.",
           translations: {
-            en: { nom: "Vitamin C + Bioflavonoids (Rutin)", dose: "500mg/day", role: "Strengthens capillary walls in synergy with witch hazel." },
-            de: { nom: "Vitamin C + Bioflavonoide (Rutin)", dose: "500mg/Tag", role: "Stärkt die Kapillarwände in Synergie mit Hamamelis." }
+            en: { nom: "Vitamin C + Bioflavonoids (Rutin)", dose: "Réservé aux acheteurs BloomLab", role: "Strengthens capillary walls in synergy with witch hazel." },
+            de: { nom: "Vitamin C + Bioflavonoide (Rutin)", dose: "Réservé aux acheteurs BloomLab", role: "Stärkt die Kapillarwände in Synergie mit Hamamelis." }
           }
         },
         { 
           nom: "Magnésium", 
-          dose: "300mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Relaxe la paroi veineuse, réduisant la congestion.",
           translations: {
-            en: { nom: "Magnesium", dose: "300mg/day", role: "Relaxes the venous wall, reducing congestion." },
-            de: { nom: "Magnesium", dose: "300mg/Tag", role: "Entspannt die Venenwand und reduziert Stauungen." }
+            en: { nom: "Magnesium", dose: "Réservé aux acheteurs BloomLab", role: "Relaxes the venous wall, reducing congestion." },
+            de: { nom: "Magnesium", dose: "Réservé aux acheteurs BloomLab", role: "Entspannt die Venenwand und reduziert Stauungen." }
           }
         }
       ],
@@ -4701,8 +3535,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Densité nutritionnelle exceptionnelle. Action anti-inflammatoire via les isothiocyanates (similaires au sulforaphane). Soutien de l'énergie cellulaire et de l'immunité.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Les vitamines et les isothiocyanates sont extrêmement thermolabiles. Une chaleur >65°C dégrade fortement les composés thermolabiles.",
-      phase_A: { temp: "60°C", temps: "1h30", solvant: "Eau distillée + Glycérine (70/30)", cible: "Minéraux, vitamines hydrosolubles", translations: { en: { cible: "Minerals, water-soluble vitamins" }, de: { cible: "Mineralstoffe, wasserlösliche Vitamine" } } },
-      phase_B: { temp: "45°C", temps: "2h00", solvant: "Alcool alimentaire bio 50° (isothiocyanates et polyphénols foliaires)", cible: "Isothiocyanates, vitamines liposolubles", translations: { en: { cible: "Isothiocyanates, fat-soluble vitamins" }, de: { cible: "Isothiocyanate, fettlösliche Vitamine" } } },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Minéraux, vitamines hydrosolubles", translations: { en: { cible: "Minerals, water-soluble vitamins" }, de: { cible: "Mineralstoffe, wasserlösliche Vitamine" } } },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Isothiocyanates, vitamines liposolubles", translations: { en: { cible: "Isothiocyanates, fat-soluble vitamins" }, de: { cible: "Isothiocyanate, fettlösliche Vitamine" } } },
       resultat: "Une extraction nutritive à froid préservant l'intégrité des vitamines et des composés soufrés.",
       translations: {
         en: {
@@ -4715,38 +3549,6 @@ export const plantsDatabase: PlantData[] = [
         }
       }
     },
-    recette_pas_a_pas: {
-        batch_standard: "Cible BloomLab : 750ml de solvant + 75g de plantes (Rendement final estimé : ~600-650ml)",
-        ingredients: {
-          phase_A: [
-            "50g de Feuilles de Moringa",
-            "350ml d'Eau distillée",
-            "150ml de Glycérine végétale"
-          ],
-          phase_B: [
-            "25g de Feuilles de Moringa",
-            "250ml d'alcool alimentaire bio à 50° (ou option glycérine sans alcool)"
-          ]
-        },
-        preparation: [
-          "Les feuilles sont volumineuses. Tassez les 50g dans la cuve.",
-          "Mixez les 25g restants pour la Phase B."
-        ],
-        phase_A_instructions: [
-          "Versez eau et glycérine. Ajoutez les 50g de feuilles tassées.",
-          "Fermez, mode manuel 'OIL', TEMP 60°C, TEMPS 1h30. START."
-        ],
-        transition: [
-          "1. Éteignez. Laissez reposer 20 minutes.",
-          "Attendre le refroidissement naturel cuve éteinte, filtrer et réserver la Phase A.",
-        "3. SÉCURITÉ : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve avant d'introduire l'alcool de Phase B (pièce ventilée, aucune flamme)."
-        ],
-        phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 50° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-        filtration_et_finition: [
-          "Filtrez à l'étamine. Pressez le marc.",
-          "Le liquide sera vert foncé. Mettez en flacon ambré."
-        ]
-      },
     socle_synergique: {
       cofacteurs_complements: [
         { 
@@ -4760,11 +3562,11 @@ export const plantsDatabase: PlantData[] = [
         },
         { 
           nom: "Vitamine C", 
-          dose: "500mg/jour", 
+          dose: "Réservé aux acheteurs BloomLab", 
           role: "Augmente l'absorption du fer végétal du Moringa de 300%.",
           translations: {
-            en: { nom: "Vitamin C", dose: "500mg/day", role: "Increases plant iron absorption from Moringa by 300%." },
-            de: { nom: "Vitamin C", dose: "500mg/Tag", role: "Erhöht die Aufnahme von pflanzlichem Eisen aus Moringa um 300%." }
+            en: { nom: "Vitamin C", dose: "Réservé aux acheteurs BloomLab", role: "Increases plant iron absorption from Moringa by 300%." },
+            de: { nom: "Vitamin C", dose: "Réservé aux acheteurs BloomLab", role: "Erhöht die Aufnahme von pflanzlichem Eisen aus Moringa um 300%." }
           }
         }
       ],
@@ -4815,8 +3617,8 @@ export const plantsDatabase: PlantData[] = [
     "preuve_scientifique": "L'ail vieilli/noir (fermenté) contient de la S-allyl-cystéine (SAC), stable et hydrosoluble, mais ne contient plus d'allicine active. À l'inverse, l'ail frais écrasé libère de l'allicine par action enzymatique de l'alliinase avant toute chauffe. Ces deux formes ne doivent pas être confondues.",
     "pourquoi_bloomlab": {
       "probleme_traditionnel": "L'allicine de l'ail frais est sensible à la chaleur (>40°C). Une régulation thermique douce (42°C max) en cuve close inox 304 préserve ses composés organosoufrés.",
-      "phase_A": {"temp": "35°C", "temps": "2h00", "solvant": "Eau filtrée + Glycérine végétale (70/30)", "cible": "Extraction douce de la SAC (si ail noir/vieilli) ou fraction enzymatique tiède (si ail frais reposé 15 min)", "translations": { "en": { "cible": "Gentle extraction of SAC (aged/black garlic) or mild enzymatic fraction (fresh crushed garlic rested 15 min)" }, "de": { "cible": "Sanfte Extraktion von SAC (schwarzer Knoblauch) oder milde Fraktion (frischer Knoblauch nach 15 Min. Ruhezeit)" } } },
-      "phase_B": {"temp": "42°C (option huile/glycérine) · Hors appareil 70°", "temps": "2h00 (huile/glycérine)", "solvant": "Alcool alimentaire bio 70° en bocal hors appareil (ail frais vs ail noir SAC) ou option huile/glycérine", "cible": "Extraction des composés organosoufrés en bocal hermétique hors appareil (70°) ou option huile/glycérine (42 °C / 2h00)", "translations": { "en": { "cible": "Extraction of sulfur compounds in 70% ABV alcohol (sealed glass jar outside appliance) or carrier oil/glycerin option (42°C / 2h00)" }, "de": { "cible": "Extraktion der Schwefelverbindungen in 70 % Vol. Alkohol (verschlossenes Glas außerhalb des Geräts) oder Öl-/Glycerin-Option (42 °C / 2 Std.)" } } },
+      "phase_A": {"temp": "Réservé aux acheteurs BloomLab", "temps": "Réservé aux acheteurs BloomLab", "solvant": "Réservé aux acheteurs BloomLab", "cible": "Extraction douce de la SAC (si ail noir/vieilli) ou fraction enzymatique tiède (si ail frais reposé 15 min)", "translations": { "en": { "cible": "Gentle extraction of SAC (aged/black garlic) or mild enzymatic fraction (fresh crushed garlic rested 15 min)" }, "de": { "cible": "Sanfte Extraktion von SAC (schwarzer Knoblauch) oder milde Fraktion (frischer Knoblauch nach 15 Min. Ruhezeit)" } } },
+      "phase_B": {"temp": "Réservé aux acheteurs BloomLab", "temps": "Réservé aux acheteurs BloomLab", "solvant": "Réservé aux acheteurs BloomLab", "cible": "Extraction des composés organosoufrés en bocal hermétique hors appareil (70°) ou option huile/glycérine (42 °C / 2h00)", "translations": { "en": { "cible": "Extraction of sulfur compounds in 70% ABV alcohol (sealed glass jar outside appliance) or carrier oil/glycerin option (42°C / 2h00)" }, "de": { "cible": "Extraktion der Schwefelverbindungen in 70 % Vol. Alkohol (verschlossenes Glas außerhalb des Geräts) oder Öl-/Glycerin-Option (42 °C / 2 Std.)" } } },
       "resultat": "Préparation douce en cuve close inox 304, distinguant clairement l'usage de l'ail frais écrasé et celui de l'ail noir vieilli.",
       "translations": {
         "en": {
@@ -4828,28 +3630,6 @@ export const plantsDatabase: PlantData[] = [
           "resultat": "Sanfte alkoholfreie Zubereitung mit klarer Trennung zwischen frischem und schwarzem gealtertem Knoblauch."
         }
       }
-    },
-    "recette_pas_a_pas": {
-      "batch_standard": "500ml de solvant adapté + 60g d'ail (choisir soit ail frais écrasé, soit ail noir vieilli)",
-      "ingredients": {
-        "phase_A": ["40g d'ail noir vieilli (pour SAC) OU d'ail frais écrasé reposé 15 min (pour allicine)", "350ml d'Eau filtrée", "150ml de Glycérine végétale bio"],
-        "phase_B": ["20g d'ail séché avec 250ml d'alcool alimentaire bio à 70° (option sans alcool : huile d'olive au réfrigérateur ou glycérine)"]
-      },
-      "preparation": [
-        "1. Choisir une seule forme : ail frais écrasé laissé 15 min à l'air libre (formation d'allicine) OU ail noir vieilli coupé finement (riche en SAC).",
-        "2. Pour la Phase B hydro-alcoolique 70° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil en pièce ventilée (ou opter pour huile végétale / glycérine à 42 °C / 2h00 dans BloomLab® sous surveillance, sans jamais chauffer d'alcool dilué à l'eau)."
-      ],
-      "phase_A_instructions": [
-        "1. Verser l'eau filtrée et la glycérine dans la cuve.",
-        "2. Ajouter l'ail préparé.",
-        "3. TEMP: 35°C, TEMPS: 2h00. START."
-      ],
-      "transition": ["Laisser refroidir naturellement cuve éteinte avant toute manipulation sans test tactile direct sur la paroi."],
-      "phase_B_instructions": [
-        "1. Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché).",
-        "2. Option lipidique sans alcool : placer le marc avec 250ml d'huile végétale vierge à 42°C pendant 2h00, puis filtrer et réfrigérer."
-      ],
-      "filtration_et_finition": ["Filtration fine sur tamis inox. Mise en flacon ambré propre au réfrigérateur et consommation rapide recommandée."]
     },
     "convergence_ancestrale": "Usage alimentaire et traditionnel documenté dans l'Antiquité méditerranéenne pour la vitalité générale.",
     "synergies_recommandees": ["Aubépine", "Gingembre"],
@@ -4885,8 +3665,8 @@ export const plantsDatabase: PlantData[] = [
     "preuve_scientifique": "La salicine est convertie par la flore intestinale en acide salicylique. Contrairement à l'aspirine de synthèse, le saule blanc n'inhibe pas les COX-1 protectrices de l'estomac mais cible les COX-2 pro-inflammatoires.",
     "pourquoi_bloomlab": {
       "probleme_traditionnel": "L'écorce est très ligneuse. Une simple infusion ne libère que 20% de la salicine. Une ébullition dégrade les flavonoïdes protecteurs.",
-      "phase_A": {"temp": "80°C", "temps": "3h00", "solvant": "Eau distillée + Glycérine", "cible": "Extraction forcée de la salicine par déstructuration de la lignine", "translations": { "en": { "cible": "Forced extraction of salicin by lignin destructuration" }, "de": { "cible": "Forcierte Extraktion von Salicin durch Lignin-Destrukturierung" } } },
-      "phase_B": {"temp": "50°C", "temps": "2h00", "solvant": "Alcool alimentaire bio 55° (dérivés salicylés et tanins d’écorce)", "cible": "Fractions flavonoïques et tanins astringents", "translations": { "en": { "cible": "Flavonoid fractions and astringent tannins" }, "de": { "cible": "Flavonoidfraktionen und adstringierende Gerbstoffe" } } },
+      "phase_A": {"temp": "Réservé aux acheteurs BloomLab", "temps": "Réservé aux acheteurs BloomLab", "solvant": "Eau distillée + Glycérine", "cible": "Extraction forcée de la salicine par déstructuration de la lignine", "translations": { "en": { "cible": "Forced extraction of salicin by lignin destructuration" }, "de": { "cible": "Forcierte Extraktion von Salicin durch Lignin-Destrukturierung" } } },
+      "phase_B": {"temp": "Réservé aux acheteurs BloomLab", "temps": "Réservé aux acheteurs BloomLab", "solvant": "Réservé aux acheteurs BloomLab", "cible": "Fractions flavonoïques et tanins astringents", "translations": { "en": { "cible": "Flavonoid fractions and astringent tannins" }, "de": { "cible": "Flavonoidfraktionen und adstringierende Gerbstoffe" } } },
       "resultat": "Extrait aqueux traditionnel riche en dérivés salicylés végétaux (usage éducatif non médical).",
       "translations": {
         "en": {
@@ -4933,8 +3713,8 @@ export const plantsDatabase: PlantData[] = [
     "preuve_scientifique": "La berbérine est un activateur puissant de l'AMPK (protéine kinase activée par l'AMP), régulant le métabolisme du glucose et des lipides. Elle module également la flore intestinale (effet eubiotique).",
     "pourquoi_bloomlab": {
       "probleme_traditionnel": "La berbérine est très amère et difficile à extraire à l'eau seule. Son absorption est naturellement faible.",
-      "phase_A": {"temp": "75°C", "temps": "3h00", "solvant": "Eau distillée + Glycérine", "cible": "Glycosides et fraction aqueuse", "translations": { "en": { "cible": "Glycosides and aqueous fraction" }, "de": { "cible": "Glykoside und wässrige Fraktion" } } },
-      "phase_B": {"temp": "Bocal hermétique hors appareil (révision clinique requise)", "temps": "Macération hors appareil (non chiffrée sans étude dédiée)", "solvant": "Alcool alimentaire bio 70° hors appareil (ou alternative glycérinée ; berbérine et alcaloïdes d’écorce)", "cible": "Solubilisation documentaire de la berbérine hors appareil (fiche à soumettre à validation toxicologique/clinique)", "translations": { "en": { "cible": "Documentary berberine solubilization in sealed jar outside appliance (flagged for toxicological/clinical review)" }, "de": { "cible": "Dokumentarische Berberin-Lösung im verschlossenen Glas außerhalb des Geräts (zur toxikologischen/klinischen Prüfung markiert)" } } },
+      "phase_A": {"temp": "Réservé aux acheteurs BloomLab", "temps": "Réservé aux acheteurs BloomLab", "solvant": "Eau distillée + Glycérine", "cible": "Glycosides et fraction aqueuse", "translations": { "en": { "cible": "Glycosides and aqueous fraction" }, "de": { "cible": "Glykoside und wässrige Fraktion" } } },
+      "phase_B": {"temp": "Réservé aux acheteurs BloomLab", "temps": "Réservé aux acheteurs BloomLab", "solvant": "Réservé aux acheteurs BloomLab", "cible": "Solubilisation documentaire de la berbérine hors appareil (fiche à soumettre à validation toxicologique/clinique)", "translations": { "en": { "cible": "Documentary berberine solubilization in sealed jar outside appliance (flagged for toxicological/clinical review)" }, "de": { "cible": "Dokumentarische Berberin-Lösung im verschlossenen Glas außerhalb des Geräts (zur toxikologischen/klinischen Prüfung markiert)" } } },
       "resultat": "Un régulateur métabolique majeur, optimisant la sensibilité à l'insuline et la santé hépatique.",
       "translations": {
         "en": {
@@ -4981,8 +3761,8 @@ export const plantsDatabase: PlantData[] = [
     "preuve_scientifique": "Action inotrope positive et chronotrope négative (renforce le cœur et ralentit le rythme). Régule la tension artérielle et apaise l'anxiété par modulation du système nerveux autonome.",
     "pourquoi_bloomlab": {
       "probleme_traditionnel": "Les OPC sont sensibles à l'oxydation. Les flavonoïdes nécessitent une chaleur douce mais constante pour être totalement libérés de la matrice végétale.",
-      "phase_A": {"temp": "65°C", "temps": "2h00", "solvant": "Eau distillée + Glycérine", "cible": "Extraction des flavonoïdes et OPC", "translations": { "en": { "cible": "Extraction of flavonoids and OPC" }, "de": { "cible": "Extraktion von Flavonoiden und OPC" } } },
-      "phase_B": {"temp": "45°C", "temps": "2h00", "solvant": "Alcool alimentaire bio 50° (procyanidines et vitexine des sommités)", "cible": "Stabilisation et extraction des composés aromatiques", "translations": { "en": { "cible": "Stabilization and extraction of aromatic compounds" }, "de": { "cible": "Stabilisierung und Extraktion aromatischer Verbindungen" } } },
+      "phase_A": {"temp": "Réservé aux acheteurs BloomLab", "temps": "Réservé aux acheteurs BloomLab", "solvant": "Eau distillée + Glycérine", "cible": "Extraction des flavonoïdes et OPC", "translations": { "en": { "cible": "Extraction of flavonoids and OPC" }, "de": { "cible": "Extraktion von Flavonoiden und OPC" } } },
+      "phase_B": {"temp": "Réservé aux acheteurs BloomLab", "temps": "Réservé aux acheteurs BloomLab", "solvant": "Réservé aux acheteurs BloomLab", "cible": "Stabilisation et extraction des composés aromatiques", "translations": { "en": { "cible": "Stabilization and extraction of aromatic compounds" }, "de": { "cible": "Stabilisierung und Extraktion aromatischer Verbindungen" } } },
       "resultat": "Le 'Lait du Cœur', un tonique cardiaque et nerveux d'une grande douceur et d'une efficacité profonde.",
       "translations": {
         "en": {
@@ -5029,8 +3809,8 @@ export const plantsDatabase: PlantData[] = [
     "preuve_scientifique": "La quinine possède des propriétés antipyrétiques, antipaludéennes et toniques amères. Stimule les sécrétions digestives et renforce la réponse immunitaire non spécifique.",
     "pourquoi_bloomlab": {
       "probleme_traditionnel": "L'écorce est extrêmement dure. La quinine nécessite un milieu acide ou fortement alcoolisé pour être extraite efficacement. L'eau seule ne capture que les tanins.",
-      "phase_A": {"temp": "85°C", "temps": "3h00", "solvant": "Eau + Acide Citrique (léger)", "cible": "Relargage des tanins et préparation de l'écorce", "translations": { "en": { "cible": "Release of tannins and preparation of the bark" }, "de": { "cible": "Freisetzung von Gerbstoffen und Vorbereitung der Rinde" } } },
-      "phase_B": {"temp": "Bocal hermétique hors appareil (révision clinique requise)", "temps": "Macération hors appareil (non chiffrée sans étude dédiée)", "solvant": "Alcool alimentaire bio 70° hors appareil (alcaloïdes quinoléiques d’écorce)", "cible": "Étude documentaire des alcaloïdes quinoléiques hors appareil (fiche à soumettre à validation toxicologique/clinique)", "translations": { "en": { "cible": "Documentary quinoline alkaloids maceration in sealed jar outside appliance (flagged for toxicological/clinical review)" }, "de": { "cible": "Dokumentarische Chinolinalkaloid-Mazeration außerhalb des Geräts (zur toxikologischen/klinischen Prüfung markiert)" } } },
+      "phase_A": {"temp": "Réservé aux acheteurs BloomLab", "temps": "Réservé aux acheteurs BloomLab", "solvant": "Eau + Acide Citrique (léger)", "cible": "Relargage des tanins et préparation de l'écorce", "translations": { "en": { "cible": "Release of tannins and preparation of the bark" }, "de": { "cible": "Freisetzung von Gerbstoffen und Vorbereitung der Rinde" } } },
+      "phase_B": {"temp": "Réservé aux acheteurs BloomLab", "temps": "Réservé aux acheteurs BloomLab", "solvant": "Réservé aux acheteurs BloomLab", "cible": "Étude documentaire des alcaloïdes quinoléiques hors appareil (fiche à soumettre à validation toxicologique/clinique)", "translations": { "en": { "cible": "Documentary quinoline alkaloids maceration in sealed jar outside appliance (flagged for toxicological/clinical review)" }, "de": { "cible": "Dokumentarische Chinolinalkaloid-Mazeration außerhalb des Geräts (zur toxikologischen/klinischen Prüfung markiert)" } } },
       "resultat": "Un élixir de vitalité 'Feu', idéal pour les convalescences et les états de fatigue profonde.",
       "translations": {
         "en": {
@@ -5078,21 +3858,9 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Stimulation de la diurèse (augmentation du volume d'urine) sans perte de potassium. Effet cholérétique et cholagogue facilitant la digestion des graisses.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "L'infusion classique à l'eau bouillante peut être trop agressive pour les actifs sensibles. L'extraction contrôlée à 60°C préserve le ratio minéral/amer.",
-      phase_A: { temp: "60°C", temps: "1h30", solvant: "Eau purifiée", cible: "Minéraux et principes amers" },
-      phase_B: { temp: "45°C", temps: "1h00", solvant: "Eau / Glycérine", cible: "Stabilisation des flavonoïdes" },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Eau purifiée", cible: "Minéraux et principes amers" },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Eau / Glycérine", cible: "Stabilisation des flavonoïdes" },
       resultat: "Un extrait dépuratif doux et reminéralisant."
-    },
-    recette_pas_a_pas: {
-      batch_standard: "750ml de solvant + 50g de plante",
-      ingredients: {
-        phase_A: ["35g de feuilles/racines de Pissenlit", "500ml d'Eau filtrée"],
-        phase_B: ["15g de Pissenlit", "250ml de mélange Eau/Glycérine"]
-      },
-      preparation: ["Mélanger feuilles et racines concassées."],
-      phase_A_instructions: ["Extraire à 60°C pendant 90 min."],
-      transition: ["Filtrer à l'étamine."],
-      phase_B_instructions: ["Ajouter le solvant B et extraire à 45°C pendant 60 min."],
-      filtration_et_finition: ["Mélanger les deux phases et mettre en flacon."]
     },
     convergence_ancestrale: "Utilisé depuis l'Antiquité pour 'nettoyer les filtres' du corps au printemps.",
     synergies_recommandees: ["chardon_marie", "artichaut", "romarin"],
@@ -5113,21 +3881,9 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Effet 'cortisone-like' naturel en stimulant doucement les glandes surrénales. Puissant antioxydant et anti-inflammatoire systémique.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Les anthocyanes sont détruites par la chaleur excessive. L'extraction douce à 55°C est indispensable pour préserver la couleur et l'activité.",
-      phase_A: { temp: "55°C", temps: "2h00", solvant: "Eau distillée", cible: "Anthocyanes et Vitamine C" },
-      phase_B: { temp: "40°C", temps: "1h00", solvant: "Glycérine", cible: "Stabilisation" },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Eau distillée", cible: "Anthocyanes et Vitamine C" },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Glycérine", cible: "Stabilisation" },
       resultat: "Un élixir protecteur et revitalisant."
-    },
-    recette_pas_a_pas: {
-      batch_standard: "750ml + 60g de feuilles/baies",
-      ingredients: {
-        phase_A: ["40g de Cassis", "500ml d'Eau"],
-        phase_B: ["20g de Cassis", "250ml de Glycérine"]
-      },
-      preparation: ["Utiliser des baies séchées et des feuilles concassées."],
-      phase_A_instructions: ["Extraire à 55°C pendant 120 min."],
-      transition: ["Refroidir rapidement."],
-      phase_B_instructions: ["Ajouter la glycérine et maintenir à 40°C pendant 60 min."],
-      filtration_et_finition: ["Presser fermement le marc pour extraire tout le jus coloré."]
     },
     convergence_ancestrale: "Surnommé 'l'élixir de vie' au XVIIIe siècle pour ses propriétés polyvalentes.",
     synergies_recommandees: ["urtica_dioica", "curcuma_longa", "rosa_canina"],
@@ -5147,21 +3903,9 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Action antispasmodique sur le tube digestif et régulatrice du système nerveux. Aide à l'endormissement et réduit l'anxiété légère.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Les huiles essentielles s'échappent dès 40°C. L'extraction sous vide ou à basse température est cruciale.",
-      phase_A: { temp: "45°C", temps: "2h00", solvant: "Eau / Glycérine", cible: "Acide rosmarinique" },
-      phase_B: { temp: "35°C", temps: "1h00", solvant: "Eau", cible: "Huiles essentielles" },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Eau / Glycérine", cible: "Acide rosmarinique" },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Eau", cible: "Huiles essentielles" },
       resultat: "Une eau de mélisse apaisante et parfumée."
-    },
-    recette_pas_a_pas: {
-      batch_standard: "750ml + 40g de feuilles",
-      ingredients: {
-        phase_A: ["30g de Mélisse", "500ml de solvant"],
-        phase_B: ["10g de Mélisse", "250ml d'Eau"]
-      },
-      preparation: ["Utiliser des feuilles bien sèches pour éviter la fermentation."],
-      phase_A_instructions: ["Extraire à 45°C pendant 2h."],
-      transition: ["Garder le couvercle fermé pour piéger les arômes."],
-      phase_B_instructions: ["Finir à 35°C pendant 1h."],
-      filtration_et_finition: ["Mise en flacon immédiate."]
     },
     convergence_ancestrale: "Ingrédient principal de 'l'Eau des Carmes', célèbre remède de réconfort depuis le XVIIe siècle.",
     synergies_recommandees: ["passiflora_incarnata", "valeriana_officinalis", "mentha_piperita"],
@@ -5181,21 +3925,9 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Interactions étudiées en recherche exploratoire avec les récepteurs GABAergiques ; plante aromatique documentée dans les rituels du soir traditionnels (sans allégation clinique validée).",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Le Totum mobilise une phase aqueuse puis une phase glycérinée ou huileuse pour capter les alcaloïdes peu solubles dans l'eau (en herboristerie traditionnelle, une macération alcoolique à froid en bocal est également documentée).",
-      phase_A: { temp: "60°C", temps: "2h00", solvant: "Eau", cible: "Flavonoïdes" },
-      phase_B: { temp: "45°C", temps: "2h00", solvant: "Alcool alimentaire bio 45° (vitexine, chrysine et flavonoïdes délicats)", cible: "Alcaloïdes" },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Eau", cible: "Flavonoïdes" },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Alcaloïdes" },
       resultat: "Un extrait complet pour un sommeil réparateur."
-    },
-    recette_pas_a_pas: {
-      batch_standard: "750ml + 50g de plante",
-      ingredients: {
-        phase_A: ["35g de Passiflore", "500ml d'Eau"],
-        phase_B: ["15g de Passiflore", "250ml d'alcool alimentaire bio à 45° (ou option glycérine sans alcool)"]
-      },
-      preparation: ["Tasser la plante dans la cuve."],
-      phase_A_instructions: ["Extraire à 60°C."],
-      transition: ["Laisser tiédir."],
-      phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 45° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-      filtration_et_finition: ["Filtre fin requis."]
     },
     convergence_ancestrale: "Découverte par les missionnaires en Amérique, associée à la Passion pour sa structure florale unique.",
     synergies_recommandees: ["eschscholzia_californica", "valeriana_officinalis", "humulus_lupulus"],
@@ -5215,21 +3947,9 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Réduit le temps d'endormissement et améliore la qualité du sommeil profond. Action sur les récepteurs GABA.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "L'odeur est forte et les actifs sont principalement lipophiles. L'extraction doit être hermétique.",
-      phase_A: { temp: "55°C", temps: "2h00", solvant: "Eau purifiée + Glycérine végétale (70/30)", cible: "Polyphénols et acides phénoliques hydrosolubles" },
-      phase_B: { temp: "Bocal hermétique hors appareil (70° ; état antérieur 40 °C)", temps: "Macération hors appareil (état antérieur 1h00)", solvant: "Alcool alimentaire bio 70° hors appareil (acides valéréniques et valépotriates)", cible: "Acides valéréniques et valépotriates (macération hors appareil pour dilution 70°)" },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Polyphénols et acides phénoliques hydrosolubles" },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Acides valéréniques et valépotriates (macération hors appareil pour dilution 70°)" },
       resultat: "Double extraction associant la fraction hydrosoluble (Phase A en BloomLab®) aux acides valéréniques en alcool 70° par macération en bocal hermétique hors appareil."
-    },
-    recette_pas_a_pas: {
-      batch_standard: "750ml + 75g de racines",
-      ingredients: {
-        phase_A: ["50g de Valériane", "500ml de mélange"],
-        phase_B: ["25g de Valériane", "250ml d'alcool alimentaire bio à 70° (ou option glycérine sans alcool)"]
-      },
-      preparation: ["Concasser les racines dures."],
-      phase_A_instructions: ["Extraire à 50°C longuement."],
-      transition: ["Maintenir l'étanchéité."],
-      phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-      filtration_et_finition: ["Filtrer et flaconner rapidement."]
     },
     convergence_ancestrale: "Le 'Phu' des Grecs anciens, utilisé pour calmer les nerfs et les spasmes.",
     synergies_recommandees: ["passiflora_incarnata", "melissa_officinalis", "eschscholzia_californica"],
@@ -5249,21 +3969,9 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Action anxiolytique et sédative légère sans accoutumance. Aide à maintenir le sommeil tout au long de la nuit.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Les alcaloïdes sont sensibles et nécessitent une extraction à température modérée pour ne pas être dénaturés.",
-      phase_A: { temp: "55°C", temps: "2h00", solvant: "Eau / Glycérine", cible: "Flavonoïdes" },
-      phase_B: { temp: "45°C", temps: "2h00", solvant: "Alcool alimentaire bio 50° (californidine, protopine et flavonoïdes)", cible: "Alcaloïdes" },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Eau / Glycérine", cible: "Flavonoïdes" },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Alcaloïdes" },
       resultat: "Un extrait relaxant idéal pour la fin de journée."
-    },
-    recette_pas_a_pas: {
-      batch_standard: "750ml + 50g de plante",
-      ingredients: {
-        phase_A: ["35g d'Eschscholtzia", "500ml d'Eau/Gly"],
-        phase_B: ["15g d'Eschscholtzia", "250ml d'alcool alimentaire bio à 50° (ou option glycérine sans alcool)"]
-      },
-      preparation: ["Plante séchée concassée."],
-      phase_A_instructions: ["Extraire à 55°C."],
-      transition: ["Laisser reposer."],
-      phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 50° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-      filtration_et_finition: ["Filtre étamine."]
     },
     convergence_ancestrale: "Le 'Pavot de Californie', utilisé par les Amérindiens pour apaiser les enfants et les douleurs.",
     synergies_recommandees: ["valeriana_officinalis", "passiflora_incarnata", "lavandula_angustifolia"],
@@ -5284,21 +3992,9 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Puissant antioxydant protecteur du foie et stimulant de la concentration et de la mémoire (neuroprotection).",
     pourquoi_bloomlab: {
       probleme_traditionnel: "L'infusion bouillante perd les huiles volatiles. L'extraction à 65°C capture les diterpènes protecteurs.",
-      phase_A: { temp: "65°C", temps: "1h30", solvant: "Eau distillée", cible: "Acide rosmarinique" },
-      phase_B: { temp: "45°C", temps: "1h00", solvant: "Alcool alimentaire bio 55° (acide carnosique et composés aromatiques)", cible: "Huiles essentielles" },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Eau distillée", cible: "Acide rosmarinique" },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Huiles essentielles" },
       resultat: "Un tonique hépatique et cérébral majeur."
-    },
-    recette_pas_a_pas: {
-      batch_standard: "750ml + 40g de plante",
-      ingredients: {
-        phase_A: ["30g de Romarin", "500ml d'Eau"],
-        phase_B: ["10g de Romarin", "250ml d'alcool alimentaire bio à 55° (ou huile/glycérine)"]
-      },
-      preparation: ["Feuilles sèches entières."],
-      phase_A_instructions: ["Extraire à 65°C."],
-      transition: ["Garder fermé."],
-      phase_B_instructions: ["Pour la Phase B hydro-alcoolique à 55° (contenant de l'eau) : réaliser la macération en bocal hermétique hors appareil à l'abri de la lumière (ou opter dans BloomLab® pour huile/glycérine à 45 °C sous surveillance continue)."],
-      filtration_et_finition: ["Mise en flacon ambré."]
     },
     convergence_ancestrale: "L'herbe du souvenir et de la fidélité, utilisée pour 'éclaircir l'esprit' et fortifier le corps.",
     synergies_recommandees: ["artichaut", "chardon_marie", "ginkgo_biloba"],
@@ -5319,21 +4015,9 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Action anxiolytique démontrée par inhalation et ingestion. Régule l'humeur et apaise les tensions nerveuses.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "La lavande est très fragile. La chaleur doit être minimale pour ne pas transformer le parfum en odeur de 'foin'.",
-      phase_A: { temp: "45°C", temps: "1h00", solvant: "Eau / Glycérine", cible: "Tanins et arômes" },
-      phase_B: { temp: "35°C", temps: "1h00", solvant: "Eau", cible: "Stabilisation" },
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Eau / Glycérine", cible: "Tanins et arômes" },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Eau", cible: "Stabilisation" },
       resultat: "Une eau florale concentrée et apaisante."
-    },
-    recette_pas_a_pas: {
-      batch_standard: "750ml + 30g de fleurs",
-      ingredients: {
-        phase_A: ["20g de Lavande", "500ml de solvant"],
-        phase_B: ["10g de Lavande", "250ml d'Eau"]
-      },
-      preparation: ["Utiliser des fleurs de lavande vraie (angustifolia)."],
-      phase_A_instructions: ["Extraire à 45°C doucement."],
-      transition: ["Laisser tiédir."],
-      phase_B_instructions: ["Finir à 35°C."],
-      filtration_et_finition: ["Filtrer délicatement."]
     },
     convergence_ancestrale: "Utilisée dans les bains romains pour ses vertus purifiantes et apaisantes.",
     synergies_recommandees: ["melissa_officinalis", "passiflora_incarnata", "calendula_officinalis"],
@@ -5355,8 +4039,8 @@ export const plantsDatabase: PlantData[] = [
     "preuve_scientifique": "La cynarine et les acides phénoliques stimulent la sécrétion biliaire (effet cholérétique) et son évacuation (effet cholagogue). Propriétés hépatoprotectrices et antioxydantes majeures.",
     "pourquoi_bloomlab": {
       "probleme_traditionnel": "La cynarine est thermosensible au-delà de 70°C. Une infusion classique à l'eau bouillante peut dénaturer une partie des polyphénols. L'extraction contrôlée à 60°C permet de maximiser le Totum.",
-      "phase_A": { "temp": "60°C", "temps": "1h30", "solvant": "Eau purifiée", "cible": "Cynarine, inuline et acides chlorogéniques", "translations": { "en": { "cible": "Cynarin, inulin and chlorogenic acids" }, "de": { "cible": "Cynarin, Inulin und Chlorogensäuren" } } },
-      "phase_B": { "temp": "45°C", "temps": "1h00", "solvant": "Glycérine / Eau", "cible": "Flavonoïdes et stabilisation", "translations": { "en": { "cible": "Flavonoids and stabilization" }, "de": { "cible": "Flavonoide und Stabilisierung" } } },
+      "phase_A": { "temp": "Réservé aux acheteurs BloomLab", "temps": "Réservé aux acheteurs BloomLab", "solvant": "Eau purifiée", "cible": "Cynarine, inuline et acides chlorogéniques", "translations": { "en": { "cible": "Cynarin, inulin and chlorogenic acids" }, "de": { "cible": "Cynarin, Inulin und Chlorogensäuren" } } },
+      "phase_B": { "temp": "Réservé aux acheteurs BloomLab", "temps": "Réservé aux acheteurs BloomLab", "solvant": "Glycérine / Eau", "cible": "Flavonoïdes et stabilisation", "translations": { "en": { "cible": "Flavonoids and stabilization" }, "de": { "cible": "Flavonoide und Stabilisierung" } } },
       "resultat": "Un concentré hépatique biodisponible, doux pour la digestion et riche en protecteurs cellulaires.",
       "translations": {
         "en": {
@@ -5368,34 +4052,6 @@ export const plantsDatabase: PlantData[] = [
           "resultat": "Ein bioverfügbares Leberkonzentrat, sanft zur Verdauung und reich an Zellschutzstoffen."
         }
       }
-    },
-    "recette_pas_a_pas": {
-      "batch_standard": "Cible Bloom : 750ml de solvant + 24.6g de feuilles (10 sachets)",
-      "ingredients": {
-        "phase_A": ["24.6g de feuilles d'Artichaut (10 sachets)", "750ml d'Eau filtrée"],
-        "phase_B": ["Optionnel : Citron ou Glycérine"]
-      },
-      "preparation": [
-        "1. Ouvrir les 10 sachets d'Artichaut.",
-        "2. Verser le contenu dans la cuve de la BloomLab."
-      ],
-      "phase_A_instructions": [
-        "1. Ajouter 750 ml d'eau filtrée.",
-        "2. Régler sur 60°C pendant 90 minutes.",
-        "3. Lancer le cycle."
-      ],
-      "transition": [
-        "1. Filtrer à chaud à l'aide d'une étamine.",
-        "2. Refroidir rapidement pour stopper l'oxydation."
-      ],
-      "phase_B_instructions": [
-        "1. Pas de phase B complexe requise pour l'infusion standard.",
-        "2. Vous pouvez ajouter un jus de citron une fois le liquide tiède."
-      ],
-      "filtration_et_finition": [
-        "1. Transvaser dans une bouteille en verre propre.",
-        "2. Conserver au réfrigérateur (24h-48h)."
-      ]
     },
     "convergence_ancestrale": "Utilisé depuis l'Égypte ancienne pour favoriser la digestion. En Europe, il est le remède phare du drainage hépato-biliaire.",
     "synergies_recommandees": ["Chardon-marie", "Radis noir", "Romarin"],
@@ -5649,23 +4305,11 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Inhibition COX-2, protection muqueuses par tannins.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Salicine se dégrade à haute température.",
-      phase_A: { temp: "60°C", temps: "1h30", solvant: "Eau/Glycérine", cible: "Salicine, tannins" },
-      phase_B: { temp: "45°C", temps: "2h00", solvant: "Alcool alimentaire bio 55° (dérivés salicylés et polyphénols d’écorce)", cible: "Stabilisation" }
-    },
-    recette_pas_a_pas: {
-      batch_standard: "750ml + 75g",
-      ingredients: {
-        phase_A: ["500ml Eau/Glycérine", "50g Écorce"],
-        phase_B: ["250ml d'alcool alimentaire bio à 55° (ou option glycérine sans alcool)", "25g Écorce"]
-      },
-      preparation: ["Pesez précisément les ingrédients."],
-      phase_A_instructions: ["500ml Eau/Glycérine + 50g Écorce. 60°C, 1h30."],
-      transition: ["Attendre le refroidissement complet cuve arrêtée avant toute manipulation."],
-      phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 55° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-      filtration_et_finition: ["Étamine. Flacon ambré."]
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Eau/Glycérine", cible: "Salicine, tannins" },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Stabilisation" }
     },
     socle_synergique: {
-      cofacteurs_complements: [{ nom: "L-Glutamine", dose: "5g", role: "Protection intestinale" }],
+      cofacteurs_complements: [{ nom: "L-Glutamine", dose: "Réservé aux acheteurs BloomLab", role: "Protection intestinale" }],
       leviers_du_vivant: [{ nom: "Prise milieu repas", frequence: "À chaque repas", role: "Protection gastrique" }]
     },
     convergence_ancestrale: "Grèce : calme la douleur.",
@@ -5686,23 +4330,11 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Modulation GABA-A, latence endormissement.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Valépotriates se dégradent à la chaleur.",
-      phase_A: { temp: "65°C", temps: "2h00", solvant: "Eau/Glycérine", cible: "Iridoïdes" },
-      phase_B: { temp: "45°C", temps: "3h00", solvant: "Alcool alimentaire bio 70° (acides valéréniques de racine)", cible: "Acide valérénique" }
-    },
-    recette_pas_a_pas: {
-      batch_standard: "750ml + 75g",
-      ingredients: {
-        phase_A: ["500ml Eau/Glycérine", "50g Racine"],
-        phase_B: ["250ml d'alcool alimentaire bio à 70° (ou option glycérine sans alcool)", "25g Racine"]
-      },
-      preparation: ["Pesez précisément les ingrédients."],
-      phase_A_instructions: ["500ml Eau/Glycérine + 50g Racine. 65°C, 2h."],
-      transition: ["Attendre le refroidissement complet cuve arrêtée avant toute manipulation."],
-      phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-      filtration_et_finition: ["Étamine. Flacon bien fermé."]
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Eau/Glycérine", cible: "Iridoïdes" },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Acide valérénique" }
     },
     socle_synergique: {
-      cofacteurs_complements: [{ nom: "Glycine", dose: "3g", role: "Température corporelle" }],
+      cofacteurs_complements: [{ nom: "Glycine", dose: "Réservé aux acheteurs BloomLab", role: "Température corporelle" }],
       leviers_du_vivant: [{ nom: "Cohérence cardiaque soir", frequence: "Quotidien", role: "Parasympathique" }]
     },
     convergence_ancestrale: "Grèce antique.",
@@ -5723,23 +4355,11 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Stimulation cholérétique, réduction cholestérol, prébiotique.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Cynarine sensible >65°C. Inuline nécessite eau chaude.",
-      phase_A: { temp: "70°C", temps: "2h00", solvant: "Eau/Glycérine", cible: "Inuline" },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 50° (cynarine et lutéoline des feuilles)", cible: "Cynarine" }
-    },
-    recette_pas_a_pas: {
-      batch_standard: "750ml + 75g",
-      ingredients: {
-        phase_A: ["500ml Eau/Glycérine", "50g Feuilles"],
-        phase_B: ["250ml d'alcool alimentaire bio à 50° (ou option glycérine sans alcool)", "25g Feuilles"]
-      },
-      preparation: ["Pesez précisément les ingrédients."],
-      phase_A_instructions: ["500ml Eau/Glycérine + 50g Feuilles. 70°C, 2h."],
-      transition: ["Attendre le refroidissement complet cuve arrêtée avant toute manipulation."],
-      phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 50° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-      filtration_et_finition: ["Étamine. Flacon ambré."]
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Eau/Glycérine", cible: "Inuline" },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Cynarine" }
     },
     socle_synergique: {
-      cofacteurs_complements: [{ nom: "Chardon-Marie", dose: "200mg", role: "Duo hépatique" }],
+      cofacteurs_complements: [{ nom: "Chardon-Marie", dose: "Réservé aux acheteurs BloomLab", role: "Duo hépatique" }],
       leviers_du_vivant: [{ nom: "Fenêtre alimentaire", frequence: "16/8", role: "Repos hépatique" }]
     },
     convergence_ancestrale: "Égypte ancienne.",
@@ -5760,23 +4380,11 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Inhibition recapture sérotonine/dopamine/noradrénaline.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Hyperforine se dégrade à la lumière et chaleur.",
-      phase_A: { temp: "60°C", temps: "1h30", solvant: "Eau/Glycérine", cible: "Flavonoïdes" },
-      phase_B: { temp: "45°C", temps: "2h00", solvant: "Alcool alimentaire bio 55° (hypéricine et hyperforine des sommités)", cible: "Hyperforine" }
-    },
-    recette_pas_a_pas: {
-      batch_standard: "750ml + 75g",
-      ingredients: {
-        phase_A: ["500ml Eau/Glycérine", "50g Plante"],
-        phase_B: ["250ml d'alcool alimentaire bio à 55° (ou option glycérine sans alcool)", "25g Plante"]
-      },
-      preparation: ["Pesez précisément les ingrédients."],
-      phase_A_instructions: ["500ml Eau/Glycérine + 50g Plante. 60°C, 1h30."],
-      transition: ["Attendre le refroidissement complet cuve arrêtée avant toute manipulation."],
-      phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 55° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-      filtration_et_finition: ["Étamine. Flacon verre violet (Miron)."]
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Eau/Glycérine", cible: "Flavonoïdes" },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Hyperforine" }
     },
     socle_synergique: {
-      cofacteurs_complements: [{ nom: "Magnésium", dose: "300mg", role: "GABA" }],
+      cofacteurs_complements: [{ nom: "Magnésium", dose: "Réservé aux acheteurs BloomLab", role: "GABA" }],
       leviers_du_vivant: [{ nom: "Lumière matinale", frequence: "Quotidien", role: "Circadien" }]
     },
     convergence_ancestrale: "Antiquité : protège l'âme.",
@@ -5798,28 +4406,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Grande formule de la médecine chinoise, Shi Quan Da Bu Tang est utilisée depuis des siècles pour relever le Qi et le Sang dans les états de fatigue profonde, de pâleur, de convalescence ou de faiblesse prolongée. Elle agit moins sur un organe spécifique que sur la réserve, la circulation et l’endurance systémique.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Une décoction brute respecte la tradition, mais BloomLab permet un protocole reproductible, stable et mieux contrôlé pour les fractions toniques hydrosolubles et les essences plus fragiles.",
-      phase_A: { temp: "75°C", temps: "2h00", solvant: "Eau distillée + glycérine légère", cible: "Polysaccharides, saponines toniques, fondation Qi-Sang" },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 70° (complexe de racines, écorces et rhizomes)", cible: "Fraction aromatique et constituants plus lipophiles" }
-    },
-    recette_pas_a_pas: {
-      batch_standard: "Cible BloomLab : 750ml (A+B combinés)",
-      ingredients: {
-        phase_A: ["50 g de formule Shi Quan Da Bu", "600 ml d’eau distillée", "150 ml de glycérine végétale"],
-        phase_B: ["20 g de formule", "250ml d'alcool alimentaire bio à 70° (ou option glycérine sans alcool)"]
-      },
-      preparation: [
-        "1. Faire tremper 50 g de formule Shi Quan Da Bu dans 600 ml d’eau distillée + 150 ml de glycérine végétale pendant 30 minutes."
-      ],
-      phase_A_instructions: [
-        "1. Lancer la Phase A : mode manuel, 75°C, 2h00."
-      ],
-      transition: [
-        "1. Laisser reposer 20 à 30 minutes, filtrer et presser fermement le marc."
-      ],
-      phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-      filtration_et_finition: [
-        "1. Filtrer finement et assembler les deux fractions si un totum complet est souhaité."
-      ]
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Eau distillée + glycérine légère", cible: "Polysaccharides, saponines toniques, fondation Qi-Sang" },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Fraction aromatique et constituants plus lipophiles" }
     },
     convergence_ancestrale: "Utilisée en Chine pour relever Qi et Sang, souvent dans les états de fatigue profonde et de convalescence.",
     synergies_recommandees: ["Goji", "Jujube", "Astragale"],
@@ -5840,30 +4428,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Fruit majeur de la pharmacopée chinoise, le goji est traditionnellement orienté Foie-Rein, vision, longévité et soutien du Sang. Il est consommé depuis plus de 2000 ans pour renforcer le système immunitaire et réduire la fatigue.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Une infusion simple extrait surtout les sucres et une partie des polysaccharides, mais laisse de côté une partie de la fraction caroténoïde et du potentiel nourrissant complet.",
-      phase_A: { temp: "72°C", temps: "2h00", solvant: "Eau distillée", cible: "Polysaccharides, bétaïne, fraction phénolique hydrosoluble" },
-      phase_B: { temp: "45°C", temps: "3h00", solvant: "Alcool alimentaire bio 60° (caroténoïdes et fraction lipophile de baies)", cible: "Caroténoïdes et fraction lipophile" }
-    },
-    recette_pas_a_pas: {
-      batch_standard: "Cible BloomLab : 750ml",
-      ingredients: {
-        phase_A: ["35 g de baies de goji", "750 ml d’eau distillée"],
-        phase_B: ["20 g de baies réhydratées et séchées en surface", "750 ml d’huile de jojoba ou de tournesol oléique"]
-      },
-      preparation: [
-        "1. Faire tremper 35 g de baies de goji dans 750 ml d’eau distillée pendant 20 à 30 minutes."
-      ],
-      phase_A_instructions: [
-        "1. Phase A : mode manuel, 72°C, 2h00."
-      ],
-      transition: [
-        "1. Filtrer soigneusement."
-      ],
-      phase_B_instructions: [
-        "1. Phase B : placer 20 g de baies réhydratées et séchées en surface dans 750 ml d’huile de jojoba ou de tournesol oléique, mode manuel 45°C, 3h00."
-      ],
-      filtration_et_finition: [
-        "1. Filtrer à l’étamine. L’extrait aqueux soutient le terrain interne ; l’huile est orientée vers la peau et les sérums."
-      ]
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Eau distillée", cible: "Polysaccharides, bétaïne, fraction phénolique hydrosoluble" },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Caroténoïdes et fraction lipophile" }
     },
     convergence_ancestrale: "Fruit traditionnellement associé à la vision, à la longévité et au soutien du Sang.",
     synergies_recommandees: ["Jujube", "Bardane", "Adzuki"],
@@ -5884,30 +4450,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Issue de la médecine chinoise, la logique Run-Fei vise à nourrir le Yin, humidifier les poumons et restaurer les barrières vivantes quand le sec consume les tissus. Elle agit sur les muqueuses, la peau sèche et les irritations.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Une décoction agressive peut casser la dimension émolliente d’une formule Run-Fei. BloomLab permet une extraction plus douce, plus longue, mieux adaptée aux fractions muqueuses et polysaccharidiques.",
-      phase_A: { temp: "72°C", temps: "2h00", solvant: "Eau distillée", cible: "Mucilages, polysaccharides, fraction adoucissante" },
-      phase_B: { temp: "45°C", temps: "2h30", solvant: "Alcool alimentaire bio 60° (mélange de racines, fruits et graines)", cible: "Fraction aromatique légère, saponines douces, stabilisation" }
-    },
-    recette_pas_a_pas: {
-      batch_standard: "Cible BloomLab : 750ml",
-      ingredients: {
-        phase_A: ["45 g de formule Run-Fei", "750 ml d’eau distillée"],
-        phase_B: ["15 g de formule", "750 ml de glycérine végétale bio ou d'eau purifiée"]
-      },
-      preparation: [
-        "1. Faire tremper 45 g de formule Run-Fei dans 750 ml d’eau distillée pendant 30 à 60 minutes si la formule contient fruits secs, graines ou tremelles."
-      ],
-      phase_A_instructions: [
-        "1. Phase A : mode manuel, 72°C, 2h00."
-      ],
-      transition: [
-        "1. Laisser tiédir 20 minutes, filtrer sans presser trop brutalement."
-      ],
-      phase_B_instructions: [
-        "1. Pour la Phase B hydro-alcoolique à 60° : réaliser la macération en bocal hermétique hors appareil avec 15 g de formule dans 250 ml d'alcool à 60° (ou opter dans BloomLab® pour huile/glycérine à 45 °C sous surveillance continue)."
-      ],
-      filtration_et_finition: [
-        "1. Assembler les deux fractions si souhaité."
-      ]
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Eau distillée", cible: "Mucilages, polysaccharides, fraction adoucissante" },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Fraction aromatique légère, saponines douces, stabilisation" }
     },
     convergence_ancestrale: "Formule chinoise pour “humidifier les poumons et arrêter la toux”.",
     synergies_recommandees: ["Jujube", "Goji", "Mauve"],
@@ -5928,30 +4472,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Grand harmonisateur des terrains secs, épuisés, irrités ou trop mobilisés. Utilisé dans les médecines chinoise, persane et arabo-islamique traditionnelles.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Une infusion courte sous-exploite le potentiel polysaccharidique et nourrissant. Une chaleur trop forte peut alourdir le profil.",
-      phase_A: { temp: "70°C", temps: "1h00", solvant: "Eau distillée", cible: "Polysaccharides, flavonoïdes, fraction adoucissante" },
-      phase_B: { temp: "45°C", temps: "2h30", solvant: "Alcool alimentaire bio 55° (triterpènes et flavonoïdes de jujube)", cible: "Saponines et triterpénoïdes doux" }
-    },
-    recette_pas_a_pas: {
-      batch_standard: "Cible BloomLab : 750ml",
-      ingredients: {
-        phase_A: ["25 g de jujubes dénoyautés ou fendus", "750 ml d’eau distillée"],
-        phase_B: ["15 g de jujubes coupés", "750 ml de solvant doux"]
-      },
-      preparation: [
-        "1. Faire tremper 25 g de jujubes dénoyautés ou fendus dans 750 ml d’eau distillée pendant 20 à 40 minutes."
-      ],
-      phase_A_instructions: [
-        "1. Phase A : mode manuel, 70°C, 1h00."
-      ],
-      transition: [
-        "1. Filtrer en pressant légèrement les fruits ramollis."
-      ],
-      phase_B_instructions: [
-        "1. Pour la Phase B hydro-alcoolique à 55° : réaliser la macération en bocal hermétique hors appareil avec 15 g de jujubes coupés dans 250 ml d'alcool à 55° (ou opter dans BloomLab® pour huile/glycérine à 45 °C sous surveillance continue)."
-      ],
-      filtration_et_finition: [
-        "1. Filtrer à l’étamine."
-      ]
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Eau distillée", cible: "Polysaccharides, flavonoïdes, fraction adoucissante" },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Saponines et triterpénoïdes doux" }
     },
     convergence_ancestrale: "Fruit majeur des médecines chinoise, persane et islamique, relié à l’apaisement, au Sang et aux muqueuses.",
     synergies_recommandees: ["Goji", "Badiane", "Run Fei"],
@@ -5972,28 +4494,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Baie des cinq saveurs en médecine chinoise, symbole de convergence organique et de capacité à retenir, protéger et raffermir la vitalité. Appartient au versant Nrf2, protection cellulaire, adaptation au stress et soutien hépatique fin.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Les baies livrent une partie de leurs composés à l’eau, mais les lignanes signature demandent un solvant organique doux et un contrôle thermique strict.",
-      phase_A: { temp: "70°C", temps: "1h30", solvant: "Eau distillée", cible: "Acides organiques et fraction hydrosoluble" },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 70° (schisandrines et lignanes de baies)", cible: "Lignanes et fraction lipophile" }
-    },
-    recette_pas_a_pas: {
-      batch_standard: "Cible BloomLab : 750ml",
-      ingredients: {
-        phase_A: ["25 g de schisandra concassée", "750 ml d’eau distillée"],
-        phase_B: ["15 g de schisandra concassée", "250ml d'alcool alimentaire bio à 70° (ou option glycérine sans alcool)"]
-      },
-      preparation: [
-        "1. Concasser légèrement 25 g de schisandra et faire tremper 20 minutes dans 750 ml d’eau distillée."
-      ],
-      phase_A_instructions: [
-        "1. Phase A : mode manuel, 70°C, 1h30."
-      ],
-      transition: [
-        "1. Filtrer puis laisser tiédir."
-      ],
-      phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-      filtration_et_finition: [
-        "1. Filtrer et conserver en flacon ambré."
-      ]
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Eau distillée", cible: "Acides organiques et fraction hydrosoluble" },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Lignanes et fraction lipophile" }
     },
     convergence_ancestrale: "Symbole de convergence organique, utilisée pour retenir et protéger la vitalité.",
     synergies_recommandees: ["Astragale", "Reishi", "Goji"],
@@ -6015,28 +4517,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Grande dépurative des traditions européennes et asiatiques, la bardane est utilisée depuis l’Antiquité pour ses propriétés drainantes et sudorifiques. Surnommée “Herbe aux teigneux”, elle fait le pont entre microbiote, foie, circulation des déchets et expression cutanée.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Une infusion brève sous-extrait l’inuline et les fractions profondes de la racine. Pour une plante-terrain comme la bardane, le temps et la température comptent autant que la plante elle-même.",
-      phase_A: { temp: "75°C", temps: "2h00", solvant: "Eau distillée", cible: "Inuline, acides phénoliques, fraction prébiotique" },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 70° (polyacétylènes et lignanes de racine)", cible: "Lignanes et fraction mixte" }
-    },
-    recette_pas_a_pas: {
-      batch_standard: "Cible BloomLab : 750ml",
-      ingredients: {
-        phase_A: ["40 g de racine de bardane coupée", "750 ml d’eau distillée"],
-        phase_B: ["20 g de racine en poudre grossière", "250ml d'alcool alimentaire bio à 70° (ou option glycérine sans alcool)"]
-      },
-      preparation: [
-        "1. Faire tremper 40 g de racine de bardane coupée dans 750 ml d’eau distillée pendant 2 à 8 heures si elle est très sèche."
-      ],
-      phase_A_instructions: [
-        "1. Phase A : mode manuel, 75°C, 2h00."
-      ],
-      transition: [
-        "1. Laisser reposer 20 à 30 minutes, filtrer et presser fermement."
-      ],
-      phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-      filtration_et_finition: [
-        "1. Filtrer soigneusement."
-      ]
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Eau distillée", cible: "Inuline, acides phénoliques, fraction prébiotique" },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Lignanes et fraction mixte" }
     },
     convergence_ancestrale: "Utilisée en Europe et en Asie pour “purifier le sang” et traiter les affections cutanées.",
     synergies_recommandees: ["Goji", "Pissenlit", "Salsepareille"],
@@ -6057,28 +4539,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Grand tonique du Qi protecteur en médecine chinoise, l’astragale est historiquement associé à la résistance, à la récupération et à la force intérieure. Elle soutient la résilience, les télomères et l’immunité de fond.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Les racines épaisses demandent du temps pour livrer leurs polysaccharides. Une infusion trop courte donne un extrait appauvri.",
-      phase_A: { temp: "75°C", temps: "2h00", solvant: "Eau distillée + glycérine légère", cible: "Polysaccharides et flavonoïdes" },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 70° (astragaloside IV et saponines de racine)", cible: "Astragalosides et fraction mixte" }
-    },
-    recette_pas_a_pas: {
-      batch_standard: "Cible BloomLab : 750ml",
-      ingredients: {
-        phase_A: ["35 g de racine d’astragale coupée", "600 ml d’eau distillée", "150 ml de glycérine végétale"],
-        phase_B: ["15 g de racine en coupe fine", "250ml d'alcool alimentaire bio à 70° (ou option glycérine sans alcool)"]
-      },
-      preparation: [
-        "1. Faire tremper 35 g de racine d’astragale coupée dans 600 ml d’eau distillée + 150 ml de glycérine végétale pendant 30 à 60 minutes."
-      ],
-      phase_A_instructions: [
-        "1. Phase A : mode manuel, 75°C, 2h00."
-      ],
-      transition: [
-        "1. Refroidir 20 minutes puis filtrer."
-      ],
-      phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-      filtration_et_finition: [
-        "1. Filtrer et conserver en flacon ambré."
-      ]
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Eau distillée + glycérine légère", cible: "Polysaccharides et flavonoïdes" },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Astragalosides et fraction mixte" }
     },
     convergence_ancestrale: "Grand tonique du Qi protecteur en médecine chinoise.",
     synergies_recommandees: ["Réglisse", "Reishi", "Schisandra"],
@@ -6099,28 +4561,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Champignon de longévité et de stabilité intérieure dans les traditions chinoise et japonaise, le Reishi est recherché pour la clarté, la résistance et l’endurance du vivant. Il incarne une logique de régulation plus que de stimulation.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Le champignon demande chaleur prolongée pour libérer les bêta-glucanes, tandis que les triterpènes lipophiles demandent une phase glycérinée ou huileuse dédiée (les teintures alcooliques relevant uniquement d’une macération à froid en bocal hors appareil).",
-      phase_A: { temp: "80°C", temps: "3h00", solvant: "Eau distillée + glycérine légère", cible: "Bêta-glucanes et polysaccharides" },
-      phase_B: { temp: "50°C", temps: "3h00", solvant: "Alcool alimentaire bio 70° (acides ganodériques et triterpènes)", cible: "Triterpènes et fraction lipophile" }
-    },
-    recette_pas_a_pas: {
-      batch_standard: "Cible BloomLab : 750ml",
-      ingredients: {
-        phase_A: ["35 g de reishi en poudre grossière", "600 ml d’eau distillée", "150 ml de glycérine végétale"],
-        phase_B: ["15 g de reishi en poudre fine", "250ml d'alcool alimentaire bio à 70° (ou option glycérine sans alcool)"]
-      },
-      preparation: [
-        "1. Utiliser 35 g de reishi en poudre grossière dans 600 ml d’eau distillée + 150 ml de glycérine végétale."
-      ],
-      phase_A_instructions: [
-        "1. Phase A : mode manuel, 80°C, 3h00."
-      ],
-      transition: [
-        "1. Laisser redescendre en température puis filtrer."
-      ],
-      phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-      filtration_et_finition: [
-        "1. Filtrer à l’étamine double et conserver en flacon ambré."
-      ]
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Eau distillée + glycérine légère", cible: "Bêta-glucanes et polysaccharides" },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Triterpènes et fraction lipophile" }
     },
     convergence_ancestrale: "“Ling Zhi” en chinois, champignon de l’immortalité utilisé pour calmer l’esprit et tonifier le Qi.",
     synergies_recommandees: ["Astragale", "Schisandra", "Réglisse"],
@@ -6141,28 +4583,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Racine millénaire des médecines chinoise, grecque et proche-orientale, la réglisse est utilisée pour adoucir, harmoniser et protéger les tissus irrités. Elle intervient souvent comme catalyseur plutôt que comme vedette solitaire.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "La réglisse extrait bien à l’eau, mais une extraction contrôlée permet de mieux calibrer son intensité et sa douceur, notamment pour les terrains sensibles ou hypertendus.",
-      phase_A: { temp: "72°C", temps: "2h00", solvant: "Eau distillée", cible: "Glycyrrhizine, flavonoïdes, mucoprotection" },
-      phase_B: { temp: "50°C", temps: "2h30", solvant: "Alcool alimentaire bio 60° (glabridine et acide glycyrrhizique)", cible: "Fraction complémentaire et stabilisation" }
-    },
-    recette_pas_a_pas: {
-      batch_standard: "Cible BloomLab : 750ml",
-      ingredients: {
-        phase_A: ["30 g de racine de réglisse coupée", "750 ml d’eau distillée"],
-        phase_B: ["15 g de racine en coupe fine", "250ml d'alcool alimentaire bio à 60° (ou option glycérine sans alcool)"]
-      },
-      preparation: [
-        "1. Faire tremper 30 g de racine de réglisse coupée dans 750 ml d’eau distillée pendant 30 minutes."
-      ],
-      phase_A_instructions: [
-        "1. Phase A : mode manuel, 72°C, 2h00."
-      ],
-      transition: [
-        "1. Filtrer soigneusement."
-      ],
-      phase_B_instructions: ["1. Pour cette fraction hydro-alcoolique à 60° (contenant de l'eau) : réaliser la macération en bocal en verre hermétique hors appareil à l'abri de la lumière et loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; alternative sans alcool en glycérine ou huile végétale dans BloomLab® — ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché)."],
-      filtration_et_finition: [
-        "1. Filtrer et conserver en flacon ambré."
-      ]
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Eau distillée", cible: "Glycyrrhizine, flavonoïdes, mucoprotection" },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Réservé aux acheteurs BloomLab", cible: "Fraction complémentaire et stabilisation" }
     },
     convergence_ancestrale: "Utilisée depuis l’Antiquité pour adoucir et harmoniser les tissus irrités.",
     synergies_recommandees: ["Astragale", "Jujube", "Ashwagandha"],
@@ -6183,30 +4605,8 @@ export const plantsDatabase: PlantData[] = [
     preuve_scientifique: "Très utilisé en diététique asiatique pour alléger l’humidité, soutenir les reins au sens traditionnel et accompagner la récupération sans surcharger.",
     pourquoi_bloomlab: {
       probleme_traditionnel: "Traiter l’adzuki comme une simple tisane n’a pas grand sens. Son intérêt est dans une extraction-cuisson douce, prolongée, qui ouvre la graine et rend sa matrice alimentaire digestible.",
-      phase_A: { temp: "85°C", temps: "3h00", solvant: "Eau distillée", cible: "Fibres solubles, polyphénols, minéraux et fraction nutritive" },
-      phase_B: { temp: "—", solvant: "—", cible: "—" }
-    },
-    recette_pas_a_pas: {
-      batch_standard: "Cible BloomLab : 750ml",
-      ingredients: {
-        phase_A: ["60 g de haricots adzuki", "750 ml d’eau distillée"],
-        phase_B: ["—"]
-      },
-      preparation: [
-        "1. Faire tremper 60 g de haricots adzuki dans 750 ml d’eau distillée pendant 8 à 12 heures. Rincer avant mise en cuve."
-      ],
-      phase_A_instructions: [
-        "1. Phase A : mode manuel, 85°C, 3h00."
-      ],
-      transition: [
-        "1. Le liquide peut être consommé comme bouillon fonctionnel."
-      ],
-      phase_B_instructions: [
-        "1. —"
-      ],
-      filtration_et_finition: [
-        "1. Les graines peuvent être réutilisées en préparation alimentaire."
-      ]
+      phase_A: { temp: "Réservé aux acheteurs BloomLab", temps: "Réservé aux acheteurs BloomLab", solvant: "Eau distillée", cible: "Fibres solubles, polyphénols, minéraux et fraction nutritive" },
+      phase_B: { temp: "Réservé aux acheteurs BloomLab", solvant: "—", cible: "—" }
     },
     convergence_ancestrale: "Utilisé en diététique asiatique pour alléger l’humidité et soutenir la récupération.",
     synergies_recommandees: ["Bardane", "Goji", "Jujube"],

@@ -1,6 +1,7 @@
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 import App from './App';
+export { preloadAllPages } from './utils/lazyPage';
 import ErrorBoundary from './components/ErrorBoundary';
 import { SITE_ORIGIN } from './seo/routesMeta';
 import { ResolvedServerSeo, resolveServerSeo } from './seo/serverSeoResolver';

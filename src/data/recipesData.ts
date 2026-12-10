@@ -39,8 +39,8 @@ export const discoveryRecipes: Recipe[] = [
     ingredients: ["Valériane (racines)", "Passiflore", "Mélisse (feuilles)"],
     instructions: [
       "Préparez vos sachets A et B selon la composition.",
-      "Lancer le cycle de phase A à 85°C.",
-      "Lancer le cycle de phase B à 70°C."
+      "Étape d'extraction : paramètres réservés aux acheteurs BloomLab.",
+      "Étape d'extraction : paramètres réservés aux acheteurs BloomLab."
     ],
     benefits: ["Rituel botanique du soir", "Extraction séquentielle douce", "Profil aromatique apaisant"],
     image: "/images/recettes/infusion-sommeil-profond.jpg",
@@ -49,21 +49,21 @@ export const discoveryRecipes: Recipe[] = [
     terrains: ["T7 (Neuro-endocrinien & stress)", "T1 (Digestion & microbiome)"],
     axes: ["A3 (Axe HPA & Neuro-surrénalien)", "A6 (Système nerveux autonome & Tonus vagal)", "A8 (Système EndoCannabinoïde)"],
     sachetA: {
-      composition: ["5g de Valériane (racines)"],
-      solvant: "Eau purifiée (300ml)",
-      temp: "85°C",
-      duration: "15 min"
+      composition: ["Valériane (racines)"],
+      solvant: "Réservé aux acheteurs BloomLab",
+      temp: "Réservé aux acheteurs BloomLab",
+      duration: "Réservé aux acheteurs BloomLab"
     },
     sachetB: {
-      composition: ["3g de Passiflore", "2g de Mélisse"],
-      solvant: "Eau purifiée (déjà présente)",
-      temp: "70°C",
-      duration: "10 min"
+      composition: ["Passiflore", "Mélisse"],
+      solvant: "Réservé aux acheteurs BloomLab",
+      temp: "Réservé aux acheteurs BloomLab",
+      duration: "Réservé aux acheteurs BloomLab"
     },
     extractionOrder: "Phase A (racines dures) puis Phase B (feuilles fragiles)",
     administration: {
       mode: "Par voie orale, en infusion chaude.",
-      dailyDose: "1 tasse (300ml)",
+      dailyDose: "1 tasse",
       maxDose: "2 tasses par jour",
       frequency: "Une fois par jour",
       timing: "30 minutes avant le coucher",
@@ -78,7 +78,7 @@ export const discoveryRecipes: Recipe[] = [
     id: '02',
     title: "Huile de Massage Articulaire",
     description: "Une huile botanique aromatique d'Arnica et d'Hélichryse préparée par extraction liposoluble douce pour le massage externe.",
-    ingredients: ["Huile végétale d'Arnica (100ml)", "Fleurs d'Hélichryse italienne (10g)"],
+    ingredients: ["Huile végétale d'Arnica", "Fleurs d'Hélichryse italienne"],
     instructions: [
       "Préparez la phase A avec l'huile.",
       "Ajoutez les fleurs en phase B."
@@ -90,16 +90,16 @@ export const discoveryRecipes: Recipe[] = [
     terrains: ["T6 (Émonctoires & drainage)", "T7 (Neuro-endocrinien & stress)"],
     axes: ["A4 (Cascade de l'inflammation & Résolution)", "A7 (Matrice extracellulaire & Fascia)", "A8 (Système EndoCannabinoïde)"],
     sachetA: {
-      composition: ["Huile végétale d'Arnica (100ml)"],
-      solvant: "Huile végétale d'Arnica",
-      temp: "45°C",
-      duration: "30 min"
+      composition: ["Huile végétale d'Arnica"],
+      solvant: "Réservé aux acheteurs BloomLab",
+      temp: "Réservé aux acheteurs BloomLab",
+      duration: "Réservé aux acheteurs BloomLab"
     },
     sachetB: {
-      composition: ["10g de Fleurs d'Hélichryse italienne"],
-      solvant: "Huile végétale (déjà présente)",
-      temp: "42°C",
-      duration: "45 min"
+      composition: ["Fleurs d'Hélichryse italienne"],
+      solvant: "Réservé aux acheteurs BloomLab",
+      temp: "Réservé aux acheteurs BloomLab",
+      duration: "Réservé aux acheteurs BloomLab"
     },
     extractionOrder: "Chauffe douce du solvant puis macération des fleurs",
     administration: {
@@ -128,16 +128,16 @@ export const discoveryRecipes: Recipe[] = [
     terrains: ["T6 (Émonctoires & peau)", "T2 (Énergie & vitalité)"],
     axes: ["A1 (Émonctoires & Élimination)", "A7 (Matrice extracellulaire & Fascia)"],
     sachetA: {
-      composition: ["Huile de Jojoba (50ml)"],
-      solvant: "Huile de Jojoba",
-      temp: "35°C",
-      duration: "20 min"
+      composition: ["Huile de Jojoba"],
+      solvant: "Réservé aux acheteurs BloomLab",
+      temp: "Réservé aux acheteurs BloomLab",
+      duration: "Réservé aux acheteurs BloomLab"
     },
     sachetB: {
-      composition: ["5g de Pétales de Rose de Damas"],
-      solvant: "Huile de Jojoba",
-      temp: "35°C",
-      duration: "60 min"
+      composition: ["Pétales de Rose de Damas"],
+      solvant: "Réservé aux acheteurs BloomLab",
+      temp: "Réservé aux acheteurs BloomLab",
+      duration: "Réservé aux acheteurs BloomLab"
     },
     extractionOrder: "Phase unique à température constante",
     administration: {
@@ -166,16 +166,16 @@ export const discoveryRecipes: Recipe[] = [
     terrains: ["T6 (Émonctoires & barrière cutanée)", "T3 (Immunité innée)"],
     axes: ["A2 (Barrière & Jonctions serrées)", "A4 (Cascade de l'inflammation)"],
     sachetA: {
-      composition: ["20g de Cire d'abeille", "30g de Beurre de Karité"],
-      solvant: "Fusion lipidique",
-      temp: "65°C",
-      duration: "15 min"
+      composition: ["Cire d'abeille", "Beurre de Karité"],
+      solvant: "Réservé aux acheteurs BloomLab",
+      temp: "Réservé aux acheteurs BloomLab",
+      duration: "Réservé aux acheteurs BloomLab"
     },
     sachetB: {
-      composition: ["5g de Fleurs de Calendula"],
-      solvant: "Base lipidique (déjà présente)",
-      temp: "45°C",
-      duration: "20 min"
+      composition: ["Fleurs de Calendula"],
+      solvant: "Réservé aux acheteurs BloomLab",
+      temp: "Réservé aux acheteurs BloomLab",
+      duration: "Réservé aux acheteurs BloomLab"
     },
     extractionOrder: "Fusion des cires puis extraction des fleurs",
     administration: {
@@ -194,12 +194,12 @@ export const discoveryRecipes: Recipe[] = [
   {
     id: '05',
     title: "Teinture Mère de Propolis Maison",
-    description: "Une teinture concentrée des résines et flavonoïdes de la propolis brute dans de l'alcool à 90°–96° (sans ajout d'eau) via le programme Tincture de la BloomLab® réglé manuellement à 45 °C (ou en bocal hermétique hors appareil, ou base glycérinée sans alcool).",
-    ingredients: ["Propolis brute (20g)", "Alcool éthylique alimentaire bio 90°–96° (150ml, sans eau)"],
+    description: "Étape d'extraction : paramètres réservés aux acheteurs BloomLab.",
+    ingredients: ["Propolis brute", "Alcool éthylique alimentaire bio 90°–96° (150ml, sans eau)"],
     instructions: [
       "Congeler brièvement la propolis brute puis la concasser grossièrement.",
       "Placer la propolis et 150 ml d'alcool 90°–96° (sans eau) dans la cuve propre et sèche (entre MIN et MAX ; pièce ventilée, aucune flamme).",
-      "Verrouiller le couvercle et lancer le programme Tincture (défaut 71 °C / 160 °F – 4 h, modifiable manuellement via TEMP/TIME à 45 °C pendant 2h30 pour ménager la fraction aromatique), ou réaliser la macération en bocal hermétique hors appareil.",
+      "Étape d'extraction : paramètres réservés aux acheteurs BloomLab.",
       "Filtrer à froid à travers un filtre fin (la cire reste sur le filtre) et embouteiller en flacon ambré."
     ],
     benefits: ["Concentration en flavonoïdes résineux", "Préservation aromatique de la fraction brute", "Solubilisation complète des cires et résines"],
@@ -209,18 +209,18 @@ export const discoveryRecipes: Recipe[] = [
     terrains: ["T3 (Protection saisonnière)", "T1 (Sphère digestive)"],
     axes: ["A2 (Équilibre des muqueuses)", "A4 (Réponse oxydative)"],
     sachetA: {
-      composition: ["20g de Propolis brute concassée"],
-      solvant: "Alcool éthylique bio 90°–96° (150ml, sans ajout d'eau)",
-      temp: "45°C (Tincture réglé manuellement) ou défaut 71°C",
-      duration: "2h30 (ou 4h par défaut)"
+      composition: ["Propolis brute concassée"],
+      solvant: "Réservé aux acheteurs BloomLab",
+      temp: "Réservé aux acheteurs BloomLab",
+      duration: "Réservé aux acheteurs BloomLab"
     },
     sachetB: {
       composition: ["Aucun"],
-      solvant: "N/A",
-      temp: "N/A",
-      duration: "N/A"
+      solvant: "Réservé aux acheteurs BloomLab",
+      temp: "Réservé aux acheteurs BloomLab",
+      duration: "Réservé aux acheteurs BloomLab"
     },
-    extractionOrder: "Cycle unique anhydre (alcool fort ≥ 75 % vol., sans eau) via programme Tincture (71 °C / 4 h par défaut, réglable manuellement à 45 °C / 2h30) ou macération en bocal hermétique hors appareil",
+    extractionOrder: "Étape d'extraction : paramètres réservés aux acheteurs BloomLab.",
     administration: {
       mode: "Quelques gouttes diluées dans de l'eau, une tisane tiède ou du miel.",
       dailyDose: "5 à 10 gouttes",
@@ -231,13 +231,13 @@ export const discoveryRecipes: Recipe[] = [
     },
     precautions: [
       "Ne jamais laisser l'appareil sans surveillance en fonctionnement ni lorsqu'il est branché.",
-      "Vapeurs hautement inflammables (point d'éclair de l'éthanol pur : 13 °C ; la pression de vapeur augmente avec la chaleur) : préparer impérativement en pièce très bien ventilée, loin de toute flamme ou étincelle, couvercle verrouillé et entre les repères MIN et MAX (ne pas ajouter d'eau ni de lécithine en cycle Tincture).",
-      "Option sans alcool disponible en glycérine végétale bio 80/20 (45 °C / 2h30).",
+      "Étape d'extraction : paramètres réservés aux acheteurs BloomLab.",
+      "Étape d'extraction : paramètres réservés aux acheteurs BloomLab.",
       "La propolis tache durablement les vêtements et la cuve (nettoyer avec un peu d'alcool fort puis programme Nettoyage)."
     ],
     contraindications: ["Grossesse et allaitement", "Enfants", "Sensibilité ou sevrage alcoolique", "Allergie aux produits de la ruche"],
-    safetyMessage: "La propolis est un concentré résineux puissant : respecter les doses et les consignes de sécurité liées à l'alcool (vapeurs inflammables dès 13 °C).",
-    bloomNote: "Les résines cireuses de la propolis exigent un alcool de 90° à 96° (sans eau ajoutée) pour se solubiliser pleinement, adapté au programme Tincture (71 °C / 4 h par défaut, réglable manuellement en TEMP/TIME) en milieu ventilé sans flamme et sous surveillance, ou en bocal hermétique / glycérine."
+    safetyMessage: "Étape d'extraction : paramètres réservés aux acheteurs BloomLab.",
+    bloomNote: "Étape d'extraction : paramètres réservés aux acheteurs BloomLab."
   },
   {
     id: '06',
@@ -252,16 +252,16 @@ export const discoveryRecipes: Recipe[] = [
     terrains: ["T3 (Saison froide)", "T2 (Tonus quotidien)"],
     axes: ["A4 (Équilibre oxydatif)", "A5 (Vitalité générale)"],
     sachetA: {
-      composition: ["30g de Baies de sureau", "10g de Gingembre"],
-      solvant: "Eau (250ml)",
-      temp: "90°C",
-      duration: "25 min"
+      composition: ["Baies de sureau", "Gingembre"],
+      solvant: "Réservé aux acheteurs BloomLab",
+      temp: "Réservé aux acheteurs BloomLab",
+      duration: "Réservé aux acheteurs BloomLab"
     },
     sachetB: {
-      composition: ["50g de Miel bio"],
-      solvant: "Sirop chaud",
-      temp: "40°C",
-      duration: "5 min"
+      composition: ["Miel bio"],
+      solvant: "Réservé aux acheteurs BloomLab",
+      temp: "Réservé aux acheteurs BloomLab",
+      duration: "Réservé aux acheteurs BloomLab"
     },
     extractionOrder: "Décoction puis mélange tiède",
     administration: {
@@ -293,21 +293,21 @@ export const discoveryRecipes: Recipe[] = [
     terrains: ["T4 (Détoxication hépatique)", "T6 (Émonctoires & drainage)", "T1 (Digestion & microbiome)"],
     axes: ["A1 (Émonctoires & Élimination)", "A4 (Cascade de l'inflammation)"],
     sachetA: {
-      composition: ["5g de Feuilles d'Artichaut", "5g de Racine de Radis Noir séchée"],
-      solvant: "Eau purifiée (350ml)",
-      temp: "90°C",
-      duration: "15 min"
+      composition: ["Feuilles d'Artichaut", "Racine de Radis Noir séchée"],
+      solvant: "Réservé aux acheteurs BloomLab",
+      temp: "Réservé aux acheteurs BloomLab",
+      duration: "Réservé aux acheteurs BloomLab"
     },
     sachetB: {
-      composition: ["3g de Romarin sommités fleuries"],
-      solvant: "Eau (déjà présente)",
-      temp: "75°C",
-      duration: "10 min"
+      composition: ["Romarin sommités fleuries"],
+      solvant: "Réservé aux acheteurs BloomLab",
+      temp: "Réservé aux acheteurs BloomLab",
+      duration: "Réservé aux acheteurs BloomLab"
     },
     extractionOrder: "Décoction des amers coriaces puis infusion douce du romarin",
     administration: {
       mode: "Par voie orale, tiède avant ou après le repas principal.",
-      dailyDose: "1 tasse (250ml)",
+      dailyDose: "1 tasse",
       maxDose: "2 tasses par jour",
       frequency: "1 à 2 fois par jour",
       timing: "Avant le déjeuner ou après un repas riche",
@@ -334,21 +334,21 @@ export const discoveryRecipes: Recipe[] = [
     terrains: ["T5 (Métabolisme glucidique & insuline)", "T1 (Digestion & microbiome)"],
     axes: ["A9 (Flexibilité métabolique & Insuline)", "A5 (Énergie cellulaire & Mitochondries)"],
     sachetA: {
-      composition: ["4g de Graines de Fenugrec concassées", "3g d'Écorce d'Épine-vinette"],
-      solvant: "Eau purifiée (300ml)",
-      temp: "85°C",
-      duration: "20 min"
+      composition: ["Graines de Fenugrec concassées", "Écorce d'Épine-vinette"],
+      solvant: "Réservé aux acheteurs BloomLab",
+      temp: "Réservé aux acheteurs BloomLab",
+      duration: "Réservé aux acheteurs BloomLab"
     },
     sachetB: {
-      composition: ["2g de Gingembre en fines lamelles"],
-      solvant: "Eau (déjà présente)",
-      temp: "70°C",
-      duration: "10 min"
+      composition: ["Gingembre en fines lamelles"],
+      solvant: "Réservé aux acheteurs BloomLab",
+      temp: "Réservé aux acheteurs BloomLab",
+      duration: "Réservé aux acheteurs BloomLab"
     },
     extractionOrder: "Extraction chaude des principes denses puis dynamisation au gingembre",
     administration: {
       mode: "Par voie orale, 15 minutes avant le repas.",
-      dailyDose: "1 petite tasse (150ml)",
+      dailyDose: "1 petite tasse",
       maxDose: "2 prises par jour",
       frequency: "1 à 2 fois par jour",
       timing: "Avant le déjeuner ou le dîner",
@@ -375,22 +375,22 @@ export const discoveryRecipes: Recipe[] = [
     terrains: ["T6 (Émonctoires & drainage)", "T4 (Détoxication hépatique)"],
     axes: ["A1 (Émonctoires & Élimination)", "A7 (Matrice extracellulaire & Fascia)"],
     sachetA: {
-      composition: ["4g de Pissenlit racines", "3g de Prêle des champs"],
-      solvant: "Eau purifiée (400ml)",
-      temp: "90°C",
-      duration: "15 min"
+      composition: ["Pissenlit racines", "Prêle des champs"],
+      solvant: "Réservé aux acheteurs BloomLab",
+      temp: "Réservé aux acheteurs BloomLab",
+      duration: "Réservé aux acheteurs BloomLab"
     },
     sachetB: {
-      composition: ["4g de Sommités de Reine des prés"],
-      solvant: "Eau (déjà présente)",
-      temp: "75°C",
-      duration: "8 min"
+      composition: ["Sommités de Reine des prés"],
+      solvant: "Réservé aux acheteurs BloomLab",
+      temp: "Réservé aux acheteurs BloomLab",
+      duration: "Réservé aux acheteurs BloomLab"
     },
     extractionOrder: "Décoction minérale puis infusion douce fleuri",
     administration: {
       mode: "À boire tout au long de la matinée.",
-      dailyDose: "1 grande tasse ou gourde (400ml)",
-      maxDose: "500ml par jour",
+      dailyDose: "1 grande tasse ou gourde",
+      maxDose: "par jour",
       frequency: "Le matin et en début d'après-midi",
       timing: "Entre les repas",
       usageDuration: "Cure de 10 à 15 jours."
@@ -404,9 +404,9 @@ export const discoveryRecipes: Recipe[] = [
     id: '10',
     title: "Atelier Botanique — Bardane, Pensée Sauvage & Mahonia",
     description: "Séquence pédagogique d'extraction séquentielle (Bardane, Pensée Sauvage et Mahonia) illustrant la séparation des phases hydroglycérinée et hydroalcoolique.",
-    ingredients: ["Racine de Bardane (30g)", "Pensée Sauvage (25g)", "Écorce de Mahonia (20g)"],
+    ingredients: ["Racine de Bardane", "Pensée Sauvage", "Écorce de Mahonia"],
     instructions: [
-      "Phase A : Extraction hydroglycérinée de la Bardane et de la Pensée Sauvage à 75°C pendant 2h00 dans BloomLab® (sous surveillance). Filtrer et réserver l'extrait A.",
+      "Étape d'extraction : paramètres réservés aux acheteurs BloomLab.",
       "Transition obligatoire : Vider, rincer (programme Nettoyage 5 min) et sécher intégralement la cuve.",
       "Phase B : Macération hydro-alcoolique à 70° (dilution contenant de l'eau) du Mahonia en bocal en verre hermétique hors appareil à l'abri de la lumière (ne pas chauffer une dilution à l'eau en mode Tincture ; alternatif ≥ 75 % vol. sans eau possible en mode Tincture sous surveillance).",
       "Filtrer, presser le marc et réunir les fractions A et B hors appareil en flacons ambrés."
@@ -420,16 +420,16 @@ export const discoveryRecipes: Recipe[] = [
     terrains: ["T6 (Terrain cutané)", "T4 (Sphère hépato-biliaire)", "T1 (Sphère digestive)"],
     axes: ["A1 (Équilibre cutané)", "A2 (Équilibre muqueux)", "A4 (Réponse oxydative)"],
     sachetA: {
-      composition: ["30g Racine de Bardane", "25g Pensée Sauvage"],
-      solvant: "Eau distillée + Glycérine végétale (500ml, 70/30)",
-      temp: "75°C",
-      duration: "2h00"
+      composition: ["Racine de Bardane", "Pensée Sauvage"],
+      solvant: "Réservé aux acheteurs BloomLab",
+      temp: "Réservé aux acheteurs BloomLab",
+      duration: "Réservé aux acheteurs BloomLab"
     },
     sachetB: {
-      composition: ["20g Écorce de Mahonia concassée"],
-      solvant: "Alcool alimentaire 70° en bocal hermétique hors appareil (ou option sans alcool en glycérine)",
-      temp: "Bocal hermétique hors appareil",
-      duration: "Macération traditionnelle hors appareil"
+      composition: ["Écorce de Mahonia concassée"],
+      solvant: "Réservé aux acheteurs BloomLab",
+      temp: "Réservé aux acheteurs BloomLab",
+      duration: "Réservé aux acheteurs BloomLab"
     },
     extractionOrder: "Phase A aqueuse/glycérinée (inuline et mucilages) en BloomLab® -> vidange & séchage complet -> Phase B hydro-alcoolique 70° en bocal hermétique hors appareil -> assemblage final",
     administration: {
@@ -443,7 +443,7 @@ export const discoveryRecipes: Recipe[] = [
     precautions: [
       "Fiche strictement éducative : ne constitue ni un avis médical ni un traitement d'une pathologie cutanée.",
       "Ne jamais laisser l'appareil sans surveillance en fonctionnement ni lorsqu'il est branché.",
-      "Alcool inflammable dès 21 °C à 70 % (INRS) : manipuler loin de toute flamme ou étincelle en pièce très ventilée ; ne pas chauffer une dilution contenant de l'eau en mode Tincture.",
+      "Étape d'extraction : paramètres réservés aux acheteurs BloomLab.",
       "Éviter les savons décapants."
     ],
     contraindications: ["Grossesse et allaitement", "Enfants de moins de 12 ans", "Sensibilité à l'alcool", "Lithiase biliaire symptomatique"],
@@ -454,9 +454,9 @@ export const discoveryRecipes: Recipe[] = [
     id: '11',
     title: "Atelier Botanique — Plantain, Camomille & Fumeterre",
     description: "Séquence pédagogique combinant Plantain, Camomille Matricaire et Fumeterre par extraction séquentielle douce.",
-    ingredients: ["Feuilles de Plantain lancéolé (25g)", "Capitules de Camomille Matricaire (25g)", "Fumeterre fleurie (25g)"],
+    ingredients: ["Feuilles de Plantain lancéolé", "Capitules de Camomille Matricaire", "Fumeterre fleurie"],
     instructions: [
-      "Phase A : Extraction douce de l'aucuboside du Plantain et de l'apigénine de Camomille à 68°C pendant 1h45 dans BloomLab® (sous surveillance). Filtrer et réserver.",
+      "Étape d'extraction : paramètres réservés aux acheteurs BloomLab.",
       "Transition obligatoire : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve.",
       "Phase B : Macération hydro-alcoolique à 50° (dilution contenant de l'eau) des sommités fleuries en bocal en verre hermétique hors appareil (ou option sans alcool en glycérine/huile végétale dans BloomLab®).",
       "Pressage doux sans broyer les tiges et réunion des fractions A et B."
@@ -470,18 +470,18 @@ export const discoveryRecipes: Recipe[] = [
     terrains: ["T7 (Équilibre nerveux)", "T3 (Terrain sensible)", "T6 (Terrain cutané)"],
     axes: ["A3 (Équilibre émotionnel)", "A4 (Réponse oxydative)", "A8 (Système endocannabinoïde)"],
     sachetA: {
-      composition: ["25g Plantain lancéolé", "15g Camomille matricaire"],
-      solvant: "Eau distillée + Glycérine végétale bio (500ml, 65/35)",
-      temp: "68°C",
-      duration: "1h45"
+      composition: ["Plantain lancéolé", "Camomille matricaire"],
+      solvant: "Réservé aux acheteurs BloomLab",
+      temp: "Réservé aux acheteurs BloomLab",
+      duration: "Réservé aux acheteurs BloomLab"
     },
     sachetB: {
-      composition: ["10g Camomille matricaire (terpènes)", "25g Fumeterre"],
-      solvant: "Alcool alimentaire 50° en bocal hermétique hors appareil (ou option sans alcool glycérine/huile)",
-      temp: "Bocal hermétique hors appareil",
-      duration: "Macération traditionnelle hors appareil"
+      composition: ["Camomille matricaire (terpènes)", "Fumeterre"],
+      solvant: "Réservé aux acheteurs BloomLab",
+      temp: "Réservé aux acheteurs BloomLab",
+      duration: "Réservé aux acheteurs BloomLab"
     },
-    extractionOrder: "Phase A hydroglycérinée sous 70°C en BloomLab® -> vidange & séchage complet -> Phase B hydro-alcoolique 50° en bocal hermétique hors appareil -> assemblage",
+    extractionOrder: "Étape d'extraction : paramètres réservés aux acheteurs BloomLab.",
     administration: {
       mode: "Usage pédagogique et éducatif. Pour tout usage, consulter un professionnel de santé.",
       dailyDose: "Usage éducatif uniquement",
@@ -493,22 +493,22 @@ export const discoveryRecipes: Recipe[] = [
     precautions: [
       "Fiche strictement éducative : ne constitue ni un avis médical ni un traitement d'une affection cutanée.",
       "Ne jamais laisser l'appareil sans surveillance en fonctionnement ni lorsqu'il est branché.",
-      "Alcool inflammable dès la température ambiante (point d'éclair ~21–24 °C entre 50° et 70°, INRS) : manipuler en pièce très ventilée loin de toute flamme ; ne jamais chauffer d'alcool dilué à l'eau en mode Tincture.",
+      "Étape d'extraction : paramètres réservés aux acheteurs BloomLab.",
       "Demander un avis médical ou dermatologique en cas de lésion cutanée suintante ou persistante."
     ],
     contraindications: ["Grossesse et allaitement", "Enfants", "Sensibilité à l'alcool", "Allergie connue aux Astéracées", "Calculs biliaires aigus"],
-    safetyMessage: "Privilégier des douches tièdes (<34°C) et consulter un professionnel de santé en cas de peau sensible.",
+    safetyMessage: "Étape d'extraction : paramètres réservés aux acheteurs BloomLab.",
     bloomNote: "Un titre alcoolique à 50° contenant de l'eau, la Phase B s'effectue en bocal hermétique hors appareil (ou en glycérine/huile dans BloomLab®)."
   },
   {
     id: '12',
     title: "Atelier Botanique — Palmier Nain, Ortie & Ginkgo",
     description: "Extraction lipophile et hydrosoluble de Palmier Nain, Racine d'Ortie et Ginkgo étudiant le profil en phytostérols, silice et flavonoïdes.",
-    ingredients: ["Baies de Palmier Nain / Saw Palmetto (30g)", "Racine d'Ortie concassée (25g)", "Feuilles de Ginkgo Biloba (20g)"],
+    ingredients: ["Baies de Palmier Nain / Saw Palmetto", "Racine d'Ortie concassée", "Feuilles de Ginkgo Biloba"],
     instructions: [
-      "Phase A : Extraction hydroglycérinée des composés hydrosolubles, de la silice d'ortie et des flavonoïdes de Ginkgo à 72°C pendant 2h00 dans BloomLab® (sous surveillance). Filtrer et réserver.",
+      "Étape d'extraction : paramètres réservés aux acheteurs BloomLab.",
       "Transition obligatoire : Vider, nettoyer et sécher intégralement la cuve.",
-      "Phase B : Macération du Palmier Nain concassé soit à 70° en bocal hermétique hors appareil, soit dans un alcool ≥ 75 % vol. sans eau via programme Tincture (71 °C / 4 h par défaut, réglable manuellement) en pièce ventilée loin de toute flamme et sous surveillance.",
+      "Étape d'extraction : paramètres réservés aux acheteurs BloomLab.",
       "Conditionnement bimodal hors cuve en flacons ambrés hermétiques."
     ],
     benefits: ["Étude des phytostérols et flavonoïdes", "Extraction biphasique hydrophile / lipophile", "Apport documentaire sur le totum"],
@@ -520,16 +520,16 @@ export const discoveryRecipes: Recipe[] = [
     terrains: ["T7 (Terrain hormonal/nerveux)", "T6 (Circulation périphérique)", "T2 (Vitalité)"],
     axes: ["A5 (Métabolisme cellulaire)", "A7 (Matrice extracellulaire)", "A9 (Équilibre lipidique)"],
     sachetA: {
-      composition: ["25g Racine d'Ortie", "20g Feuilles de Ginkgo"],
-      solvant: "Eau distillée + Glycérine végétale (450ml, 70/30)",
-      temp: "72°C",
-      duration: "2h00"
+      composition: ["Racine d'Ortie", "Feuilles de Ginkgo"],
+      solvant: "Réservé aux acheteurs BloomLab",
+      temp: "Réservé aux acheteurs BloomLab",
+      duration: "Réservé aux acheteurs BloomLab"
     },
     sachetB: {
-      composition: ["30g Baies de Palmier Nain (Saw Palmetto) concassées"],
-      solvant: "Alcool ≥ 75 % vol. sans eau (cycle Tincture) ou alcool 70° en bocal hermétique hors appareil (300ml)",
-      temp: "71°C Tincture (≥75° sans eau) ou Bocal hermétique hors appareil (70°)",
-      duration: "4h Tincture (réglable) ou macération hors appareil"
+      composition: ["Baies de Palmier Nain (Saw Palmetto) concassées"],
+      solvant: "Réservé aux acheteurs BloomLab",
+      temp: "Réservé aux acheteurs BloomLab",
+      duration: "Réservé aux acheteurs BloomLab"
     },
     extractionOrder: "Phase A silice & flavonoïdes -> vidange & séchage complet -> Phase B soit alcool ≥75 % sans eau (Tincture) soit alcool 70° en bocal hermétique hors appareil -> assemblage",
     administration: {
@@ -544,7 +544,7 @@ export const discoveryRecipes: Recipe[] = [
       "Fiche strictement éducative : ne constitue ni un avis médical ni un traitement d'une alopécie.",
       "Ne jamais laisser l'appareil sans surveillance en fonctionnement ni lorsqu'il est branché.",
       "Consulter un professionnel de santé en cas de prise simultanée d'anticoagulants (Ginkgo Biloba).",
-      "Vapeurs d'alcool inflammables dès 13–21 °C (INRS) : travailler en pièce très ventilée loin de toute flamme, couvercle verrouillé et entre MIN et MAX."
+      "Étape d'extraction : paramètres réservés aux acheteurs BloomLab."
     ],
     contraindications: ["Grossesse et allaitement", "Femmes en âge de procréer sans contraception", "Moins de 18 ans", "Sensibilité à l'alcool", "Antécédents hormonodépendants"],
     safetyMessage: "Respecter les précautions de sécurité sur l'alcool et consulter un professionnel de santé avant tout usage.",
