@@ -16,6 +16,14 @@ ErrorDocument 404 /404.html
 RewriteEngine On
 RewriteBase /
 
+# --- 0. Anti-aspiration (ajout 2026-12-10) ------------------------------------------------
+# Logiciels qui copient un site entier : refusés (403). Les moteurs de recherche ne sont pas touchés.
+RewriteCond %{HTTP_USER_AGENT} (HTTrack|WebCopier|WebZIP|Offline\ Explorer|Teleport|SiteSnagger|SiteSucker|WebStripper|WebReaper|Website\ Downloader|Wget|Scrapy|Bytespider|MJ12bot|DotBot|PetalBot|SemrushBot|AhrefsBot|BLEXBot|DataForSeoBot|img2dataset|Diffbot|Omgilibot) [NC]
+RewriteRule .* - [F,L]
+# Fichiers de données et cartes de code : jamais servis publiquement.
+RewriteRule \.(csv|map|tsv|sql|bak|ts|tsx)$ - [F,L,NC]
+RewriteRule ^(data|scripts|prive)/ - [F,L,NC]
+
 # --- 1. Blog : la racine part vers le sous-domaine (validé). L'article React reste ici. -----
 RewriteRule ^blog/?$ https://blog.bloombybotanik.com/ [R=301,L]
 
@@ -368,5 +376,19 @@ RewriteRule ^ /index.html [L]
 
 <IfModule mod_headers.c>
 Header set X-Robots-Tag "noindex, nofollow" env=BLOOM_NOINDEX
+# Cache 1 an pour le code JS/CSS de Vite : nom unique (empreinte) à chaque version (ajout 2026-12-10)
+<FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+# Les pages HTML sont revalidées à chaque visite (sinon un ancien HTML pointerait vers des fichiers supprimés)
+<FilesMatch "\.html$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+# En-têtes de sécurité (ajout 2026-12-10)
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+Header always set Strict-Transport-Security "max-age=31536000"
 Header set X-Robots-Tag "noindex, nofollow" env=REDIRECT_BLOOM_NOINDEX
 </IfModule>

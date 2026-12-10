@@ -113,8 +113,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "80°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -139,29 +139,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A4"
     ],
     "ingredients": [
-      "Sclérote (corps stérile) réduit en poudre fine de Chaga (Diamant de la Forêt) (30g)",
-      "Fraction dense de Chaga (Diamant de la Forêt) (15g)"
+      "Sclérote (corps stérile) réduit en poudre fine de Chaga (Diamant de la Forêt)",
+      "Fraction dense de Chaga (Diamant de la Forêt)"
     ],
     "sachetA": {
       "composition": [
-        "Sclérote (corps stérile) réduit en poudre fine de Chaga (Diamant de la Forêt) (30g)"
+        "Sclérote (corps stérile) réduit en poudre fine de Chaga (Diamant de la Forêt)"
       ],
-      "solvent": "Eau purifiée",
-      "temp": "80°C",
-      "duration": "4h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Chaga (Diamant de la Forêt) (15g)"
+        "Fraction dense de Chaga (Diamant de la Forêt)"
       ],
-      "solvent": "Alcool alimentaire bio 70° (acide bétulinique et triterpènes fongiques ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Sclérote (corps stérile) réduit en poudre fine afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau purifiée. Activer le cycle thermo-cinétique à 80°C pendant 4h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -252,8 +251,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "65°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -278,29 +277,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A5"
     ],
     "ingredients": [
-      "Mycélium et corps de fructification en poudre de Cordyceps (L'Or de l'Himalaya) (30g)",
-      "Fraction dense de Cordyceps (L'Or de l'Himalaya) (15g)"
+      "Mycélium et corps de fructification en poudre de Cordyceps (L'Or de l'Himalaya)",
+      "Fraction dense de Cordyceps (L'Or de l'Himalaya)"
     ],
     "sachetA": {
       "composition": [
-        "Mycélium et corps de fructification en poudre de Cordyceps (L'Or de l'Himalaya) (30g)"
+        "Mycélium et corps de fructification en poudre de Cordyceps (L'Or de l'Himalaya)"
       ],
-      "solvent": "Eau distillée",
-      "temp": "65°C",
-      "duration": "3h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Cordyceps (L'Or de l'Himalaya) (15g)"
+        "Fraction dense de Cordyceps (L'Or de l'Himalaya)"
       ],
-      "solvent": "Alcool alimentaire bio 70° (stérols et fraction triterpénique ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Mycélium et corps de fructification en poudre afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée. Activer le cycle thermo-cinétique à 65°C pendant 3h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -391,8 +389,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "75°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -417,29 +415,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A6"
     ],
     "ingredients": [
-      "Corps de fructification séché et réduit en poudre de Hericium (Crinière de Lion) (30g)",
-      "Fraction dense de Hericium (Crinière de Lion) (15g)"
+      "Corps de fructification séché et réduit en poudre de Hericium (Crinière de Lion)",
+      "Fraction dense de Hericium (Crinière de Lion)"
     ],
     "sachetA": {
       "composition": [
-        "Corps de fructification séché et réduit en poudre de Hericium (Crinière de Lion) (30g)"
+        "Corps de fructification séché et réduit en poudre de Hericium (Crinière de Lion)"
       ],
-      "solvent": "Eau distillée + Glycérine",
-      "temp": "75°C",
-      "duration": "3h30"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Hericium (Crinière de Lion) (15g)"
+        "Fraction dense de Hericium (Crinière de Lion)"
       ],
-      "solvent": "Alcool alimentaire bio 70° (héricénones et érinacines fongiques ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Corps de fructification séché et réduit en poudre afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine. Activer le cycle thermo-cinétique à 75°C pendant 3h30.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -525,8 +522,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "85°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -551,29 +548,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A7"
     ],
     "ingredients": [
-      "Corps de fructification tranché ou poudre de Reishi (Champignon de l'Immortalité) (30g)",
-      "Fraction dense de Reishi (Champignon de l'Immortalité) (15g)"
+      "Corps de fructification tranché ou poudre de Reishi (Champignon de l'Immortalité)",
+      "Fraction dense de Reishi (Champignon de l'Immortalité)"
     ],
     "sachetA": {
       "composition": [
-        "Corps de fructification tranché ou poudre de Reishi (Champignon de l'Immortalité) (30g)"
+        "Corps de fructification tranché ou poudre de Reishi (Champignon de l'Immortalité)"
       ],
-      "solvent": "Eau pure",
-      "temp": "85°C",
-      "duration": "4h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Reishi (Champignon de l'Immortalité) (15g)"
+        "Fraction dense de Reishi (Champignon de l'Immortalité)"
       ],
-      "solvent": "Alcool alimentaire bio 70° (acides ganodériques et triterpènes ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Corps de fructification tranché ou poudre afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau pure. Activer le cycle thermo-cinétique à 85°C pendant 4h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -659,8 +655,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "70°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -685,29 +681,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A8"
     ],
     "ingredients": [
-      "Rhizome séché en poudre ou tranches / Baies séchées de Curcuma et Poivre Noir (30g)",
-      "Fraction dense de Curcuma et Poivre Noir (15g)"
+      "Rhizome séché en poudre ou tranches / Baies séchées de Curcuma et Poivre Noir",
+      "Fraction dense de Curcuma et Poivre Noir"
     ],
     "sachetA": {
       "composition": [
-        "Rhizome séché en poudre ou tranches / Baies séchées de Curcuma et Poivre Noir (30g)"
+        "Rhizome séché en poudre ou tranches / Baies séchées de Curcuma et Poivre Noir"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "70°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Curcuma et Poivre Noir (15g)"
+        "Fraction dense de Curcuma et Poivre Noir"
       ],
-      "solvent": "Alcool alimentaire bio 70° (curcuminoïdes et pipérine lipophiles ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Rhizome séché en poudre ou tranches / Baies séchées afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 70°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -798,8 +793,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "60°C",
-    "tempSachetB": "45°C",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -824,29 +819,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A9"
     ],
     "ingredients": [
-      "Résine (gomme oléorésineuse) de Boswellia (Encens) (30g)",
-      "Fraction dense de Boswellia (Encens) (15g)"
+      "Résine (gomme oléorésineuse) de Boswellia (Encens)",
+      "Fraction dense de Boswellia (Encens)"
     ],
     "sachetA": {
       "composition": [
-        "Résine (gomme oléorésineuse) de Boswellia (Encens) (30g)"
+        "Résine (gomme oléorésineuse) de Boswellia (Encens)"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "60°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Boswellia (Encens) (15g)"
+        "Fraction dense de Boswellia (Encens)"
       ],
-      "solvent": "Alcool alimentaire bio 90°–96° (sans eau) (résines et acides boswelliques anhydres)",
-      "temp": "45°C (Tincture réglé manuellement)",
-      "duration": "2h30"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Résine (gomme oléorésineuse) afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 60°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Après vidange, nettoyage (5 min) et séchage complet de la cuve, ajouter la fraction B avec 250 ml d'alcool 90°–96° (sans eau) (pièce ventilée, zéro flamme, couvercle verrouillé, MIN/MAX ; ne jamais laisser l'appareil sans surveillance en fonctionnement ni branché) en mode Tincture réglé manuellement à 45 °C (2h30) ou en bocal hermétique hors appareil.",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -932,8 +926,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "50°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -958,29 +952,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A1"
     ],
     "ingredients": [
-      "Stigmates séchés (fils rouges) de Safran (30g)",
-      "Fraction dense de Safran (15g)"
+      "Stigmates séchés (fils rouges) de Safran",
+      "Fraction dense de Safran"
     ],
     "sachetA": {
       "composition": [
-        "Stigmates séchés (fils rouges) de Safran (30g)"
+        "Stigmates séchés (fils rouges) de Safran"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "50°C",
-      "duration": "1h30"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Safran (15g)"
+        "Fraction dense de Safran"
       ],
-      "solvent": "Alcool alimentaire bio 50° (crocines, picrocrocine et safranal ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Stigmates séchés (fils rouges) afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 50°C pendant 1h30.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 50° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -1066,8 +1059,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "75°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -1092,29 +1085,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A2"
     ],
     "ingredients": [
-      "Feuilles séchées / Racines séchées de Ortie (Feuille et Racine) (30g)",
-      "Fraction dense de Ortie (Feuille et Racine) (15g)"
+      "Feuilles séchées / Racines séchées de Ortie (Feuille et Racine)",
+      "Fraction dense de Ortie (Feuille et Racine)"
     ],
     "sachetA": {
       "composition": [
-        "Feuilles séchées / Racines séchées de Ortie (Feuille et Racine) (30g)"
+        "Feuilles séchées / Racines séchées de Ortie (Feuille et Racine)"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "75°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Ortie (Feuille et Racine) (15g)"
+        "Fraction dense de Ortie (Feuille et Racine)"
       ],
-      "solvent": "Alcool alimentaire bio 55° (lignanes, flavonoïdes et stérols d’ortie ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Feuilles séchées / Racines séchées afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 75°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 55° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -1205,8 +1197,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "80°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -1231,29 +1223,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A3"
     ],
     "ingredients": [
-      "Tiges stériles séchées de Prêle des champs (30g)",
-      "Fraction dense de Prêle des champs (15g)"
+      "Tiges stériles séchées de Prêle des champs",
+      "Fraction dense de Prêle des champs"
     ],
     "sachetA": {
       "composition": [
-        "Tiges stériles séchées de Prêle des champs (30g)"
+        "Tiges stériles séchées de Prêle des champs"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "80°C",
-      "duration": "2h30"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Prêle des champs (15g)"
+        "Fraction dense de Prêle des champs"
       ],
-      "solvent": "Alcool alimentaire bio 55° (flavonoïdes et fraction minérale de prêle ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Tiges stériles séchées afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 80°C pendant 2h30.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 55° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -1339,8 +1330,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "70°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -1365,29 +1356,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A4"
     ],
     "ingredients": [
-      "Rhizome séché en tranches ou poudre de Gingembre (30g)",
-      "Fraction dense de Gingembre (15g)"
+      "Rhizome séché en tranches ou poudre de Gingembre",
+      "Fraction dense de Gingembre"
     ],
     "sachetA": {
       "composition": [
-        "Rhizome séché en tranches ou poudre de Gingembre (30g)"
+        "Rhizome séché en tranches ou poudre de Gingembre"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "70°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Gingembre (15g)"
+        "Fraction dense de Gingembre"
       ],
-      "solvent": "Alcool alimentaire bio 70° (gingérols et shogaols de rhizome ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Rhizome séché en tranches ou poudre afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 70°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -1478,8 +1468,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "75°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -1504,29 +1494,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A5"
     ],
     "ingredients": [
-      "Racine séchée de Scutellaire de Baïkal (30g)",
-      "Fraction dense de Scutellaire de Baïkal (15g)"
+      "Racine séchée de Scutellaire de Baïkal",
+      "Fraction dense de Scutellaire de Baïkal"
     ],
     "sachetA": {
       "composition": [
-        "Racine séchée de Scutellaire de Baïkal (30g)"
+        "Racine séchée de Scutellaire de Baïkal"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "75°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Scutellaire de Baïkal (15g)"
+        "Fraction dense de Scutellaire de Baïkal"
       ],
-      "solvent": "Alcool alimentaire bio 60° (baïcaline et baïcaléine de racine ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Racine séchée afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 75°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 60° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -1612,8 +1601,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "75°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -1638,29 +1627,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A6"
     ],
     "ingredients": [
-      "Rhizome et racine séchés de Rhodiola Rosea (30g)",
-      "Fraction dense de Rhodiola Rosea (15g)"
+      "Rhizome et racine séchés de Rhodiola Rosea",
+      "Fraction dense de Rhodiola Rosea"
     ],
     "sachetA": {
       "composition": [
-        "Rhizome et racine séchés de Rhodiola Rosea (30g)"
+        "Rhizome et racine séchés de Rhodiola Rosea"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "75°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Rhodiola Rosea (15g)"
+        "Fraction dense de Rhodiola Rosea"
       ],
-      "solvent": "Alcool alimentaire bio 70° (rosavines et salidroside de racine ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Rhizome et racine séchés afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 75°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -1746,8 +1734,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "70°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -1772,29 +1760,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A7"
     ],
     "ingredients": [
-      "Graines séchées de Griffonia (30g)",
-      "Fraction dense de Griffonia (15g)"
+      "Graines séchées de Griffonia",
+      "Fraction dense de Griffonia"
     ],
     "sachetA": {
       "composition": [
-        "Graines séchées de Griffonia (30g)"
+        "Graines séchées de Griffonia"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "70°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Griffonia (15g)"
+        "Fraction dense de Griffonia"
       ],
-      "solvent": "Alcool alimentaire bio 70° (graines dures et fraction indole ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Graines séchées afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 70°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -1875,8 +1862,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "75°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -1901,29 +1888,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A8"
     ],
     "ingredients": [
-      "Racine séchée de Gentiane Jaune (30g)",
-      "Fraction dense de Gentiane Jaune (15g)"
+      "Racine séchée de Gentiane Jaune",
+      "Fraction dense de Gentiane Jaune"
     ],
     "sachetA": {
       "composition": [
-        "Racine séchée de Gentiane Jaune (30g)"
+        "Racine séchée de Gentiane Jaune"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "75°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Gentiane Jaune (15g)"
+        "Fraction dense de Gentiane Jaune"
       ],
-      "solvent": "Alcool alimentaire bio 70° (amarogentine et xanthones de racine ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Racine séchée afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 75°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -2009,8 +1995,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "70°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -2035,29 +2021,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A9"
     ],
     "ingredients": [
-      "Racine séchée de Radis Noir (30g)",
-      "Fraction dense de Radis Noir (15g)"
+      "Racine séchée de Radis Noir",
+      "Fraction dense de Radis Noir"
     ],
     "sachetA": {
       "composition": [
-        "Racine séchée de Radis Noir (30g)"
+        "Racine séchée de Radis Noir"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "70°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Radis Noir (15g)"
+        "Fraction dense de Radis Noir"
       ],
-      "solvent": "Alcool alimentaire bio 70° (glucosinolates et isothiocyanates de racine ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Racine séchée afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 70°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -2143,8 +2128,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "70°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -2169,29 +2154,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A1"
     ],
     "ingredients": [
-      "Parties aériennes séchées de Chrysanthellum (30g)",
-      "Fraction dense de Chrysanthellum (15g)"
+      "Parties aériennes séchées de Chrysanthellum",
+      "Fraction dense de Chrysanthellum"
     ],
     "sachetA": {
       "composition": [
-        "Parties aériennes séchées de Chrysanthellum (30g)"
+        "Parties aériennes séchées de Chrysanthellum"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "70°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Chrysanthellum (15g)"
+        "Fraction dense de Chrysanthellum"
       ],
-      "solvent": "Alcool alimentaire bio 50° (flavonoïdes et saponosides aériens ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Parties aériennes séchées afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 70°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 50° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -2277,8 +2261,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "70°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -2303,29 +2287,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A2"
     ],
     "ingredients": [
-      "Parties aériennes séchées de Desmodium (30g)",
-      "Fraction dense de Desmodium (15g)"
+      "Parties aériennes séchées de Desmodium",
+      "Fraction dense de Desmodium"
     ],
     "sachetA": {
       "composition": [
-        "Parties aériennes séchées de Desmodium (30g)"
+        "Parties aériennes séchées de Desmodium"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "70°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Desmodium (15g)"
+        "Fraction dense de Desmodium"
       ],
-      "solvent": "Alcool alimentaire bio 50° (soyasaponines et alcaloïdes doux ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Parties aériennes séchées afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 70°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 50° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -2411,8 +2394,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "75°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -2437,29 +2420,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A3"
     ],
     "ingredients": [
-      "Racine séchée de Bardane (30g)",
-      "Fraction dense de Bardane (15g)"
+      "Racine séchée de Bardane",
+      "Fraction dense de Bardane"
     ],
     "sachetA": {
       "composition": [
-        "Racine séchée de Bardane (30g)"
+        "Racine séchée de Bardane"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "75°C",
-      "duration": "2h30"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Bardane (15g)"
+        "Fraction dense de Bardane"
       ],
-      "solvent": "Alcool alimentaire bio 70° (polyacétylènes et lignanes de racine ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Racine séchée afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 75°C pendant 2h30.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -2545,8 +2527,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "75°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -2571,29 +2553,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A4"
     ],
     "ingredients": [
-      "Racine séchée de Astragale (30g)",
-      "Fraction dense de Astragale (15g)"
+      "Racine séchée de Astragale",
+      "Fraction dense de Astragale"
     ],
     "sachetA": {
       "composition": [
-        "Racine séchée de Astragale (30g)"
+        "Racine séchée de Astragale"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "75°C",
-      "duration": "2h30"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Astragale (15g)"
+        "Fraction dense de Astragale"
       ],
-      "solvent": "Alcool alimentaire bio 70° (astragaloside IV et saponines de racine ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Racine séchée afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 75°C pendant 2h30.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -2679,8 +2660,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "75°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -2705,29 +2686,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A5"
     ],
     "ingredients": [
-      "Racine séchée de Eleuthérocoque (30g)",
-      "Fraction dense de Eleuthérocoque (15g)"
+      "Racine séchée de Eleuthérocoque",
+      "Fraction dense de Eleuthérocoque"
     ],
     "sachetA": {
       "composition": [
-        "Racine séchée de Eleuthérocoque (30g)"
+        "Racine séchée de Eleuthérocoque"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "75°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Eleuthérocoque (15g)"
+        "Fraction dense de Eleuthérocoque"
       ],
-      "solvent": "Alcool alimentaire bio 70° (éleuthérosides B et E de racine ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Racine séchée afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 75°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -2808,8 +2788,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "65°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -2832,29 +2812,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A6"
     ],
     "ingredients": [
-      "Parties aériennes séchées de Bacopa (30g)",
-      "Fraction dense de Bacopa (15g)"
+      "Parties aériennes séchées de Bacopa",
+      "Fraction dense de Bacopa"
     ],
     "sachetA": {
       "composition": [
-        "Parties aériennes séchées de Bacopa (30g)"
+        "Parties aériennes séchées de Bacopa"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "65°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Bacopa (15g)"
+        "Fraction dense de Bacopa"
       ],
-      "solvent": "Alcool alimentaire bio 60° (bacosides triterpéniques A et B ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Parties aériennes séchées afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 65°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 60° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -2940,8 +2919,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "80°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -2966,29 +2945,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A7"
     ],
     "ingredients": [
-      "Fruit (champignon) séché de Reishi (30g)",
-      "Fraction dense de Reishi (15g)"
+      "Fruit (champignon) séché de Reishi",
+      "Fraction dense de Reishi"
     ],
     "sachetA": {
       "composition": [
-        "Fruit (champignon) séché de Reishi (30g)"
+        "Fruit (champignon) séché de Reishi"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "80°C",
-      "duration": "3h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Reishi (15g)"
+        "Fraction dense de Reishi"
       ],
-      "solvent": "Alcool alimentaire bio 70° (acides ganodériques et triterpènes ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Fruit (champignon) séché afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 80°C pendant 3h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -3069,8 +3047,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "50°C",
-    "tempSachetB": "45°C",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -3092,29 +3070,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A8"
     ],
     "ingredients": [
-      "Fleurs séchées de Chanvre Industriel (Fleurs) (30g)",
-      "Fraction dense de Chanvre Industriel (Fleurs) (15g)"
+      "Fleurs séchées de Chanvre Industriel (Fleurs)",
+      "Fraction dense de Chanvre Industriel (Fleurs)"
     ],
     "sachetA": {
       "composition": [
-        "Fleurs séchées de Chanvre Industriel (Fleurs) (30g)"
+        "Fleurs séchées de Chanvre Industriel (Fleurs)"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "50°C",
-      "duration": "1h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Chanvre Industriel (Fleurs) (15g)"
+        "Fraction dense de Chanvre Industriel (Fleurs)"
       ],
-      "solvent": "Huile de Jojoba ou Huile de Coco MCT",
-      "temp": "45°C",
-      "duration": "4h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Fleurs séchées afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 50°C pendant 1h00.",
-      "Étape 3 : Séquençage Sachet B — Après descente thermique contrôlée sous 50°C, ajouter Huile de Jojoba ou Huile de Coco MCT pour extraire la fraction lipophile et les principes actifs thermosensibles à 45°C pendant 4h00.",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox 304, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -3199,8 +3176,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "70°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -3222,29 +3199,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A9"
     ],
     "ingredients": [
-      "Feuilles séchées de Ginkgo (30g)",
-      "Fraction dense de Ginkgo (15g)"
+      "Feuilles séchées de Ginkgo",
+      "Fraction dense de Ginkgo"
     ],
     "sachetA": {
       "composition": [
-        "Feuilles séchées de Ginkgo (30g)"
+        "Feuilles séchées de Ginkgo"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "70°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Ginkgo (15g)"
+        "Fraction dense de Ginkgo"
       ],
-      "solvent": "Alcool alimentaire bio 55° (ginkgolides et flavonol-glycosides ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Feuilles séchées afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 70°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 55° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -3330,8 +3306,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "65°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -3353,29 +3329,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A1"
     ],
     "ingredients": [
-      "Graines séchées de Fenugrec (30g)",
-      "Fraction dense de Fenugrec (15g)"
+      "Graines séchées de Fenugrec",
+      "Fraction dense de Fenugrec"
     ],
     "sachetA": {
       "composition": [
-        "Graines séchées de Fenugrec (30g)"
+        "Graines séchées de Fenugrec"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "65°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Fenugrec (15g)"
+        "Fraction dense de Fenugrec"
       ],
-      "solvent": "Alcool alimentaire bio 60° (saponines stéroïdiennes de graines ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Graines séchées afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 65°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 60° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -3461,8 +3436,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "60°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -3484,29 +3459,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A2"
     ],
     "ingredients": [
-      "Feuilles séchées de Plantain majeur (30g)",
-      "Fraction dense de Plantain majeur (15g)"
+      "Feuilles séchées de Plantain majeur",
+      "Fraction dense de Plantain majeur"
     ],
     "sachetA": {
       "composition": [
-        "Feuilles séchées de Plantain majeur (30g)"
+        "Feuilles séchées de Plantain majeur"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "60°C",
-      "duration": "1h30"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Plantain majeur (15g)"
+        "Fraction dense de Plantain majeur"
       ],
-      "solvent": "Alcool alimentaire bio 50° (aucuboside, actéoside et flavonoïdes ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Feuilles séchées afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 60°C pendant 1h30.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 50° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -3592,8 +3566,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "75°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -3615,29 +3589,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A3"
     ],
     "ingredients": [
-      "Racine et rhizome séchés de Renouée du Japon (Racine) (30g)",
-      "Fraction dense de Renouée du Japon (Racine) (15g)"
+      "Racine et rhizome séchés de Renouée du Japon (Racine)",
+      "Fraction dense de Renouée du Japon (Racine)"
     ],
     "sachetA": {
       "composition": [
-        "Racine et rhizome séchés de Renouée du Japon (Racine) (30g)"
+        "Racine et rhizome séchés de Renouée du Japon (Racine)"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "75°C",
-      "duration": "2h30"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Renouée du Japon (Racine) (15g)"
+        "Fraction dense de Renouée du Japon (Racine)"
       ],
-      "solvent": "Alcool alimentaire bio 70° (trans-resvératrol de rhizome ligneux ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Racine et rhizome séchés afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 75°C pendant 2h30.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -3723,8 +3696,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "70°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -3747,29 +3720,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A4"
     ],
     "ingredients": [
-      "Bois séché de Quassia amer (30g)",
-      "Fraction dense de Quassia amer (15g)"
+      "Bois séché de Quassia amer",
+      "Fraction dense de Quassia amer"
     ],
     "sachetA": {
       "composition": [
-        "Bois séché de Quassia amer (30g)"
+        "Bois séché de Quassia amer"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "70°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Quassia amer (15g)"
+        "Fraction dense de Quassia amer"
       ],
-      "solvent": "Alcool alimentaire bio 70° (quassinoïdes de bois amer ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Bois séché afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 70°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -3850,8 +3822,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "65°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -3873,29 +3845,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A5"
     ],
     "ingredients": [
-      "Parties aériennes séchées de Euphraise (30g)",
-      "Fraction dense de Euphraise (15g)"
+      "Parties aériennes séchées de Euphraise",
+      "Fraction dense de Euphraise"
     ],
     "sachetA": {
       "composition": [
-        "Parties aériennes séchées de Euphraise (30g)"
+        "Parties aériennes séchées de Euphraise"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "65°C",
-      "duration": "1h30"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Euphraise (15g)"
+        "Fraction dense de Euphraise"
       ],
-      "solvent": "Alcool alimentaire bio 50° (iridoïdes et polyphénols délicats ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Parties aériennes séchées afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 65°C pendant 1h30.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 50° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -3981,8 +3952,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "60°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -4004,29 +3975,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A6"
     ],
     "ingredients": [
-      "Fruits séchés (ou feuilles pour usage spécifique) de Myrtille (30g)",
-      "Fraction dense de Myrtille (15g)"
+      "Fruits séchés (ou feuilles pour usage spécifique) de Myrtille",
+      "Fraction dense de Myrtille"
     ],
     "sachetA": {
       "composition": [
-        "Fruits séchés (ou feuilles pour usage spécifique) de Myrtille (30g)"
+        "Fruits séchés (ou feuilles pour usage spécifique) de Myrtille"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "60°C",
-      "duration": "1h30"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Myrtille (15g)"
+        "Fraction dense de Myrtille"
       ],
-      "solvent": "Alcool alimentaire bio 50° (anthocyanosides de myrtille ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Fruits séchés (ou feuilles pour usage spécifique) afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 60°C pendant 1h30.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 50° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -4112,8 +4082,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "70°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -4135,29 +4105,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A7"
     ],
     "ingredients": [
-      "Racine (hypocotyle) séchée de Maca (30g)",
-      "Fraction dense de Maca (15g)"
+      "Racine (hypocotyle) séchée de Maca",
+      "Fraction dense de Maca"
     ],
     "sachetA": {
       "composition": [
-        "Racine (hypocotyle) séchée de Maca (30g)"
+        "Racine (hypocotyle) séchée de Maca"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "70°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Maca (15g)"
+        "Fraction dense de Maca"
       ],
-      "solvent": "Alcool alimentaire bio 70° (macamides et glucosinolates de racine ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Racine (hypocotyle) séchée afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 70°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -4243,8 +4212,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "65°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -4266,29 +4235,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A8"
     ],
     "ingredients": [
-      "Parties aériennes séchées de Alchémille (30g)",
-      "Fraction dense de Alchémille (15g)"
+      "Parties aériennes séchées de Alchémille",
+      "Fraction dense de Alchémille"
     ],
     "sachetA": {
       "composition": [
-        "Parties aériennes séchées de Alchémille (30g)"
+        "Parties aériennes séchées de Alchémille"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "65°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Alchémille (15g)"
+        "Fraction dense de Alchémille"
       ],
-      "solvent": "Alcool alimentaire bio 50° (tanins galliques et flavonoïdes ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Parties aériennes séchées afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 65°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 50° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -4374,8 +4342,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "60°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -4397,29 +4365,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A9"
     ],
     "ingredients": [
-      "Parties aériennes séchées de Armoise annuelle (30g)",
-      "Fraction dense de Armoise annuelle (15g)"
+      "Parties aériennes séchées de Armoise annuelle",
+      "Fraction dense de Armoise annuelle"
     ],
     "sachetA": {
       "composition": [
-        "Parties aériennes séchées de Armoise annuelle (30g)"
+        "Parties aériennes séchées de Armoise annuelle"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "60°C",
-      "duration": "1h30"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Armoise annuelle (15g)"
+        "Fraction dense de Armoise annuelle"
       ],
-      "solvent": "Alcool alimentaire bio 60° (artémisinine et flavonoïdes lipophiles ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Parties aériennes séchées afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 60°C pendant 1h30.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 60° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -4505,8 +4472,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "70°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -4529,29 +4496,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A1"
     ],
     "ingredients": [
-      "Fruits séchés de Gattilier (Vitex) (30g)",
-      "Fraction dense de Gattilier (Vitex) (15g)"
+      "Fruits séchés de Gattilier (Vitex)",
+      "Fraction dense de Gattilier (Vitex)"
     ],
     "sachetA": {
       "composition": [
-        "Fruits séchés de Gattilier (Vitex) (30g)"
+        "Fruits séchés de Gattilier (Vitex)"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "70°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Gattilier (Vitex) (15g)"
+        "Fraction dense de Gattilier (Vitex)"
       ],
-      "solvent": "Alcool alimentaire bio 70° (diterpènes et casticine de fruits denses ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Fruits séchés afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 70°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -4637,8 +4603,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "60°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -4660,29 +4626,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A2"
     ],
     "ingredients": [
-      "Graines séchées de Nigelle (30g)",
-      "Fraction dense de Nigelle (15g)"
+      "Graines séchées de Nigelle",
+      "Fraction dense de Nigelle"
     ],
     "sachetA": {
       "composition": [
-        "Graines séchées de Nigelle (30g)"
+        "Graines séchées de Nigelle"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "60°C",
-      "duration": "1h30"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Nigelle (15g)"
+        "Fraction dense de Nigelle"
       ],
-      "solvent": "Alcool alimentaire bio 70° (thymoquinone et lipides de graines ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Graines séchées afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 60°C pendant 1h30.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -4768,8 +4733,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "80°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -4794,29 +4759,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A3"
     ],
     "ingredients": [
-      "Fruit (champignon) séché de Cordyceps (30g)",
-      "Fraction dense de Cordyceps (15g)"
+      "Fruit (champignon) séché de Cordyceps",
+      "Fraction dense de Cordyceps"
     ],
     "sachetA": {
       "composition": [
-        "Fruit (champignon) séché de Cordyceps (30g)"
+        "Fruit (champignon) séché de Cordyceps"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "80°C",
-      "duration": "3h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Cordyceps (15g)"
+        "Fraction dense de Cordyceps"
       ],
-      "solvent": "Alcool alimentaire bio 70° (ergostérols et fraction dense ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Fruit (champignon) séché afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 80°C pendant 3h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -4902,8 +4866,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "65°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -4925,29 +4889,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A4"
     ],
     "ingredients": [
-      "Plante entière séchée de Piloselle (30g)",
-      "Fraction dense de Piloselle (15g)"
+      "Plante entière séchée de Piloselle",
+      "Fraction dense de Piloselle"
     ],
     "sachetA": {
       "composition": [
-        "Plante entière séchée de Piloselle (30g)"
+        "Plante entière séchée de Piloselle"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "65°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Piloselle (15g)"
+        "Fraction dense de Piloselle"
       ],
-      "solvent": "Alcool alimentaire bio 50° (umbelliférone et acide chlorogénique ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Plante entière séchée afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 65°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 50° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -5033,8 +4996,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "50°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -5056,29 +5019,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A5"
     ],
     "ingredients": [
-      "Feuilles et fleurs séchées de Mauve (30g)",
-      "Fraction dense de Mauve (15g)"
+      "Feuilles et fleurs séchées de Mauve",
+      "Fraction dense de Mauve"
     ],
     "sachetA": {
       "composition": [
-        "Feuilles et fleurs séchées de Mauve (30g)"
+        "Feuilles et fleurs séchées de Mauve"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "50°C",
-      "duration": "1h30"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Mauve (15g)"
+        "Fraction dense de Mauve"
       ],
-      "solvent": "Alcool alimentaire bio 45° (anthocyanes et mucilages des fleurs ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Feuilles et fleurs séchées afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 50°C pendant 1h30.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 45° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -5164,8 +5126,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "65°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -5187,29 +5149,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A6"
     ],
     "ingredients": [
-      "Racine séchée de Shatavari (30g)",
-      "Fraction dense de Shatavari (15g)"
+      "Racine séchée de Shatavari",
+      "Fraction dense de Shatavari"
     ],
     "sachetA": {
       "composition": [
-        "Racine séchée de Shatavari (30g)"
+        "Racine séchée de Shatavari"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "65°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Shatavari (15g)"
+        "Fraction dense de Shatavari"
       ],
-      "solvent": "Alcool alimentaire bio 70° (shatavarines de racine dense ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Racine séchée afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 65°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -5295,8 +5256,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "80°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -5321,29 +5282,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A7"
     ],
     "ingredients": [
-      "Fruit (champignon) séché de Lion's Mane (Hydne hérisson) (30g)",
-      "Fraction dense de Lion's Mane (Hydne hérisson) (15g)"
+      "Fruit (champignon) séché de Lion's Mane (Hydne hérisson)",
+      "Fraction dense de Lion's Mane (Hydne hérisson)"
     ],
     "sachetA": {
       "composition": [
-        "Fruit (champignon) séché de Lion's Mane (Hydne hérisson) (30g)"
+        "Fruit (champignon) séché de Lion's Mane (Hydne hérisson)"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "80°C",
-      "duration": "3h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Lion's Mane (Hydne hérisson) (15g)"
+        "Fraction dense de Lion's Mane (Hydne hérisson)"
       ],
-      "solvent": "Alcool alimentaire bio 70° (héricénones et érinacines fongiques ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Fruit (champignon) séché afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 80°C pendant 3h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -5429,8 +5389,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "75°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -5455,29 +5415,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A8"
     ],
     "ingredients": [
-      "Sclérote (champignon) séché de Chaga (30g)",
-      "Fraction dense de Chaga (15g)"
+      "Sclérote (champignon) séché de Chaga",
+      "Fraction dense de Chaga"
     ],
     "sachetA": {
       "composition": [
-        "Sclérote (champignon) séché de Chaga (30g)"
+        "Sclérote (champignon) séché de Chaga"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "75°C",
-      "duration": "3h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Chaga (15g)"
+        "Fraction dense de Chaga"
       ],
-      "solvent": "Alcool alimentaire bio 70° (acide bétulinique et triterpènes fongiques ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Sclérote (champignon) séché afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 75°C pendant 3h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -5563,8 +5522,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "65°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -5586,29 +5545,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A9"
     ],
     "ingredients": [
-      "Feuilles et écorce séchées de Hamamélis (30g)",
-      "Fraction dense de Hamamélis (15g)"
+      "Feuilles et écorce séchées de Hamamélis",
+      "Fraction dense de Hamamélis"
     ],
     "sachetA": {
       "composition": [
-        "Feuilles et écorce séchées de Hamamélis (30g)"
+        "Feuilles et écorce séchées de Hamamélis"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "65°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Hamamélis (15g)"
+        "Fraction dense de Hamamélis"
       ],
-      "solvent": "Alcool alimentaire bio 55° (hamamélitanins et proanthocyanidines ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Feuilles et écorce séchées afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 65°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 55° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -5694,8 +5652,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "60°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -5717,29 +5675,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A1"
     ],
     "ingredients": [
-      "Feuilles séchées de Moringa (30g)",
-      "Fraction dense de Moringa (15g)"
+      "Feuilles séchées de Moringa",
+      "Fraction dense de Moringa"
     ],
     "sachetA": {
       "composition": [
-        "Feuilles séchées de Moringa (30g)"
+        "Feuilles séchées de Moringa"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "60°C",
-      "duration": "1h30"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Moringa (15g)"
+        "Fraction dense de Moringa"
       ],
-      "solvent": "Alcool alimentaire bio 50° (isothiocyanates et polyphénols foliaires ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Feuilles séchées afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 60°C pendant 1h30.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 50° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -5825,8 +5782,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "35°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -5848,29 +5805,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A2"
     ],
     "ingredients": [
-      "Gousses séchées de Ail (Vieilli ou Noir) (30g)",
-      "Fraction dense de Ail (Vieilli ou Noir) (15g)"
+      "Gousses séchées de Ail (Vieilli ou Noir)",
+      "Fraction dense de Ail (Vieilli ou Noir)"
     ],
     "sachetA": {
       "composition": [
-        "Gousses séchées de Ail (Vieilli ou Noir) (30g)"
+        "Gousses séchées de Ail (Vieilli ou Noir)"
       ],
-      "solvent": "Eau distillée + Glycérine (70/30)",
-      "temp": "35°C",
-      "duration": "4h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Ail (Vieilli ou Noir) (15g)"
+        "Fraction dense de Ail (Vieilli ou Noir)"
       ],
-      "solvent": "Alcool alimentaire bio 70° (composés organosoufrés (ail frais vs ail noir SAC) ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Gousses séchées afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine (70/30). Activer le cycle thermo-cinétique à 35°C pendant 4h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -5956,8 +5912,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "80°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -5979,29 +5935,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A3"
     ],
     "ingredients": [
-      "Écorce interne (Liber) de Saule Blanc (30g)",
-      "Fraction dense de Saule Blanc (15g)"
+      "Écorce interne (Liber) de Saule Blanc",
+      "Fraction dense de Saule Blanc"
     ],
     "sachetA": {
       "composition": [
-        "Écorce interne (Liber) de Saule Blanc (30g)"
+        "Écorce interne (Liber) de Saule Blanc"
       ],
-      "solvent": "Eau distillée + Glycérine",
-      "temp": "80°C",
-      "duration": "3h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Saule Blanc (15g)"
+        "Fraction dense de Saule Blanc"
       ],
-      "solvent": "Alcool alimentaire bio 55° (dérivés salicylés et tanins d’écorce ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Écorce interne (Liber) afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine. Activer le cycle thermo-cinétique à 80°C pendant 3h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 55° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -6082,8 +6037,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "75°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -6105,29 +6060,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A4"
     ],
     "ingredients": [
-      "Écorce de racine ou de tige de Épine-vinette (30g)",
-      "Fraction dense de Épine-vinette (15g)"
+      "Écorce de racine ou de tige de Épine-vinette",
+      "Fraction dense de Épine-vinette"
     ],
     "sachetA": {
       "composition": [
-        "Écorce de racine ou de tige de Épine-vinette (30g)"
+        "Écorce de racine ou de tige de Épine-vinette"
       ],
-      "solvent": "Eau distillée + Glycérine",
-      "temp": "75°C",
-      "duration": "3h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Épine-vinette (15g)"
+        "Fraction dense de Épine-vinette"
       ],
-      "solvent": "Alcool alimentaire bio 70° (berbérine et alcaloïdes d’écorce ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Écorce de racine ou de tige afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine. Activer le cycle thermo-cinétique à 75°C pendant 3h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -6208,8 +6162,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "65°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -6231,29 +6185,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A5"
     ],
     "ingredients": [
-      "Sommités fleuries et fruits de Aubépine (30g)",
-      "Fraction dense de Aubépine (15g)"
+      "Sommités fleuries et fruits de Aubépine",
+      "Fraction dense de Aubépine"
     ],
     "sachetA": {
       "composition": [
-        "Sommités fleuries et fruits de Aubépine (30g)"
+        "Sommités fleuries et fruits de Aubépine"
       ],
-      "solvent": "Eau distillée + Glycérine",
-      "temp": "65°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Aubépine (15g)"
+        "Fraction dense de Aubépine"
       ],
-      "solvent": "Alcool alimentaire bio 50° (procyanidines et vitexine des sommités ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Sommités fleuries et fruits afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + Glycérine. Activer le cycle thermo-cinétique à 65°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 50° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -6334,8 +6287,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "85°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -6358,29 +6311,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A6"
     ],
     "ingredients": [
-      "Écorce séchée de Quinquina Rouge (30g)",
-      "Fraction dense de Quinquina Rouge (15g)"
+      "Écorce séchée de Quinquina Rouge",
+      "Fraction dense de Quinquina Rouge"
     ],
     "sachetA": {
       "composition": [
-        "Écorce séchée de Quinquina Rouge (30g)"
+        "Écorce séchée de Quinquina Rouge"
       ],
-      "solvent": "Eau + Acide Citrique (léger)",
-      "temp": "85°C",
-      "duration": "3h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Quinquina Rouge (15g)"
+        "Fraction dense de Quinquina Rouge"
       ],
-      "solvent": "Alcool alimentaire bio 70° (alcaloïdes quinoléiques d’écorce ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Écorce séchée afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau + Acide Citrique (léger). Activer le cycle thermo-cinétique à 85°C pendant 3h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -6461,8 +6413,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "60°C",
-    "tempSachetB": "45°C",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -6485,29 +6437,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A7"
     ],
     "ingredients": [
-      "Feuilles et Racines de Pissenlit (30g)",
-      "Fraction dense de Pissenlit (15g)"
+      "Feuilles et Racines de Pissenlit",
+      "Fraction dense de Pissenlit"
     ],
     "sachetA": {
       "composition": [
-        "Feuilles et Racines de Pissenlit (30g)"
+        "Feuilles et Racines de Pissenlit"
       ],
-      "solvent": "Eau purifiée",
-      "temp": "60°C",
-      "duration": "1h30"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Pissenlit (15g)"
+        "Fraction dense de Pissenlit"
       ],
-      "solvent": "Eau / Glycérine",
-      "temp": "45°C",
-      "duration": "1h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Feuilles et Racines afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau purifiée. Activer le cycle thermo-cinétique à 60°C pendant 1h30.",
-      "Étape 3 : Séquençage Sachet B — Après descente thermique contrôlée sous 50°C, ajouter Eau / Glycérine pour extraire la fraction lipophile et les principes actifs thermosensibles à 45°C pendant 1h00.",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox 304, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -6592,8 +6543,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "55°C",
-    "tempSachetB": "40°C",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -6616,29 +6567,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A8"
     ],
     "ingredients": [
-      "Feuilles et Baies de Cassis (30g)",
-      "Fraction dense de Cassis (15g)"
+      "Feuilles et Baies de Cassis",
+      "Fraction dense de Cassis"
     ],
     "sachetA": {
       "composition": [
-        "Feuilles et Baies de Cassis (30g)"
+        "Feuilles et Baies de Cassis"
       ],
-      "solvent": "Eau distillée",
-      "temp": "55°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Cassis (15g)"
+        "Fraction dense de Cassis"
       ],
-      "solvent": "Glycérine",
-      "temp": "40°C",
-      "duration": "1h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Feuilles et Baies afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée. Activer le cycle thermo-cinétique à 55°C pendant 2h00.",
-      "Étape 3 : Séquençage Sachet B — Après descente thermique contrôlée sous 50°C, ajouter Glycérine pour extraire la fraction lipophile et les principes actifs thermosensibles à 40°C pendant 1h00.",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox 304, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -6723,8 +6673,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "45°C",
-    "tempSachetB": "35°C",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -6747,29 +6697,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A9"
     ],
     "ingredients": [
-      "Feuilles de Mélisse (30g)",
-      "Fraction dense de Mélisse (15g)"
+      "Feuilles de Mélisse",
+      "Fraction dense de Mélisse"
     ],
     "sachetA": {
       "composition": [
-        "Feuilles de Mélisse (30g)"
+        "Feuilles de Mélisse"
       ],
-      "solvent": "Eau / Glycérine",
-      "temp": "45°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Mélisse (15g)"
+        "Fraction dense de Mélisse"
       ],
-      "solvent": "Eau",
-      "temp": "35°C",
-      "duration": "1h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Feuilles afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau / Glycérine. Activer le cycle thermo-cinétique à 45°C pendant 2h00.",
-      "Étape 3 : Séquençage Sachet B — Après descente thermique contrôlée sous 50°C, ajouter Eau pour extraire la fraction lipophile et les principes actifs thermosensibles à 35°C pendant 1h00.",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox 304, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -6849,8 +6798,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "60°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -6872,29 +6821,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A1"
     ],
     "ingredients": [
-      "Parties aériennes de Passiflore (30g)",
-      "Fraction dense de Passiflore (15g)"
+      "Parties aériennes de Passiflore",
+      "Fraction dense de Passiflore"
     ],
     "sachetA": {
       "composition": [
-        "Parties aériennes de Passiflore (30g)"
+        "Parties aériennes de Passiflore"
       ],
-      "solvent": "Eau",
-      "temp": "60°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Passiflore (15g)"
+        "Fraction dense de Passiflore"
       ],
-      "solvent": "Alcool alimentaire bio 45° (vitexine, chrysine et flavonoïdes délicats ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Parties aériennes afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau. Activer le cycle thermo-cinétique à 60°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 45° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -6975,8 +6923,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "55°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -6998,29 +6946,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A2"
     ],
     "ingredients": [
-      "Racines et Rhizomes de Valériane (30g)",
-      "Fraction dense de Valériane (15g)"
+      "Racines et Rhizomes de Valériane",
+      "Fraction dense de Valériane"
     ],
     "sachetA": {
       "composition": [
-        "Racines et Rhizomes de Valériane (30g)"
+        "Racines et Rhizomes de Valériane"
       ],
-      "solvent": "Eau purifiée + Glycérine végétale (70/30)",
-      "temp": "55°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Valériane (15g)"
+        "Fraction dense de Valériane"
       ],
-      "solvent": "Alcool alimentaire bio 70° (acides valéréniques et valépotriates ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Racines et Rhizomes afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau purifiée + Glycérine végétale (70/30). Activer le cycle thermo-cinétique à 55°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -7101,8 +7048,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "55°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -7124,29 +7071,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A3"
     ],
     "ingredients": [
-      "Parties aériennes fleuries de Eschscholtzia (30g)",
-      "Fraction dense de Eschscholtzia (15g)"
+      "Parties aériennes fleuries de Eschscholtzia",
+      "Fraction dense de Eschscholtzia"
     ],
     "sachetA": {
       "composition": [
-        "Parties aériennes fleuries de Eschscholtzia (30g)"
+        "Parties aériennes fleuries de Eschscholtzia"
       ],
-      "solvent": "Eau / Glycérine",
-      "temp": "55°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Eschscholtzia (15g)"
+        "Fraction dense de Eschscholtzia"
       ],
-      "solvent": "Alcool alimentaire bio 50° (californidine, protopine et flavonoïdes ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Parties aériennes fleuries afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau / Glycérine. Activer le cycle thermo-cinétique à 55°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 50° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -7227,8 +7173,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "65°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -7250,29 +7196,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A4"
     ],
     "ingredients": [
-      "Feuilles et Sommités fleuries de Romarin (30g)",
-      "Fraction dense de Romarin (15g)"
+      "Feuilles et Sommités fleuries de Romarin",
+      "Fraction dense de Romarin"
     ],
     "sachetA": {
       "composition": [
-        "Feuilles et Sommités fleuries de Romarin (30g)"
+        "Feuilles et Sommités fleuries de Romarin"
       ],
-      "solvent": "Eau distillée",
-      "temp": "65°C",
-      "duration": "1h30"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Romarin (15g)"
+        "Fraction dense de Romarin"
       ],
-      "solvent": "Alcool alimentaire bio 55° (acide carnosique et composés aromatiques ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Feuilles et Sommités fleuries afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée. Activer le cycle thermo-cinétique à 65°C pendant 1h30.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 55° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -7358,8 +7303,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "45°C",
-    "tempSachetB": "35°C",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -7381,29 +7326,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A5"
     ],
     "ingredients": [
-      "Fleurs séchées de Lavande (30g)",
-      "Fraction dense de Lavande (15g)"
+      "Fleurs séchées de Lavande",
+      "Fraction dense de Lavande"
     ],
     "sachetA": {
       "composition": [
-        "Fleurs séchées de Lavande (30g)"
+        "Fleurs séchées de Lavande"
       ],
-      "solvent": "Eau / Glycérine",
-      "temp": "45°C",
-      "duration": "1h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Lavande (15g)"
+        "Fraction dense de Lavande"
       ],
-      "solvent": "Eau",
-      "temp": "35°C",
-      "duration": "1h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Fleurs séchées afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau / Glycérine. Activer le cycle thermo-cinétique à 45°C pendant 1h00.",
-      "Étape 3 : Séquençage Sachet B — Après descente thermique contrôlée sous 50°C, ajouter Eau pour extraire la fraction lipophile et les principes actifs thermosensibles à 35°C pendant 1h00.",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox 304, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -7488,8 +7432,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "60°C",
-    "tempSachetB": "45°C",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -7511,29 +7455,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A6"
     ],
     "ingredients": [
-      "Feuilles séchées de Artichaut (30g)",
-      "Fraction dense de Artichaut (15g)"
+      "Feuilles séchées de Artichaut",
+      "Fraction dense de Artichaut"
     ],
     "sachetA": {
       "composition": [
-        "Feuilles séchées de Artichaut (30g)"
+        "Feuilles séchées de Artichaut"
       ],
-      "solvent": "Eau purifiée",
-      "temp": "60°C",
-      "duration": "1h30"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Artichaut (15g)"
+        "Fraction dense de Artichaut"
       ],
-      "solvent": "Glycérine / Eau",
-      "temp": "45°C",
-      "duration": "1h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Feuilles séchées afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau purifiée. Activer le cycle thermo-cinétique à 60°C pendant 1h30.",
-      "Étape 3 : Séquençage Sachet B — Après descente thermique contrôlée sous 50°C, ajouter Glycérine / Eau pour extraire la fraction lipophile et les principes actifs thermosensibles à 45°C pendant 1h00.",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox 304, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -7623,8 +7566,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "60°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -7648,29 +7591,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A7"
     ],
     "ingredients": [
-      "Écorce de Saule Blanc (30g)",
-      "Fraction dense de Saule Blanc (15g)"
+      "Écorce de Saule Blanc",
+      "Fraction dense de Saule Blanc"
     ],
     "sachetA": {
       "composition": [
-        "Écorce de Saule Blanc (30g)"
+        "Écorce de Saule Blanc"
       ],
-      "solvent": "Eau/Glycérine",
-      "temp": "60°C",
-      "duration": "1h30"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Saule Blanc (15g)"
+        "Fraction dense de Saule Blanc"
       ],
-      "solvent": "Alcool alimentaire bio 55° (dérivés salicylés et polyphénols d’écorce ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Écorce afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau/Glycérine. Activer le cycle thermo-cinétique à 60°C pendant 1h30.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 55° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -7751,8 +7693,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "65°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -7776,29 +7718,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A8"
     ],
     "ingredients": [
-      "Racine de Valériane (30g)",
-      "Fraction dense de Valériane (15g)"
+      "Racine de Valériane",
+      "Fraction dense de Valériane"
     ],
     "sachetA": {
       "composition": [
-        "Racine de Valériane (30g)"
+        "Racine de Valériane"
       ],
-      "solvent": "Eau/Glycérine",
-      "temp": "65°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Valériane (15g)"
+        "Fraction dense de Valériane"
       ],
-      "solvent": "Alcool alimentaire bio 70° (acides valéréniques de racine ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Racine afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau/Glycérine. Activer le cycle thermo-cinétique à 65°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -7879,8 +7820,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "70°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -7904,29 +7845,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A9"
     ],
     "ingredients": [
-      "Feuilles de Artichaut (30g)",
-      "Fraction dense de Artichaut (15g)"
+      "Feuilles de Artichaut",
+      "Fraction dense de Artichaut"
     ],
     "sachetA": {
       "composition": [
-        "Feuilles de Artichaut (30g)"
+        "Feuilles de Artichaut"
       ],
-      "solvent": "Eau/Glycérine",
-      "temp": "70°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Artichaut (15g)"
+        "Fraction dense de Artichaut"
       ],
-      "solvent": "Alcool alimentaire bio 50° (cynarine et lutéoline des feuilles ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Feuilles afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau/Glycérine. Activer le cycle thermo-cinétique à 70°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 50° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -8007,8 +7947,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "60°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -8030,29 +7970,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A1"
     ],
     "ingredients": [
-      "Parties aériennes de Millepertuis (30g)",
-      "Fraction dense de Millepertuis (15g)"
+      "Parties aériennes de Millepertuis",
+      "Fraction dense de Millepertuis"
     ],
     "sachetA": {
       "composition": [
-        "Parties aériennes de Millepertuis (30g)"
+        "Parties aériennes de Millepertuis"
       ],
-      "solvent": "Eau/Glycérine",
-      "temp": "60°C",
-      "duration": "1h30"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Millepertuis (15g)"
+        "Fraction dense de Millepertuis"
       ],
-      "solvent": "Alcool alimentaire bio 55° (hypéricine et hyperforine des sommités ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Parties aériennes afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau/Glycérine. Activer le cycle thermo-cinétique à 60°C pendant 1h30.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 55° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -8133,8 +8072,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "75°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -8160,29 +8099,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A2"
     ],
     "ingredients": [
-      "Formule composée (racines, écorces, rhizomes) de Shi Quan Da Bu Tang — La Grande Formule de Reconstruction (30g)",
-      "Fraction dense de Shi Quan Da Bu Tang — La Grande Formule de Reconstruction (15g)"
+      "Formule composée (racines, écorces, rhizomes) de Shi Quan Da Bu Tang — La Grande Formule de Reconstruction",
+      "Fraction dense de Shi Quan Da Bu Tang — La Grande Formule de Reconstruction"
     ],
     "sachetA": {
       "composition": [
-        "Formule composée (racines, écorces, rhizomes) de Shi Quan Da Bu Tang — La Grande Formule de Reconstruction (30g)"
+        "Formule composée (racines, écorces, rhizomes) de Shi Quan Da Bu Tang — La Grande Formule de Reconstruction"
       ],
-      "solvent": "Eau distillée + glycérine légère",
-      "temp": "75°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Shi Quan Da Bu Tang — La Grande Formule de Reconstruction (15g)"
+        "Fraction dense de Shi Quan Da Bu Tang — La Grande Formule de Reconstruction"
       ],
-      "solvent": "Alcool alimentaire bio 70° (complexe de racines, écorces et rhizomes ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Formule composée (racines, écorces, rhizomes) afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + glycérine légère. Activer le cycle thermo-cinétique à 75°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -8268,8 +8206,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "72°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -8295,29 +8233,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A3"
     ],
     "ingredients": [
-      "Baies séchées de Lycium barbarum — Le Goji, Nourrissant du Sang (30g)",
-      "Fraction dense de Lycium barbarum — Le Goji, Nourrissant du Sang (15g)"
+      "Baies séchées de Lycium barbarum — Le Goji, Nourrissant du Sang",
+      "Fraction dense de Lycium barbarum — Le Goji, Nourrissant du Sang"
     ],
     "sachetA": {
       "composition": [
-        "Baies séchées de Lycium barbarum — Le Goji, Nourrissant du Sang (30g)"
+        "Baies séchées de Lycium barbarum — Le Goji, Nourrissant du Sang"
       ],
-      "solvent": "Eau distillée",
-      "temp": "72°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Lycium barbarum — Le Goji, Nourrissant du Sang (15g)"
+        "Fraction dense de Lycium barbarum — Le Goji, Nourrissant du Sang"
       ],
-      "solvent": "Alcool alimentaire bio 60° (caroténoïdes et fraction lipophile de baies ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Baies séchées afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée. Activer le cycle thermo-cinétique à 72°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 60° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -8403,8 +8340,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "72°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -8430,29 +8367,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A4"
     ],
     "ingredients": [
-      "Formule composée (fruits, graines, racines, matières adoucissantes) de Run Fei Tang — Formule Nourrissant le Poumon (30g)",
-      "Fraction dense de Run Fei Tang — Formule Nourrissant le Poumon (15g)"
+      "Formule composée (fruits, graines, racines, matières adoucissantes) de Run Fei Tang — Formule Nourrissant le Poumon",
+      "Fraction dense de Run Fei Tang — Formule Nourrissant le Poumon"
     ],
     "sachetA": {
       "composition": [
-        "Formule composée (fruits, graines, racines, matières adoucissantes) de Run Fei Tang — Formule Nourrissant le Poumon (30g)"
+        "Formule composée (fruits, graines, racines, matières adoucissantes) de Run Fei Tang — Formule Nourrissant le Poumon"
       ],
-      "solvent": "Eau distillée",
-      "temp": "72°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Run Fei Tang — Formule Nourrissant le Poumon (15g)"
+        "Fraction dense de Run Fei Tang — Formule Nourrissant le Poumon"
       ],
-      "solvent": "Alcool alimentaire bio 60° (mélange de racines, fruits et graines ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Formule composée (fruits, graines, racines, matières adoucissantes) afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée. Activer le cycle thermo-cinétique à 72°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 60° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -8538,8 +8474,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "70°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -8565,29 +8501,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A5"
     ],
     "ingredients": [
-      "Fruit séché de Ziziphus jujuba — Le Jujube, Harmonisateur des Muqueuses (30g)",
-      "Fraction dense de Ziziphus jujuba — Le Jujube, Harmonisateur des Muqueuses (15g)"
+      "Fruit séché de Ziziphus jujuba — Le Jujube, Harmonisateur des Muqueuses",
+      "Fraction dense de Ziziphus jujuba — Le Jujube, Harmonisateur des Muqueuses"
     ],
     "sachetA": {
       "composition": [
-        "Fruit séché de Ziziphus jujuba — Le Jujube, Harmonisateur des Muqueuses (30g)"
+        "Fruit séché de Ziziphus jujuba — Le Jujube, Harmonisateur des Muqueuses"
       ],
-      "solvent": "Eau distillée",
-      "temp": "70°C",
-      "duration": "1h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Ziziphus jujuba — Le Jujube, Harmonisateur des Muqueuses (15g)"
+        "Fraction dense de Ziziphus jujuba — Le Jujube, Harmonisateur des Muqueuses"
       ],
-      "solvent": "Alcool alimentaire bio 55° (triterpènes et flavonoïdes de jujube ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Fruit séché afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée. Activer le cycle thermo-cinétique à 70°C pendant 1h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 55° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -8673,8 +8608,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "70°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -8700,29 +8635,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A6"
     ],
     "ingredients": [
-      "Baies séchées de Schisandra chinensis — La Baie des Cinq Saveurs (30g)",
-      "Fraction dense de Schisandra chinensis — La Baie des Cinq Saveurs (15g)"
+      "Baies séchées de Schisandra chinensis — La Baie des Cinq Saveurs",
+      "Fraction dense de Schisandra chinensis — La Baie des Cinq Saveurs"
     ],
     "sachetA": {
       "composition": [
-        "Baies séchées de Schisandra chinensis — La Baie des Cinq Saveurs (30g)"
+        "Baies séchées de Schisandra chinensis — La Baie des Cinq Saveurs"
       ],
-      "solvent": "Eau distillée",
-      "temp": "70°C",
-      "duration": "1h30"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Schisandra chinensis — La Baie des Cinq Saveurs (15g)"
+        "Fraction dense de Schisandra chinensis — La Baie des Cinq Saveurs"
       ],
-      "solvent": "Alcool alimentaire bio 70° (schisandrines et lignanes de baies ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Baies séchées afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée. Activer le cycle thermo-cinétique à 70°C pendant 1h30.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -8808,8 +8742,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "75°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -8835,29 +8769,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A7"
     ],
     "ingredients": [
-      "Racine séchée de Arctium lappa — La Bardane, Grand Dépuratif (30g)",
-      "Fraction dense de Arctium lappa — La Bardane, Grand Dépuratif (15g)"
+      "Racine séchée de Arctium lappa — La Bardane, Grand Dépuratif",
+      "Fraction dense de Arctium lappa — La Bardane, Grand Dépuratif"
     ],
     "sachetA": {
       "composition": [
-        "Racine séchée de Arctium lappa — La Bardane, Grand Dépuratif (30g)"
+        "Racine séchée de Arctium lappa — La Bardane, Grand Dépuratif"
       ],
-      "solvent": "Eau distillée",
-      "temp": "75°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Arctium lappa — La Bardane, Grand Dépuratif (15g)"
+        "Fraction dense de Arctium lappa — La Bardane, Grand Dépuratif"
       ],
-      "solvent": "Alcool alimentaire bio 70° (polyacétylènes et lignanes de racine ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Racine séchée afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée. Activer le cycle thermo-cinétique à 75°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -8948,8 +8881,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "75°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -8975,29 +8908,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A8"
     ],
     "ingredients": [
-      "Racine séchée de Astragalus membranaceus — L’Astragale, Protecteur du Qi (30g)",
-      "Fraction dense de Astragalus membranaceus — L’Astragale, Protecteur du Qi (15g)"
+      "Racine séchée de Astragalus membranaceus — L’Astragale, Protecteur du Qi",
+      "Fraction dense de Astragalus membranaceus — L’Astragale, Protecteur du Qi"
     ],
     "sachetA": {
       "composition": [
-        "Racine séchée de Astragalus membranaceus — L’Astragale, Protecteur du Qi (30g)"
+        "Racine séchée de Astragalus membranaceus — L’Astragale, Protecteur du Qi"
       ],
-      "solvent": "Eau distillée + glycérine légère",
-      "temp": "75°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Astragalus membranaceus — L’Astragale, Protecteur du Qi (15g)"
+        "Fraction dense de Astragalus membranaceus — L’Astragale, Protecteur du Qi"
       ],
-      "solvent": "Alcool alimentaire bio 70° (astragaloside IV et saponines de racine ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Racine séchée afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + glycérine légère. Activer le cycle thermo-cinétique à 75°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -9083,8 +9015,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "80°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -9110,29 +9042,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A9"
     ],
     "ingredients": [
-      "Champignon séché de Ganoderma lucidum — Le Reishi, Champignon de Longévité (30g)",
-      "Fraction dense de Ganoderma lucidum — Le Reishi, Champignon de Longévité (15g)"
+      "Champignon séché de Ganoderma lucidum — Le Reishi, Champignon de Longévité",
+      "Fraction dense de Ganoderma lucidum — Le Reishi, Champignon de Longévité"
     ],
     "sachetA": {
       "composition": [
-        "Champignon séché de Ganoderma lucidum — Le Reishi, Champignon de Longévité (30g)"
+        "Champignon séché de Ganoderma lucidum — Le Reishi, Champignon de Longévité"
       ],
-      "solvent": "Eau distillée + glycérine légère",
-      "temp": "80°C",
-      "duration": "3h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Ganoderma lucidum — Le Reishi, Champignon de Longévité (15g)"
+        "Fraction dense de Ganoderma lucidum — Le Reishi, Champignon de Longévité"
       ],
-      "solvent": "Alcool alimentaire bio 70° (acides ganodériques et triterpènes ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Champignon séché afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée + glycérine légère. Activer le cycle thermo-cinétique à 80°C pendant 3h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 70° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -9218,8 +9149,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "72°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -9244,29 +9175,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A1"
     ],
     "ingredients": [
-      "Racine séchée de Glycyrrhiza glabra — La Réglisse, Catalyseur et Protecteur (30g)",
-      "Fraction dense de Glycyrrhiza glabra — La Réglisse, Catalyseur et Protecteur (15g)"
+      "Racine séchée de Glycyrrhiza glabra — La Réglisse, Catalyseur et Protecteur",
+      "Fraction dense de Glycyrrhiza glabra — La Réglisse, Catalyseur et Protecteur"
     ],
     "sachetA": {
       "composition": [
-        "Racine séchée de Glycyrrhiza glabra — La Réglisse, Catalyseur et Protecteur (30g)"
+        "Racine séchée de Glycyrrhiza glabra — La Réglisse, Catalyseur et Protecteur"
       ],
-      "solvent": "Eau distillée",
-      "temp": "72°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Glycyrrhiza glabra — La Réglisse, Catalyseur et Protecteur (15g)"
+        "Fraction dense de Glycyrrhiza glabra — La Réglisse, Catalyseur et Protecteur"
       ],
-      "solvent": "Alcool alimentaire bio 60° (glabridine et acide glycyrrhizique ; option sans alcool glycérine/huile possible)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Racine séchée afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée. Activer le cycle thermo-cinétique à 72°C pendant 2h00.",
-      "Étape 3 : Séquençage Phase B — Pour cette fraction hydro-alcoolique à 60° (contenant de l'eau), réaliser la macération en bocal en verre hermétique hors appareil loin de toute flamme (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool glycérine/huile végétale possible dans BloomLab® sous surveillance).",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -9352,8 +9282,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "85°C",
-    "tempSachetB": "—",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -9379,29 +9309,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A2"
     ],
     "ingredients": [
-      "Graine sèche de Vigna angularis — L’Adzuki, Drainant Nourrissant (30g)",
-      "Fraction dense de Vigna angularis — L’Adzuki, Drainant Nourrissant (15g)"
+      "Graine sèche de Vigna angularis — L’Adzuki, Drainant Nourrissant",
+      "Fraction dense de Vigna angularis — L’Adzuki, Drainant Nourrissant"
     ],
     "sachetA": {
       "composition": [
-        "Graine sèche de Vigna angularis — L’Adzuki, Drainant Nourrissant (30g)"
+        "Graine sèche de Vigna angularis — L’Adzuki, Drainant Nourrissant"
       ],
-      "solvent": "Eau distillée",
-      "temp": "85°C",
-      "duration": "3h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "Fraction dense de Vigna angularis — L’Adzuki, Drainant Nourrissant (15g)"
+        "Fraction dense de Vigna angularis — L’Adzuki, Drainant Nourrissant"
       ],
-      "solvent": "—",
-      "temp": "—",
-      "duration": "2h30"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Étape 1 : Préparation des matières premières — Concasser délicatement Graine sèche afin de rompre la cuticule cellulaire sans broyage excessif.",
-      "Étape 2 : Séquençage Sachet A — Introduire la phase A dans le panier inox BloomLab® avec Eau distillée. Activer le cycle thermo-cinétique à 85°C pendant 3h00.",
-      "Étape 3 : Séquençage Sachet B — Après descente thermique contrôlée sous 50°C, ajouter — pour extraire la fraction lipophile et les principes actifs thermosensibles à — pendant 2h30.",
+      "Étape 2 : Séquençage A/B — Les solvants, températures, durées et la répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Étape 4 : Filtration et conditionnement — Réaliser une filtration fine sur tamis inox 304, puis presser doucement la matière végétale. Transférer dans un flacon en verre violet Miron ou ambré stérile.",
       "Étape 5 : Conservation optimale — Conserver à l’abri de la lumière et des variations de température. Conservation courte au réfrigérateur ; consommer rapidement (durée de stabilité non testée spécifiquement)."
     ],
@@ -9486,8 +9415,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "80°C",
-    "tempSachetB": "N/A",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -9512,26 +9441,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A3"
     ],
     "ingredients": [
-      "30g de Artichaut classique 750 ml séché de qualité herboristerie certifiée",
-      "10g de sommités florales et feuilles de soutien synergie"
+      "Artichaut classique séché de qualité herboristerie certifiée",
+      "sommités florales et feuilles de soutien synergie"
     ],
     "sachetA": {
       "composition": [
-        "30g de Artichaut classique 750 ml séché de qualité herboristerie certifiée"
+        "Artichaut classique séché de qualité herboristerie certifiée"
       ],
-      "solvent": "Eau purifiée (750 ml)",
-      "temp": "80°C",
-      "duration": "1h30"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "10g de sommités florales et feuilles de soutien synergie"
+        "sommités florales et feuilles de soutien synergie"
       ],
-      "solvent": "Pas de Phase B alcoolique requise (infusion aqueuse)",
-      "temp": "N/A",
-      "duration": "N/A"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
-    "instructions": [],
+    "instructions": [
+      "Étape d'extraction : solvants, températures, durées et répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab."
+    ],
     "molecularSignature": [
       {
         "molecule": "Totum moléculaire actif",
@@ -9605,8 +9536,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "80°C",
-    "tempSachetB": "N/A",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -9631,26 +9562,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A4"
     ],
     "ingredients": [
-      "30g de Artichaut intense 750 ml séché de qualité herboristerie certifiée",
-      "10g de sommités florales et feuilles de soutien synergie"
+      "Artichaut intense séché de qualité herboristerie certifiée",
+      "sommités florales et feuilles de soutien synergie"
     ],
     "sachetA": {
       "composition": [
-        "30g de Artichaut intense 750 ml séché de qualité herboristerie certifiée"
+        "Artichaut intense séché de qualité herboristerie certifiée"
       ],
-      "solvent": "Eau purifiée (750 ml)",
-      "temp": "80°C",
-      "duration": "1h30"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "10g de sommités florales et feuilles de soutien synergie"
+        "sommités florales et feuilles de soutien synergie"
       ],
-      "solvent": "Pas de Phase B alcoolique requise (infusion aqueuse)",
-      "temp": "N/A",
-      "duration": "N/A"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
-    "instructions": [],
+    "instructions": [
+      "Étape d'extraction : solvants, températures, durées et répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab."
+    ],
     "molecularSignature": [
       {
         "molecule": "Totum moléculaire actif",
@@ -9724,8 +9657,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "80°C",
-    "tempSachetB": "N/A",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -9750,26 +9683,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A5"
     ],
     "ingredients": [
-      "30g de Artichaut + citron 750 ml séché de qualité herboristerie certifiée",
-      "10g de sommités florales et feuilles de soutien synergie"
+      "Artichaut + citron séché de qualité herboristerie certifiée",
+      "sommités florales et feuilles de soutien synergie"
     ],
     "sachetA": {
       "composition": [
-        "30g de Artichaut + citron 750 ml séché de qualité herboristerie certifiée"
+        "Artichaut + citron séché de qualité herboristerie certifiée"
       ],
-      "solvent": "Eau purifiée (750 ml)",
-      "temp": "80°C",
-      "duration": "1h30"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "10g de sommités florales et feuilles de soutien synergie"
+        "sommités florales et feuilles de soutien synergie"
       ],
-      "solvent": "Jus de citron bio ajouté après cycle (hors chauffe)",
-      "temp": "N/A",
-      "duration": "N/A"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
-    "instructions": [],
+    "instructions": [
+      "Étape d'extraction : solvants, températures, durées et répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab."
+    ],
     "molecularSignature": [
       {
         "molecule": "Totum moléculaire actif",
@@ -9843,8 +9778,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "80°C",
-    "tempSachetB": "N/A",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -9869,26 +9804,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A6"
     ],
     "ingredients": [
-      "30g de Artichaut base quotidienne 24 h séché de qualité herboristerie certifiée",
-      "10g de sommités florales et feuilles de soutien synergie"
+      "Artichaut base quotidienne 24 h séché de qualité herboristerie certifiée",
+      "sommités florales et feuilles de soutien synergie"
     ],
     "sachetA": {
       "composition": [
-        "30g de Artichaut base quotidienne 24 h séché de qualité herboristerie certifiée"
+        "Artichaut base quotidienne 24 h séché de qualité herboristerie certifiée"
       ],
-      "solvent": "Eau purifiée (750 ml)",
-      "temp": "80°C",
-      "duration": "1h30"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "10g de sommités florales et feuilles de soutien synergie"
+        "sommités florales et feuilles de soutien synergie"
       ],
-      "solvent": "Pas de Phase B alcoolique requise (infusion aqueuse)",
-      "temp": "N/A",
-      "duration": "N/A"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
-    "instructions": [],
+    "instructions": [
+      "Étape d'extraction : solvants, températures, durées et répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab."
+    ],
     "molecularSignature": [
       {
         "molecule": "Totum moléculaire actif",
@@ -9962,8 +9899,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "85°C",
-    "tempSachetB": "70°C",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -9991,25 +9928,24 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     ],
     "sachetA": {
       "composition": [
-        "5g de Valériane (racines)"
+        "Valériane (racines)"
       ],
-      "solvent": "Eau purifiée (300ml)",
-      "temp": "85°C",
-      "duration": "15 min"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "3g de Passiflore",
-        "2g de Mélisse"
+        "Passiflore",
+        "Mélisse"
       ],
-      "solvent": "Eau purifiée (déjà présente)",
-      "temp": "70°C",
-      "duration": "10 min"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Préparez vos sachets A et B selon la composition.",
-      "Lancer le cycle de phase A à 85°C.",
-      "Lancer le cycle de phase B à 70°C."
+      "Étape d'extraction : solvants, températures, durées et répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab."
     ],
     "molecularSignature": [
       {
@@ -10084,8 +10020,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "45°C",
-    "tempSachetB": "42°C",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -10107,27 +10043,28 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A8"
     ],
     "ingredients": [
-      "Huile végétale d'Arnica (100ml)",
-      "Fleurs d'Hélichryse italienne (10g)"
+      "Huile végétale d'Arnica",
+      "Fleurs d'Hélichryse italienne"
     ],
     "sachetA": {
       "composition": [
-        "Huile végétale d'Arnica (100ml)"
+        "Huile végétale d'Arnica"
       ],
-      "solvent": "Huile végétale d'Arnica",
-      "temp": "45°C",
-      "duration": "30 min"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "10g de Fleurs d'Hélichryse italienne"
+        "Fleurs d'Hélichryse italienne"
       ],
-      "solvent": "Huile végétale (déjà présente)",
-      "temp": "42°C",
-      "duration": "45 min"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Préparez la phase A avec l'huile.",
+      "Étape d'extraction : solvants, températures, durées et répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Ajoutez les fleurs en phase B."
     ],
     "molecularSignature": [
@@ -10203,8 +10140,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "35°C",
-    "tempSachetB": "35°C",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -10231,22 +10168,23 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     ],
     "sachetA": {
       "composition": [
-        "Huile de Jojoba (50ml)"
+        "Huile de Jojoba"
       ],
-      "solvent": "Huile de Jojoba",
-      "temp": "35°C",
-      "duration": "20 min"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "5g de Pétales de Rose de Damas"
+        "Pétales de Rose de Damas"
       ],
-      "solvent": "Huile de Jojoba",
-      "temp": "35°C",
-      "duration": "60 min"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Phase A : Jojoba",
+      "Étape d'extraction : solvants, températures, durées et répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Phase B : Rose"
     ],
     "molecularSignature": [
@@ -10321,8 +10259,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "65°C",
-    "tempSachetB": "45°C",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -10350,23 +10288,24 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     ],
     "sachetA": {
       "composition": [
-        "20g de Cire d'abeille",
-        "30g de Beurre de Karité"
+        "Cire d'abeille",
+        "Beurre de Karité"
       ],
-      "solvent": "Fusion lipidique",
-      "temp": "65°C",
-      "duration": "15 min"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "5g de Fleurs de Calendula"
+        "Fleurs de Calendula"
       ],
-      "solvent": "Base lipidique (déjà présente)",
-      "temp": "45°C",
-      "duration": "20 min"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Fusionner phase A",
+      "Étape d'extraction : solvants, températures, durées et répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Extraire phase B"
     ],
     "molecularSignature": [
@@ -10440,8 +10379,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "45°C (Tincture réglé manuellement) ou défaut 71°C",
-    "tempSachetB": "N/A",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -10463,21 +10402,20 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A2"
     ],
     "ingredients": [
-      "Propolis brute (20g)",
-      "Alcool éthylique alimentaire bio 90°–96° (150ml, sans eau)"
+      "Propolis brute",
+      "Alcool éthylique alimentaire bio 90°–96°"
     ],
     "sachetA": {
       "composition": [
-        "20g de Propolis brute concassée"
+        "Propolis brute concassée"
       ],
-      "solvent": "Alcool éthylique bio 90°–96° (150ml, sans ajout d'eau)",
-      "temp": "45°C (Tincture réglé manuellement) ou défaut 71°C",
-      "duration": "2h30 (ou 4h par défaut)"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Congeler brièvement la propolis brute puis la concasser grossièrement.",
-      "Placer la propolis et 150 ml d'alcool 90°–96° (sans eau) dans la cuve propre et sèche (entre MIN et MAX ; pièce ventilée, aucune flamme).",
-      "Verrouiller le couvercle et lancer le programme Tincture (défaut 71 °C / 160 °F – 4 h, modifiable manuellement via TEMP/TIME à 45 °C pendant 2h30 pour ménager la fraction aromatique, sous surveillance continue), ou réaliser la macération en bocal hermétique hors appareil.",
+      "Étape d'extraction : solvants, températures, durées et répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Filtrer à froid à travers un filtre fin (la cire reste sur le filtre) et embouteiller en flacon ambré."
     ],
     "molecularSignature": [
@@ -10490,7 +10428,7 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "traditionalWisdom": "En herboristerie traditionnelle, la teinture mère de propolis se prépare à froid en bocal fermé. Sur BloomLab®, l'extraction glycérinée basse température offre une alternative sans alcool.",
     "precautions": [
       "Vapeurs hautement inflammables (point d'éclair de l'éthanol pur : 13 °C ; la pression de vapeur augmente avec la chaleur) : préparer impérativement en pièce très bien ventilée, loin de toute flamme ou étincelle, couvercle verrouillé et entre les repères MIN et MAX (ne pas ajouter d'eau ni de lécithine en cycle Tincture chauffé).",
-      "Option sans alcool disponible en glycérine végétale bio 80/20 (45 °C / 2h30).",
+      "Une option sans alcool (glycérine végétale) est décrite dans le protocole réservé aux acheteurs BloomLab.",
       "La propolis tache durablement les vêtements et la cuve (nettoyer avec un peu d'alcool fort puis programme Nettoyage)."
     ],
     "contraindications": [
@@ -10556,8 +10494,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "90°C",
-    "tempSachetB": "40°C",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -10585,23 +10523,24 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     ],
     "sachetA": {
       "composition": [
-        "30g de Baies de sureau",
-        "10g de Gingembre"
+        "Baies de sureau",
+        "Gingembre"
       ],
-      "solvent": "Eau (250ml)",
-      "temp": "90°C",
-      "duration": "25 min"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "50g de Miel bio"
+        "Miel bio"
       ],
-      "solvent": "Sirop chaud",
-      "temp": "40°C",
-      "duration": "5 min"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Décoction phase A",
+      "Étape d'extraction : solvants, températures, durées et répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Ajout miel phase B"
     ],
     "molecularSignature": [
@@ -10676,8 +10615,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "90°C",
-    "tempSachetB": "75°C",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -10706,23 +10645,24 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     ],
     "sachetA": {
       "composition": [
-        "5g de Feuilles d'Artichaut",
-        "5g de Racine de Radis Noir séchée"
+        "Feuilles d'Artichaut",
+        "Racine de Radis Noir séchée"
       ],
-      "solvent": "Eau purifiée (350ml)",
-      "temp": "90°C",
-      "duration": "15 min"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "3g de Romarin sommités fleuries"
+        "Romarin sommités fleuries"
       ],
-      "solvent": "Eau (déjà présente)",
-      "temp": "75°C",
-      "duration": "10 min"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Placer les racines de radis noir et les feuilles d'artichaut en phase A.",
+      "Étape d'extraction : solvants, températures, durées et répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Ajouter les sommités fleuries de romarin en phase B pour préserver les arômes volatils."
     ],
     "molecularSignature": [
@@ -10798,8 +10738,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "85°C",
-    "tempSachetB": "70°C",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -10827,23 +10767,24 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     ],
     "sachetA": {
       "composition": [
-        "4g de Graines de Fenugrec concassées",
-        "3g d'Écorce d'Épine-vinette"
+        "Graines de Fenugrec concassées",
+        "Écorce d'Épine-vinette"
       ],
-      "solvent": "Eau purifiée (300ml)",
-      "temp": "85°C",
-      "duration": "20 min"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "2g de Gingembre en fines lamelles"
+        "Gingembre en fines lamelles"
       ],
-      "solvent": "Eau (déjà présente)",
-      "temp": "70°C",
-      "duration": "10 min"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Préparer la décoction douce des graines concassées de fenugrec.",
+      "Étape d'extraction : solvants, températures, durées et répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Extraire les principes amers et les alcaloïdes d'épine-vinette à température contrôlée."
     ],
     "molecularSignature": [
@@ -10917,8 +10858,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "90°C",
-    "tempSachetB": "75°C",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -10947,23 +10888,24 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     ],
     "sachetA": {
       "composition": [
-        "4g de Pissenlit racines",
-        "3g de Prêle des champs"
+        "Pissenlit racines",
+        "Prêle des champs"
       ],
-      "solvent": "Eau purifiée (400ml)",
-      "temp": "90°C",
-      "duration": "15 min"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "4g de Sommités de Reine des prés"
+        "Sommités de Reine des prés"
       ],
-      "solvent": "Eau (déjà présente)",
-      "temp": "75°C",
-      "duration": "8 min"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
       "Extraction des racines de pissenlit et tiges de prêle en phase A.",
+      "Étape d'extraction : solvants, températures, durées et répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Infusion courte de la reine des prés en phase B pour protéger les dérivés salicylés."
     ],
     "molecularSignature": [
@@ -11038,8 +10980,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "75°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -11062,32 +11004,30 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A7"
     ],
     "ingredients": [
-      "Racine de Bardane (30g)",
-      "Pensée Sauvage (25g)",
-      "Écorce de Mahonia (20g)"
+      "Racine de Bardane",
+      "Pensée Sauvage",
+      "Écorce de Mahonia"
     ],
     "sachetA": {
       "composition": [
-        "30g Racine de Bardane",
-        "25g Pensée Sauvage"
+        "Racine de Bardane",
+        "Pensée Sauvage"
       ],
-      "solvent": "Eau distillée + Glycérine végétale (500ml, 70/30)",
-      "temp": "75°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "20g Écorce de Mahonia concassée"
+        "Écorce de Mahonia concassée"
       ],
-      "solvent": "Alcool alimentaire 70° (250ml ; option sans alcool possible en glycérine)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
-      "Phase A : Extraction hydroglycérinée de la Bardane et de la Pensée Sauvage à 75°C pendant 2h00. Filtrer et réserver l'extrait A.",
-      "Transition obligatoire : Vider, rincer (programme Nettoyage 5 min) et sécher intégralement la cuve.",
-      "Phase B : Macération hydro-alcoolique à 70° (dilution contenant de l'eau) du Mahonia en bocal en verre hermétique hors appareil à l'abri de la lumière (ne pas chauffer une dilution à l'eau en mode Tincture ; alternatif ≥ 75 % vol. sans eau possible en Tincture sous surveillance).",
-      "Filtrer, presser le marc et réunir les fractions A et B hors appareil en flacons ambrés."
+      "Filtrer, presser le marc et réunir les fractions A et B hors appareil en flacons ambrés.",
+      "Étape d'extraction : solvants, températures, durées et répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab."
     ],
     "molecularSignature": [
       {
@@ -11165,8 +11105,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "68°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -11189,32 +11129,31 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A8"
     ],
     "ingredients": [
-      "Feuilles de Plantain lancéolé (25g)",
-      "Capitules de Camomille Matricaire (25g)",
-      "Fumeterre fleurie (25g)"
+      "Feuilles de Plantain lancéolé",
+      "Capitules de Camomille Matricaire",
+      "Fumeterre fleurie"
     ],
     "sachetA": {
       "composition": [
-        "25g Plantain lancéolé",
-        "15g Camomille matricaire"
+        "Plantain lancéolé",
+        "Camomille matricaire"
       ],
-      "solvent": "Eau distillée + Glycérine végétale bio (500ml, 65/35)",
-      "temp": "68°C",
-      "duration": "1h45"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "10g Camomille matricaire (terpènes)",
-        "25g Fumeterre"
+        "Camomille matricaire (terpènes)",
+        "Fumeterre"
       ],
-      "solvent": "Alcool alimentaire 50° (250ml ; option sans alcool possible en glycérine/huile)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
-      "Phase A : Extraction douce de l'aucuboside du Plantain et de l'apigénine de Camomille à 68°C pendant 1h45. Filtrer et réserver.",
-      "Transition obligatoire : Vider, rincer (Nettoyage 5 min) et sécher intégralement la cuve.",
       "Phase B : Macération hydro-alcoolique à 50° (dilution contenant de l'eau) des sommités fleuries en bocal en verre hermétique hors appareil (ou option sans alcool en glycérine/huile dans BloomLab® sous surveillance).",
+      "Étape d'extraction : solvants, températures, durées et répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Pressage doux sans broyer les tiges et réunion des fractions A et B."
     ],
     "molecularSignature": [
@@ -11293,8 +11232,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 45,
     "totalTimeMinutes": 60,
-    "tempSachetA": "72°C",
-    "tempSachetB": "71°C Tincture (≥75° sans eau) ou Bocal hermétique hors appareil (70°)",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 300,
     "heritage": {
@@ -11316,31 +11255,30 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A9"
     ],
     "ingredients": [
-      "Baies de Palmier Nain / Saw Palmetto (30g)",
-      "Racine d'Ortie concassée (25g)",
-      "Feuilles de Ginkgo Biloba (20g)"
+      "Baies de Palmier Nain / Saw Palmetto",
+      "Racine d'Ortie concassée",
+      "Feuilles de Ginkgo Biloba"
     ],
     "sachetA": {
       "composition": [
-        "25g Racine d'Ortie",
-        "20g Feuilles de Ginkgo"
+        "Racine d'Ortie",
+        "Feuilles de Ginkgo"
       ],
-      "solvent": "Eau distillée + Glycérine végétale (450ml, 70/30)",
-      "temp": "72°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "30g Baies de Palmier Nain (Saw Palmetto) concassées"
+        "Baies de Palmier Nain (Saw Palmetto) concassées"
       ],
-      "solvent": "Alcool alimentaire 70° (ou ≥ 75 % vol. sans eau pour cycle Tincture) (300ml)",
-      "temp": "71°C Tincture (≥75° sans eau) ou Bocal hermétique hors appareil (70°)",
-      "duration": "4h Tincture (réglable) ou macération hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
-      "Phase A : Extraction hydroglycérinée des lectines UDA, de la silice d'ortie et des flavonoïdes de Ginkgo à 72°C pendant 2h00. Filtrer et réserver.",
       "Transition obligatoire : Vider, nettoyer et sécher intégralement la cuve.",
-      "Phase B : Macération du Palmier Nain concassé soit à 70° en bocal hermétique hors appareil, soit dans un alcool ≥ 75 % vol. sans eau via programme Tincture en pièce ventilée sans flamme et sous surveillance continue.",
+      "Étape d'extraction : solvants, températures, durées et répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab.",
       "Conditionnement bimodal hors cuve : flacon compte-gouttes (oral) et flacon spray (lotion cuir chevelu)."
     ],
     "molecularSignature": [
@@ -19677,8 +19615,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 20,
     "machineTimeMinutes": 300,
     "totalTimeMinutes": 320,
-    "tempSachetA": "70°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 500,
     "heritage": {
@@ -19703,38 +19641,35 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A3"
     ],
     "ingredients": [
-      "30 g d'Échinacée pourpre (Echinacea purpurea) — Phase A",
-      "25 g de Gingembre (Zingiber officinale) — Phase A",
-      "385 ml d'Eau purifiée distillée — Solvant A",
-      "165 ml de Glycérine végétale biologique — Solvant A",
-      "15 g d'Échinacée pourpre — Phase B",
-      "10 g de Gingembre — Phase B",
-      "250 ml d'Alcool éthylique alimentaire bio 70° — Solvant B (alkylamides d’échinacée et gingérols)"
+      "Échinacée pourpre (Echinacea purpurea) — Phase A",
+      "Gingembre (Zingiber officinale) — Phase A",
+      "Eau purifiée distillée — Solvant A",
+      "Glycérine végétale biologique — Solvant A",
+      "Échinacée pourpre — Phase B",
+      "Gingembre — Phase B",
+      "Alcool éthylique alimentaire bio 70° — Solvant B (alkylamides d’échinacée et gingérols)"
     ],
     "sachetA": {
       "composition": [
-        "30 g d'Échinacée pourpre",
-        "25 g de Gingembre"
+        "Échinacée pourpre",
+        "Gingembre"
       ],
-      "solvent": "385 ml d'Eau distillée + 165 ml de Glycérine bio",
-      "temp": "70°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "15 g d'Échinacée pourpre",
-        "10 g de Gingembre"
+        "Échinacée pourpre",
+        "Gingembre"
       ],
-      "solvent": "Alcool éthylique bio 70° (250 ml — titre optimal pour alkylamides d’échinacée et gingérols)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
-      "Étape 1 : Phase A (Hydro-glycérinée) — Déposer l'échinacée et le gingembre dans le panier inox BloomLab®. Verser eau distillée et glycérine. Lancer à 70°C pendant 2h00.",
-      "Étape 2 : Transition obligatoire — Laisser refroidir naturellement cuve éteinte, filtrer la Phase A, puis vider, nettoyer (programme Nettoyage 5 min) et sécher intégralement la cuve.",
-      "Étape 3 : Phase B alcoolique (70°) — Placer les plantes de la Phase B en cuve propre et sèche avec 250 ml d'alcool alimentaire à 70° (entre MIN et MAX, pièce ventilée, aucune flamme).",
-      "Étape 4 : Extraction Phase B — Pour cette dilution hydro-alcoolique contenant de l'eau, réaliser la macération en bocal hermétique hors appareil à l'abri de la lumière (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool en glycérine ou huile végétale possible dans BloomLab® sous surveillance).",
-      "Étape 5 : Filtration et Assemblage — Filtrer sur étamine fine, assembler les fractions A et B hors appareil et embouteiller en flacon verre ambré."
+      "Étape 5 : Filtration et Assemblage — Filtrer sur étamine fine, assembler les fractions A et B hors appareil et embouteiller en flacon verre ambré.",
+      "Étape d'extraction : solvants, températures, durées et répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab."
     ],
     "molecularSignature": [
       {
@@ -19817,8 +19752,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 20,
     "machineTimeMinutes": 330,
     "totalTimeMinutes": 350,
-    "tempSachetA": "75°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 500,
     "heritage": {
@@ -19843,38 +19778,35 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A5"
     ],
     "ingredients": [
-      "30 g d'Échinacée pourpre (Echinacea purpurea) — Phase A",
-      "25 g d'Astragale (Astragalus membranaceus) — Phase A",
-      "385 ml d'Eau distillée — Solvant A",
-      "165 ml de Glycérine végétale bio — Solvant A",
-      "15 g d'Échinacée pourpre — Phase B",
-      "10 g d'Astragale — Phase B",
-      "250 ml d'Alcool éthylique alimentaire bio 70° — Solvant B (astragalosides et alkylamides)"
+      "Échinacée pourpre (Echinacea purpurea) — Phase A",
+      "Astragale (Astragalus membranaceus) — Phase A",
+      "Eau distillée — Solvant A",
+      "Glycérine végétale bio — Solvant A",
+      "Échinacée pourpre — Phase B",
+      "Astragale — Phase B",
+      "Alcool éthylique alimentaire bio 70° — Solvant B (astragalosides et alkylamides)"
     ],
     "sachetA": {
       "composition": [
-        "30 g d'Échinacée pourpre",
-        "25 g d'Astragale"
+        "Échinacée pourpre",
+        "Astragale"
       ],
-      "solvent": "385 ml d'Eau distillée + 165 ml de Glycérine bio",
-      "temp": "75°C",
-      "duration": "2h30"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "15 g d'Échinacée pourpre",
-        "10 g d'Astragale"
+        "Échinacée pourpre",
+        "Astragale"
       ],
-      "solvent": "Alcool éthylique bio 70° (250 ml — titre optimal pour astragalosides et alkylamides)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
-      "Étape 1 : Phase A — Insérer l'échinacée et l'astragale dans le panier inox. Verser eau et glycérine. Chauffer à 75°C pendant 2h30.",
-      "Étape 2 : Transition obligatoire — Laisser refroidir naturellement cuve éteinte, filtrer la Phase A, puis vider, nettoyer (programme Nettoyage 5 min) et sécher intégralement la cuve.",
-      "Étape 3 : Phase B alcoolique (70°) — Placer les plantes de la Phase B en cuve propre et sèche avec 250 ml d'alcool alimentaire à 70° (entre MIN et MAX, pièce ventilée, aucune flamme).",
-      "Étape 4 : Extraction Phase B — Pour cette dilution hydro-alcoolique contenant de l'eau, réaliser la macération en bocal hermétique hors appareil à l'abri de la lumière (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool en glycérine ou huile végétale possible dans BloomLab® sous surveillance).",
-      "Étape 5 : Filtration et Assemblage — Filtrer sur étamine fine, assembler les fractions A et B hors appareil et embouteiller en flacon verre ambré."
+      "Étape 5 : Filtration et Assemblage — Filtrer sur étamine fine, assembler les fractions A et B hors appareil et embouteiller en flacon verre ambré.",
+      "Étape d'extraction : solvants, températures, durées et répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab."
     ],
     "molecularSignature": [
       {
@@ -19943,8 +19875,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 300,
     "totalTimeMinutes": 315,
-    "tempSachetA": "60°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 500,
     "heritage": {
@@ -19969,38 +19901,35 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A6"
     ],
     "ingredients": [
-      "30 g de Réglisse (Glycyrrhiza glabra) — Phase A",
-      "25 g de Mauve sylvestre (Malva sylvestris) — Phase A",
-      "385 ml d'Eau distillée — Solvant A",
-      "165 ml de Glycérine végétale bio — Solvant A",
-      "15 g de Réglisse — Phase B",
-      "10 g de Mauve — Phase B",
-      "250 ml d'Alcool éthylique alimentaire bio 50° — Solvant B (flavonoïdes de mauve et glabridine)"
+      "Réglisse (Glycyrrhiza glabra) — Phase A",
+      "Mauve sylvestre (Malva sylvestris) — Phase A",
+      "Eau distillée — Solvant A",
+      "Glycérine végétale bio — Solvant A",
+      "Réglisse — Phase B",
+      "Mauve — Phase B",
+      "Alcool éthylique alimentaire bio 50° — Solvant B (flavonoïdes de mauve et glabridine)"
     ],
     "sachetA": {
       "composition": [
-        "30 g de Réglisse",
-        "25 g de Mauve sylvestre"
+        "Réglisse",
+        "Mauve sylvestre"
       ],
-      "solvent": "385 ml d'Eau distillée + 165 ml de Glycérine bio",
-      "temp": "60°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "15 g de Réglisse",
-        "10 g de Mauve sylvestre"
+        "Réglisse",
+        "Mauve sylvestre"
       ],
-      "solvent": "Alcool éthylique bio 50° (250 ml — titre optimal pour flavonoïdes de mauve et glabridine)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
-      "Étape 1 : Phase A — Mettre réglisse et mauve dans le panier inox. Verser eau et glycérine. Chauffer à 60°C pendant 2h00.",
-      "Étape 2 : Transition obligatoire — Laisser refroidir naturellement cuve éteinte, filtrer la Phase A, puis vider, nettoyer (programme Nettoyage 5 min) et sécher intégralement la cuve.",
-      "Étape 3 : Phase B alcoolique (50°) — Placer les plantes de la Phase B en cuve propre et sèche avec 250 ml d'alcool alimentaire à 50° (entre MIN et MAX, pièce ventilée, aucune flamme).",
-      "Étape 4 : Extraction Phase B — Pour cette dilution hydro-alcoolique contenant de l'eau, réaliser la macération en bocal hermétique hors appareil à l'abri de la lumière (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool en glycérine ou huile végétale possible dans BloomLab® sous surveillance).",
-      "Étape 5 : Filtration et Assemblage — Filtrer sur étamine fine, assembler les fractions A et B hors appareil et embouteiller en flacon verre ambré."
+      "Étape 5 : Filtration et Assemblage — Filtrer sur étamine fine, assembler les fractions A et B hors appareil et embouteiller en flacon verre ambré.",
+      "Étape d'extraction : solvants, températures, durées et répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab."
     ],
     "molecularSignature": [
       {
@@ -20069,8 +19998,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 20,
     "machineTimeMinutes": 270,
     "totalTimeMinutes": 290,
-    "tempSachetA": "60°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 500,
     "heritage": {
@@ -20094,38 +20023,35 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A7"
     ],
     "ingredients": [
-      "30 g de Plantain lancéolé (Plantago lanceolata) — Phase A",
-      "25 g de Graines de Nigelle (Nigella sativa) — Phase A",
-      "385 ml d'Eau distillée — Solvant A",
-      "165 ml de Glycérine bio — Solvant A",
-      "15 g de Plantain lancéolé — Phase B",
-      "10 g de Graines de Nigelle — Phase B",
-      "250 ml d'Alcool éthylique alimentaire bio 60° — Solvant B (thymoquinone et iridoïdes)"
+      "Plantain lancéolé (Plantago lanceolata) — Phase A",
+      "Graines de Nigelle (Nigella sativa) — Phase A",
+      "Eau distillée — Solvant A",
+      "Glycérine bio — Solvant A",
+      "Plantain lancéolé — Phase B",
+      "Graines de Nigelle — Phase B",
+      "Alcool éthylique alimentaire bio 60° — Solvant B (thymoquinone et iridoïdes)"
     ],
     "sachetA": {
       "composition": [
-        "30 g de Plantain lancéolé",
-        "25 g de Graines de Nigelle concassées"
+        "Plantain lancéolé",
+        "Graines de Nigelle concassées"
       ],
-      "solvent": "385 ml d'Eau distillée + 165 ml de Glycérine",
-      "temp": "60°C",
-      "duration": "1h30"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "15 g de Plantain lancéolé",
-        "10 g de Graines de Nigelle"
+        "Plantain lancéolé",
+        "Graines de Nigelle"
       ],
-      "solvent": "Alcool éthylique bio 60° (250 ml — titre optimal pour thymoquinone et iridoïdes)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
-      "Étape 1 : Phase A — Concasser les graines de nigelle, placer avec le plantain dans le panier inox. Verser eau et glycérine. Chauffer à 60°C pendant 1h30.",
-      "Étape 2 : Transition obligatoire — Laisser refroidir naturellement cuve éteinte, filtrer la Phase A, puis vider, nettoyer (programme Nettoyage 5 min) et sécher intégralement la cuve.",
-      "Étape 3 : Phase B alcoolique (60°) — Placer les plantes de la Phase B en cuve propre et sèche avec 250 ml d'alcool alimentaire à 60° (entre MIN et MAX, pièce ventilée, aucune flamme).",
-      "Étape 4 : Extraction Phase B — Pour cette dilution hydro-alcoolique contenant de l'eau, réaliser la macération en bocal hermétique hors appareil à l'abri de la lumière (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool en glycérine ou huile végétale possible dans BloomLab® sous surveillance).",
-      "Étape 5 : Filtration et Assemblage — Filtrer sur étamine fine, assembler les fractions A et B hors appareil et embouteiller en flacon verre ambré."
+      "Étape 5 : Filtration et Assemblage — Filtrer sur étamine fine, assembler les fractions A et B hors appareil et embouteiller en flacon verre ambré.",
+      "Étape d'extraction : solvants, températures, durées et répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab."
     ],
     "molecularSignature": [
       {
@@ -20195,8 +20121,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 210,
     "totalTimeMinutes": 225,
-    "tempSachetA": "55°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 500,
     "heritage": {
@@ -20220,38 +20146,35 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A6"
     ],
     "ingredients": [
-      "30 g de Mauve sylvestre (Malva sylvestris) — Phase A",
-      "25 g de Plantain lancéolé (Plantago lanceolata) — Phase A",
-      "385 ml d'Eau distillée — Solvant A",
-      "165 ml de Glycérine bio — Solvant A",
-      "15 g de Mauve sylvestre — Phase B",
-      "10 g de Plantain lancéolé — Phase B",
-      "250 ml d'Alcool éthylique alimentaire bio 45° — Solvant B (anthocyanes, iridoïdes et mucilages doux)"
+      "Mauve sylvestre (Malva sylvestris) — Phase A",
+      "Plantain lancéolé (Plantago lanceolata) — Phase A",
+      "Eau distillée — Solvant A",
+      "Glycérine bio — Solvant A",
+      "Mauve sylvestre — Phase B",
+      "Plantain lancéolé — Phase B",
+      "Alcool éthylique alimentaire bio 45° — Solvant B (anthocyanes, iridoïdes et mucilages doux)"
     ],
     "sachetA": {
       "composition": [
-        "30 g de Mauve sylvestre",
-        "25 g de Plantain"
+        "Mauve sylvestre",
+        "Plantain"
       ],
-      "solvent": "385 ml d'Eau distillée + 165 ml de Glycérine bio",
-      "temp": "55°C",
-      "duration": "1h30"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "15 g de Mauve sylvestre",
-        "10 g de Plantain"
+        "Mauve sylvestre",
+        "Plantain"
       ],
-      "solvent": "Alcool éthylique bio 45° (250 ml — titre optimal pour anthocyanes, iridoïdes et mucilages doux)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
-      "Étape 1 : Phase A — Placer mauve et plantain dans le panier inox. Verser eau et glycérine. Chauffer à 55°C pendant 1h30.",
-      "Étape 2 : Transition obligatoire — Laisser refroidir naturellement cuve éteinte, filtrer la Phase A, puis vider, nettoyer (programme Nettoyage 5 min) et sécher intégralement la cuve.",
-      "Étape 3 : Phase B alcoolique (45°) — Placer les plantes de la Phase B en cuve propre et sèche avec 250 ml d'alcool alimentaire à 45° (entre MIN et MAX, pièce ventilée, aucune flamme).",
-      "Étape 4 : Extraction Phase B — Pour cette dilution hydro-alcoolique contenant de l'eau, réaliser la macération en bocal hermétique hors appareil à l'abri de la lumière (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool en glycérine ou huile végétale possible dans BloomLab® sous surveillance).",
-      "Étape 5 : Filtration et Assemblage — Filtrer sur étamine fine, assembler les fractions A et B hors appareil et embouteiller en flacon verre ambré."
+      "Étape 5 : Filtration et Assemblage — Filtrer sur étamine fine, assembler les fractions A et B hors appareil et embouteiller en flacon verre ambré.",
+      "Étape d'extraction : solvants, températures, durées et répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab."
     ],
     "molecularSignature": [
       {
@@ -20318,8 +20241,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 20,
     "machineTimeMinutes": 300,
     "totalTimeMinutes": 320,
-    "tempSachetA": "65°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 500,
     "heritage": {
@@ -20344,38 +20267,35 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A4"
     ],
     "ingredients": [
-      "30 g de Graines de Nigelle concassées (Nigella sativa) — Phase A",
-      "25 g de Gingembre coupé fin (Zingiber officinale) — Phase A",
-      "385 ml d'Eau distillée — Solvant A",
-      "165 ml de Glycérine bio — Solvant A",
-      "15 g de Graines de Nigelle — Phase B",
-      "10 g de Gingembre — Phase B",
-      "250 ml d'Alcool éthylique alimentaire bio 70° — Solvant B (thymoquinone et gingérols/shogaols)"
+      "Graines de Nigelle concassées (Nigella sativa) — Phase A",
+      "Gingembre coupé fin (Zingiber officinale) — Phase A",
+      "Eau distillée — Solvant A",
+      "Glycérine bio — Solvant A",
+      "Graines de Nigelle — Phase B",
+      "Gingembre — Phase B",
+      "Alcool éthylique alimentaire bio 70° — Solvant B (thymoquinone et gingérols/shogaols)"
     ],
     "sachetA": {
       "composition": [
-        "30 g de Graines de Nigelle",
-        "25 g de Gingembre"
+        "Graines de Nigelle",
+        "Gingembre"
       ],
-      "solvent": "385 ml d'Eau distillée + 165 ml de Glycérine bio",
-      "temp": "65°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "15 g de Graines de Nigelle",
-        "10 g de Gingembre"
+        "Graines de Nigelle",
+        "Gingembre"
       ],
-      "solvent": "Alcool éthylique bio 70° (250 ml — titre optimal pour thymoquinone et gingérols/shogaols)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
-      "Étape 1 : Phase A — Mettre nigelle concassée et gingembre dans le panier inox. Verser eau et glycérine. Chauffer à 65°C pendant 2h00.",
-      "Étape 2 : Transition obligatoire — Laisser refroidir naturellement cuve éteinte, filtrer la Phase A, puis vider, nettoyer (programme Nettoyage 5 min) et sécher intégralement la cuve.",
-      "Étape 3 : Phase B alcoolique (70°) — Placer les plantes de la Phase B en cuve propre et sèche avec 250 ml d'alcool alimentaire à 70° (entre MIN et MAX, pièce ventilée, aucune flamme).",
-      "Étape 4 : Extraction Phase B — Pour cette dilution hydro-alcoolique contenant de l'eau, réaliser la macération en bocal hermétique hors appareil à l'abri de la lumière (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool en glycérine ou huile végétale possible dans BloomLab® sous surveillance).",
-      "Étape 5 : Filtration et Assemblage — Filtrer sur étamine fine, assembler les fractions A et B hors appareil et embouteiller en flacon verre ambré."
+      "Étape 5 : Filtration et Assemblage — Filtrer sur étamine fine, assembler les fractions A et B hors appareil et embouteiller en flacon verre ambré.",
+      "Étape d'extraction : solvants, températures, durées et répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab."
     ],
     "molecularSignature": [
       {
@@ -20445,8 +20365,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 300,
     "totalTimeMinutes": 315,
-    "tempSachetA": "60°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 500,
     "heritage": {
@@ -20470,38 +20390,35 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A3"
     ],
     "ingredients": [
-      "30 g de Fleurs de Lavande vraie (Lavandula angustifolia) — Phase A",
-      "25 g de Fleurs de Souci / Calendula (Calendula officinalis) — Phase A",
-      "385 ml d'Eau distillée — Solvant A",
-      "165 ml de Glycérine bio — Solvant A",
-      "15 g de Fleurs de Lavande — Phase B",
-      "10 g de Fleurs de Calendula — Phase B",
-      "250 ml d'Alcool éthylique alimentaire bio 50° — Solvant B (esters linalyliques et faradiol)"
+      "Fleurs de Lavande vraie (Lavandula angustifolia) — Phase A",
+      "Fleurs de Souci / Calendula (Calendula officinalis) — Phase A",
+      "Eau distillée — Solvant A",
+      "Glycérine bio — Solvant A",
+      "Fleurs de Lavande — Phase B",
+      "Fleurs de Calendula — Phase B",
+      "Alcool éthylique alimentaire bio 50° — Solvant B (esters linalyliques et faradiol)"
     ],
     "sachetA": {
       "composition": [
-        "30 g de Lavande vraie",
-        "25 g de Calendula"
+        "Lavande vraie",
+        "Calendula"
       ],
-      "solvent": "385 ml d'Eau distillée + 165 ml de Glycérine bio",
-      "temp": "60°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "15 g de Lavande vraie",
-        "10 g de Calendula"
+        "Lavande vraie",
+        "Calendula"
       ],
-      "solvent": "Alcool éthylique bio 50° (250 ml — titre optimal pour esters linalyliques et faradiol)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
-      "Étape 1 : Phase A — Déposer fleurs de lavande et souci dans le panier inox. Verser eau et glycérine. Chauffer à 60°C pendant 2h00.",
-      "Étape 2 : Transition obligatoire — Laisser refroidir naturellement cuve éteinte, filtrer la Phase A, puis vider, nettoyer (programme Nettoyage 5 min) et sécher intégralement la cuve.",
-      "Étape 3 : Phase B alcoolique (50°) — Placer les plantes de la Phase B en cuve propre et sèche avec 250 ml d'alcool alimentaire à 50° (entre MIN et MAX, pièce ventilée, aucune flamme).",
-      "Étape 4 : Extraction Phase B — Pour cette dilution hydro-alcoolique contenant de l'eau, réaliser la macération en bocal hermétique hors appareil à l'abri de la lumière (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool en glycérine ou huile végétale possible dans BloomLab® sous surveillance).",
-      "Étape 5 : Filtration et Assemblage — Filtrer sur étamine fine, assembler les fractions A et B hors appareil et embouteiller en flacon verre ambré."
+      "Étape 5 : Filtration et Assemblage — Filtrer sur étamine fine, assembler les fractions A et B hors appareil et embouteiller en flacon verre ambré.",
+      "Étape d'extraction : solvants, températures, durées et répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab."
     ],
     "molecularSignature": [
       {
@@ -20571,8 +20488,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 15,
     "machineTimeMinutes": 300,
     "totalTimeMinutes": 315,
-    "tempSachetA": "65°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 500,
     "heritage": {
@@ -20596,38 +20513,35 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A6"
     ],
     "ingredients": [
-      "30 g de Feuilles de Plantain lancéolé — Phase A",
-      "25 g de Racine de Réglisse concassée — Phase A",
-      "385 ml d'Eau distillée — Solvant A",
-      "165 ml de Glycérine bio — Solvant A",
-      "15 g de Plantain lancéolé — Phase B",
-      "10 g de Racine de Réglisse — Phase B",
-      "250 ml d'Alcool éthylique alimentaire bio 55° — Solvant B (acide glycyrrhizique et flavonoïdes)"
+      "Feuilles de Plantain lancéolé — Phase A",
+      "Racine de Réglisse concassée — Phase A",
+      "Eau distillée — Solvant A",
+      "Glycérine bio — Solvant A",
+      "Plantain lancéolé — Phase B",
+      "Racine de Réglisse — Phase B",
+      "Alcool éthylique alimentaire bio 55° — Solvant B (acide glycyrrhizique et flavonoïdes)"
     ],
     "sachetA": {
       "composition": [
-        "30 g de Plantain lancéolé",
-        "25 g de Racine de Réglisse"
+        "Plantain lancéolé",
+        "Racine de Réglisse"
       ],
-      "solvent": "385 ml d'Eau distillée + 165 ml de Glycérine bio",
-      "temp": "65°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "15 g de Plantain lancéolé",
-        "10 g de Racine de Réglisse"
+        "Plantain lancéolé",
+        "Racine de Réglisse"
       ],
-      "solvent": "Alcool éthylique bio 55° (250 ml — titre optimal pour acide glycyrrhizique et flavonoïdes)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
-      "Étape 1 : Phase A — Disposer plantain et réglisse dans le panier inox. Verser eau et glycérine. Chauffer à 65°C pendant 2h00.",
-      "Étape 2 : Transition obligatoire — Laisser refroidir naturellement cuve éteinte, filtrer la Phase A, puis vider, nettoyer (programme Nettoyage 5 min) et sécher intégralement la cuve.",
-      "Étape 3 : Phase B alcoolique (55°) — Placer les plantes de la Phase B en cuve propre et sèche avec 250 ml d'alcool alimentaire à 55° (entre MIN et MAX, pièce ventilée, aucune flamme).",
-      "Étape 4 : Extraction Phase B — Pour cette dilution hydro-alcoolique contenant de l'eau, réaliser la macération en bocal hermétique hors appareil à l'abri de la lumière (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool en glycérine ou huile végétale possible dans BloomLab® sous surveillance).",
-      "Étape 5 : Filtration et Assemblage — Filtrer sur étamine fine, assembler les fractions A et B hors appareil et embouteiller en flacon verre ambré."
+      "Étape 5 : Filtration et Assemblage — Filtrer sur étamine fine, assembler les fractions A et B hors appareil et embouteiller en flacon verre ambré.",
+      "Étape d'extraction : solvants, températures, durées et répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab."
     ],
     "molecularSignature": [
       {
@@ -20697,8 +20611,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 20,
     "machineTimeMinutes": 300,
     "totalTimeMinutes": 320,
-    "tempSachetA": "75°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 500,
     "heritage": {
@@ -20723,38 +20637,35 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A2"
     ],
     "ingredients": [
-      "30 g d'Échinacée pourpre (Echinacea purpurea) — Phase A",
-      "25 g de Feuilles d'Ortie dioïque (Urtica dioica) — Phase A",
-      "385 ml d'Eau distillée — Solvant A",
-      "165 ml de Glycérine bio — Solvant A",
-      "15 g d'Échinacée pourpre — Phase B",
-      "10 g de Feuilles d'Ortie dioïque — Phase B",
-      "250 ml d'Alcool éthylique alimentaire bio 60° — Solvant B (alkylamides, lignanes et stérols)"
+      "Échinacée pourpre (Echinacea purpurea) — Phase A",
+      "Feuilles d'Ortie dioïque (Urtica dioica) — Phase A",
+      "Eau distillée — Solvant A",
+      "Glycérine bio — Solvant A",
+      "Échinacée pourpre — Phase B",
+      "Feuilles d'Ortie dioïque — Phase B",
+      "Alcool éthylique alimentaire bio 60° — Solvant B (alkylamides, lignanes et stérols)"
     ],
     "sachetA": {
       "composition": [
-        "30 g d'Échinacée pourpre",
-        "25 g d'Ortie dioïque"
+        "Échinacée pourpre",
+        "Ortie dioïque"
       ],
-      "solvent": "385 ml d'Eau distillée + 165 ml de Glycérine bio",
-      "temp": "75°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "15 g d'Échinacée pourpre",
-        "10 g d'Ortie dioïque"
+        "Échinacée pourpre",
+        "Ortie dioïque"
       ],
-      "solvent": "Alcool éthylique bio 60° (250 ml — titre optimal pour alkylamides, lignanes et stérols)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
-      "Étape 1 : Phase A — Mettre échinacée et ortie dans le panier inox. Verser eau et glycérine. Chauffer à 75°C pendant 2h00.",
-      "Étape 2 : Transition obligatoire — Laisser refroidir naturellement cuve éteinte, filtrer la Phase A, puis vider, nettoyer (programme Nettoyage 5 min) et sécher intégralement la cuve.",
-      "Étape 3 : Phase B alcoolique (60°) — Placer les plantes de la Phase B en cuve propre et sèche avec 250 ml d'alcool alimentaire à 60° (entre MIN et MAX, pièce ventilée, aucune flamme).",
-      "Étape 4 : Extraction Phase B — Pour cette dilution hydro-alcoolique contenant de l'eau, réaliser la macération en bocal hermétique hors appareil à l'abri de la lumière (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool en glycérine ou huile végétale possible dans BloomLab® sous surveillance).",
-      "Étape 5 : Filtration et Assemblage — Filtrer sur étamine fine, assembler les fractions A et B hors appareil et embouteiller en flacon verre ambré."
+      "Étape 5 : Filtration et Assemblage — Filtrer sur étamine fine, assembler les fractions A et B hors appareil et embouteiller en flacon verre ambré.",
+      "Étape d'extraction : solvants, températures, durées et répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab."
     ],
     "molecularSignature": [
       {
@@ -20824,8 +20735,8 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
     "prepTimeMinutes": 20,
     "machineTimeMinutes": 300,
     "totalTimeMinutes": 320,
-    "tempSachetA": "75°C",
-    "tempSachetB": "Bocal hermétique hors appareil",
+    "tempSachetA": "Réservé aux acheteurs BloomLab",
+    "tempSachetB": "Réservé aux acheteurs BloomLab",
     "shelfLife": "Au réfrigérateur en flacon ambré propre ; consommation rapide recommandée (durée exacte non validée par étude spécifique)",
     "yieldMl": 500,
     "heritage": {
@@ -20850,38 +20761,35 @@ export const HERBIER_RECIPES: HerbierRecipe[] = [
       "A5"
     ],
     "ingredients": [
-      "30 g de Racine de Rhodiola concassée (Rhodiola rosea) — Phase A",
-      "25 g de Racine d'Éleuthérocoque en lamelles (Eleutherococcus senticosus) — Phase A",
-      "385 ml d'Eau distillée — Solvant A",
-      "165 ml de Glycérine bio — Solvant A",
-      "15 g de Racine de Rhodiola — Phase B",
-      "10 g de Racine d'Éleuthérocoque — Phase B",
-      "250 ml d'Alcool éthylique alimentaire bio 70° — Solvant B (rosavines et éleuthérosides B/E)"
+      "Racine de Rhodiola concassée (Rhodiola rosea) — Phase A",
+      "Racine d'Éleuthérocoque en lamelles (Eleutherococcus senticosus) — Phase A",
+      "Eau distillée — Solvant A",
+      "Glycérine bio — Solvant A",
+      "Racine de Rhodiola — Phase B",
+      "Racine d'Éleuthérocoque — Phase B",
+      "Alcool éthylique alimentaire bio 70° — Solvant B (rosavines et éleuthérosides B/E)"
     ],
     "sachetA": {
       "composition": [
-        "30 g de Racine de Rhodiola",
-        "25 g de Racine d'Éleuthérocoque"
+        "Racine de Rhodiola",
+        "Racine d'Éleuthérocoque"
       ],
-      "solvent": "385 ml d'Eau distillée + 165 ml de Glycérine bio",
-      "temp": "75°C",
-      "duration": "2h00"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "sachetB": {
       "composition": [
-        "15 g de Racine de Rhodiola",
-        "10 g de Racine d'Éleuthérocoque"
+        "Racine de Rhodiola",
+        "Racine d'Éleuthérocoque"
       ],
-      "solvent": "Alcool éthylique bio 70° (250 ml — titre optimal pour rosavines et éleuthérosides B/E)",
-      "temp": "Bocal hermétique hors appareil",
-      "duration": "Macération traditionnelle hors appareil"
+      "solvent": "Réservé aux acheteurs BloomLab",
+      "temp": "Réservé aux acheteurs BloomLab",
+      "duration": "Réservé aux acheteurs BloomLab"
     },
     "instructions": [
-      "Étape 1 : Phase A — Déposer rhodiola et éleuthérocoque dans le panier inox. Verser eau et glycérine. Chauffer à 75°C pendant 2h00.",
-      "Étape 2 : Transition obligatoire — Laisser refroidir naturellement cuve éteinte, filtrer la Phase A, puis vider, nettoyer (programme Nettoyage 5 min) et sécher intégralement la cuve.",
-      "Étape 3 : Phase B alcoolique (70°) — Placer les plantes de la Phase B en cuve propre et sèche avec 250 ml d'alcool alimentaire à 70° (entre MIN et MAX, pièce ventilée, aucune flamme).",
-      "Étape 4 : Extraction Phase B — Pour cette dilution hydro-alcoolique contenant de l'eau, réaliser la macération en bocal hermétique hors appareil à l'abri de la lumière (ne pas chauffer d'alcool dilué à l'eau en mode Tincture ; option sans alcool en glycérine ou huile végétale possible dans BloomLab® sous surveillance).",
-      "Étape 5 : Filtration et Assemblage — Filtrer sur étamine fine, assembler les fractions A et B hors appareil et embouteiller en flacon verre ambré."
+      "Étape 5 : Filtration et Assemblage — Filtrer sur étamine fine, assembler les fractions A et B hors appareil et embouteiller en flacon verre ambré.",
+      "Étape d'extraction : solvants, températures, durées et répartition entre les sachets A et B font partie du protocole réservé aux acheteurs de la BloomLab."
     ],
     "molecularSignature": [
       {

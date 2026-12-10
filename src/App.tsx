@@ -29,68 +29,69 @@ import { ShippingMethod } from './lib/shippingUtils';
 import { getBloomLabSoloPrice, isBloomLabSoloItemId } from './config/christmasOffer';
 import { observeColonTypography } from './utils/typographyGuard';
 import { formatPrice } from './lib/formatPrice';
+import { lazyPage } from './utils/lazyPage';
 
 import HomeContent from './HomeContent';
-import HerbariumContent from './HerbariumContent';
-import StoreContent from './StoreContent';
-import GuideContent from './GuideContent';
+const HerbariumContent = lazyPage(() => import('./HerbariumContent'));
+const StoreContent = lazyPage(() => import('./StoreContent'));
+const GuideContent = lazyPage(() => import('./GuideContent'));
 import CartContent from './CartContent';
 import CheckoutFlow from './CheckoutFlow';
-import ProductDetail from './ProductDetail';
-import CulinarySection from './CulinarySection';
-import TremellaBeautySoupRecipe from './TremellaBeautySoupRecipe';
-import CosmeticsContent from './CosmeticsContent';
-import LibraryLanding from './LibraryLanding';
-import ActivationPage from './ActivationPage';
-import LegalPages from './LegalPages';
+const ProductDetail = lazyPage(() => import('./ProductDetail'));
+const CulinarySection = lazyPage(() => import('./CulinarySection'));
+const TremellaBeautySoupRecipe = lazyPage(() => import('./TremellaBeautySoupRecipe'));
+const CosmeticsContent = lazyPage(() => import('./CosmeticsContent'));
+const LibraryLanding = lazyPage(() => import('./LibraryLanding'));
+const ActivationPage = lazyPage(() => import('./ActivationPage'));
+const LegalPages = lazyPage(() => import('./LegalPages'));
 import ThankYouPage from './ThankYouPage';
-import ChatContent from './ChatContent';
-import AccountContent from './AccountContent';
-import RecipesContent from './RecipesContent';
-import PublicRecipeCatalog from './components/recipes/PublicRecipeCatalog';
-import AdminDashboard from './components/AdminDashboard';
-import ManifesteContent from './ManifesteContent';
-import MachineLanding from './MachineLanding';
-import InfuseurBotaniqueGuide from './InfuseurBotaniqueGuide';
-import PhytotherapyResetPage from './PhytotherapyResetPage';
-import PhycocyanineResetRecipe from './PhycocyanineResetRecipe';
-import PillarExtraction from './PillarExtraction';
-import PillarInfusion from './PillarInfusion';
-import PillarOil from './PillarOil';
-import PillarAdaptogens from './PillarAdaptogens';
-import SolventsGuide from './SolventsGuide';
+const ChatContent = lazyPage(() => import('./ChatContent'));
+const AccountContent = lazyPage(() => import('./AccountContent'));
+const RecipesContent = lazyPage(() => import('./RecipesContent'));
+const PublicRecipeCatalog = lazyPage(() => import('./components/recipes/PublicRecipeCatalog'));
+const AdminDashboard = lazyPage(() => import('./components/AdminDashboard'));
+const ManifesteContent = lazyPage(() => import('./ManifesteContent'));
+const MachineLanding = lazyPage(() => import('./MachineLanding'));
+const InfuseurBotaniqueGuide = lazyPage(() => import('./InfuseurBotaniqueGuide'));
+const PhytotherapyResetPage = lazyPage(() => import('./PhytotherapyResetPage'));
+const PhycocyanineResetRecipe = lazyPage(() => import('./PhycocyanineResetRecipe'));
+const PillarExtraction = lazyPage(() => import('./PillarExtraction'));
+const PillarInfusion = lazyPage(() => import('./PillarInfusion'));
+const PillarOil = lazyPage(() => import('./PillarOil'));
+const PillarAdaptogens = lazyPage(() => import('./PillarAdaptogens'));
+const SolventsGuide = lazyPage(() => import('./SolventsGuide'));
 import PendingContent from './PendingContent';
 import IndexBisContent from './IndexBisContent';
 import * as SEOArticlesExports from './SEOArticlesContent';
 import { NewsletterPreferences } from './NewsletterPreferences';
 import { AdminNewsletter } from './components/AdminNewsletter';
-import BlogContent from './BlogContent';
-import FaqContent from './FaqContent';
-import ContactContent from './ContactContent';
-import ArticlesContent from './ArticlesContent';
-import PremiumInfoContent from './PremiumInfoContent';
-import LexiqueContent from './LexiqueContent';
-import TerrainPillar from './TerrainPillar';
-import ExtractionCalculator from './components/ExtractionCalculator';
-import ProtocolePsoriasisContent from './ProtocolePsoriasisContent';
-import ProtocoleSiboContent from './ProtocoleSiboContent';
-import ProtocoleMyelineContent from './ProtocoleMyelineContent';
-import ProtocoleDecalcificationPinealeContent from './ProtocoleDecalcificationPinealeContent';
-import BlogVieillissementMyelineContent from './BlogVieillissementMyelineContent';
-import BloomAcademiePage from './BloomAcademiePage';
-import Les4ArchitecturesContent from './Les4ArchitecturesContent';
-import CommentLireModeleBloomContent from './CommentLireModeleBloomContent';
-import WomenAcademy from './WomenAcademy';
-import NeufAxesHistoriquesContent from './NeufAxesHistoriquesContent';
-import ChargeAllostatiqueContent from './ChargeAllostatiqueContent';
-import MetabolismeInsulineContent from './MetabolismeInsulineContent';
-import ProtocolesSystemiquesContent from './ProtocolesSystemiquesContent';
-import Module0ChocParadigmeContent from './academie/Module0ChocParadigmeContent';
-import AxeA1EmonctoiresContent from './academie/AxeA1EmonctoiresContent';
-import PillarPagesContent from './PillarPagesContent';
-import MicronutritionHub from './pages/MicronutritionHub';
-import MicronutritionGuideAchat from './pages/MicronutritionGuideAchat';
-import MicronutritionPrecautions from './pages/MicronutritionPrecautions';
+const BlogContent = lazyPage(() => import('./BlogContent'));
+const FaqContent = lazyPage(() => import('./FaqContent'));
+const ContactContent = lazyPage(() => import('./ContactContent'));
+const ArticlesContent = lazyPage(() => import('./ArticlesContent'));
+const PremiumInfoContent = lazyPage(() => import('./PremiumInfoContent'));
+const LexiqueContent = lazyPage(() => import('./LexiqueContent'));
+const TerrainPillar = lazyPage(() => import('./TerrainPillar'));
+const ExtractionCalculator = lazyPage(() => import('./components/ExtractionCalculator'));
+const ProtocolePsoriasisContent = lazyPage(() => import('./ProtocolePsoriasisContent'));
+const ProtocoleSiboContent = lazyPage(() => import('./ProtocoleSiboContent'));
+const ProtocoleMyelineContent = lazyPage(() => import('./ProtocoleMyelineContent'));
+const ProtocoleDecalcificationPinealeContent = lazyPage(() => import('./ProtocoleDecalcificationPinealeContent'));
+const BlogVieillissementMyelineContent = lazyPage(() => import('./BlogVieillissementMyelineContent'));
+const BloomAcademiePage = lazyPage(() => import('./BloomAcademiePage'));
+const Les4ArchitecturesContent = lazyPage(() => import('./Les4ArchitecturesContent'));
+const CommentLireModeleBloomContent = lazyPage(() => import('./CommentLireModeleBloomContent'));
+const WomenAcademy = lazyPage(() => import('./WomenAcademy'));
+const NeufAxesHistoriquesContent = lazyPage(() => import('./NeufAxesHistoriquesContent'));
+const ChargeAllostatiqueContent = lazyPage(() => import('./ChargeAllostatiqueContent'));
+const MetabolismeInsulineContent = lazyPage(() => import('./MetabolismeInsulineContent'));
+const ProtocolesSystemiquesContent = lazyPage(() => import('./ProtocolesSystemiquesContent'));
+const Module0ChocParadigmeContent = lazyPage(() => import('./academie/Module0ChocParadigmeContent'));
+const AxeA1EmonctoiresContent = lazyPage(() => import('./academie/AxeA1EmonctoiresContent'));
+const PillarPagesContent = lazyPage(() => import('./PillarPagesContent'));
+const MicronutritionHub = lazyPage(() => import('./pages/MicronutritionHub'));
+const MicronutritionGuideAchat = lazyPage(() => import('./pages/MicronutritionGuideAchat'));
+const MicronutritionPrecautions = lazyPage(() => import('./pages/MicronutritionPrecautions'));
 import { usePageSeo } from './hooks/usePageSeo';
 import { trackAddToCart } from './utils/analytics';
 import { getProductSheets } from './data/productDetailsData';
@@ -895,7 +896,7 @@ export default function App({ initialPath, initialSearch }: AppProps = {}) {
                     setIsCalculatorOpen(true);
                     setMobileMenuOpen(false);
                   }}
-                  className="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-[#E8772E] hover:bg-[#EE8A48] text-[#1E2E25] font-bold text-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  className="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-[#FAF7F2] font-semibold text-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   aria-label={
                     selectedLanguage === 'fr'
                       ? 'Calculateur de dilution (alcool 96° / eau)'
@@ -904,7 +905,7 @@ export default function App({ initialPath, initialSearch }: AppProps = {}) {
                       : 'Dilution calculator (96° alcohol / water)'
                   }
                 >
-                  <Calculator className="w-4 h-4 text-[#1E2E25]" aria-hidden="true" />
+                  <Calculator className="w-4 h-4 text-[#FAF7F2]" aria-hidden="true" />
                   <span>
                     {selectedLanguage === 'fr'
                       ? 'Calculatrice (dilution alcool / eau)'

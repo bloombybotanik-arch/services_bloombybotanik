@@ -78,6 +78,8 @@ async function runPrerender() {
 
   try {
     const entryMod = await vite.ssrLoadModule('/src/entry-server.tsx');
+    // Pages chargées en différé côté navigateur : on les charge toutes avant le rendu synchrone.
+    if (typeof entryMod.preloadAllPages === 'function') await entryMod.preloadAllPages();
     const renderRouteHtml: (reqPath: string) => { appHtml: string; seo: any } = entryMod.renderRouteHtml;
     const injectSsrResultIntoHtml: (t: string, a: string, s: any) => string =
       entryMod.injectSsrResultIntoHtml;

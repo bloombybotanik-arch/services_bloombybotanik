@@ -1,3 +1,20 @@
+# Robots d'entraînement d'IA : refusés (ajout 2026-12-10).
+# Les robots de recherche (Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, PerplexityBot) restent autorisés.
+User-agent: GPTBot
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: anthropic-ai
+User-agent: ClaudeBot
+User-agent: Bytespider
+User-agent: meta-externalagent
+User-agent: FacebookBot
+User-agent: Diffbot
+User-agent: Omgilibot
+User-agent: cohere-ai
+User-agent: img2dataset
+Disallow: /
+
 User-agent: *
 Allow: /
 Allow: /images/
@@ -14,6 +31,7 @@ Disallow: /activation
 Disallow: /en-attente
 Disallow: /newsletter/
 Disallow: /api/
+Disallow: /data/
 
 Sitemap: https://bloombybotanik.com/sitemap.xml
 Sitemap: https://bloombybotanik.com/sitemap-fr.xml

@@ -22,7 +22,7 @@ import { Language } from './translations';
 import { View } from './types';
 import { TREMELLA_RECIPE_COPY } from './data/tremellaRecipeData';
 import { buildArticleSchema } from './seo/schemaBuilders';
-import tremellaSoupImg from './assets/images/soupe_beaute_tremella_1794992328062.jpg';
+const tremellaSoupImg = '/images/soupe-beaute-tremella.jpg';
 
 interface TremellaBeautySoupRecipeProps {
   lang?: Language;

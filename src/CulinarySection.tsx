@@ -7,7 +7,7 @@ import { DifficultyBadge } from './components/DifficultyBadge';
 import { BeforeYouStartBlock } from './components/BeforeYouStartBlock';
 import { getRecipeDifficulty } from './data/recipeDifficulty';
 import { PageIntroHeader } from './components/ui/PageIntroHeader';
-import tremellaSoupImg from './assets/images/soupe_beaute_tremella_1794992328062.jpg';
+const tremellaSoupImg = '/images/soupe-beaute-tremella.jpg';
 
 
 const renderExtractionParam = (plantId: string, key: string, param: ExtractionParams, t: any) => {

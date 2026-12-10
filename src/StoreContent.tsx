@@ -178,6 +178,11 @@ interface StoreContentProps {
   lang: Language;
 }
 
+// Certains identifiants de panier n'ont pas de page publique à leur nom :
+// le lien pointe vers l'adresse canonique pour éviter une 404.
+const PRODUCT_HREF_ALIASES: Record<string, string> = { 'algue-sea-moss': 'chondrus' };
+const productHref = (id: string) => `/boutique/${PRODUCT_HREF_ALIASES[id] || id}/`;
+
 export default function StoreContent({ currentView, onNavigate, onNavigatePending, onNavigateDetail, onAddToCart, lang }: StoreContentProps) {
   const handleNavigateDetail = (id: string) => {
     if (id === 'abonnements-numeriques' || id === 'abonnement' || id === 'bloomlab') {
@@ -432,7 +437,7 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
             {products.filter(p => (p as any).isBundle).map((product) => (
               <a 
                 key={product.id} 
-                href={`/boutique/${product.id}/`}
+                href={productHref(product.id)}
                 onClick={(e) => {
                   if (!e.ctrlKey && !e.metaKey && !e.shiftKey) {
                     e.preventDefault();
@@ -578,7 +583,7 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
             return (
               <a 
                 key={product.id} 
-                href={`/boutique/${product.id}/`}
+                href={productHref(product.id)}
                 onClick={(e) => {
                   if (!e.ctrlKey && !e.metaKey && !e.shiftKey) {
                     e.preventDefault();
@@ -674,7 +679,7 @@ export default function StoreContent({ currentView, onNavigate, onNavigatePendin
                 {products.filter(p => (p as any).isSpecial).map((product) => (
                   <a 
                     key={product.id}
-                    href={`/boutique/${product.id}/`}
+                    href={productHref(product.id)}
                     className="block sm:flex sm:flex-col bg-white rounded-3xl sm:rounded-[32px] shadow-sm hover:shadow-xl transition-all cursor-pointer group border border-botanik-green/5 overflow-hidden"
                     onClick={(e) => {
                       if (!e.ctrlKey && !e.metaKey && !e.shiftKey) {

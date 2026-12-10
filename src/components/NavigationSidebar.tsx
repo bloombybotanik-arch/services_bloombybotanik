@@ -146,12 +146,12 @@ export const NavigationSidebar: React.FC<NavigationSidebarProps> = ({
           <button
             type="button"
             onClick={onOpenCalculator}
-            className="flex-1 flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-[#E8772E] hover:bg-[#EE8A48] text-xs font-bold text-[#1E2E25] transition-all cursor-pointer shadow-md shadow-orange-900/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="flex-1 flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-[#FAF7F2] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             id="sidebar-calculator-btn"
             title={calculatorTooltip}
             aria-label={calculatorTooltip}
           >
-            <Calculator className="w-3.5 h-3.5 text-[#1E2E25] shrink-0" aria-hidden="true" />
+            <Calculator className="w-3.5 h-3.5 text-[#FAF7F2] shrink-0" aria-hidden="true" />
             <span>{lang === 'fr' ? 'Calculatrice' : lang === 'de' ? 'Rechner' : 'Calculator'}</span>
           </button>
         </div>

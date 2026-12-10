@@ -103,7 +103,7 @@ export interface HeroGalleryMediaItem {
 export const HERO_GALLERY_MEDIA: HeroGalleryMediaItem[] = [
   {
     type: 'video',
-    src: '/videos/Full_BloomLab_Serum.mp4',
+    src: '/videos/Full_BloomLab_Serum-720.mp4',
     poster: '/img/produit/bloomlab-face-1200x1200.jpg',
     alt: 'Présentation vidéo du Coffret Découverte BloomLab® — Sérum botanique',
     label: 'Vidéo BloomLab®',
@@ -206,35 +206,43 @@ export const HOME_PILLARS: HomePillar[] = [
 ];
 
 export const HOME_COMPARISON_ROWS: ComparisonRow[] = [
+  // Colonnes : traditional = bocal (macération à froid), blender = bain-marie (casserole), bloomlab = BloomLab.
+  // Durées « bocal » et « bain-marie » : ce que donnent les guides DIY en 1re page Google (vérifié le 10/12/2026).
   {
-    criterion: 'Maîtrise thermique',
-    traditional: 'Aléatoire (soleil 20–45 °C) ou ébullition brutale',
-    blender: 'Haute chauffe sans palier botanique bas',
-    bloomlab: 'Contrôle au degré près de 0 à 121 °C',
+    criterion: 'Temps',
+    traditional: '3 à 6 semaines',
+    blender: 'Quelques heures',
+    bloomlab: 'Quelques heures (minuterie de 30 min à 12 h)',
   },
   {
-    criterion: 'Intégrité du Totum végétal',
-    traditional: 'Oxydation longue ou perte des notes volatiles',
-    blender: 'Lames broyeuses : pulpe amère et trouble',
-    bloomlab: 'Agitation douce sans lames · Totum préservé',
+    criterion: 'Surveillance',
+    traditional: 'Secouer le bocal chaque jour',
+    blender: 'Rester à côté de la casserole, ajouter de l’eau',
+    bloomlab: 'Programme lancé, arrêt automatique',
   },
   {
-    criterion: 'Matériaux au contact',
-    traditional: 'Couvercles plastiques ou joints parfois exposés',
-    blender: 'Bol plastique ou revêtement antiadhésif',
-    bloomlab: 'Cuve 100 % Inox 304 alimentaire sans PTFE/PFAS',
+    criterion: 'Température',
+    traditional: 'Celle de la pièce ou du soleil, variable',
+    blender: 'Difficile à tenir au degré près',
+    bloomlab: 'Réglée et tenue de 0 à 121 °C',
   },
   {
-    criterion: 'Filtration & clarté',
-    traditional: 'Pressage manuel long et salissant',
-    blender: 'Micro-débris broyés colmatant les filtres',
-    bloomlab: 'Infusion limpide · Accessoire de filtration fine inclus',
+    criterion: 'Brassage',
+    traditional: 'À la main',
+    blender: 'À la main',
+    bloomlab: 'Agitation programmée, sans lames',
   },
   {
-    criterion: 'Temps d’obtention',
-    traditional: '28 à 42 jours de macération traditionnelle',
-    blender: 'Cycles culinaires rapides sans palier doux',
-    bloomlab: 'Dès 2 heures (minuterie 30 min à 12 h)',
+    criterion: 'Même résultat d’une fois à l’autre',
+    traditional: 'Dépend de la saison',
+    blender: 'Dépend de votre attention',
+    bloomlab: 'Mêmes réglages, même préparation',
+  },
+  {
+    criterion: 'Matériau au contact',
+    traditional: 'Verre (selon le bocal)',
+    blender: 'Selon la casserole',
+    bloomlab: 'Cuve inox 304 sans revêtement PTFE/PFAS',
   },
 ];
 

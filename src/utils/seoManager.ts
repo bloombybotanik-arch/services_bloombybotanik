@@ -407,7 +407,7 @@ const VIEW_SEO_MAP: Record<string, SEOEntry> = {
   },
   'recette-phycocyanine': {
     title: "Phycocyanine & Reset Homéostasique | Extraction BloomLab",
-    description: "Extrayez la phycocyanine de spiruline à 40°C avec la BloomLab pour soutenir vos mitochondries et optimiser les Phases 2 et 3 du Reset Homéostasique.",
+    description: "La phycocyanine est le pigment bleu thermosensible de la spiruline. La recette complète fait partie du Reset Homéostasique réservé aux acheteurs BloomLab.",
     path: "/academie/reset-homeostasique/phycocyanine/"
   },
   contact: {
@@ -1461,8 +1461,8 @@ export function updateDocumentSEO(config?: any, _lang?: any, productId?: string,
       const canonical = 'https://bloombybotanik.com/academie/reset-homeostasique/phycocyanine/';
       if (_lang === 'en') {
         applySEOMetadata(
-          'Phycocyanin & Homeostatic Reset | BloomLab 40°C Extraction',
-          'Extract spirulina phycocyanin at 40°C with BloomLab to support mitochondria, modulate NF-κB/Nrf2 and enhance Phases 2 & 3 of Homeostatic Reset.',
+          'Phycocyanin & Homeostatic Reset | BloomLab Owners Area',
+          'Phycocyanin is the heat-sensitive blue pigment of spirulina. The full recipe is part of the Homeostatic Reset reserved for BloomLab owners.',
           canonical,
           false
         );
@@ -1470,8 +1470,8 @@ export function updateDocumentSEO(config?: any, _lang?: any, productId?: string,
       }
       if (_lang === 'de') {
         applySEOMetadata(
-          'Phycocyanin & Homöostatischer Reset | BloomLab 40°C Extraktion',
-          'Extrahieren Sie Spirulina-Phycocyanin bei 40°C mit der BloomLab zur Unterstützung der Mitochondrien in Phase 2 & 3 des Homöostatischen Resets.',
+          'Phycocyanin & Homöostatischer Reset | Bereich für BloomLab-Besitzer',
+          'Phycocyanin ist das hitzeempfindliche blaue Pigment der Spirulina. Das vollständige Rezept gehört zum Reset für BloomLab-Besitzer.',
           canonical,
           false
         );
