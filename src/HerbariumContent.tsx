@@ -419,6 +419,38 @@ export default function HerbariumContent({
     };
   }, []);
 
+  if (!isPremium) {
+    const gateTexts = lang === 'fr'
+      ? { title: "L'Herbier est réservé aux membres", text: "Cette bibliothèque de fiches botaniques est accessible avec la BloomLab® ou avec un abonnement actif.", cta: "Découvrir les abonnements" }
+      : lang === 'de'
+      ? { title: "Das Herbarium ist Mitgliedern vorbehalten", text: "Diese Bibliothek botanischer Monographien ist mit der BloomLab® oder einem aktiven Abonnement zugänglich.", cta: "Abonnements ansehen" }
+      : { title: "The Herbarium is reserved for members", text: "This library of botanical monographs is available with the BloomLab® or an active subscription.", cta: "View subscriptions" };
+    return (
+      <div className="pb-20">
+        <PageIntroHeader
+          breadcrumb={lang === 'fr' ? "Accueil / Ressources / L'Herbier" : "Home / Resources / Herbarium"}
+          badge={lang === 'fr' ? "RESSOURCES • PHYTOTHÉRAPIE & TOTUM" : "RESOURCES • HERBARIUM & TOTUM"}
+          title={lang === 'fr' ? "L'Herbier Médicinal Bloom" : "The Bloom Medicinal Herbarium"}
+          subtitle={lang === 'fr' ? "La pharmacopée vivante et la science des principes actifs" : "Living Pharmacopoeia and Active Botanical Principles"}
+        />
+        <div className="max-w-xl mx-auto px-6 py-16 text-center space-y-6">
+          <div className="w-14 h-14 mx-auto bg-white rounded-2xl border border-[#0F261E]/10 shadow-md flex items-center justify-center">
+            <Lock className="w-6 h-6 text-[#0F261E]" />
+          </div>
+          <h2 className="text-2xl font-black text-[#0F261E]">{gateTexts.title}</h2>
+          <p className="text-[#0F261E]/75 leading-relaxed">{gateTexts.text}</p>
+          <button
+            type="button"
+            onClick={() => onRequirePremium?.()}
+            className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#0F261E] text-white font-bold hover:opacity-90"
+          >
+            {gateTexts.cta}
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   if (selectedPlant) {
     const family = 'Usage Traditionnel & Botanique';
     const terrains = selectedPlant.terrains_cibles

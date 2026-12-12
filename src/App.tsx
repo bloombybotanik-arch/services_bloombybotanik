@@ -532,7 +532,10 @@ export default function App({ initialPath, initialSearch }: AppProps = {}) {
               (snap) => {
                 if (snap.exists()) {
                   const data = snap.data();
-                  const hasPaid = Boolean(data?.isPremium) && (!data?.isPremiumUntil || new Date(data.isPremiumUntil).getTime() > Date.now());
+                  // Accès payant : machine achetée (machineOwned, écrit par le serveur) ou abonnement actif.
+                  // Le serveur écrit status:'premium' + isPremiumUntil ; on accepte aussi isPremium pour compatibilité.
+                  const subActive = (Boolean(data?.isPremium) || data?.status === 'premium') && Boolean(data?.isPremiumUntil) && new Date(data.isPremiumUntil).getTime() > Date.now();
+                  const hasPaid = data?.machineOwned === true || subActive;
                   setIsSubscribed(hasPaid);
                 } else {
                   setIsSubscribed(false);
