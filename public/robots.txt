@@ -14,6 +14,9 @@ Disallow: /activation
 Disallow: /en-attente
 Disallow: /newsletter/
 Disallow: /api/
+# Modèles de recherche et paramètres sans valeur pour l'index
+Disallow: /*search_term_string
+Disallow: /*?q=
 
 Sitemap: https://bloombybotanik.com/sitemap.xml
 Sitemap: https://bloombybotanik.com/sitemap-fr.xml

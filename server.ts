@@ -25,7 +25,7 @@ import { createRequire } from "module";
 import dotenv from "dotenv";
 import { getRouteMeta, ROUTES_META, type RouteMeta } from "./src/seo/routesMeta";
 import { resolveServerSeo } from "./src/seo/serverSeoResolver";
-import { isSensitivePhytotherapyPath } from "./src/seo/recipeIndexing";
+import { isNoindexRecipePath } from "./src/seo/recipeIndexing";
 import {
   buildOrganizationSchema,
   buildWebSiteSchema,
@@ -1922,7 +1922,7 @@ function injectServerSEO(html: string, reqPath: string): { html: string; statusC
     ) {
       const cleanRecipePath = pathOnly.endsWith("/") ? pathOnly : pathOnly + "/";
       const isRecipeNoindex = isPathologyNoindexPath(cleanRecipePath);
-      const isSensitiveRecipe = isSensitivePhytotherapyPath(cleanRecipePath);
+      const isSensitiveRecipe = isNoindexRecipePath(cleanRecipePath);
 
       // 0.1 Fiche Recette Herbier Migrée
       const herbierRecipe = ssrMods.getHerbierRecipeByPath(cleanRecipePath);
@@ -2045,9 +2045,12 @@ function injectServerSEO(html: string, reqPath: string): { html: string; statusC
           if (!catMatch[2] && queryPageNum && queryPageNum > 1) {
             renderedCat.canonical = `https://bloombybotanik.com/recettes/${category}/?page=${queryPageNum}`;
           }
+          // Pages 2+ d'une catégorie : utiles à la navigation, inutiles dans l'index (noindex, follow).
+          const isPaginatedListing = pageNum > 1;
           return {
-            html: finalizeRecipeSsrHtml(html, renderedCat, 'website', false, false, cleanRecipePath),
+            html: finalizeRecipeSsrHtml(html, renderedCat, 'website', false, false, cleanRecipePath, isPaginatedListing),
             statusCode: 200,
+            ...(isPaginatedListing ? { xRobotsTag: "noindex, follow" } : {}),
           };
         }
       }

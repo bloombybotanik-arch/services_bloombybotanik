@@ -9,7 +9,7 @@ import {
   getHerbierRecipeByPath,
   getHerbierRecipesByCategory,
 } from '../data/herbierRecipesRegistry';
-import { getPublicRecipeSubtitle, isSensitivePhytotherapyPath } from '../seo/recipeIndexing';
+import { getPublicRecipeSubtitle, isNoindexRecipePath } from '../seo/recipeIndexing';
 
 interface SEOEntry {
   title: string;
@@ -1298,7 +1298,7 @@ export function updateDocumentSEO(config?: any, _lang?: any, productId?: string,
       const herbierRecipe = getHerbierRecipeByPath(normalizedCurrent);
       if (herbierRecipe) {
         const isIncomplete = !herbierRecipe.ingredients?.length || !herbierRecipe.instructions?.length;
-        const isSensitive = isSensitivePhytotherapyPath(normalizedCurrent);
+        const isSensitive = isNoindexRecipePath(normalizedCurrent);
         const isNoindex = isIncomplete || isSensitive;
         const title = `${herbierRecipe.title} | ${herbierRecipe.categoryLabel || 'Recette'} BloomLab`;
         const desc = (getPublicRecipeSubtitle(herbierRecipe.subtitle) || herbierRecipe.instructions?.[0] || herbierRecipe.title).slice(0, 158);
@@ -1315,7 +1315,7 @@ export function updateDocumentSEO(config?: any, _lang?: any, productId?: string,
       const canonicalRecipe = getRecipeByPath(normalizedCurrent);
       if (canonicalRecipe) {
         const isIncomplete = !canonicalRecipe.ingredients?.length || !canonicalRecipe.instructions?.length;
-        const isSensitive = isSensitivePhytotherapyPath(normalizedCurrent);
+        const isSensitive = isNoindexRecipePath(normalizedCurrent);
         const isNoindex = isIncomplete || isSensitive;
         const title = `${canonicalRecipe.title} | Recette BloomLab`;
         const desc = (getPublicRecipeSubtitle(canonicalRecipe.summary) || canonicalRecipe.instructions?.[0] || canonicalRecipe.title).slice(0, 158);
@@ -1369,7 +1369,7 @@ export function updateDocumentSEO(config?: any, _lang?: any, productId?: string,
           `${baseTitle}${pageSuffix} | Bloom by BotaniK`,
           meta?.description || 'Recettes botaniques et protocoles BloomLab®.',
           `https://bloombybotanik.com${catPath}`,
-          isEn,
+          isEn || pageNum > 1,
           false
         );
         return;

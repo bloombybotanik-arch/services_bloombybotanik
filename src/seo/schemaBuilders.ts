@@ -61,11 +61,6 @@ export function buildWebSiteSchema() {
     publisher: {
       '@id': `${BLOOM_DOMAIN}/#organization`,
     },
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: `${BLOOM_DOMAIN}/academie/herbier/?q={search_term_string}`,
-      'query-input': 'required name=search_term_string',
-    },
   };
 }
 

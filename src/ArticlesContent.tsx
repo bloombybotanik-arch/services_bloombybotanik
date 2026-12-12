@@ -9,8 +9,19 @@ interface ArticlesContentProps {
   initialSlug?: string;
 }
 
+// Résout l'article demandé. Fait de façon synchrone pour que le HTML rendu côté serveur
+// (et lu par les moteurs de recherche) contienne déjà le bon <h1> et le texte de l'article.
+function resolvePost(slug?: string): BlogPost | null {
+  if (!slug) return null;
+  // Correspondance exacte d'abord ; les anciens alias ne servent qu'en dernier recours.
+  const match =
+    blogPosts.find(p => p.slug === slug) ||
+    blogPosts.find(p => (p.slug.includes('theiere') && slug.includes('tisane')) || (p.slug.includes('remedes-de-grand-mere') && slug.includes('aspirine')));
+  return match || blogPosts[0] || null;
+}
+
 export default function ArticlesContent({ lang, onNavigate, initialSlug }: ArticlesContentProps) {
-  const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
+  const [selectedPost, setSelectedPost] = useState<BlogPost | null>(() => resolvePost(initialSlug));
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
@@ -18,19 +29,7 @@ export default function ArticlesContent({ lang, onNavigate, initialSlug }: Artic
   const isDE = lang === 'de';
 
   useEffect(() => {
-    if (initialSlug) {
-      // Correspondance exacte d'abord ; les anciens alias ne servent qu'en dernier recours.
-      const match =
-        blogPosts.find(p => p.slug === initialSlug) ||
-        blogPosts.find(p => (p.slug.includes('theiere') && initialSlug.includes('tisane')) || (p.slug.includes('remedes-de-grand-mere') && initialSlug.includes('aspirine')));
-      if (match) {
-        setSelectedPost(match);
-      } else if (blogPosts.length > 0) {
-        setSelectedPost(blogPosts[0]);
-      }
-    } else {
-      setSelectedPost(null);
-    }
+    setSelectedPost(resolvePost(initialSlug));
   }, [initialSlug]);
 
   const categories = ['all', ...Array.from(new Set(blogPosts.map(p => p.category)))];

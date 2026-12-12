@@ -13,61 +13,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bloombybotanik.com/recettes/phytotherapie/page/2/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bloombybotanik.com/recettes/phytotherapie/page/3/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bloombybotanik.com/recettes/phytotherapie/page/4/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bloombybotanik.com/recettes/phytotherapie/page/5/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bloombybotanik.com/recettes/phytotherapie/page/6/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bloombybotanik.com/recettes/gastronomie/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bloombybotanik.com/recettes/gastronomie/page/2/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bloombybotanik.com/recettes/gastronomie/page/3/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bloombybotanik.com/recettes/culinaires/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bloombybotanik.com/recettes/culinaires/page/2/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -553,31 +505,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bloombybotanik.com/recettes/gastronomie/romarin-a-cineole-beurre-ghee/</loc>
-    <lastmod>2026-10-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bloombybotanik.com/recettes/gastronomie/romarin-a-cineole-miel/</loc>
-    <lastmod>2026-10-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bloombybotanik.com/recettes/gastronomie/thym-commun-huile/</loc>
-    <lastmod>2026-10-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bloombybotanik.com/recettes/gastronomie/thym-commun-beurre-ghee/</loc>
-    <lastmod>2026-10-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bloombybotanik.com/recettes/gastronomie/thym-commun-vinaigre/</loc>
     <lastmod>2026-10-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -589,19 +517,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bloombybotanik.com/recettes/gastronomie/basilic-grand-vert-vinaigre/</loc>
-    <lastmod>2026-10-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bloombybotanik.com/recettes/gastronomie/origan-compact-huile/</loc>
-    <lastmod>2026-10-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bloombybotanik.com/recettes/gastronomie/origan-compact-beurre-ghee/</loc>
     <lastmod>2026-10-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -613,19 +529,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bloombybotanik.com/recettes/gastronomie/laurier-sauce-beurre-ghee/</loc>
-    <lastmod>2026-10-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bloombybotanik.com/recettes/gastronomie/sauge-officinale-huile/</loc>
-    <lastmod>2026-10-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bloombybotanik.com/recettes/gastronomie/sauge-officinale-beurre-ghee/</loc>
     <lastmod>2026-10-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -637,19 +541,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bloombybotanik.com/recettes/gastronomie/menthe-poivree-miel/</loc>
-    <lastmod>2026-10-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bloombybotanik.com/recettes/gastronomie/estragon-huile/</loc>
-    <lastmod>2026-10-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bloombybotanik.com/recettes/gastronomie/estragon-vinaigre/</loc>
     <lastmod>2026-10-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -661,19 +553,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bloombybotanik.com/recettes/gastronomie/gingembre-miel/</loc>
-    <lastmod>2026-10-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bloombybotanik.com/recettes/gastronomie/curcuma-huile/</loc>
-    <lastmod>2026-10-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bloombybotanik.com/recettes/gastronomie/curcuma-beurre-ghee/</loc>
     <lastmod>2026-10-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -685,19 +565,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bloombybotanik.com/recettes/gastronomie/cannelle-de-ceylan-miel/</loc>
-    <lastmod>2026-10-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bloombybotanik.com/recettes/gastronomie/cardamome-verte-huile/</loc>
-    <lastmod>2026-10-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bloombybotanik.com/recettes/gastronomie/cardamome-verte-miel/</loc>
     <lastmod>2026-10-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -709,19 +577,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bloombybotanik.com/recettes/gastronomie/lavande-angustifolia-sucre/</loc>
-    <lastmod>2026-10-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bloombybotanik.com/recettes/gastronomie/citronnelle-huile/</loc>
-    <lastmod>2026-10-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bloombybotanik.com/recettes/gastronomie/citronnelle-miel/</loc>
     <lastmod>2026-10-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -733,19 +589,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bloombybotanik.com/recettes/gastronomie/clou-de-girofle-miel/</loc>
-    <lastmod>2026-10-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bloombybotanik.com/recettes/gastronomie/goji-huile/</loc>
-    <lastmod>2026-10-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bloombybotanik.com/recettes/gastronomie/goji-miel/</loc>
     <lastmod>2026-10-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -757,19 +601,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bloombybotanik.com/recettes/gastronomie/bardane-vinaigre/</loc>
-    <lastmod>2026-10-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bloombybotanik.com/recettes/gastronomie/badiane-anis-etoile-huile/</loc>
-    <lastmod>2026-10-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bloombybotanik.com/recettes/gastronomie/badiane-anis-etoile-miel/</loc>
     <lastmod>2026-10-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -781,19 +613,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bloombybotanik.com/recettes/gastronomie/jujube-datte-rouge-vinaigre/</loc>
-    <lastmod>2026-10-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bloombybotanik.com/recettes/gastronomie/haricot-adzuki-huile/</loc>
-    <lastmod>2026-10-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bloombybotanik.com/recettes/gastronomie/haricot-adzuki-sucre/</loc>
     <lastmod>2026-10-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

@@ -11,7 +11,7 @@ import {
   getHerbierRecipesByCategory,
 } from '../data/herbierRecipesRegistry';
 import { getProductSheets } from '../data/productDetailsData';
-import { isSensitivePhytotherapyRecipe } from './recipeIndexing';
+import { isNoindexRecipeRecord } from './recipeIndexing';
 
 export interface SitemapImageEntry {
   url: string;
@@ -180,48 +180,32 @@ export function getCanonicalRouteEntries(): CanonicalRouteEntry[] {
 
   const herbierCategories: Array<'phytotherapie' | 'gastronomie'> = ['phytotherapie', 'gastronomie'];
   for (const cat of herbierCategories) {
-    const items = getHerbierRecipesByCategory(cat);
-    const totalPages = Math.max(1, Math.ceil(items.length / 18));
     const catLastmod = getFileIsoDate(['src/data/herbierRecipesRegistry.ts']);
     entriesByPath.set(`/recettes/${cat}/`, {
       path: `/recettes/${cat}/`,
       lastmod: catLastmod,
       sitemapGroup: 'recettes',
     });
-    for (let page = 2; page <= totalPages; page++) {
-      entriesByPath.set(`/recettes/${cat}/page/${page}/`, {
-        path: `/recettes/${cat}/page/${page}/`,
-        lastmod: catLastmod,
-        sitemapGroup: 'recettes',
-      });
-    }
+    // Pages 2+ (/page/N/) : navigation uniquement, noindex,follow et absentes du plan du site.
   }
 
   const canonicalCategories: Array<'culinaires' | 'parcours-botaniques'> = ['culinaires', 'parcours-botaniques'];
   for (const cat of canonicalCategories) {
     const registryKey = cat === 'culinaires' ? 'culinaire' : 'parcours-guide';
-    const items = RECIPES_BY_CATEGORY[registryKey] || [];
-    const totalPages = Math.max(1, Math.ceil(items.length / 24));
     const catLastmod = getFileIsoDate(['src/data/canonicalRecipesRegistry.ts']);
     entriesByPath.set(`/recettes/${cat}/`, {
       path: `/recettes/${cat}/`,
       lastmod: catLastmod,
       sitemapGroup: 'recettes',
     });
-    for (let page = 2; page <= totalPages; page++) {
-      entriesByPath.set(`/recettes/${cat}/page/${page}/`, {
-        path: `/recettes/${cat}/page/${page}/`,
-        lastmod: catLastmod,
-        sitemapGroup: 'recettes',
-      });
-    }
+    // Pages 2+ (/page/N/) : navigation uniquement, noindex,follow et absentes du plan du site.
   }
 
   // 4. Fiches Recettes Herbier complètes & indexables
   for (const r of HERBIER_RECIPES) {
     if (!r.ingredients?.length || !r.instructions?.length) continue;
     if (r.canonicalUrl.includes('psoriasis')) continue;
-    if (isSensitivePhytotherapyRecipe(r)) continue;
+    if (isNoindexRecipeRecord(r)) continue;
     const p = r.canonicalUrl.endsWith('/') ? r.canonicalUrl : `${r.canonicalUrl}/`;
     if (entriesByPath.has(p)) continue;
     entriesByPath.set(p, {
@@ -235,7 +219,7 @@ export function getCanonicalRouteEntries(): CanonicalRouteEntry[] {
   for (const r of CANONICAL_RECIPES) {
     if (!r.ingredients?.length || !r.instructions?.length) continue;
     if (r.canonicalUrl.includes('psoriasis')) continue;
-    if (isSensitivePhytotherapyRecipe(r)) continue;
+    if (isNoindexRecipeRecord(r)) continue;
     const p = r.canonicalUrl.endsWith('/') ? r.canonicalUrl : `${r.canonicalUrl}/`;
     if (entriesByPath.has(p)) continue;
     entriesByPath.set(p, {

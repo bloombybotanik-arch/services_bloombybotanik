@@ -13,7 +13,7 @@ import { getProductSheets } from '../data/productDetailsData';
 import { plantsDatabase } from '../data/therapeuticData';
 import { unifiedBotanicalDatabase } from '../data/unifiedBotanicalData';
 import { getRouteMeta, ROUTES_META, RouteMeta, SITE_ORIGIN } from './routesMeta';
-import { getPublicRecipeSubtitle, isSensitivePhytotherapyPath } from './recipeIndexing';
+import { getPublicRecipeSubtitle, isNoindexRecipePath } from './recipeIndexing';
 import {
   BLOOM_DOMAIN,
   buildArticleSchema,
@@ -312,7 +312,7 @@ export function resolveServerSeo(
   ) {
     const cleanRecipePath = normalized;
     const isRecipeNoindex = isPathologyNoindexPath(cleanRecipePath);
-    const isSensitiveRecipe = isSensitivePhytotherapyPath(cleanRecipePath);
+    const isSensitiveRecipe = isNoindexRecipePath(cleanRecipePath);
 
     const herbierRecipe = getHerbierRecipeByPath(cleanRecipePath);
     if (herbierRecipe) {
