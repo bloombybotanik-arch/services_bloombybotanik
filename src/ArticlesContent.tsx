@@ -19,7 +19,10 @@ export default function ArticlesContent({ lang, onNavigate, initialSlug }: Artic
 
   useEffect(() => {
     if (initialSlug) {
-      const match = blogPosts.find(p => p.slug === initialSlug || (p.slug.includes('theiere') && initialSlug.includes('tisane')) || (p.slug.includes('remedes-de-grand-mere') && initialSlug.includes('aspirine')));
+      // Correspondance exacte d'abord ; les anciens alias ne servent qu'en dernier recours.
+      const match =
+        blogPosts.find(p => p.slug === initialSlug) ||
+        blogPosts.find(p => (p.slug.includes('theiere') && initialSlug.includes('tisane')) || (p.slug.includes('remedes-de-grand-mere') && initialSlug.includes('aspirine')));
       if (match) {
         setSelectedPost(match);
       } else if (blogPosts.length > 0) {

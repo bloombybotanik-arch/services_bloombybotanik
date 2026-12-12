@@ -674,5 +674,230 @@ export const blogPosts: BlogPost[] = [
       en: `<p>Curcuminoids are lipophilic compounds poorly soluble in water, traditionally prepared with dietary oils and black pepper. Caution with medications (medical advice recommended).</p>`,
       de: `<p>Curcuminoide sind lipophile Pflanzenstoffe und traditionell mit Speiseöl sowie schwarzem Pfeffer kombiniert. Bei Medikamenteneinnahme ärztlichen Rat einholen.</p>`
     }
+  },
+  {
+    slug: 'tisane-thym-miel-citron-recette-bloomlab',
+    date: '2026-12-12',
+    category: 'Tutoriel & Pratique',
+    author: 'L\'équipe Bloom',
+    readTime: '6 min',
+    image: '/images/articles/9-tisane-thym-miel-citron-bloomlab.webp',
+    imageSquare: '/images/articles/9-tisane-thym-miel-citron-bloomlab-carre.webp',
+    imageAlt: 'BloomLab® en cours de remplissage avec du thym séché, entourée de citron, de zestes et de miel',
+    tags: ['tisane thym miel citron', 'recette de tisane maison', 'infusion de thym', 'température d\'infusion', 'BloomLab', 'herboristerie culinaire'],
+    metaTitle: {
+      fr: "Tisane Thym, Miel & Citron : la Recette en 2 Temps | BloomLab®",
+      en: "Thyme, Honey & Lemon Tea: the Two-Step Recipe | BloomLab®",
+      de: "Thymian-Honig-Zitronen-Tee: das Rezept in 2 Schritten | BloomLab®"
+    },
+    metaDescription: {
+      fr: "Thym infusé seul à 80 °C pendant 30 min, puis citron et miel ajoutés sous 40 °C. Quantités, réglages BloomLab® et explications pour une tisane aromatique.",
+      en: "Thyme infused alone at 80 °C for 30 min, then lemon and honey added below 40 °C. Quantities, BloomLab® settings and the reasons behind each step.",
+      de: "Thymian allein 30 Min. bei 80 °C ziehen lassen, Zitrone und Honig erst unter 40 °C zugeben. Mengen, BloomLab®-Einstellungen und Begründungen."
+    },
+    title: {
+      fr: "Tisane thym, miel et citron : la recette en deux temps avec la BloomLab®",
+      en: "Thyme, honey and lemon tea: the two-step recipe with the BloomLab®",
+      de: "Thymian-Honig-Zitronen-Tee: das Rezept in zwei Schritten mit der BloomLab®"
+    },
+    excerpt: {
+      fr: "Le thym s'infuse seul, à 80 °C pendant 30 minutes. Le citron et le miel s'ajoutent après, une fois la tisane descendue sous 40 °C. Quantités, réglages et raisons de cet ordre.",
+      en: "The thyme is infused on its own, at 80 °C for 30 minutes. The lemon and honey go in afterwards, once the tea has cooled below 40 °C. Quantities, settings and the reasons for this order.",
+      de: "Der Thymian wird allein bei 80 °C 30 Minuten lang gezogen. Zitrone und Honig kommen erst danach dazu, wenn der Tee unter 40 °C abgekühlt ist. Mengen, Einstellungen und Gründe."
+    },
+    content: {
+      fr: `
+<p>Thym, miel, citron : trois ingrédients de cuisine que tout le monde connaît, et pourtant l'<strong>ordre dans lequel on les assemble</strong> change le goût de la tasse. Voici la version écrite de la recette que nous avons partagée sur TikTok et Instagram, avec les quantités, les réglages de la BloomLab® et les raisons de chaque étape.</p>
+
+<h3>Le principe : infuser le thym seul, assembler à froid</h3>
+<p>Le thym supporte la chaleur, le citron et le miel beaucoup moins. On sépare donc la recette en deux temps : d'abord l'infusion du thym seul dans l'eau, avec la BloomLab®, puis l'assemblage du citron (jus et zeste) et du miel une fois la tisane redescendue <strong>sous 40 °C</strong>.</p>
+
+<h3>Ingrédients (pour 1 litre)</h3>
+<ul>
+  <li><strong>Eau filtrée :</strong> 1 litre.</li>
+  <li><strong>Thym séché</strong> (<em>Thymus vulgaris</em>), feuilles : 20 à 25 g. Le thym séché donne des infusions plus régulières d'un lot à l'autre que le thym frais.</li>
+  <li><strong>Jus de citron :</strong> 60 à 80 ml, soit environ 2 citrons pressés.</li>
+  <li><strong>Zeste fin d'un citron non traité</strong> (bio), râpé finement, sans la partie blanche.</li>
+  <li><strong>Miel :</strong> 80 à 100 g. Un miel d'acacia (doux) ou de lavande (plus parfumé) convient bien.</li>
+</ul>
+<figure>
+<img src="/images/articles/9b-thym-miel-citron-ingredients.webp" alt="Ingrédients de la tisane : thym, citrons, zeste, pot de miel et carafe d'eau filtrée" loading="lazy" decoding="async" width="1080" />
+<figcaption>Les ingrédients : thym séché, citron non traité, miel et eau filtrée.</figcaption>
+</figure>
+
+<h3>Les réglages de la BloomLab®</h3>
+<ul>
+  <li><strong>Température :</strong> 80 °C.</li>
+  <li><strong>Durée :</strong> 30 minutes (c'est aussi la durée minimale de la minuterie de l'appareil).</li>
+  <li><strong>Agitation :</strong> douce à modérée. Le thym doit baigner dans l'eau sans que les feuilles soient réduites en poudre, ce qui troublerait la tisane.</li>
+</ul>
+<figure>
+<img src="/images/articles/9c-thym-miel-citron-bloomlab-reglages.webp" alt="Écran de la BloomLab® réglé sur 80 °C et 30 minutes" loading="lazy" decoding="async" width="1080" />
+<figcaption>Réglage de la BloomLab® : 80 °C, 30 minutes.</figcaption>
+</figure>
+
+<h3>Les étapes</h3>
+<ol>
+  <li><strong>Infuser le thym.</strong> Versez 1 litre d'eau filtrée dans la cuve, placez le thym séché dans le panier inox, réglez 80 °C et 30 minutes avec une agitation douce à modérée, puis lancez le cycle.</li>
+  <li><strong>Filtrer.</strong> À la fin du cycle, retirez le panier et filtrez la tisane dans un récipient propre en verre ou en inox.</li>
+  <li><strong>Laisser refroidir sous 40 °C.</strong> Elle doit être simplement tiède. Si vous la sentez chaude au doigt, attendez encore.</li>
+  <li><strong>Ajouter le citron.</strong> Pressez les citrons (60 à 80 ml), versez le jus et ajoutez le zeste fin.</li>
+  <li><strong>Ajouter le miel.</strong> Versez 80 à 100 g de miel et remuez jusqu'à dissolution complète.</li>
+  <li><strong>Servir</strong> tiède, ou bien frais après un passage au réfrigérateur. Ne la réchauffez pas au-dessus de 40 °C : le miel supporte mal la chaleur.</li>
+</ol>
+<figure>
+<img src="/images/articles/9d-thym-miel-citron-tasse.webp" alt="Tasse de tisane au thym avec une rondelle de citron et du miel versé à la cuillère" loading="lazy" decoding="async" width="1080" />
+<figcaption>Le miel s'ajoute en fin de préparation, une fois la tisane tiédie.</figcaption>
+</figure>
+
+<h3>Pourquoi cet ordre ?</h3>
+<ul>
+  <li><strong>Le thym à 80 °C.</strong> Cette température est assez chaude pour libérer les arômes et les polyphénols de la feuille, et assez basse pour ne pas disperser les composés aromatiques volatils, comme le thymol et le carvacrol, que l'ébullition à 100 °C fait davantage s'échapper.</li>
+  <li><strong>Trente minutes.</strong> En dessous d'environ 15 minutes, l'extraction reste incomplète. Beaucoup plus longtemps à cette température, les tanins passent davantage dans l'eau et la tisane devient âpre en bouche.</li>
+  <li><strong>Le citron ajouté à froid.</strong> La vitamine C est sensible à la chaleur et commence à se dégrader nettement à partir de 60 °C environ. Les huiles aromatiques du zeste, comme le limonène, sont volatiles : une chauffe prolongée les évapore et laisse un goût plat. Le zeste cuit avec sa partie blanche devient en plus amer.</li>
+  <li><strong>Le miel ajouté sous 40 °C.</strong> Le miel contient des enzymes (diastase, invertase, glucose oxydase) qui ne résistent pas au-delà de 40 à 45 °C. En chauffant, on forme aussi du HMF (hydroxyméthylfurfural), un indicateur de chauffage que l'on mesure pour contrôler la qualité d'un miel, et l'on modifie son goût. Ajouté à la fin, il reste tel qu'il est dans le pot.</li>
+</ul>
+
+<h3>Notre conseil</h3>
+<p>Une casserole ou une bouilloire ne maintient pas une température stable pendant une demi-heure. C'est justement l'intérêt de la <a href="/bloomlab/">BloomLab®</a> pour cette recette : 80 °C bien tenus, une agitation régulière, une cuve fermée en acier inoxydable 304. Pour comprendre pourquoi la température compte autant, lisez notre <a href="/extraction-botanique/">guide de l'extraction botanique</a>.</p>
+
+<h3>Précautions et conservation</h3>
+<ul>
+  <li><strong>Miel :</strong> ne pas donner aux enfants de moins de 12 mois.</li>
+  <li><strong>Citron :</strong> choisissez un citron non traité, puisque le zeste est consommé.</li>
+  <li><strong>Plantes :</strong> en cas d'allergie aux lamiacées (thym, menthe, sauge…), grossesse, allaitement ou traitement en cours, demandez conseil à un professionnel de santé avant de consommer cette tisane régulièrement.</li>
+  <li><strong>Manipulation :</strong> la cuve et le liquide sont très chauds à la fin du cycle. Laissez refroidir avant de les manipuler.</li>
+  <li><strong>Conservation :</strong> préparation maison sans conservateur. Gardez-la au réfrigérateur dans un contenant en verre fermé et consommez-la dans les 48 heures.</li>
+</ul>
+      `,
+      en: `
+<p>Thyme, honey, lemon: three kitchen staples everyone knows, yet the <strong>order in which you combine them</strong> changes the taste of the cup. This is the written version of the recipe we shared on TikTok and Instagram, with the quantities, the BloomLab® settings and the reason behind each step.</p>
+
+<h3>The principle: infuse the thyme alone, blend the rest cold</h3>
+<p>Thyme handles heat well; lemon and honey do not. The recipe is therefore split in two: first the thyme is infused on its own in water with the BloomLab®, then the lemon (juice and zest) and the honey are added once the tea has cooled <strong>below 40 °C</strong>.</p>
+
+<h3>Ingredients (for 1 litre)</h3>
+<ul>
+  <li><strong>Filtered water:</strong> 1 litre.</li>
+  <li><strong>Dried thyme</strong> (<em>Thymus vulgaris</em>), leaves: 20 to 25 g. Dried thyme gives more consistent infusions from one batch to the next than fresh thyme.</li>
+  <li><strong>Lemon juice:</strong> 60 to 80 ml, about 2 pressed lemons.</li>
+  <li><strong>Fine zest of one untreated (organic) lemon</strong>, finely grated, without the white pith.</li>
+  <li><strong>Honey:</strong> 80 to 100 g. An acacia honey (mild) or a lavender honey (more fragrant) works well.</li>
+</ul>
+<figure>
+<img src="/images/articles/9b-thym-miel-citron-ingredients.webp" alt="Tea ingredients: thyme, lemons, zest, a jar of honey and a carafe of filtered water" loading="lazy" decoding="async" width="1080" />
+<figcaption>The ingredients: dried thyme, untreated lemon, honey and filtered water.</figcaption>
+</figure>
+
+<h3>BloomLab® settings</h3>
+<ul>
+  <li><strong>Temperature:</strong> 80 °C.</li>
+  <li><strong>Time:</strong> 30 minutes (this is also the minimum timer setting of the appliance).</li>
+  <li><strong>Agitation:</strong> gentle to moderate. The thyme should move freely in the water without the leaves being ground down, which would cloud the tea.</li>
+</ul>
+<figure>
+<img src="/images/articles/9c-thym-miel-citron-bloomlab-reglages.webp" alt="BloomLab® display set to 80 °C and 30 minutes" loading="lazy" decoding="async" width="1080" />
+<figcaption>BloomLab® setting: 80 °C, 30 minutes.</figcaption>
+</figure>
+
+<h3>Steps</h3>
+<ol>
+  <li><strong>Infuse the thyme.</strong> Pour 1 litre of filtered water into the vessel, put the dried thyme in the stainless-steel basket, set 80 °C and 30 minutes with gentle to moderate agitation, then start the cycle.</li>
+  <li><strong>Strain.</strong> At the end of the cycle, lift out the basket and strain the tea into a clean glass or stainless-steel container.</li>
+  <li><strong>Let it cool below 40 °C.</strong> It should only be lukewarm. If it feels hot to the touch, wait a little longer.</li>
+  <li><strong>Add the lemon.</strong> Press the lemons (60 to 80 ml), pour in the juice and add the fine zest.</li>
+  <li><strong>Add the honey.</strong> Pour in 80 to 100 g of honey and stir until completely dissolved.</li>
+  <li><strong>Serve</strong> lukewarm, or chilled after some time in the refrigerator. Do not reheat above 40 °C: honey does not tolerate heat well.</li>
+</ol>
+<figure>
+<img src="/images/articles/9d-thym-miel-citron-tasse.webp" alt="Cup of thyme tea with a lemon slice and honey poured from a spoon" loading="lazy" decoding="async" width="1080" />
+<figcaption>Honey goes in at the end, once the tea has cooled down.</figcaption>
+</figure>
+
+<h3>Why this order?</h3>
+<ul>
+  <li><strong>Thyme at 80 °C.</strong> This is hot enough to release the aromas and polyphenols of the leaf, and low enough not to disperse volatile aromatic compounds such as thymol and carvacrol, which boiling at 100 °C drives off more.</li>
+  <li><strong>Thirty minutes.</strong> Below about 15 minutes, extraction is incomplete. Much longer at this temperature, more tannins reach the water and the tea turns astringent.</li>
+  <li><strong>Lemon added cold.</strong> Vitamin C is heat-sensitive and starts to degrade markedly from about 60 °C. The aromatic oils of the zest, such as limonene, are volatile: prolonged heating evaporates them and leaves a flat taste. Zest cooked with its white pith also turns bitter.</li>
+  <li><strong>Honey added below 40 °C.</strong> Honey contains enzymes (diastase, invertase, glucose oxidase) that do not survive above 40 to 45 °C. Heating also forms HMF (hydroxymethylfurfural), a heating indicator measured to check honey quality, and alters the flavour. Added at the end, it stays as it is in the jar.</li>
+</ul>
+
+<h3>Our tip</h3>
+<p>A saucepan or a kettle cannot hold a steady temperature for half an hour. That is exactly why the <a href="/bloomlab/">BloomLab®</a> suits this recipe: 80 °C held steadily, regular agitation, a closed 304 stainless-steel vessel. To see why temperature matters so much, read our <a href="/extraction-botanique/">guide to botanical extraction</a>.</p>
+
+<h3>Precautions and storage</h3>
+<ul>
+  <li><strong>Honey:</strong> do not give to children under 12 months.</li>
+  <li><strong>Lemon:</strong> choose an untreated lemon, since the zest is eaten.</li>
+  <li><strong>Plants:</strong> if you are allergic to the mint family (thyme, mint, sage…), pregnant, breastfeeding or on medication, ask a healthcare professional before drinking this tea regularly.</li>
+  <li><strong>Handling:</strong> the vessel and the liquid are very hot at the end of the cycle. Let them cool before handling.</li>
+  <li><strong>Storage:</strong> home-made, without preservatives. Keep it refrigerated in a closed glass container and drink it within 48 hours.</li>
+</ul>
+      `,
+      de: `
+<p>Thymian, Honig, Zitrone: drei bekannte Zutaten aus der Küche, und doch verändert die <strong>Reihenfolge, in der man sie zusammenfügt</strong>, den Geschmack der Tasse. Hier die schriftliche Fassung des Rezepts, das wir auf TikTok und Instagram gezeigt haben, mit Mengen, BloomLab®-Einstellungen und den Gründen für jeden Schritt.</p>
+
+<h3>Das Prinzip: Thymian allein ziehen lassen, den Rest kalt zugeben</h3>
+<p>Thymian verträgt Hitze, Zitrone und Honig deutlich weniger. Das Rezept besteht daher aus zwei Schritten: Zuerst wird der Thymian allein mit der BloomLab® in Wasser gezogen, danach kommen Zitrone (Saft und Schale) und Honig dazu, sobald der Tee <strong>unter 40 °C</strong> abgekühlt ist.</p>
+
+<h3>Zutaten (für 1 Liter)</h3>
+<ul>
+  <li><strong>Gefiltertes Wasser:</strong> 1 Liter.</li>
+  <li><strong>Getrockneter Thymian</strong> (<em>Thymus vulgaris</em>), Blätter: 20 bis 25 g. Getrockneter Thymian ergibt von Charge zu Charge gleichmäßigere Aufgüsse als frischer.</li>
+  <li><strong>Zitronensaft:</strong> 60 bis 80 ml, etwa 2 ausgepresste Zitronen.</li>
+  <li><strong>Feine Schale einer unbehandelten (Bio-)Zitrone</strong>, fein gerieben, ohne das Weiße.</li>
+  <li><strong>Honig:</strong> 80 bis 100 g. Akazienhonig (mild) oder Lavendelhonig (aromatischer) passt gut.</li>
+</ul>
+<figure>
+<img src="/images/articles/9b-thym-miel-citron-ingredients.webp" alt="Zutaten des Tees: Thymian, Zitronen, Zitronenabrieb, Honigglas und Karaffe mit gefiltertem Wasser" loading="lazy" decoding="async" width="1080" />
+<figcaption>Die Zutaten: getrockneter Thymian, unbehandelte Zitrone, Honig und gefiltertes Wasser.</figcaption>
+</figure>
+
+<h3>Einstellungen der BloomLab®</h3>
+<ul>
+  <li><strong>Temperatur:</strong> 80 °C.</li>
+  <li><strong>Dauer:</strong> 30 Minuten (zugleich die kürzeste Einstellung des Timers).</li>
+  <li><strong>Rührbewegung:</strong> sanft bis mittel. Der Thymian soll im Wasser umspült werden, ohne dass die Blätter zerrieben werden und den Tee trüben.</li>
+</ul>
+<figure>
+<img src="/images/articles/9c-thym-miel-citron-bloomlab-reglages.webp" alt="Display der BloomLab® eingestellt auf 80 °C und 30 Minuten" loading="lazy" decoding="async" width="1080" />
+<figcaption>Einstellung der BloomLab®: 80 °C, 30 Minuten.</figcaption>
+</figure>
+
+<h3>Zubereitung</h3>
+<ol>
+  <li><strong>Thymian ziehen lassen.</strong> 1 Liter gefiltertes Wasser in den Behälter gießen, den getrockneten Thymian in den Edelstahlkorb geben, 80 °C und 30 Minuten bei sanfter bis mittlerer Rührbewegung einstellen und den Zyklus starten.</li>
+  <li><strong>Abseihen.</strong> Nach dem Zyklus den Korb herausnehmen und den Tee in ein sauberes Glas- oder Edelstahlgefäß abseihen.</li>
+  <li><strong>Unter 40 °C abkühlen lassen.</strong> Der Tee soll nur noch lauwarm sein. Fühlt er sich heiß an, noch etwas warten.</li>
+  <li><strong>Zitrone zugeben.</strong> Die Zitronen auspressen (60 bis 80 ml), den Saft zugießen und die feine Schale hinzufügen.</li>
+  <li><strong>Honig zugeben.</strong> 80 bis 100 g Honig einrühren, bis er vollständig gelöst ist.</li>
+  <li><strong>Servieren:</strong> lauwarm oder gekühlt nach einer Zeit im Kühlschrank. Nicht über 40 °C erwärmen: Honig verträgt Hitze schlecht.</li>
+</ol>
+<figure>
+<img src="/images/articles/9d-thym-miel-citron-tasse.webp" alt="Tasse Thymiantee mit Zitronenscheibe und mit dem Löffel eingegossenem Honig" loading="lazy" decoding="async" width="1080" />
+<figcaption>Der Honig kommt zum Schluss hinzu, wenn der Tee abgekühlt ist.</figcaption>
+</figure>
+
+<h3>Warum diese Reihenfolge?</h3>
+<ul>
+  <li><strong>Thymian bei 80 °C.</strong> Heiß genug, um Aromen und Polyphenole des Blattes freizusetzen, und niedrig genug, um flüchtige Aromastoffe wie Thymol und Carvacrol nicht zu verteilen, die beim Kochen bei 100 °C stärker entweichen.</li>
+  <li><strong>Dreißig Minuten.</strong> Unter etwa 15 Minuten bleibt die Extraktion unvollständig. Bei deutlich längerer Zeit gehen mehr Gerbstoffe ins Wasser über, und der Tee wird herb.</li>
+  <li><strong>Zitrone kalt zugeben.</strong> Vitamin C ist hitzeempfindlich und baut sich ab etwa 60 °C deutlich ab. Die aromatischen Öle der Schale, etwa Limonen, sind flüchtig: Längeres Erhitzen lässt sie verdampfen, und der Geschmack wird flach. Mit dem Weißen mitgekochte Schale wird zudem bitter.</li>
+  <li><strong>Honig unter 40 °C zugeben.</strong> Honig enthält Enzyme (Diastase, Invertase, Glukoseoxidase), die über 40 bis 45 °C nicht bestehen. Beim Erhitzen entsteht außerdem HMF (Hydroxymethylfurfural), ein Erhitzungsindikator, der zur Qualitätskontrolle von Honig gemessen wird, und der Geschmack verändert sich. Am Ende zugegeben, bleibt er, wie er im Glas ist.</li>
+</ul>
+
+<h3>Unser Tipp</h3>
+<p>Ein Topf oder Wasserkocher hält eine halbe Stunde lang keine stabile Temperatur. Genau deshalb eignet sich die <a href="/bloomlab/">BloomLab®</a> für dieses Rezept: 80 °C konstant gehalten, gleichmäßiges Rühren, ein geschlossener Behälter aus Edelstahl 304. Warum die Temperatur so wichtig ist, erklärt unser <a href="/extraction-botanique/">Leitfaden zur botanischen Extraktion</a>.</p>
+
+<h3>Hinweise und Aufbewahrung</h3>
+<ul>
+  <li><strong>Honig:</strong> nicht an Kinder unter 12 Monaten geben.</li>
+  <li><strong>Zitrone:</strong> eine unbehandelte Zitrone wählen, da die Schale mitgegessen wird.</li>
+  <li><strong>Pflanzen:</strong> bei Allergie gegen Lippenblütler (Thymian, Minze, Salbei …), in Schwangerschaft und Stillzeit oder bei laufender Medikation vor regelmäßigem Genuss fachlichen Rat einholen.</li>
+  <li><strong>Handhabung:</strong> Behälter und Flüssigkeit sind am Ende des Zyklus sehr heiß. Vor dem Anfassen abkühlen lassen.</li>
+  <li><strong>Aufbewahrung:</strong> hausgemacht, ohne Konservierungsstoffe. Im Kühlschrank in einem geschlossenen Glasbehälter lagern und innerhalb von 48 Stunden trinken.</li>
+</ul>
+      `
+    }
   }
 ];
