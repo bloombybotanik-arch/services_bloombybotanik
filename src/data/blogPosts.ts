@@ -720,9 +720,9 @@ export const blogPosts: BlogPost[] = [
   <li><strong>Zeste fin d'un citron non traité</strong> (bio), râpé finement, sans la partie blanche.</li>
   <li><strong>Miel :</strong> 80 à 100 g. Un miel d'acacia (doux) ou de lavande (plus parfumé) convient bien.</li>
 </ul>
-<figure>
-<img src="/images/articles/9b-thym-miel-citron-ingredients.webp" alt="Ingrédients de la tisane : thym, citrons, zeste, pot de miel et carafe d'eau filtrée" loading="lazy" decoding="async" width="1080" />
-<figcaption>Les ingrédients : thym séché, citron non traité, miel et eau filtrée.</figcaption>
+<figure style="max-width:560px;margin:2rem auto;">
+<img src="/images/articles/9b-thym-miel-citron-ingredients.webp" alt="Ingrédients de la tisane : thym, citrons, zeste, pot de miel et carafe d'eau filtrée" loading="lazy" decoding="async" width="800" height="1000" style="display:block;width:100%;height:auto;border-radius:16px;" />
+<figcaption style="text-align:center;font-size:0.875rem;line-height:1.5;margin-top:0.6rem;opacity:0.75;">Les ingrédients : thym séché, citron non traité, miel et eau filtrée.</figcaption>
 </figure>
 
 <h3>Les réglages de la BloomLab®</h3>
@@ -731,9 +731,9 @@ export const blogPosts: BlogPost[] = [
   <li><strong>Durée :</strong> 30 minutes (c'est aussi la durée minimale de la minuterie de l'appareil).</li>
   <li><strong>Agitation :</strong> douce à modérée. Le thym doit baigner dans l'eau sans que les feuilles soient réduites en poudre, ce qui troublerait la tisane.</li>
 </ul>
-<figure>
-<img src="/images/articles/9c-thym-miel-citron-bloomlab-reglages.webp" alt="Écran de la BloomLab® réglé sur 80 °C et 30 minutes" loading="lazy" decoding="async" width="1080" />
-<figcaption>Réglage de la BloomLab® : 80 °C, 30 minutes.</figcaption>
+<figure style="max-width:620px;margin:2rem auto;">
+<img src="/images/articles/9c-thym-miel-citron-bloomlab-reglages.webp" alt="Écran de la BloomLab® réglé sur 80 °C et 30 minutes" loading="lazy" decoding="async" width="800" height="709" style="display:block;width:100%;height:auto;border-radius:16px;" />
+<figcaption style="text-align:center;font-size:0.875rem;line-height:1.5;margin-top:0.6rem;opacity:0.75;">Réglage de la BloomLab® : 80 °C, 30 minutes.</figcaption>
 </figure>
 
 <h3>Les étapes</h3>
@@ -745,9 +745,9 @@ export const blogPosts: BlogPost[] = [
   <li><strong>Ajouter le miel.</strong> Versez 80 à 100 g de miel et remuez jusqu'à dissolution complète.</li>
   <li><strong>Servir</strong> tiède, ou bien frais après un passage au réfrigérateur. Ne la réchauffez pas au-dessus de 40 °C : le miel supporte mal la chaleur.</li>
 </ol>
-<figure>
-<img src="/images/articles/9d-thym-miel-citron-tasse.webp" alt="Tasse de tisane au thym avec une rondelle de citron et du miel versé à la cuillère" loading="lazy" decoding="async" width="1080" />
-<figcaption>Le miel s'ajoute en fin de préparation, une fois la tisane tiédie.</figcaption>
+<figure style="max-width:560px;margin:2rem auto;">
+<img src="/images/articles/9d-thym-miel-citron-tasse.webp" alt="Tasse de tisane au thym avec une rondelle de citron et du miel versé à la cuillère" loading="lazy" decoding="async" width="800" height="1000" style="display:block;width:100%;height:auto;border-radius:16px;" />
+<figcaption style="text-align:center;font-size:0.875rem;line-height:1.5;margin-top:0.6rem;opacity:0.75;">Le miel s'ajoute en fin de préparation, une fois la tisane tiédie.</figcaption>
 </figure>
 
 <h3>Pourquoi cet ordre ?</h3>
@@ -784,9 +784,9 @@ export const blogPosts: BlogPost[] = [
   <li><strong>Fine zest of one untreated (organic) lemon</strong>, finely grated, without the white pith.</li>
   <li><strong>Honey:</strong> 80 to 100 g. An acacia honey (mild) or a lavender honey (more fragrant) works well.</li>
 </ul>
-<figure>
-<img src="/images/articles/9b-thym-miel-citron-ingredients.webp" alt="Tea ingredients: thyme, lemons, zest, a jar of honey and a carafe of filtered water" loading="lazy" decoding="async" width="1080" />
-<figcaption>The ingredients: dried thyme, untreated lemon, honey and filtered water.</figcaption>
+<figure style="max-width:560px;margin:2rem auto;">
+<img src="/images/articles/9b-thym-miel-citron-ingredients.webp" alt="Tea ingredients: thyme, lemons, zest, a jar of honey and a carafe of filtered water" loading="lazy" decoding="async" width="800" height="1000" style="display:block;width:100%;height:auto;border-radius:16px;" />
+<figcaption style="text-align:center;font-size:0.875rem;line-height:1.5;margin-top:0.6rem;opacity:0.75;">The ingredients: dried thyme, untreated lemon, honey and filtered water.</figcaption>
 </figure>
 
 <h3>BloomLab® settings</h3>
@@ -795,9 +795,9 @@ export const blogPosts: BlogPost[] = [
   <li><strong>Time:</strong> 30 minutes (this is also the minimum timer setting of the appliance).</li>
   <li><strong>Agitation:</strong> gentle to moderate. The thyme should move freely in the water without the leaves being ground down, which would cloud the tea.</li>
 </ul>
-<figure>
-<img src="/images/articles/9c-thym-miel-citron-bloomlab-reglages.webp" alt="BloomLab® display set to 80 °C and 30 minutes" loading="lazy" decoding="async" width="1080" />
-<figcaption>BloomLab® setting: 80 °C, 30 minutes.</figcaption>
+<figure style="max-width:620px;margin:2rem auto;">
+<img src="/images/articles/9c-thym-miel-citron-bloomlab-reglages.webp" alt="BloomLab® display set to 80 °C and 30 minutes" loading="lazy" decoding="async" width="800" height="709" style="display:block;width:100%;height:auto;border-radius:16px;" />
+<figcaption style="text-align:center;font-size:0.875rem;line-height:1.5;margin-top:0.6rem;opacity:0.75;">BloomLab® setting: 80 °C, 30 minutes.</figcaption>
 </figure>
 
 <h3>Steps</h3>
@@ -809,9 +809,9 @@ export const blogPosts: BlogPost[] = [
   <li><strong>Add the honey.</strong> Pour in 80 to 100 g of honey and stir until completely dissolved.</li>
   <li><strong>Serve</strong> lukewarm, or chilled after some time in the refrigerator. Do not reheat above 40 °C: honey does not tolerate heat well.</li>
 </ol>
-<figure>
-<img src="/images/articles/9d-thym-miel-citron-tasse.webp" alt="Cup of thyme tea with a lemon slice and honey poured from a spoon" loading="lazy" decoding="async" width="1080" />
-<figcaption>Honey goes in at the end, once the tea has cooled down.</figcaption>
+<figure style="max-width:560px;margin:2rem auto;">
+<img src="/images/articles/9d-thym-miel-citron-tasse.webp" alt="Cup of thyme tea with a lemon slice and honey poured from a spoon" loading="lazy" decoding="async" width="800" height="1000" style="display:block;width:100%;height:auto;border-radius:16px;" />
+<figcaption style="text-align:center;font-size:0.875rem;line-height:1.5;margin-top:0.6rem;opacity:0.75;">Honey goes in at the end, once the tea has cooled down.</figcaption>
 </figure>
 
 <h3>Why this order?</h3>
@@ -848,9 +848,9 @@ export const blogPosts: BlogPost[] = [
   <li><strong>Feine Schale einer unbehandelten (Bio-)Zitrone</strong>, fein gerieben, ohne das Weiße.</li>
   <li><strong>Honig:</strong> 80 bis 100 g. Akazienhonig (mild) oder Lavendelhonig (aromatischer) passt gut.</li>
 </ul>
-<figure>
-<img src="/images/articles/9b-thym-miel-citron-ingredients.webp" alt="Zutaten des Tees: Thymian, Zitronen, Zitronenabrieb, Honigglas und Karaffe mit gefiltertem Wasser" loading="lazy" decoding="async" width="1080" />
-<figcaption>Die Zutaten: getrockneter Thymian, unbehandelte Zitrone, Honig und gefiltertes Wasser.</figcaption>
+<figure style="max-width:560px;margin:2rem auto;">
+<img src="/images/articles/9b-thym-miel-citron-ingredients.webp" alt="Zutaten des Tees: Thymian, Zitronen, Zitronenabrieb, Honigglas und Karaffe mit gefiltertem Wasser" loading="lazy" decoding="async" width="800" height="1000" style="display:block;width:100%;height:auto;border-radius:16px;" />
+<figcaption style="text-align:center;font-size:0.875rem;line-height:1.5;margin-top:0.6rem;opacity:0.75;">Die Zutaten: getrockneter Thymian, unbehandelte Zitrone, Honig und gefiltertes Wasser.</figcaption>
 </figure>
 
 <h3>Einstellungen der BloomLab®</h3>
@@ -859,9 +859,9 @@ export const blogPosts: BlogPost[] = [
   <li><strong>Dauer:</strong> 30 Minuten (zugleich die kürzeste Einstellung des Timers).</li>
   <li><strong>Rührbewegung:</strong> sanft bis mittel. Der Thymian soll im Wasser umspült werden, ohne dass die Blätter zerrieben werden und den Tee trüben.</li>
 </ul>
-<figure>
-<img src="/images/articles/9c-thym-miel-citron-bloomlab-reglages.webp" alt="Display der BloomLab® eingestellt auf 80 °C und 30 Minuten" loading="lazy" decoding="async" width="1080" />
-<figcaption>Einstellung der BloomLab®: 80 °C, 30 Minuten.</figcaption>
+<figure style="max-width:620px;margin:2rem auto;">
+<img src="/images/articles/9c-thym-miel-citron-bloomlab-reglages.webp" alt="Display der BloomLab® eingestellt auf 80 °C und 30 Minuten" loading="lazy" decoding="async" width="800" height="709" style="display:block;width:100%;height:auto;border-radius:16px;" />
+<figcaption style="text-align:center;font-size:0.875rem;line-height:1.5;margin-top:0.6rem;opacity:0.75;">Einstellung der BloomLab®: 80 °C, 30 Minuten.</figcaption>
 </figure>
 
 <h3>Zubereitung</h3>
@@ -873,9 +873,9 @@ export const blogPosts: BlogPost[] = [
   <li><strong>Honig zugeben.</strong> 80 bis 100 g Honig einrühren, bis er vollständig gelöst ist.</li>
   <li><strong>Servieren:</strong> lauwarm oder gekühlt nach einer Zeit im Kühlschrank. Nicht über 40 °C erwärmen: Honig verträgt Hitze schlecht.</li>
 </ol>
-<figure>
-<img src="/images/articles/9d-thym-miel-citron-tasse.webp" alt="Tasse Thymiantee mit Zitronenscheibe und mit dem Löffel eingegossenem Honig" loading="lazy" decoding="async" width="1080" />
-<figcaption>Der Honig kommt zum Schluss hinzu, wenn der Tee abgekühlt ist.</figcaption>
+<figure style="max-width:560px;margin:2rem auto;">
+<img src="/images/articles/9d-thym-miel-citron-tasse.webp" alt="Tasse Thymiantee mit Zitronenscheibe und mit dem Löffel eingegossenem Honig" loading="lazy" decoding="async" width="800" height="1000" style="display:block;width:100%;height:auto;border-radius:16px;" />
+<figcaption style="text-align:center;font-size:0.875rem;line-height:1.5;margin-top:0.6rem;opacity:0.75;">Der Honig kommt zum Schluss hinzu, wenn der Tee abgekühlt ist.</figcaption>
 </figure>
 
 <h3>Warum diese Reihenfolge?</h3>
