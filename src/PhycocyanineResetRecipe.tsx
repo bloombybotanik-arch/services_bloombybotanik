@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Lock } from 'lucide-react';
 import {
   Activity,
   AlertTriangle,
@@ -24,11 +25,15 @@ import phycocyanineImg from './assets/images/phycocyanine_spiruline_extract_1795
 interface PhycocyanineResetRecipeProps {
   lang?: Language;
   onNavigate: (view: View, param?: string) => void;
+  isPremium?: boolean;
+  onRequirePremium?: () => void;
 }
 
 export default function PhycocyanineResetRecipe({
   lang = 'fr',
   onNavigate,
+  isPremium = false,
+  onRequirePremium,
 }: PhycocyanineResetRecipeProps) {
   const [imgError, setImgError] = useState(false);
   const copy = PHYCOCYANINE_RECIPE_COPY[lang] || PHYCOCYANINE_RECIPE_COPY.fr;
@@ -60,6 +65,32 @@ export default function PhycocyanineResetRecipe({
     <Activity key="act" className="w-4 h-4 text-[#9E6B64]" />,
     <Sparkles key="sp" className="w-4 h-4 text-[#0F261E]" />,
   ];
+
+  if (!isPremium) {
+    const gateTexts = lang === 'fr'
+      ? { title: 'Cette recette est réservée aux membres', text: 'La recette phycocyanine de spiruline est accessible avec la BloomLab® ou avec un abonnement actif.', cta: 'Découvrir les abonnements' }
+      : lang === 'de'
+      ? { title: 'Dieses Rezept ist Mitgliedern vorbehalten', text: 'Das Phycocyanin-Rezept aus Spirulina ist mit der BloomLab® oder einem aktiven Abonnement zugänglich.', cta: 'Abonnements ansehen' }
+      : { title: 'This recipe is reserved for members', text: 'The spirulina phycocyanin recipe is available with the BloomLab® or an active subscription.', cta: 'View subscriptions' };
+    return (
+      <article className="w-full min-h-screen bg-[#F9F6F0] text-[#1E2E25] pb-24">
+        <div className="max-w-xl mx-auto px-6 py-24 text-center space-y-6">
+          <div className="w-14 h-14 mx-auto bg-white rounded-2xl border border-[#E7DFD3] shadow-md flex items-center justify-center">
+            <Lock className="w-6 h-6 text-[#1E2E25]" />
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1E2E25]">{gateTexts.title}</h1>
+          <p className="text-[#1E2E25]/75 leading-relaxed">{gateTexts.text}</p>
+          <button
+            type="button"
+            onClick={() => onRequirePremium?.()}
+            className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#1E2E25] text-white font-bold hover:opacity-90"
+          >
+            {gateTexts.cta}
+          </button>
+        </div>
+      </article>
+    );
+  }
 
   return (
     <article className="w-full min-h-screen bg-[#F9F6F0] text-[#1E2E25] pb-24 animate-in fade-in duration-700">

@@ -1075,6 +1075,14 @@ export default function App({ initialPath, initialSearch }: AppProps = {}) {
           <PhycocyanineResetRecipe
             lang={selectedLanguage}
             onNavigate={navigateTo}
+            isPremium={isSubscribed}
+            onRequirePremium={() => {
+              if (!user) {
+                setIsAuthOpen(true);
+              } else {
+                navigateTo('abonnement');
+              }
+            }}
           />
         ) : currentView === 'boutique' || currentView === 'boutique-kits' || currentView === 'kits-botaniques' ? (
           <StoreContent
